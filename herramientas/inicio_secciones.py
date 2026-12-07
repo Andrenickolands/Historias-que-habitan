@@ -53,15 +53,15 @@ AMBIENTE = ('<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" ari
             '<path d="M438 214 Q476 148 514 214" fill="none" stroke="#8A7360" stroke-width="2"/></svg>')
 
 HERO_HTML = """  <section class="sec hero-sec" style="border-top:0" aria-labelledby="s1">
-    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Ver todas las piezas (tienda)</span><span>Movimiento fuerte, en tres tiempos: se arma por capas, se posa en su pedestal y gira</span><span>0 KB de JavaScript · capas ≈ 6 × 30 KB · giro: 24 fotos ≈ 15 KB c/u, después de cargar</span></p>
+    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Ver todos los artículos (tienda)</span><span>Movimiento fuerte, en tres tiempos: se arma por capas, se posa en su pedestal y gira</span><span>0 KB de JavaScript · capas ≈ 6 × 30 KB · giro: 24 fotos ≈ 15 KB c/u, después de cargar</span></p>
     <div class="hero3d">
       <div class="pin">
         <div class="hero">
           <div class="texto">
-            <p class="ante">Hay objetos que no solo decoran. Cuentan historias.</p>
             <h1 id="s1">Piezas que se miran desde todos sus lados</h1>
             <p class="sub">Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen.</p>
-            <div class="ctas"><a class="boton" href="tienda.html">Ver todas las piezas</a><a class="boton sec2" href="quiz-orientacion.html">Ayúdeme a elegir</a></div>
+            <div class="ctas"><a class="boton" href="tienda.html">Ver todos los artículos</a><a class="boton sec2" href="quiz-orientacion.html">Ayúdeme a elegir</a></div>
+            <p class="firma-hero">Hay objetos que no solo decoran. Cuentan historias.</p>
           </div>
           <div class="escenario3d" role="img" aria-label="Escultura curva blanca sobre un pedestal, en una sala con luz de tarde">
             %(defs)s
@@ -89,8 +89,10 @@ HERO_CSS = """/* 1 · Hero en tres tiempos, como el video de referencia:
    Sin soporte: se arma y da una vuelta sola al cargar, y se detiene. Movimiento reducido: armada, de frente y quieta. */
 .hero{background:var(--espresso);color:var(--hueso);display:grid;margin:0 calc(var(--s4) * -1)}
 .hero .texto{padding:var(--s6) var(--s4);position:relative;z-index:1}
-.hero .ante{color:var(--champagne)}
-.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.02;margin-top:var(--s3);max-width:12ch}
+/* La frase de la marca firma la portada, en la cursiva de los títulos y bajo los botones (no como etiqueta sobre el título) */
+.hero .firma-hero{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid rgba(244,217,160,.32);max-width:26ch;font:italic 500 1.375rem/1.3 var(--titulo);color:var(--champagne)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.02;max-width:12ch}
+@media (max-width:599px){.hero .ctas .boton{flex:1 1 100%}}
 .hero .sub{margin-top:var(--s3);color:var(--oatmeal);max-width:42ch}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
 .hero .boton{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
@@ -113,7 +115,7 @@ HERO_CSS = """/* 1 · Hero en tres tiempos, como el video de referencia:
 .pista-baje{display:none;position:absolute;left:0;right:0;bottom:var(--s4);z-index:2;text-align:center;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--oatmeal)}
 .escenario3d .etq{position:absolute;left:var(--s3);right:var(--s3);top:var(--s3);font-size:.75rem;color:var(--piedra)}
 /* La pieza de la escena, con su precio: un acceso directo a su ficha que no compite con el botón principal */
-.pieza-hero{position:absolute;right:var(--s4);bottom:var(--s4);z-index:3;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s4);border-radius:999px;background:rgba(31,24,20,.55);border:1px solid rgba(251,250,249,.4);color:var(--hueso);font-size:.8125rem;text-decoration:none;backdrop-filter:blur(4px)}
+.pieza-hero{position:absolute;right:var(--s4);bottom:var(--s4);z-index:3;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s4);border-radius:999px;background:rgba(31,24,20,.78);border:1px solid rgba(251,250,249,.4);color:var(--hueso);font-size:.8125rem;text-decoration:none}
 .pieza-hero:hover{background:rgba(31,24,20,.75)}
 @media (min-width:960px){.pista-baje{right:auto;left:var(--s4);text-align:left}}
 @keyframes armar{from{transform:translate3d(var(--dx),var(--dy),var(--dz)) rotateX(var(--rx)) rotateZ(var(--rz))}}
@@ -166,7 +168,7 @@ HERO_CSS = """/* 1 · Hero en tres tiempos, como el video de referencia:
 
 """
 
-# ---------- 5 · ¿Qué lo trae hoy? Arcos con una foto de fondo en cada uno ----------
+# ---------- 3 · ¿Qué lo trae hoy? Arcos con una foto de fondo en cada uno (sube junto a las categorías desde el 07/12/2026) ----------
 def colocar(forma, color, vidrio, cx, base, s):
     """Una pieza de arte.py (200 × 300, de pie en y = 286) con su base en (cx, base) y escala s, dentro de una escena."""
     x, y = cx - 100 * s, base - 286 * s
@@ -235,7 +237,7 @@ CAMINOS = [
 ]
 FLECHA_CTA = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
-    <p class="nota"><b>6</b><span>Consideración: según lo que busca</span><span>Un CTA por camino</span><span>Suave: la foto se acerca al pasar o enfocar; los arcos entran al bajar</span><span>4 fotos ≈ 50 KB c/u, diferidas · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>3</b><span>Consideración: según lo que busca</span><span>Un CTA por camino</span><span>Suave: la foto se acerca al pasar o enfocar; los arcos entran al bajar</span><span>4 fotos ≈ 50 KB c/u, diferidas · 0 KB de JavaScript</span></p>
     <h2 class="t" id="s4">¿Qué lo trae hoy?</h2>
     <p class="apoyo">Elija por dónde empezar.</p>
     <ul class="arcos arcos-foto">
@@ -289,7 +291,7 @@ ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco 
 .arcos-foto .arco-t{display:flex;align-items:flex-end;justify-content:center;min-height:2.2em;font-size:1.5rem;line-height:1.1;color:var(--hueso);max-width:13ch;text-wrap:balance}
 .arcos-foto .arco-d{margin-top:2px;min-height:2.8em;font-size:.8125rem;line-height:1.4;color:var(--oatmeal);max-width:22ch;text-wrap:balance}
 .arcos-foto .arco-cta{margin-top:var(--s3);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px var(--s4);
-  border:1px solid rgba(251,250,249,.75);border-radius:999px;font:500 .8125rem/1.2 var(--texto);letter-spacing:.02em;color:var(--hueso);text-decoration:none;
+  border:1.5px solid rgba(251,250,249,.8);border-radius:2px;font:500 .9375rem/1.2 var(--texto);letter-spacing:.005em;color:var(--hueso);text-decoration:none;
   transition:background-color 200ms,color 200ms}
 .arcos-foto .arco-cta svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .arcos-foto a:hover .arco-img svg,.arcos-foto a:focus-visible .arco-img svg{transform:scale(1.06)}
@@ -328,7 +330,7 @@ VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
     </div>
     <ul class="arcos arcos-cat">
 %s    </ul>
-    <p class="ver-todo"><a href="tienda.html" aria-label="Ver todo en la tienda">Ver todo</a></p>
+    <p class="ver-todo"><a href="tienda.html">Ver todos los artículos</a></p>
   </section>
 ''' % ''.join(
     '      <li style="--tono:%s;--i:%d"><a href="%s"><span class="arco"><span class="arco-t">%s</span><span class="arco-d">%s</span><span class="arco-img">%s</span></span><span class="arco-cta">%s</span></a></li>\n'
@@ -344,7 +346,7 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio:
 /* Al pie: «Ver todo», centrado. En reposo solo una línea de bajo contraste (el texto sí tiene contraste pleno);
    al pasar el puntero o enfocar con teclado se llena de color sólido. En pantallas táctiles, el relleno se ve al tocar */
 .ver-todo{display:flex;justify-content:center;margin:var(--s6) 0 0}
-.ver-todo a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:200px;padding:0 var(--s6);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--tinta);background:transparent;border:1px solid var(--perla);border-radius:2px;transition:background-color var(--dur) var(--curva),border-color var(--dur) var(--curva),color var(--dur) var(--curva)}
+.ver-todo a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:200px;padding:0 var(--s6);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;color:var(--tinta);background:transparent;border:1px solid var(--perla);border-radius:2px;transition:background-color var(--dur) var(--curva),border-color var(--dur) var(--curva),color var(--dur) var(--curva)}
 @media (hover:hover){.ver-todo a:hover{background:var(--tinta);border-color:var(--tinta);color:var(--hueso)}}
 .ver-todo a:focus-visible,.ver-todo a:active{background:var(--tinta);border-color:var(--tinta);color:var(--hueso)}
 @media (prefers-reduced-motion:reduce){.ver-todo a{transition:none}}
@@ -451,7 +453,7 @@ def tarjeta_estante(nombre, material, precio, antes, sello, href, dibujo):
     if antes and not agotada:
         precio_html = ('<strong>%s</strong><s><span class="sr">Antes </span>%s</s><span class="oferta">−%d %%</span>'
                        % (pesos(precio), pesos(antes), round((antes - precio) * 100 / antes)))
-    chips = ('<span class="chip-estado chip-oferta" aria-hidden="true">Oferta</span>' if antes and not agotada else '') \
+    chips = ('<span class="chip-estado chip-oferta" aria-hidden="true">Precio especial</span>' if antes and not agotada else '') \
         + ('<span class="chip-estado chip-pocas" aria-hidden="true">Quedan pocas</span>' if e['pocas'] else '') \
         + ('<span class="chip-estado chip-agotada">Agotada</span>' if agotada else '')
     abajo = ('<span class="pocas-txt">%s</span>' % texto_unidades(e['unidades']) if e['pocas'] and not agotada else '')
@@ -463,7 +465,7 @@ def tarjeta_estante(nombre, material, precio, antes, sello, href, dibujo):
                nombre, material, precio_html, abajo, fav, boton))
 
 
-# ---------- 3 · Lo nuevo: galería con scroll vertical. Foto quieta a la izquierda, piezas que pasan a la derecha ----------
+# ---------- 4 · Lo nuevo: galería con scroll vertical. Foto quieta a la izquierda, piezas que pasan a la derecha ----------
 from catalogo import NUEVAS, clave as clave_cat
 NUEVO = [('Ave de porcelana azul', 94900, 'pieza-ave-de-porcelana-azul.html', ('figura', '#C9D6E3'), False),
          ('Jarrón de vidrio ámbar', 129900, 'pieza-jarron-de-vidrio-ambar.html', ('panza', '#B8752A', True), False),
@@ -481,7 +483,7 @@ def tarjeta_nueva(nombre, precio, href, dibujo, sello):
     precio_html = '<strong>%s</strong>' % pesos(precio)
     if antes and not agotada:
         precio_html += '<s><span class="sr">Antes </span>%s</s><span class="oferta">−%d %%</span>' % (pesos(antes), round((antes - precio) * 100 / antes))
-    chips = ('<span class="chip-estado chip-oferta" aria-hidden="true">Oferta</span>' if antes and not agotada else '') \
+    chips = ('<span class="chip-estado chip-oferta" aria-hidden="true">Precio especial</span>' if antes and not agotada else '') \
         + ('<span class="chip-estado chip-pocas" aria-hidden="true">Quedan pocas</span>' if e['pocas'] else '') \
         + ('<span class="chip-estado chip-agotada">Agotada</span>' if agotada else '')
     abajo = ('<span class="agotado-txt"><b>Suscríbase</b> para que le avisemos cuando llegue</span>' if agotada else
@@ -498,7 +500,7 @@ ESCENA_NUEVO = [(('panza', '#B8752A', True), 9, 46), (('centro', '#D9C7AE'), 33,
 ESCENA_NUEVO_HTML = ''.join('<span class="pz" style="left:%d%%;height:%d%%">%s</span>' % (x, h, arte(*dib)) for dib, x, h in ESCENA_NUEVO)
 
 NUEVO_HTML = """  <section class="sec sec-nuevo" aria-labelledby="s-nuevo">
-    <p class="nota"><b>3</b><span>Consideración: lo nuevo</span><span>CTA: Lo quiero todo (sobre la foto, lleva a Lo nuevo) · una por pieza</span><span>Suave: la pieza se acerca un poco al pasar o enfocar</span><span>1 foto ≈ 120 KB + 4 recortes ≈ 25 KB c/u, diferidos · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>4</b><span>Consideración: lo nuevo</span><span>CTA: Lo quiero todo (sobre la foto, lleva a Lo nuevo) · una por pieza</span><span>Suave: la pieza se acerca un poco al pasar o enfocar</span><span>1 foto ≈ 120 KB + 4 recortes ≈ 25 KB c/u, diferidos · 0 KB de JavaScript</span></p>
     <div class="cab-nuevo">
       <h2 class="t" id="s-nuevo">Lo nuevo</h2>
       <p class="apoyo">Las piezas que acaban de llegar a la tienda. <span class="pendiente">[POR CONFIRMAR: cada cuánto llegan piezas nuevas]</span></p>
@@ -507,7 +509,7 @@ NUEVO_HTML = """  <section class="sec sec-nuevo" aria-labelledby="s-nuevo">
       <div class="nuevo-escena">
         <span class="pendiente nuevo-foto-nota">[FOTO: las piezas nuevas juntas, puestas en una casa]</span>
         <span class="mesa" aria-hidden="true"></span>%s
-        <a class="nuevo-cta" href="lo-nuevo.html" aria-label="Lo quiero todo: ver todo lo nuevo">Lo quiero todo<span aria-hidden="true"> →</span></a>
+        <a class="nuevo-cta" href="lo-nuevo.html" aria-label="Lo quiero todo: ver todo lo nuevo">Lo quiero todo</a>
       </div>
       <ul class="nuevo-lista">
 %s      </ul>
@@ -525,7 +527,7 @@ NUEVO_CSS = """/* 3 · Lo nuevo: títulos centrados; debajo, una foto grande con
 .nuevo-escena .pz{position:absolute;bottom:21%;display:block;aspect-ratio:2/3}
 .nuevo-escena .pz .arte{display:block;width:100%;height:100%}
 .nuevo-foto-nota{position:absolute;left:var(--s3);top:var(--s3);z-index:2}
-.nuevo-cta{position:absolute;right:var(--s4);bottom:var(--s4);z-index:2;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s5);background:var(--hueso);color:var(--tinta);border:1px solid var(--hueso);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva),border-color var(--dur) var(--curva)}
+.nuevo-cta{position:absolute;right:var(--s4);bottom:var(--s4);z-index:2;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s5);background:var(--hueso);color:var(--tinta);border:1px solid var(--hueso);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva),border-color var(--dur) var(--curva)}
 @media (hover:hover){.nuevo-cta:hover{background:var(--tinta);border-color:var(--tinta);color:var(--hueso)}}
 .nuevo-cta:focus-visible,.nuevo-cta:active{background:var(--tinta);border-color:var(--tinta);color:var(--hueso);outline-color:var(--hueso)}
 .nuevo-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s3)}
@@ -535,13 +537,13 @@ NUEVO_CSS = """/* 3 · Lo nuevo: títulos centrados; debajo, una foto grande con
 .nuevo-foto{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#F6F4F1}
 .nuevo-foto .arte{display:block;height:80%;width:auto;max-width:100%;transition:transform 400ms var(--curva)}
 .nuevo-foto .chips{top:var(--s2);right:var(--s2);margin:0}
-.nuevo-foto .sello{position:absolute;left:var(--s2);top:var(--s2);z-index:2;font:500 .6875rem/1.4 var(--texto);letter-spacing:.12em;text-transform:uppercase;background:var(--hueso);border:1px solid var(--tinta);padding:2px 6px;border-radius:2px}
-.nueva h3{margin-top:var(--s3);font:400 1rem/1.35 var(--texto)}
+.nuevo-foto .sello{position:absolute;left:var(--s2);top:var(--s2);z-index:2;font:500 .75rem/1.4 var(--texto);letter-spacing:.1em;text-transform:uppercase;background:var(--hueso);border:1px solid var(--tinta);padding:2px 6px;border-radius:2px}
+.nueva h3{margin-top:var(--s3);font:600 1.25rem/1.2 var(--titulo)}
 .nuevo-precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2);margin-top:var(--s1);font-variant-numeric:tabular-nums}
-.nuevo-precio strong{font-weight:600;font-size:1.0625rem;color:var(--mocha)}
-.nuevo-precio s{font-size:.8125rem;color:var(--cafe-humo)}
-.nuevo-precio .oferta{font-size:.8125rem;font-weight:500;color:var(--borgona)}
-.nueva .pocas-txt,.nueva .agotado-txt{display:block;margin-top:2px;font-size:.8125rem}
+.nuevo-precio strong{font-weight:600;font-size:1.0625rem;color:var(--tinta)}
+.nuevo-precio s{font-size:.9375rem;color:var(--cafe-humo)}
+.nuevo-precio .oferta{font-size:.875rem;font-weight:500;color:var(--borgona)}
+.nueva .pocas-txt,.nueva .agotado-txt{display:block;margin-top:2px;font-size:.875rem}
 .nueva a:hover .arte,.nueva a:focus-visible .arte{transform:scale(1.05)}
 .nueva a:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
 .nueva.agotada .arte{opacity:.5;filter:grayscale(.6)}
@@ -568,7 +570,7 @@ ESTANTE_HTML = '''  <section class="sec sec-estante" aria-labelledby="s7">
     <p class="sr" role="status" id="estado-estante"></p>
     <p class="envio-meta">Envío gratis desde %s <span class="pendiente">[POR CONFIRMAR: monto y cobertura]</span></p>
   </section>
-''' % (''.join(tarjeta_estante(*x) for x in ESTANTE), pesos(300000))
+''' % (''.join(tarjeta_estante(*x) for x in ESTANTE), pesos(_sitio.ENVIO_GRATIS))
 
 ESTANTE_CSS = '''/* 7 · Estantería: las piezas en repisas, como en las categorías. Al tocar una, viaja a su ficha (View Transitions);
    «Agregar al carrito» la guarda sin salir del inicio y dice cuánto falta para el envío gratis. */
@@ -583,26 +585,26 @@ ESTANTE_CSS = '''/* 7 · Estantería: las piezas en repisas, como en las categor
   background:linear-gradient(to bottom,#E2DDD6 0,#FBFAF9 8px,#fff 8px,#E7E2DB 16px);box-shadow:0 1px 0 rgba(49,38,32,.06),0 20px 22px -14px rgba(49,38,32,.36)}
 .sec-estante .arte{position:relative;z-index:1;display:block;height:100%;width:auto;max-width:100%;translate:0 7px;transition:translate var(--dur) var(--curva)}
 .sec-estante .tarjeta a:hover .arte{translate:0 3px}
-.sec-estante .sello{position:absolute;left:0;top:0;z-index:2;font:500 .6875rem/1.4 var(--texto);letter-spacing:.12em;text-transform:uppercase;background:var(--hueso);border:1px solid var(--tinta);padding:2px 6px;border-radius:2px}
-.sec-estante h3{margin-top:calc(16px + var(--s4));font-size:1.125rem;line-height:1.2}
+.sec-estante .sello{position:absolute;left:0;top:0;z-index:2;font:500 .75rem/1.4 var(--texto);letter-spacing:.1em;text-transform:uppercase;background:var(--hueso);border:1px solid var(--tinta);padding:2px 6px;border-radius:2px}
+.sec-estante h3{margin-top:calc(16px + var(--s4));font-size:1.25rem;line-height:1.2}
 .sec-estante .tarjeta a:hover h3{text-decoration:underline;text-underline-offset:3px}
-.sec-estante .meta{display:block;font-size:.875rem;color:var(--cafe-humo);margin-top:2px}
+.sec-estante .meta{display:block;font-size:.9375rem;color:var(--cafe-humo);margin-top:2px}
 .sec-estante .precio{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px var(--s2);margin-top:var(--s1);font-variant-numeric:tabular-nums}
-.sec-estante .precio strong{font-weight:500}
-.sec-estante .precio s{font-size:.875rem;color:var(--cafe-humo)}
-.sec-estante .oferta{font-size:.8125rem;font-weight:500;color:var(--hueso);background:var(--borgona);padding:3px 8px;border-radius:2px}
+.sec-estante .precio strong{font-weight:600;font-size:1.0625rem}
+.sec-estante .precio s{font-size:.9375rem;color:var(--cafe-humo)}
+.sec-estante .oferta{font-size:.875rem;font-weight:500;color:var(--hueso);background:var(--borgona);padding:4px 9px;border-radius:2px}
 /* Estados de la pieza (catálogo único): oferta, quedan pocas, agotada. Iguales a los de la tienda y la ficha */
 span.chips{position:absolute;right:var(--s2);top:var(--s2);z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.chip-estado{font:500 .75rem/1.3 var(--texto);padding:3px 8px;border-radius:2px;white-space:nowrap}
+.chip-estado{font:500 .8125rem/1.3 var(--texto);padding:4px 9px;border-radius:2px;white-space:nowrap}
 .chip-oferta{background:var(--borgona);color:var(--hueso)}
-.chip-pocas{background:#F6E7C6;color:#5B4632;border:1px solid #C9A46A}
+.chip-pocas{background:#F7EAD6;color:#8A4F0E;border:1px solid #E2C9A6}
 .chip-agotada{background:#E6E3DF;color:#5F5953;border:1px solid #BBB2A8}
 .pocas-txt{display:block;font-size:.8125rem;color:#7A5A1E;margin-top:2px}
 .agotado-txt{display:block;font-size:.8125rem;color:#8E2B33;margin-top:2px}
 .sec-estante .chips{top:0;right:0}
 .sec-estante .tarjeta.agotada .arte{opacity:.5;filter:grayscale(.6)}
 a.agregar{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.agregar{margin-top:var(--s3);min-height:44px;padding:0 var(--s3);border:1px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:500 .8125rem/1.2 var(--texto);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva)}
+.agregar{margin-top:var(--s3);min-height:44px;padding:0 var(--s3);border:1px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:500 .9375rem/1.2 var(--texto);letter-spacing:.005em;cursor:pointer;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva)}
 .agregar:hover{background:var(--oatmeal)}
 .agregar.lista{background:var(--tinta);color:var(--hueso)}
 .aviso-carrito{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);margin-top:var(--s6);padding:var(--s3) var(--s4);background:var(--suave);border-left:3px solid var(--tinta)}
@@ -638,8 +640,6 @@ ESTANTE_JS = '''<script>
 // Sección 7: la pieza tocada es la que viaja a su ficha; «Agregar al carrito» la guarda en el mismo carrito de la ficha y del pago
 (() => {
   const sec = document.querySelector('.sec-estante'); if (!sec) return;
-  const GRATIS = 300000; // [POR CONFIRMAR: monto real y cobertura]
-  const pesos = n => '$' + n.toLocaleString('es-CO');
   const aviso = sec.querySelector('.aviso-carrito'), estado = document.getElementById('estado-estante');
   sec.addEventListener('click', e => {
     const a = e.target.closest('.tarjeta a');
@@ -649,22 +649,15 @@ ESTANTE_JS = '''<script>
       return;
     }
     const b = e.target.closest('.agregar'); if (!b) return;
-    let carro = []; try { carro = JSON.parse(localStorage.getItem('hqh-carrito')) || []; } catch (_) {}
-    if (!Array.isArray(carro)) carro = [];
-    const item = { nombre: b.dataset.nombre, variante: '', precio: +b.dataset.precio, cantidad: 1 };
-    const igual = carro.find(x => x.nombre === item.nombre && x.variante === '');
-    // Con pocas unidades, no deja agregar más de las que hay
-    const tope = +b.dataset.unidades || Infinity;
-    if (igual && igual.cantidad >= tope) {
+    const C = window.hqhCarrito, item = { nombre: b.dataset.nombre, variante: '', precio: +b.dataset.precio, cantidad: 1 };
+    // Con pocas unidades, no deja agregar más de las que hay (el carrito común avisa a la cabecera)
+    const tope = +b.dataset.unidades || Infinity, carro = C.sumar(item, tope);
+    if (!carro) {
       const aviso_tope = `Ya tiene en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
       aviso.querySelector('span').textContent = aviso_tope; aviso.hidden = false; estado.textContent = aviso_tope; return;
     }
-    igual ? igual.cantidad++ : carro.push(item);
-    try { localStorage.setItem('hqh-carrito', JSON.stringify(carro)); } catch (_) {}
-    document.dispatchEvent(new Event('hqh:carrito'));   // la cabecera actualiza su contador
-    const n = carro.reduce((t, x) => t + x.cantidad, 0), sub = carro.reduce((t, x) => t + x.cantidad * x.precio, 0), falta = Math.max(0, GRATIS - sub);
-    const envio = falta ? `Le faltan ${pesos(falta)} para el envío gratis.` : 'Su pedido ya tiene envío gratis.';
-    const texto = `Agregó ${item.nombre}. ${n} ${n === 1 ? 'pieza' : 'piezas'} en el carrito. ${envio}`;
+    const n = C.piezas(carro);
+    const texto = `Agregó ${item.nombre}. ${n} ${n === 1 ? 'pieza' : 'piezas'} en el carrito. ${C.avisoEnvio(C.subtotal(carro))}`;
     b.textContent = 'Agregada'; b.classList.add('lista');
     clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Agregar al carrito'; b.classList.remove('lista'); }, 1300);
     aviso.querySelector('span').textContent = texto; aviso.hidden = false;
@@ -760,7 +753,7 @@ MAT_CSS = '''/* 8 · Materiales: fotos de detalle de cada material, como «Mater
 '''
 
 
-# ---------- 3 · Testimonios: tarjetas que pasan solas (infinite-moving-cards, adaptado) ----------
+# ---------- 5 · Testimonios: tarjetas que pasan solas (infinite-moving-cards, adaptado) ----------
 # Reseñas DE EJEMPLO para el diseño: el inicio solo las publica cuando sean reales y con permiso.
 # (estrellas, título, texto, pieza, ficha, ciudad, nombre)
 RESENAS = [
@@ -795,7 +788,7 @@ def tarjeta_resena(n, titulo, texto, pieza, href, ciudad, nombre, copia):
 
 
 TESTI_HTML = """  <section class="sec sec-testi" aria-labelledby="s-testi">
-    <p class="nota"><b>4</b><span>Confianza: lo que dicen otros clientes</span><span>CTA: la pieza de cada reseña</span><span>Suave: las tarjetas pasan solas; se pausan con el cursor, el foco o el botón</span><span>0 imágenes · ≈ 1 KB de JavaScript</span></p>
+    <p class="nota"><b>5</b><span>Confianza: lo que dicen otros clientes</span><span>CTA: la pieza de cada reseña</span><span>Suave: las tarjetas pasan solas; se pausan con el cursor, el foco o el botón</span><span>0 imágenes · ≈ 1 KB de JavaScript</span></p>
     <div class="testi-cab">
       <div><h2 class="t" id="s-testi">Lo que dicen quienes ya compraron</h2>
       <p class="apoyo">Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas. <span class="pendiente">[POR CONFIRMAR: política de reseñas]</span></p></div>
@@ -813,7 +806,7 @@ TESTI_CSS = """/* 3 · Testimonios: el diseño de infinite-moving-cards sin el c
    Pasan solas, despacio (≈ 26 px/s), y se detienen con el cursor, con el foco del teclado o con el botón de pausa (WCAG 2.2.2).
    Solo transform. La segunda copia de las tarjetas es solo visual: aria-hidden e inert. Movimiento reducido: fila quieta que se desliza a mano. */
 .testi-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s5)}
-.testi-pausa{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:500 .8125rem/1 var(--texto);cursor:pointer}
+.testi-pausa{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1.5px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:500 .9375rem/1 var(--texto);cursor:pointer}
 .testi-pausa:hover{background:var(--oatmeal)}
 .testi-pausa svg{width:14px;height:14px;fill:currentColor}
 .testi-pausa .i-play,.testi-pausa[aria-pressed=true] .i-pausa{display:none}
@@ -824,16 +817,16 @@ TESTI_CSS = """/* 3 · Testimonios: el diseño de infinite-moving-cards sin el c
 .testi-pista{display:flex;gap:var(--hueco);width:max-content;margin:0;padding:var(--s2) var(--s4);list-style:none;animation:desfile 80s linear infinite}
 .testi:hover .testi-pista,.testi:focus-within .testi-pista,.testi.pausado .testi-pista,.testi.fuera .testi-pista{animation-play-state:paused}
 @keyframes desfile{to{transform:translateX(calc(-50% - var(--hueco) / 2))}}
-.testi-t{flex:0 0 auto;width:min(20rem,calc(100vw - 4rem));display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s5) var(--s5);background:#fff;border:1px solid var(--perla);border-radius:16px;box-shadow:0 1px 2px rgba(49,38,32,.05);transition:transform 200ms ease}
-.testi-t:hover{transform:translateY(-2px)}
-.testi-estrellas{font-size:1rem;letter-spacing:2px;color:#A97A26}
+/* Cada opinión es una nota sobre papel suave: canto recto, sin borde ni sombra flotante; estrellas en el dorado del manual */
+.testi-t{flex:0 0 auto;width:min(20rem,calc(100vw - 4rem));display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5);background:var(--suave);border-radius:2px;transition:background-color 200ms ease-out}
+.testi-t:hover{background:var(--oatmeal)}
+.testi-estrellas{font-size:1.0625rem;letter-spacing:2px;color:#A8823E}
 .testi-estrellas .vacias{color:var(--perla)}
 .testi-titulo{font:600 1.25rem/1.2 var(--titulo)}
 .testi-texto{font-size:.9375rem;line-height:1.55;color:#5E4C42}
-.testi-resp{font-size:.8125rem;color:#5E4C42;padding:var(--s2) var(--s3);background:var(--suave);border-radius:8px}
-.testi-tags{display:flex;flex-wrap:wrap;gap:6px}
-.testi-tags a,.testi-tags span{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border:1px solid var(--perla);border-radius:999px;background:var(--suave);font-size:.75rem;color:#5E4C42;text-decoration:none}
-.testi-tags a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
+.testi-resp{font-size:.875rem;color:#5E4C42;padding:var(--s2) var(--s3);background:var(--hueso);border-radius:2px}
+.testi-tags{display:flex;flex-wrap:wrap;gap:6px var(--s3)}
+.testi-tags a,.testi-tags span{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;font-size:.875rem;color:#5E4C42;text-decoration:none}.testi-tags a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
 .testi-tags a:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .testi-nombre{margin-top:auto;padding-top:var(--s2);font-size:.875rem;font-weight:500}
 .testi-nombre .pendiente{font-weight:400;font-size:.6875rem}
@@ -875,28 +868,24 @@ REPISAS = ''.join('<rect x="0" y="%d" width="1200" height="10" fill="#7A604B"/><
 ESCENA_CIERRE = ('<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
                  '<defs><linearGradient id="ci-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B382B"/><stop offset="1" stop-color="#2A1E17"/></linearGradient></defs>'
                  '<rect width="1200" height="600" fill="url(#ci-p)"/>' + REPISAS + ''.join(ESTANTES) + '</svg>')
-ICONOS = {'envio': '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>',
-          'caja': '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
-          'cuenta': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/><path d="M17 4l4 4M21 4l-4 4"/>'}
 CIERRE_HTML = """  <section class="sec" aria-labelledby="s-cierre">
-    <p class="nota"><b>14</b><span>Acción: entrar a la tienda</span><span>CTA: Ver todas las piezas</span><span>Sin movimiento</span><span>1 foto ≈ 150 KB, diferida · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>14</b><span>Acción: entrar a la tienda</span><span>CTA: Ver todos los artículos</span><span>Sin movimiento</span><span>1 foto ≈ 150 KB, diferida · 0 KB de JavaScript</span></p>
     <div class="cierre2">
       <div class="cierre2-img">%s</div>
       <div class="cierre2-txt">
         <p class="ante">Tienda en línea</p>
         <h2 id="s-cierre">Recorra la tienda, pieza por pieza</h2>
         <p class="cierre2-sub">Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia.</p>
-        <a class="boton grande" href="tienda.html">Ver todas las piezas</a>
-        <ul class="cierre2-garantias">%s</ul>
+        <a class="boton grande" href="tienda.html">Ver todos los artículos</a>
       </div>
     </div>
     <p class="cierre2-nota"><span class="pendiente">[FOTO a todo el ancho: repisas con piezas reales de la tienda. En producción va como &lt;img&gt; con texto alternativo y carga diferida]</span></p>
   </section>
-""" % (ESCENA_CIERRE, ''.join('<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">%s</svg>%s</li>' % (ICONOS[i], t)
-                               for i, t in [('envio', 'Envío a todo el país'), ('caja', 'Embalaje para piezas frágiles'), ('cuenta', 'Compra sin crear cuenta')]))
+""" % ESCENA_CIERRE
 
 CIERRE_CSS = """/* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «estante» de la tienda) y una sola acción grande.
-   Debajo del botón, tres frases que quitan los miedos del último paso. El velo oscuro del centro asegura el contraste del texto. */
+   Sin frases de confianza debajo: envío, embalaje y pago se dicen una sola vez, en «Antes de comprar» (07/12/2026).
+   El velo oscuro del centro asegura el contraste del texto. */
 .cierre2{position:relative;overflow:hidden;margin:0 calc(var(--s4) * -1);min-height:520px;display:grid;place-items:center;background:#2A1E17;color:var(--hueso);text-align:center}
 .cierre2-img{position:absolute;inset:0}
 .cierre2-img svg{width:100%;height:100%;display:block}
@@ -908,9 +897,6 @@ CIERRE_CSS = """/* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «
 .cierre2 .boton.grande{margin-top:var(--s3)}
 .cierre2 .boton.grande:hover{background:var(--oatmeal);border-color:var(--oatmeal)}
 .cierre2 :focus-visible{outline-color:var(--champagne)}
-.cierre2-garantias{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s5);font-size:.875rem;color:var(--oatmeal)}
-.cierre2-garantias li{display:inline-flex;align-items:center;gap:var(--s2)}
-.cierre2-garantias svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--champagne);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .cierre2-nota{margin-top:var(--s3)}
 @media (min-width:960px){.cierre2{margin:0;min-height:580px}}
 
@@ -977,8 +963,8 @@ html:has(.bv[open]){overflow:hidden}
 .bv-error{display:flex;gap:var(--s2);margin:var(--s1) 0 var(--s2);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--error);background:var(--error-fondo);border-radius:2px}
 .bv-error::before{content:"!";flex:none;width:18px;height:18px;display:grid;place-content:center;font-weight:500;font-size:.75rem;border:1.5px solid currentColor;border-radius:50%}
 .bv-acciones{display:grid;gap:var(--s3);margin-top:var(--s4)}
-.bv-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 var(--s5);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;border-radius:2px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hueso);cursor:pointer;transition:background-color var(--dur) var(--curva)}
-.bv-boton:hover{background:#1F1814}
+.bv-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;border-radius:2px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hueso);cursor:pointer;transition:background-color var(--dur) var(--curva)}
+.bv-boton:hover{background:#3E322B}
 /* «Por el momento no»: del mismo tamaño que el principal y con borde, para que se reconozca como botón */
 .bv-boton.sec{background:transparent;color:var(--tinta);border:2px solid var(--tinta)}
 .bv-boton.sec:hover{background:var(--suave)}
@@ -1009,8 +995,8 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
   </div>
   <div class="bv-cuerpo">
     <p class="bv-ante">Boletín</p>
-    <h2 class="bv-titulo" id="bv-t">Nuevas piezas y nuevas ofertas</h2>
-    <p class="bv-linea" id="bv-d"><strong>Suscríbase y entérese de todo.</strong> Le avisamos sobre ofertas exclusivas y nuestros nuevos productos.</p>
+    <h2 class="bv-titulo" id="bv-t">Nuevas piezas y precios especiales</h2>
+    <p class="bv-linea" id="bv-d"><strong>Suscríbase y entérese de todo.</strong> Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
     <form class="bv-form" novalidate>
       <div class="bv-dos">
         <div class="bv-campo"><label for="bv-nombre">Nombre y apellido</label>
@@ -1024,7 +1010,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
         <div class="bv-campo"><label for="bv-empresa">Empresa <small>(opcional)</small></label>
           <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
       </div>
-      <label class="bv-casilla"><input type="checkbox" name="datos" id="bv-datos" aria-describedby="bv-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y ofertas por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
+      <label class="bv-casilla"><input type="checkbox" name="datos" id="bv-datos" aria-describedby="bv-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
       <div id="bv-e-datos" role="alert"></div>
       <div class="bv-acciones">
         <button type="submit" class="bv-boton">Sí, quiero suscribirme</button>
@@ -1034,7 +1020,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
     </form>
     <div class="bv-listo" hidden>
       <h3 tabindex="-1">Listo, le avisaremos</h3>
-      <p>Le escribiremos a <b data-bv="correo"></b> y por WhatsApp al <b data-bv="celular"></b> cuando lleguen piezas nuevas o haya ofertas.</p>
+      <p>Le escribiremos a <b data-bv="correo"></b> y por WhatsApp al <b data-bv="celular"></b> cuando lleguen piezas nuevas o haya precios especiales.</p>
       <p><span class="pendiente">[PROTOTIPO: no se envía nada]</span></p>
       <button type="button" class="bv-boton" data-bv-cerrar>Seguir mirando</button>
     </div>
@@ -1134,3 +1120,7 @@ if '<main class="ancho">' in t:
 io.open(ARCHIVO, 'w', encoding='utf-8', newline='\n').write(t)
 ids = re.findall(r' id="([^"]+)"', t)
 print('inicio-estructura.html', len(t) // 1024, 'KB · ids repetidos:', sorted({i for i in ids if ids.count(i) > 1}) or 'ninguno')
+
+# Alta fidelidad: fotos en lugar de los dibujos de marcador (herramientas/fotos.py)
+import alta_fidelidad
+alta_fidelidad.correr(os.path.dirname(os.path.abspath(ARCHIVO)))

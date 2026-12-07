@@ -35,7 +35,7 @@ FAVORITOS = migas(INI, ('Mis favoritos', '')) + '''
   <section class="fav-sec" aria-labelledby="h-fav">
     <h2 id="h-fav">Piezas guardadas <span id="n-fav"></span></h2>
     <p>Toque el corazón de una pieza para guardarla aquí, y otra vez para quitarla.</p>
-    <p class="vacio" id="fav-vacio">Todavía no tiene piezas guardadas. <a href="lo-nuevo.html">Ver lo nuevo</a> · <a href="tienda.html">Ver toda la tienda</a></p>
+    <p class="vacio" id="fav-vacio">Todavía no tiene piezas guardadas. <a href="lo-nuevo.html">Ver lo nuevo</a> · <a href="tienda.html">Ver todos los artículos</a></p>
     <ul class="rejilla" id="lista-fav">
 ''' + _FAV_TARJETAS + '''    </ul>
   </section>

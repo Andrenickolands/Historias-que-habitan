@@ -12,8 +12,9 @@
 <style>
 :root{
   --tinta:#312620; --cafe-humo:#705C51; --perla:#CDC9C6; --hueso:#FBFAF9; --oatmeal:#E8DCC6; --suave:#F3F0ED;
+  --borgona:#722F37; --mocha:#5B4632; --champagne:#F4D9A0;
   --exito:#3F6B4E; --exito-fondo:#E6EEE7; --error:#8E2B33; --error-fondo:#F5E3E4; --info:#3E5A73; --info-fondo:#E4EAF0;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
   --dur:200ms; --curva:cubic-bezier(.2,.7,.2,1);
   --titulo:"Cormorant Garamond",Georgia,serif;
   --texto:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -160,8 +161,12 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--hueso);border-top:1px solid var(--perla);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom))}
 .barra div{max-width:568px;margin:0 auto}
-.boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 var(--s5);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid var(--tinta);cursor:pointer;background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
-.boton:hover{background:#1F1814}
+.boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;border-radius:2px;border:1px solid var(--tinta);cursor:pointer;background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
+.boton:hover{background:#3E322B}
+/* Botón de compra: champaña con canto ocre, igual que en la ficha y el carrito */
+.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(49,38,32,.32);transition:background-color 180ms ease-out,box-shadow 180ms ease-out,translate 180ms ease-out}
+.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22;translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 22px -10px rgba(49,38,32,.38)}
+.boton.comprar:active{translate:0 0}
 .boton.secundario{background:transparent;color:var(--tinta);width:auto}
 .boton.secundario:hover{background:var(--oatmeal)}
 .wa-flotante{position:fixed;right:var(--s4);bottom:calc(96px + env(safe-area-inset-bottom));z-index:14;width:56px;height:56px;border-radius:50%;background:var(--tinta);color:var(--hueso);display:grid;place-content:center;box-shadow:0 4px 16px rgba(49,38,32,.28)}
@@ -193,6 +198,93 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
   .wa-flotante{right:var(--s5)}
 }
 </style>
+<style>/* alta:ini */
+/* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
+/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+@media (prefers-reduced-motion:no-preference){
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
+  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+}
+:is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
+/* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
+:focus-visible{outline-color:#C8792C}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+::selection{background:var(--champagne);color:var(--tinta)}
+.precio,.nuevo-precio,.contador,.p{font-variant-numeric:tabular-nums}
+/* Logo: el logotipo del logo aprobado, sin la H, para que se lea en la cabecera (la H va en el pie y en las piezas impresas) */
+.marca{display:inline-flex;align-items:center;min-height:48px;max-width:none}
+.marca img{display:block;width:auto;height:26px}
+/* Cierre del pie: el logo completo firma la página, centrado, con el eslogan del manual; debajo, lo legal en voz baja */
+.pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
+.pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
+.pie-logo img{display:block;width:auto;height:96px}
+.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:960px){
+  .marca img{height:34px}
+  .pie-logo img{height:112px}
+}
+/* Fotos: llenan su recuadro; un filo negro muy suave las separa del fondo claro */
+.foto:has(> .foto-img),.con-foto,.mini:has(> .foto-img){position:relative;overflow:hidden}
+.foto-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--suave);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px}
+.foto-detalle{scale:1.9;object-position:50% 45%}
+.tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
+@media (prefers-reduced-motion:no-preference){
+  .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
+  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
+  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+/* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
+/* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
+.arco-img .recorte-img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+/* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
+   (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
+.sin-fondo{display:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
+.estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
+/* Lo nuevo y el cierre: la escena es una foto */
+.nuevo-escena:has(> .escena-img){background:var(--mocha)}
+.nuevo-escena .escena-img{outline:0}
+.cierre2-img .foto-img{outline:0}
+.con-foto{background:var(--suave)!important;animation:none!important}
+/* Carrito y pago: la miniatura de cada pieza */
+.mini .foto-img{outline-offset:-1px}
+
+/* ===== Vista para el cliente: sin las notas de estructura. ?notas las muestra y ?notas=0 las oculta ===== */
+html:not(.ver-notas) :is(.nota,.proto,.pend-foto,.nota-foto,.cierre2-nota,.bv-proto,.escenario3d .etq){display:none!important}
+html:not(.ver-notas) .pendiente{display:none!important}
+html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:var(--cafe-humo);font-style:italic}
+html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
+/* alta:fin */</style>
+<script>/* carrito-comun:ini */
+/* Carrito común (herramientas/sitio.py): monto del envío gratis, carrito guardado en el navegador y aviso de cuánto falta */
+window.hqhCarrito = (() => {
+  const CLAVE = 'hqh-carrito', GRATIS = 300000;
+  const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
+  const leer = () => { try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
+  const guardar = c => { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} };
+  const piezas = c => c.reduce((t, x) => t + (x.cantidad || 0), 0);
+  const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
+  const falta = sub => Math.max(0, GRATIS - sub);
+  const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
+    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+  // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
+  function sumar(item, tope = Infinity) {
+    const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
+    if ((igual ? igual.cantidad : 0) + item.cantidad > tope) return null;
+    igual ? igual.cantidad += item.cantidad : c.push({ ...item });
+    guardar(c);
+    document.dispatchEvent(new Event('hqh:carrito'));
+    return c;
+  }
+  return { CLAVE, GRATIS, pesos, leer, guardar, piezas, subtotal, falta, avisoEnvio, sumar };
+})();
+/* carrito-comun:fin */</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -206,7 +298,7 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 <header class="cabecera">
   <div class="ancho">
     <!-- [LOGO SVG PENDIENTE] -->
-    <a class="marca" href="inicio-estructura.html" translate="no">Historias que Habitan</a>
+    <a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
     <!-- WhatsApp va aquí y no flotante: en el pago, un botón flotante tapaba los campos al desplazarse -->
     <a class="pago-ayuda" href="#" data-wa aria-label="Ayuda por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.85L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.2 8.6c-.3 2.9 2.3 5.8 5.3 6.2l1-1.3-1.7-1-.7.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.7-1-1.7z"/></svg>Ayuda</a>
     <a href="carrito.html">Volver al carrito</a>
@@ -225,9 +317,9 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
         <dt>Subtotal</dt><dd id="t-subtotal">$239.800</dd>
         <dt>Envío</dt><dd id="t-envio">$12.000</dd>
         <dt id="t-regalo-dt" hidden>Empaque de regalo</dt><dd id="t-regalo" hidden>$8.000</dd>
-        <dt class="total" id="t-total-dt">Total, IVA incluido</dt><dd class="total" id="t-total">$251.800</dd>
+        <dt class="total" id="t-total-dt">Total</dt><dd class="total" id="t-total">$251.800</dd>
       </dl>
-      <p class="nota"><span id="nota-gratis">Le faltan $60.200 para el envío gratis.</span> <span class="pendiente">[POR CONFIRMAR: operador, tarifa por ciudad y tiempo]</span></p>
+      <p class="nota"><span id="nota-gratis">Ya casi lo tiene: agregue algo más por $60.200 y el envío le sale gratis.</span> <span class="pendiente">[POR CONFIRMAR: operador, tarifa por ciudad y tiempo]</span></p>
       <span id="total-resumen" hidden></span>
     </section>
 
@@ -284,7 +376,7 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
         <div class="paso-cab"><h2 id="h-2" tabindex="-1">Pago</h2></div>
         <div class="paso-cuerpo" hidden>
           <div class="resumen-error" id="errores-2" tabindex="-1"></div>
-          <p class="aviso-fragil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Z"/></svg><span>El embalaje para piezas frágiles ya está incluido. Si una pieza llega rota, la reponemos o le devolvemos el dinero. <span class="pendiente">[POR CONFIRMAR: política]</span></span></p>
+          <p class="aviso-fragil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Z"/></svg><span>El embalaje para piezas frágiles ya está incluido. Si una pieza llega rota, le reponemos la pieza o se la cambiamos por otra. <span class="pendiente">[POR CONFIRMAR: política]</span></span></p>
           <fieldset class="grupo">
             <legend>Medio de pago <span class="pendiente">[POR CONFIRMAR: pasarela]</span></legend>
             <label class="opcion"><input type="radio" name="medio" value="Tarjeta" checked><div><strong><span>Tarjeta de crédito o débito</span></strong></div></label>
@@ -325,7 +417,7 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
         <dt>Subtotal</dt><dd id="fin-subtotal">$239.800</dd>
         <dt>Envío</dt><dd id="fin-costo-envio"></dd>
         <dt id="fin-empaque-dt" hidden>Empaque de regalo</dt><dd id="fin-empaque" hidden>$8.000</dd>
-        <dt class="total">Total pagado, IVA incluido</dt><dd class="total" id="fin-total-2"></dd>
+        <dt class="total">Total pagado</dt><dd class="total" id="fin-total-2"></dd>
       </dl>
     </section>
     <h2 style="font:600 1.5rem/1.25 var(--titulo);margin:var(--s5) 0 var(--s2)">Qué sigue</h2>
@@ -357,7 +449,7 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
   <p class="no-cierre" id="no-cierre" hidden>No cierre ni recargue esta página.</p>
   <div class="pago-btn" id="pago-btn" data-fase="idle">
     <div class="goo" aria-hidden="true"><span class="pildora"></span><span class="gota"></span></div>
-    <button class="boton" type="submit" form="pago" id="accion"><span class="et et-1" id="accion-texto">Continuar al pago</span><span class="et et-2" aria-hidden="true">Procesando…</span><span class="et et-3" aria-hidden="true">Pago aprobado</span></button>
+    <button class="boton comprar" type="submit" form="pago" id="accion"><span class="et et-1" id="accion-texto">Continuar al pago</span><span class="et et-2" aria-hidden="true">Procesando…</span><span class="et et-3" aria-hidden="true">Pago aprobado</span></button>
     <span class="icono-pago" aria-hidden="true"><i></i><svg viewBox="0 0 32 32"><path d="M9.5 16.5l4.5 4.5 8.5-10"/></svg></span>
   </div>
 </div></div>
@@ -373,7 +465,7 @@ const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
 const anunciar = t => { $('anuncio').textContent = ''; requestAnimationFrame(() => $('anuncio').textContent = t); };
 const track = (event, datos) => (window.dataLayer = window.dataLayer || []).push({ event, ...datos });
 const form = $('pago');
-const ENVIO_GRATIS = 300000, EMPAQUE = 8000; // [POR CONFIRMAR]
+const ENVIO_GRATIS = hqhCarrito.GRATIS, EMPAQUE = 8000; // el envío gratis sale de herramientas/sitio.py; el empaque [POR CONFIRMAR]
 // Un solo tipo de envío [POR CONFIRMAR: operador, tarifa por ciudad y tiempo]. Se conoce cuando hay ciudad
 const COSTO_ENVIO = 12000, TIEMPO_ENVIO = 'De 2 a 5 días hábiles';
 let envioListo = false;
@@ -381,7 +473,7 @@ let envioListo = false;
 const EJEMPLO = [{ nombre: 'Jarrón de cerámica blanca con asas', variante: 'Blanco hueso · Mediano', precio: 189900, cantidad: 1 },
   { nombre: '[Ramo de flores artificiales]', variante: '', precio: 49900, cantidad: 1 }];
 let carrito = null;
-try { carrito = JSON.parse(localStorage.getItem('hqh-carrito')); } catch (e) {}
+try { carrito = JSON.parse(localStorage.getItem(hqhCarrito.CLAVE)); } catch (e) {}
 const deEjemplo = !Array.isArray(carrito);
 if (deEjemplo) carrito = EJEMPLO;
 const SUBTOTAL = carrito.reduce((t, x) => t + x.precio * x.cantidad, 0), PIEZAS = carrito.reduce((t, x) => t + x.cantidad, 0);
@@ -454,11 +546,10 @@ function total() { return SUBTOTAL + costoEnvio() + ($('empaque').checked ? EMPA
 function totales() {
   const regalo = $('empaque').checked;
   $('t-envio').textContent = textoEnvio();
-  $('t-total-dt').textContent = envioListo || SUBTOTAL >= ENVIO_GRATIS ? 'Total, IVA incluido' : 'Total sin envío, IVA incluido';
+  $('t-total-dt').textContent = envioListo || SUBTOTAL >= ENVIO_GRATIS ? 'Total' : 'Total sin envío';
   $('t-regalo').hidden = $('t-regalo-dt').hidden = !regalo;
   $('t-total').textContent = $('total-resumen').textContent = $('fin-total').textContent = pesos(total());
-  const gratis = SUBTOTAL >= ENVIO_GRATIS;
-  $('nota-gratis').textContent = gratis ? 'Su pedido tiene envío gratis.' : `Le faltan ${pesos(ENVIO_GRATIS - SUBTOTAL)} para el envío gratis.`;
+  $('nota-gratis').textContent = hqhCarrito.avisoEnvio(SUBTOTAL);
   $('pago-btn').classList.toggle('pagar', paso === 2);
   $('accion-texto').textContent = paso === 1 ? 'Continuar al pago' : `Pagar ${pesos(total())}`;
 }
@@ -561,7 +652,7 @@ function ver(estado) {
     const p = document.createElement('p'); p.style.margin = '8px 0 0'; p.textContent = 'No se hizo ningún cobro y sus datos siguen aquí. Revise los datos del medio de pago o intente con otro.';
     $('errores-2').append(t, p); $('errores-2').focus(); $('errores-2').scrollIntoView({ block: 'center' });
   }
-  if (estado === 'confirmado') { $('h-fin').focus({ preventScroll: true }); window.scrollTo(0, 0); track('compra', { total: total() }); try { sessionStorage.removeItem('hqh-pago'); if (!deEjemplo) localStorage.removeItem('hqh-carrito'); } catch (e) {} }
+  if (estado === 'confirmado') { $('h-fin').focus({ preventScroll: true }); window.scrollTo(0, 0); track('compra', { total: total() }); try { sessionStorage.removeItem('hqh-pago'); if (!deEjemplo) localStorage.removeItem(hqhCarrito.CLAVE); } catch (e) {} }
 }
 $('ver-estado').addEventListener('change', e => ver(e.target.value));
 
@@ -577,5 +668,71 @@ if (SESION && SESION.ciudad) {
 }
 irA(pasoInicial, false);
 </script>
+<script>/* alta-js:ini */
+/* Alta fidelidad: vista para el cliente (sin notas), nombres de ejemplo sin corchetes y fotos en el carrito y el pago */
+(() => {
+  const raiz = document.documentElement, FOTOS = {"anfora-decorativa-de-ceramica":"https://images.pexels.com/photos/16810074/pexels-photo-16810074.jpeg?auto=compress&cs=tinysrgb&w=200","arreglo-bajo-en-cuenco":"https://images.pexels.com/photos/10970554/pexels-photo-10970554.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-ceramica-cafe":"https://images.pexels.com/photos/8066081/pexels-photo-8066081.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-porcelana-azul":"https://images.pexels.com/photos/34769610/pexels-photo-34769610.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-porcelana-blanca":"https://images.pexels.com/photos/6474158/pexels-photo-6474158.jpeg?auto=compress&cs=tinysrgb&w=200","azucarera-de-ceramica":"https://images.pexels.com/photos/4857892/pexels-photo-4857892.jpeg?auto=compress&cs=tinysrgb&w=200","bandeja-con-florero":"https://images.pexels.com/photos/2062430/pexels-photo-2062430.jpeg?auto=compress&cs=tinysrgb&w=200","centro-de-mesa-con-flores":"https://images.pexels.com/photos/34615486/pexels-photo-34615486.jpeg?auto=compress&cs=tinysrgb&w=200","centro-de-mesa-en-cuenco-blanco":"https://images.pexels.com/photos/2306282/pexels-photo-2306282.jpeg?auto=compress&cs=tinysrgb&w=200","cuenco-bajo-blanco":"https://images.pexels.com/photos/6944482/pexels-photo-6944482.jpeg?auto=compress&cs=tinysrgb&w=200","cuenco-para-servir":"https://images.pexels.com/photos/11065504/pexels-photo-11065504.jpeg?auto=compress&cs=tinysrgb&w=200","escultura-curva-blanca":"https://images.pexels.com/photos/36025193/pexels-photo-36025193.jpeg?auto=compress&cs=tinysrgb&w=200","escultura-curva-cafe":"https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-de-porcelana":"https://images.pexels.com/photos/6806407/pexels-photo-6806407.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-decorativa":"https://images.pexels.com/photos/2285428/pexels-photo-2285428.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-sobre-base":"https://images.pexels.com/photos/6825308/pexels-photo-6825308.jpeg?auto=compress&cs=tinysrgb&w=200","figura-de-ceramica-arena":"https://images.pexels.com/photos/4203100/pexels-photo-4203100.jpeg?auto=compress&cs=tinysrgb&w=200","figura-de-porcelana-rosa":"https://images.pexels.com/photos/5727041/pexels-photo-5727041.jpeg?auto=compress&cs=tinysrgb&w=200","florero-de-vidrio-transparente":"https://images.pexels.com/photos/8976495/pexels-photo-8976495.jpeg?auto=compress&cs=tinysrgb&w=200","jarra-de-vidrio":"https://images.pexels.com/photos/12934598/pexels-photo-12934598.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-alto-de-porcelana":"https://images.pexels.com/photos/10013403/pexels-photo-10013403.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-con-relieve":"https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-porcelana-con-relieve":"https://images.pexels.com/photos/4219038/pexels-photo-4219038.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-vidrio-ambar":"https://images.pexels.com/photos/5978582/pexels-photo-5978582.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-copas-ambar":"https://images.pexels.com/photos/11560702/pexels-photo-11560702.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-copas-de-vino":"https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-platos-arena":"https://images.pexels.com/photos/8251778/pexels-photo-8251778.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-platos-verdes":"https://images.pexels.com/photos/95218/pexels-photo-95218.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-alto-con-florero":"https://images.pexels.com/photos/4270151/pexels-photo-4270151.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-de-flores-rosa-y-champana":"https://images.pexels.com/photos/11281652/pexels-photo-11281652.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-en-cuenco-blanco":"https://images.pexels.com/photos/17754275/pexels-photo-17754275.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-con-tapa-de-ceramica":"https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-con-tapa-verde":"https://images.pexels.com/photos/6311870/pexels-photo-6311870.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-de-porcelana-con-tapa":"https://images.pexels.com/photos/18977904/pexels-photo-18977904.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-pequeno-de-ceramica":"https://images.pexels.com/photos/7191403/pexels-photo-7191403.jpeg?auto=compress&cs=tinysrgb&w=200","vajilla-de-16-piezas-blanca":"https://images.pexels.com/photos/18977894/pexels-photo-18977894.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-ceramica-blanca-con-asas":"https://images.pexels.com/photos/11507900/pexels-photo-11507900.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-1":"https://images.pexels.com/photos/18725629/pexels-photo-18725629.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-2":"https://images.pexels.com/photos/34237532/pexels-photo-34237532.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-3":"https://images.pexels.com/photos/34726411/pexels-photo-34726411.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-4":"https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-5":"https://images.pexels.com/photos/6825324/pexels-photo-6825324.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-6":"https://images.pexels.com/photos/1643280/pexels-photo-1643280.jpeg?auto=compress&cs=tinysrgb&w=200"};
+  let notas = false;
+  try { notas = localStorage.getItem('hqh-notas') === '1'; } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (q.has('captura')) raiz.classList.add('captura');   // ?captura: sin avisos flotantes, para las capturas del lienzo
+  if (q.has('notas')) notas = q.get('notas') !== '0';
+  const clave = s => s.replace(/^\s*\[|\]\s*$/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // [EJEMPLO] Los nombres de ejemplo van entre corchetes; para el cliente se leen sin ellos (el pie lo explica)
+  function limpiar(nodo) {
+    if (notas || !nodo) return;
+    const w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT, { acceptNode: t =>
+      /^\s*\[[^\]]*[a-zà-ÿ][^\]]*\]\s*$/.test(t.nodeValue) && !t.parentElement.closest('.pendiente,script,style,code') ? 1 : 3 });
+    const cambiar = [];
+    while (w.nextNode()) cambiar.push(w.currentNode);
+    cambiar.forEach(t => { t.nodeValue = t.nodeValue.replace(/\[([^\]]*)\]/, '$1'); });
+  }
+  // Miniaturas del carrito y del pago: la foto de cada pieza por su nombre
+  function minis(nodo) {
+    (nodo.querySelectorAll ? nodo : document).querySelectorAll('.mini:empty').forEach(m => {
+      const li = m.closest('li'), t = li && [...li.querySelectorAll('strong,.n,span')].map(e => e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : '').find(x => x && x.trim().length > 2);
+      const src = t && FOTOS[clave(t)];
+      if (!src) return;
+      const img = new Image(); img.className = 'foto-img'; img.alt = ''; img.decoding = 'async'; img.src = src; m.append(img);
+    });
+  }
+  function poner(v) {
+    notas = v; raiz.classList.toggle('ver-notas', v);
+    try { localStorage.setItem('hqh-notas', v ? '1' : '0'); } catch (e) {}
+  }
+  poner(notas);
+  // El título de la pestaña tampoco lleva «[EJEMPLO]» ni corchetes en la vista para el cliente
+  if (!notas) document.title = document.title.replace(/\[EJEMPLO\]\s*/g, '').replace(/\[([^\]]*)\]/g, '$1');
+  const listo = () => { limpiar(document.body); minis(document); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', listo) : listo();
+  let pendiente = false;
+  new MutationObserver(() => { if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; listo(); }); })
+    .observe(document.body || raiz, { childList: true, subtree: true });
+})();
+
+/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
+   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
+   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
+    document.documentElement.classList.add('con-motion');
+    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
+      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
+      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+    });
+    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
+      const img = el.querySelector('img'); if (!img) return;
+      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
+      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
+    });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-fav]'); if (!b) return;
+      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
+    });
+    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
+  }).catch(() => {});
+})();
+/* alta-js:fin */</script>
 </body>
 </html>

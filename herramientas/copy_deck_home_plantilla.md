@@ -2,7 +2,7 @@
 
 Historias que Habitan · Versión 3 · 19/11/2026 · Estado: propuesta, sin validar con usuarios ni con el negocio.
 
-Esta versión sigue el orden de 14 secciones aprobado por el negocio (`docs/estructura-inicio.md`) y el wireframe `prototipos/inicio-estructura.html`. Reemplaza a la versión 1, que tenía 22 secciones y el hero de la lámpara. El 19/11/2026 se agregó la sección 3 de testimonios y «Nosotros» y «Lo que se pregunta antes de comprar» pasaron a compartir franja (hoy la 8): en escritorio, lado a lado con un divisorio; cada una conserva sus textos. Después entró «Lo nuevo» en la 3, tras las categorías.
+Esta versión sigue el orden de 14 secciones aprobado por el negocio (`docs/estructura-inicio.md`) y el wireframe `prototipos/inicio-estructura.html`. Reemplaza a la versión 1, que tenía 22 secciones y el hero de la lámpara. El 19/11/2026 se agregó la sección 3 de testimonios y «Nosotros» y «Lo que se pregunta antes de comprar» pasaron a compartir franja (hoy la 8): en escritorio, lado a lado con un divisorio; cada una conserva sus textos. Después entró «Lo nuevo» en la 3, tras las categorías. El 07/12/2026 (versión 6) «¿Qué lo trae hoy?» subió a la 3, junto a las categorías; Lo nuevo pasó a la 4, los testimonios a la 5 y la temporada a la 6; la 8 quedó solo con «Nosotros» y su pregunta nueva, «¿Será como en la foto?», pasó a las desplegables de «Antes de comprar» (12).
 
 Lo que está entre corchetes falta confirmarlo con el negocio. Nada de este documento es una cifra, una reseña o una promoción real.
 
@@ -37,13 +37,13 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 - **No hay fotos ni modelos 3D.** El wireframe usa dibujos y marcadores `[FOTO …]`. El giro del hero necesita 24 fotos de la escultura real.
 - **La pieza del hero es la Escultura curva blanca** ($179.900) [POR CONFIRMAR con el negocio]: se arma por capas, se posa en su base y gira.
 - **«Más vendidos» se llama «Piezas de la selección»** hasta que haya datos de ventas.
-- **Las reseñas de la sección 4 son de ejemplo** para el diseño, igual que en la ficha. La sección se publica solo con reseñas reales y con permiso. En el inicio se muestran solo reseñas de 3 estrellas o más (`MIN_ESTRELLAS` en `herramientas/inicio_secciones.py`), y entre ellas va al menos una de 3 y una de 4, porque una página con solo cinco estrellas genera menos confianza. Las de 1 y 2 no se esconden: siguen en la ficha de cada pieza, con la respuesta de la tienda. Por eso el texto de apoyo ya no dice «Publicamos las reseñas como llegan».
+- **Las reseñas de la sección 5 son de ejemplo** para el diseño, igual que en la ficha. La sección se publica solo con reseñas reales y con permiso. En el inicio se muestran solo reseñas de 3 estrellas o más (`MIN_ESTRELLAS` en `herramientas/inicio_secciones.py`), y entre ellas va al menos una de 3 y una de 4, porque una página con solo cinco estrellas genera menos confianza. Las de 1 y 2 no se esconden: siguen en la ficha de cada pieza, con la respuesta de la tienda. Por eso el texto de apoyo ya no dice «Publicamos las reseñas como llegan».
 - **Espacios:** sala, comedor, alcoba y entrada, para el camino «Busco ideas para mi casa». Pide un campo «espacio» en cada pieza [POR CONFIRMAR].
 - **Usted en todo.** Los ejemplos del prompt vienen en tú; aquí «Baje para verla armarse y girar», «Mírela de cerca».
 - **Navidad:** se puede pedir cualquier día, sin fecha de corte. Ningún texto promete entrega antes del 24 de diciembre; el tiempo por ciudad se ve antes de pagar.
-- **Descuentos (arco 4 de la sección 6 y página `descuentos.html`):** solo descuentos reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 6; sigue en el botón «Ayúdeme a elegir» del hero.
+- **Descuentos (arco 4 de la sección 3 y página `descuentos.html`):** solo descuentos reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
 - **Retracto:** el inicio no fija días. El plazo lo definen la página legal y el aviso antes de pagar.
-- **Envío gratis desde $300.000** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
+- **Envío gratis desde {{ENVIO_GRATIS}}** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
 
 ## 3. Estrategia en 5 líneas
 
@@ -59,19 +59,19 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 |---|---|---|
 | H1 | Piezas que se miran desde todos sus lados | Sepa cómo es la pieza antes de comprarla |
 | Subtítulo | Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen. | El mismo |
-| CTA principal | Ver todas las piezas (a la tienda) | Ver todas las piezas (a la tienda) |
+| CTA principal | Ver todos los artículos (a la tienda) | Ver todos los artículos (a la tienda) |
 | CTA secundario | Ayúdeme a elegir | Ayúdeme a elegir |
 | Movimiento | La Escultura curva blanca se arma por capas, se posa en su base mientras aparece la sala y gira sobre sí misma | El mismo |
 
 **Por qué A.** El titular dice lo que el movimiento muestra: la escultura gira y se ve por todos sus lados. El subtítulo dice qué se vende y qué distingue a la tienda.
 
-**El botón principal lleva a la tienda** («Ver todas las piezas», a `tienda.html`), no a una sola pieza: quien llega al inicio todavía está mirando. La escultura tiene su propia etiqueta en la escena, «Escultura curva blanca · $179.900», que lleva a su ficha sin competir con el botón.
+**El botón principal lleva a la tienda** («Ver todos los artículos», a `tienda.html`), no a una sola pieza: quien llega al inicio todavía está mirando. La escultura tiene su propia etiqueta en la escena, «Escultura curva blanca · $179.900», que lleva a su ficha sin competir con el botón.
 
-**Prueba A/B:** A contra B con el mismo movimiento. B responde al miedo de comprar algo frágil sin verlo, y el giro le da la prueba. Métrica principal: clics en «Ver todas las piezas» sobre sesiones. Secundaria: piezas agregadas al carrito desde el inicio. Control: rebote. El tamaño de muestra depende del tráfico mensual [POR CONFIRMAR].
+**Prueba A/B:** A contra B con el mismo movimiento. B responde al miedo de comprar algo frágil sin verlo, y el giro le da la prueba. Métrica principal: clics en «Ver todos los artículos» sobre sesiones. Secundaria: piezas agregadas al carrito desde el inicio. Control: rebote. El tamaño de muestra depende del tráfico mensual [POR CONFIRMAR].
 
 **Qué pasó con las variantes anteriores.** La A de la lámpara («La mesa puesta y la luz encendida») salió cuando la lámpara dejó el hero. La C de Navidad («Regalos que se guardan, para esta Navidad») ya no es hero: es la sección 5 y cambia con cada temporada. Las tres siguen en `prototipos/inicio-variantes.html` como referencia.
 
-El antetítulo del manual («Hay objetos que no solo decoran. Cuentan historias.») va arriba del H1. Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí.
+La frase del manual («Hay objetos que no solo decoran. Cuentan historias.») firma la portada: va bajo los botones, en la cursiva de los títulos (antes iba como antetítulo sobre el H1; se movió el 27/11/2026 porque la etiqueta en mayúsculas sobre el título es un recurso de plantilla). Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí.
 
 ## 5. Copy deck
 
@@ -79,7 +79,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 
 {{TABLA}}
 
-**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 5, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto. La 2 y la 6 comparten la forma de arco, pero la 6 lleva una foto de fondo en cada arco, así que no se repiten.
+**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 6, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto. La 2 y la 3 van seguidas y comparten la forma de arco, pero la 3 lleva una foto de fondo en cada arco, así que no se repiten: la 2 es por tipo de objeto y la 3 por intención (ideas, buscar, regalo, descuentos).
 
 **Lo nuevo (3).** En escritorio, una foto grande a la izquierda con el botón «Lo quiero todo» (lleva a `lo-nuevo.html`) y, a la derecha, las 4 piezas más recientes en una cuadrícula de 2 × 2, con su nombre y su precio. La foto toma el alto de la cuadrícula. En celular, la foto va arriba y las piezas debajo. Solo muestra piezas que llegaron de verdad; oferta y «Quedan pocas» salen del catálogo, igual que en la tienda.
 
@@ -89,14 +89,14 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 
 **¿Qué lo trae hoy? (6).** Cada arco lleva una foto que lo llena por completo y el texto va abajo, sobre un degradado oscuro: antetítulo, título, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones, así los cuatro arcos quedan alineados. Fotos por producir: una sala con piezas de la tienda, una repisa con piezas, un regalo abierto con una figura y tres piezas distintas sobre una mesa.
 
-**Cierre (14): SEO e incentivo.** Antes invitaba a los regalos de Navidad; ahora invita a recorrer toda la tienda y no cambia con la temporada (la temporada vive en la 5).
-- *SEO:* el H2 y la línea de apoyo nombran lo que la gente busca (porcelanas, jarrones, vajillas, flores artificiales, lámparas, decorar la casa, Colombia) en una frase natural, sin repetir palabras. El enlace dice adónde va («Ver todas las piezas») y siempre apunta a `/tienda`, la página comercial principal; el hero y la cabecera apuntan al mismo lugar, así esa señal se refuerza. En producción la foto de las repisas va como `<img>` con texto alternativo, carga diferida y medidas fijas.
-- *Incentivo:* «Recorra la tienda, pieza por pieza» invita a mirar sin presión, como en una tienda física. Las repisas llenas muestran surtido. Hay una sola acción grande, con el mismo texto del hero, y debajo tres frases que quitan los miedos del último paso: envío a todo el país, embalaje para frágiles y compra sin crear cuenta. Sin urgencia ni escasez.
-- *Si se confirma:* «Más de [N] piezas» en el antetítulo (la cifra concreta convence más) y el envío gratis desde $300.000, solo con datos reales.
+**Cierre (14): SEO e incentivo.** Antes invitaba a los regalos de Navidad; ahora invita a recorrer toda la tienda y no cambia con la temporada (la temporada vive en la 6).
+- *SEO:* el H2 y la línea de apoyo nombran lo que la gente busca (porcelanas, jarrones, vajillas, flores artificiales, lámparas, decorar la casa, Colombia) en una frase natural, sin repetir palabras. El enlace dice adónde va («Ver todos los artículos») y siempre apunta a `/tienda`, la página comercial principal; el hero y la cabecera apuntan al mismo lugar, así esa señal se refuerza. En producción la foto de las repisas va como `<img>` con texto alternativo, carga diferida y medidas fijas.
+- *Incentivo:* «Recorra la tienda, pieza por pieza» invita a mirar sin presión, como en una tienda física. Las repisas llenas muestran surtido. Hay una sola acción grande, con el mismo texto del hero. Desde el 07/12/2026 no lleva frases de confianza debajo: envío, embalaje y compra sin cuenta se dicen una sola vez, en «Antes de comprar» (12). Sin urgencia ni escasez.
+- *Si se confirma:* «Más de [N] piezas» en el antetítulo (la cifra concreta convence más) y el envío gratis desde {{ENVIO_GRATIS}}, solo con datos reales.
 
 **Estantería (9).** Cada pieza tiene «Agregar al carrito». Al agregar, el aviso dice cuánto falta para el envío gratis, con el monto real del carrito.
 
-**Si el inicio queda muy largo, se quitan en este orden:** 11 (Historias) y 10. Las secciones 1, 2, 4, 7, 8, 9, 12 y 14 no se tocan.
+**Si el inicio queda muy largo, se quitan en este orden:** 11 (Historias) y 10. Las secciones 1, 2, 3, 5, 7, 8, 9, 12 y 14 no se tocan.
 
 ## 6. Piezas destacadas: nombre y una línea
 
@@ -114,15 +114,16 @@ Se usan los nombres del catálogo, que dicen qué es cada pieza. El prompt sugie
 
 ## 7. Preguntas frecuentes del inicio
 
-Salen de `preguntas.html`; la sección 12 muestra cuatro desplegables y enlaza al resto. Van en HTML real, con marcado FAQPage solo cuando las respuestas estén confirmadas.
+Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al resto. La primera, «¿Será como en la foto?», venía de la columna «Lo que se pregunta antes de comprar», que salió de la 8 el 07/12/2026 para dejar un solo bloque de garantías. Van en HTML real, con marcado FAQPage solo cuando las respuestas estén confirmadas.
 
-1. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.
-2. **¿Desde qué valor el envío es gratis?** Desde $300.000 [POR CONFIRMAR: monto y ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
-3. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
-4. **¿Qué pasa si una pieza llega rota?** La reponemos o le devolvemos el dinero. Repórtela con fotos en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
-5. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.
-6. **¿Qué medios de pago reciben?** Tarjeta, PSE, Nequi y Daviplata [POR CONFIRMAR: pasarela]. Puede comprar sin crear una cuenta.
-7. **¿Cómo cuido la porcelana y el cristal?** [POR CONFIRMAR: indicaciones de cuidado por material, por ejemplo si van o no al lavavajillas].
+1. **¿Será como en la foto?** Cada ficha trae medidas, material, origen y fotos de la pieza en una casa.
+2. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.
+3. **¿Desde qué valor el envío es gratis?** Desde {{ENVIO_GRATIS}} [POR CONFIRMAR: monto y ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
+4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
+5. **¿Qué pasa si una pieza llega rota?** Le reponemos la pieza o se la cambiamos por otra. Repórtela con fotos en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
+6. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.
+7. **¿Qué medios de pago reciben?** Tarjeta, PSE, Nequi y Daviplata [POR CONFIRMAR: pasarela]. Puede comprar sin crear una cuenta.
+8. **¿Cómo cuido la porcelana y el cristal?** [POR CONFIRMAR: indicaciones de cuidado por material, por ejemplo si van o no al lavavajillas].
 
 ## 8. Lo que no se escribió y qué lo desbloquea
 
@@ -134,7 +135,7 @@ Salen de `preguntas.html`; la sección 12 muestra cuatro desplegables y enlaza a
 | «Si llega rota, se la reponemos sin costo» | La política no tiene plazo ni condiciones | Política escrita de piezas rotas |
 | Tiempos de entrega («llega en 2 días») | No hay acuerdo con transportadora | Tiempos por ciudad de la transportadora |
 | «Hecho a mano», «soplado», «pintado a mano» | No está en las fichas; además «artesanal» está prohibido | Ficha del proveedor por pieza |
-| Reseñas reales de la sección 4 | No hay reseñas; las del prototipo son de ejemplo | Reseñas reales con permiso de publicar y respuesta de la tienda a las de 3 estrellas o menos |
+| Reseñas reales de la sección 5 | No hay reseñas; las del prototipo son de ejemplo | Reseñas reales con permiso de publicar y respuesta de la tienda a las de 3 estrellas o menos |
 | «Llega antes del 24 de diciembre» | Se puede pedir cualquier día y el tiempo depende de la ciudad | Tiempos por ciudad de la transportadora, mostrados antes de pagar |
 
 ## 9. Revisión automática del copy deck

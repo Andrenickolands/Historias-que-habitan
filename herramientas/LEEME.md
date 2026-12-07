@@ -1,7 +1,9 @@
 # Generadores de los prototipos
 
+El sistema visual (colores y sus roles, letra, espacios, botones, menú, tarjetas, ficha y movimiento) está en `DESIGN.md`, en la raíz del proyecto.
+
 Estos scripts generan las páginas de `prototipos/` que comparten cabecera, menú, pie, aviso de cookies y estilos.
-Se editan a mano: `ficha-producto.html` (plantilla de las fichas), `pago.html`, `quiz-orientacion.html` y `cargas.html`.
+Se editan a mano: `herramientas/plantillas/ficha-producto.html` (plantilla de las fichas), `pago.html`, `quiz-orientacion.html` y `cargas.html`.
 
 | Archivo | Qué genera |
 |---|---|
@@ -10,17 +12,31 @@ Se editan a mano: `ficha-producto.html` (plantilla de las fichas), `pago.html`, 
 | `paginas_cat.py` | Porcelanas, Flores, Mesa y sus tres subcategorías, Centros de mesa, Esculturas, Decoraciones, Primer hogar y Regalos |
 | `arte.py` | Las ilustraciones de ejemplo de las piezas |
 | `paginas_mas.py` | Piezas protagonistas, tres guías, Mi cuenta y la página de error |
-| `fichas.py` | Una ficha por cada pieza (`pieza-*.html`) y por cada lámpara (`ficha-lampara.html`, `lampara-*.html`), a partir de `ficha-producto.html` |
+| `fichas.py` | Una ficha por cada pieza (`pieza-*.html`) y por cada lámpara (`ficha-lampara.html`, `lampara-*.html`), a partir de `plantillas/ficha-producto.html` |
 | `construir_ficha_lampara.py` | La plantilla de lámpara; la llama `fichas.py` |
+| `fotos.py` | Las fotos de cada pieza y escena: la foto del negocio si existe, si no una de banco (Pexels) marcada como referencia |
+| `alta_fidelidad.py` | Pone las fotos en las páginas ya construidas, el logo y la capa de alta fidelidad en `pago.html` y `quiz-orientacion.html` |
+| `construir_todo.py` | Corre todo en orden: páginas y fichas, galería de colecciones, inicio y fotos |
+| `capturas.mjs` | Capturas de página completa de las cinco pantallas, en escritorio y celular (para el lienzo de Claude Design) |
 
 Para regenerar todo, desde la carpeta del proyecto:
 
 ```bash
-python herramientas/construir_paginas.py prototipos
+python herramientas/construir_todo.py prototipos
 ```
 
-`ficha-producto.html` es la plantilla de todas las fichas: si cambia, hay que volver a correr el comando.
+La plantilla de todas las fichas es `herramientas/plantillas/ficha-producto.html`. `prototipos/ficha-producto.html` es la página publicada (con fotos): no se edita, porque se reescribe en cada construcción.
 Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sale del nombre de la pieza.
+
+## Alta fidelidad: fotos, logo y vista para el cliente
+
+- **Fotos.** `fotos.py` asigna una foto a cada pieza (por su clave, por ejemplo `jarron-con-relieve`) y a cada escena (`cat-mesa`, `temporada`, `cierre`…). Para usar una foto propia, guárdela como `prototipos/fotos/piezas/<clave>.jpg` o `prototipos/fotos/escenas/<clave>.jpg` y reconstruya: reemplaza a la de banco en todas las páginas, también en el carrito y el pago. Los prompts para generarlas en Codex están en `docs/prompts-fotos.md`.
+- **Recortes sin fondo.** Los arcos de «Elija por tipo de pieza» llevan la pieza recortada, nunca una foto con fondo. Con `prototipos/fotos/recortes/cat-<categoría>.png` (con transparencia) el arco la muestra; sin él, se queda el dibujo. Las claves: `cat-porcelanas`, `cat-jarrones`, `cat-flores`, `cat-mesa`, `cat-centros`, `cat-esculturas`, `cat-decoracion`.
+  Las estanterías (vista de repisas de la tienda y de las categorías, y «Piezas de la selección» del inicio) también llevan la pieza sin fondo: `prototipos/fotos/recortes/<clave-de-la-pieza>.png`, o su dibujo mientras no exista. La vista de cuadrícula usa la foto.
+- **Logo.** Sale del sistema de diseño de Claude Design, en `prototipos/marca/`. La cabecera usa el logotipo sin la H (`logotipo-tinta.svg`) para que se lea a 28-34 px de alto; el pie usa el logo completo. [POR CONFIRMAR con Paula y el diseñador] el uso del logotipo solo en la cabecera.
+- **Vista para el cliente.** Por defecto se ocultan las notas de estructura, los [POR CONFIRMAR] y los corchetes de los nombres de ejemplo. Agregar `?notas` a la dirección las muestra (y `?notas=0` las vuelve a ocultar). El pie ya no lleva la nota del prototipo.
+- **Capturas.** Con el servidor local encendido: `node herramientas/capturas.mjs http://localhost:4173 <carpeta>`. `?captura` quita los avisos flotantes y `carrito.html?ejemplo` muestra un carrito de ejemplo. De la ficha también sale `ficha-celular-pantalla.jpg`: la primera pantalla del teléfono, con la barra fija de compra (en las capturas de página completa esa barra no se muestra).
+- **Lienzo de Claude Design:** https://claude.ai/artifact/L4E1nJy7bjWBgJyjnVLFS7 (privado hasta que se comparta desde su menú Compartir).
 
 ## Copy deck del inicio
 
@@ -55,6 +71,8 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 - las páginas de `construir_paginas.py`, por `cabecera()` y `PIE`;
 - la plantilla `prototipos/ficha-producto.html`, con `sincronizar()` antes de copiarla a todas las fichas y lámparas;
 - el inicio aprobado, que lo inyecta `inicio_secciones.py`.
+
+El carrito también sale de `sitio.py`: `ENVIO_GRATIS` es el único lugar del monto del envío gratis, y `hqhCarrito` (el guion que va delante de la cabecera; en `pago.html` lo pone `alta_fidelidad.py`) lee, guarda y suma piezas en `hqh-carrito` y escribe el aviso de cuánto falta. Para cambiar el monto: se cambia ahí y se vuelve a correr `construir_todo.py` (y `copy_deck_home.py` para el copy deck).
 
 La página «Mis favoritos» la arma `favoritos_pagina.py`. En el navegador, el prototipo guarda `hqh-favoritos`, `hqh-avisos`, `hqh-sesion` y `hqh-bienvenida`. Después de cambiar `sitio.py` se vuelve a construir todo:
 

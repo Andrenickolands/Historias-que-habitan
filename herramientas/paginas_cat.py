@@ -3,7 +3,8 @@
 
 CSS_CATS = CSS_CAT + r'''
 .subcats{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-.subcats a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--cafe-humo);border-radius:999px;text-decoration:none;font-size:.9375rem}
+.subcats a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--piedra);border-radius:2px;text-decoration:none;font-size:.9375rem;transition:border-color 160ms ease-out,background-color 160ms ease-out}
+.subcats a:hover{border-color:var(--tinta);background:var(--suave)}
 .subcats a:hover{background:var(--suave)}
 .subcats a[aria-current]{background:var(--tinta);color:var(--hueso);border-color:var(--tinta)}
 .destacado{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);margin-top:var(--s5);padding:var(--s4);background:var(--espresso);color:var(--hueso);border-radius:6px}
@@ -157,7 +158,7 @@ CATS_TIENDA = ('  <nav class="subcats" aria-label="Categorías de la tienda">'
                                                                      ('Flores artificiales', 'flores-artificiales.html'), ('Mesa', 'mesa.html'), ('Centros de mesa', 'centros-de-mesa.html'),
                                                                      ('Esculturas pequeñas', 'esculturas.html'), ('Decoraciones del hogar', 'decoracion.html'), ('Lámparas', 'lamparas.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Descuentos', 'descuentos.html')])
                + '</nav>')
-categoria_pag('tienda.html', 'Toda la tienda',
+categoria_pag('tienda.html', 'Todos los artículos',
               'Porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas para decorar su casa, con envío a todo Colombia. En cada pieza encuentra el material, las medidas y el origen.',
               TODAS, 'Cómo combinar piezas en un mismo espacio',
               [ENVIOS, EMBALAJE, ('¿Tengo que crear una cuenta para comprar?', 'No. Puede comprar como invitado y crear su cuenta al final, si quiere.')],
@@ -171,7 +172,7 @@ categoria_pag('descuentos.html', 'Descuentos',
               [('¿El precio anterior es real?', 'Sí. Es el precio al que se vendió la pieza antes de la rebaja. ' + P % '[POR CONFIRMAR: regla del precio anterior, por ejemplo el de los últimos 30 días]'),
                ('¿Hasta cuándo dura cada descuento?', P % '[POR CONFIRMAR: fecha de fin de cada descuento]'),
                ('¿Las piezas con descuento tienen cambio?', 'Sí, con las mismas condiciones de Cambios, garantía y retracto. ' + P % '[POR CONFIRMAR]')],
-              migas_medio=[('Toda la tienda', 'tienda.html')], tienda=True,
+              migas_medio=[('Todos los artículos', 'tienda.html')], tienda=True,
               descripcion='Piezas de decoración con descuento, con el precio anterior a la vista. Envíos a todo Colombia.')
 
 # Lo nuevo: lo decide el catálogo único (catalogo.NUEVAS), en el mismo orden que la sección 3 del inicio
@@ -181,7 +182,7 @@ categoria_pag('lo-nuevo.html', 'Lo nuevo',
               'Las piezas que acaban de llegar a la tienda, de la más reciente a la más antigua. ' + P % '[POR CONFIRMAR: cada cuánto llegan piezas nuevas y por cuánto tiempo una pieza se muestra aquí]',
               LO_NUEVO, 'Cómo combinar piezas en un mismo espacio',
               [('¿Cada cuánto llegan piezas nuevas?', P % '[POR CONFIRMAR]'), ENVIOS, EMBALAJE],
-              migas_medio=[('Toda la tienda', 'tienda.html')], tienda=True,
+              migas_medio=[('Todos los artículos', 'tienda.html')], tienda=True,
               descripcion='Piezas de decoración recién llegadas: porcelanas, jarrones, centros de mesa y vajilla. Envíos a todo Colombia.')
 
 

@@ -1,7 +1,7 @@
 """Genera ficha-lampara.html a partir de ficha-producto.html: misma ficha, con una lámpara y sus controles de luz."""
 import io, os, sys
 proto = sys.argv[1]
-s = io.open(os.path.join(proto, 'ficha-producto.html'), encoding='utf-8').read()
+s = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plantillas', 'ficha-producto.html'), encoding='utf-8').read()  # la plantilla limpia
 # El guion del sitio (cabecera, favoritos, boletín) va al final: se aparta mientras se arma la lámpara y vuelve al final
 _SITIO_JS = ''
 if '<!-- sitio-js:ini -->' in s:

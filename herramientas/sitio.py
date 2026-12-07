@@ -4,9 +4,15 @@
 - el inicio aprobado (inicio-estructura.html), que lo inyecta inicio_secciones.py.
 
 Qué trae la cabecera: Lo nuevo y Descuentos destacados; cuenta (Ingresar o «Hola, [nombre]»); Favoritos, con las piezas
-guardadas y los avisos de llegada de las agotadas; carrito. En celular, una fila de atajos con Buscar, Lo nuevo y Descuentos.
-El pie trae el formulario del boletín (los mismos campos del modal de bienvenida) y los enlaces en columnas."""
+guardadas y los avisos de llegada de las agotadas; carrito. En celular, cuatro atajos en 2 × 2 (Buscar, Lo nuevo, Descuentos y Ver todos los artículos).
+El pie trae una invitación al boletín que abre el formulario en una ventana (los mismos campos del modal de bienvenida)
+y los enlaces en columnas."""
+import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fotos as _fotos  # noqa: E402  fotos de las piezas para las miniaturas del carrito y del pago
 
 # ---------------------------------------------------------------- Íconos
 def icono(trazo, clase='icono'):
@@ -31,23 +37,68 @@ def _cur(si):
     return ' aria-current="page"' if si else ''
 
 
+# ---------- Carrito común: una sola fuente para el monto del envío gratis, el carrito guardado y el aviso de cuánto falta ----------
+# Lo usan la cabecera, la ficha, la estantería del inicio, la página del carrito y el pago. Viaja con la cabecera (antes que
+# cualquier otro guion de la página) y, en las páginas sueltas, con la capa de alta fidelidad.
+# En Shopify: el monto es un ajuste del tema (o el descuento automático de envío) y el carrito es el del tema.
+ENVIO_GRATIS = 300000   # [POR CONFIRMAR: monto real y cobertura]
+
+
+def pesos(n):
+    return '$' + format(n, ',').replace(',', '.')
+
+
+CARRITO_JS = r"""/* Carrito común (herramientas/sitio.py): monto del envío gratis, carrito guardado en el navegador y aviso de cuánto falta */
+window.hqhCarrito = (() => {
+  const CLAVE = 'hqh-carrito', GRATIS = __GRATIS__;
+  const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
+  const leer = () => { try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
+  const guardar = c => { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} };
+  const piezas = c => c.reduce((t, x) => t + (x.cantidad || 0), 0);
+  const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
+  const falta = sub => Math.max(0, GRATIS - sub);
+  const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
+    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+  // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
+  function sumar(item, tope = Infinity) {
+    const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
+    if ((igual ? igual.cantidad : 0) + item.cantidad > tope) return null;
+    igual ? igual.cantidad += item.cantidad : c.push({ ...item });
+    guardar(c);
+    document.dispatchEvent(new Event('hqh:carrito'));
+    return c;
+  }
+  return { CLAVE, GRATIS, pesos, leer, guardar, piezas, subtotal, falta, avisoEnvio, sumar };
+})();
+""".replace('__GRATIS__', str(ENVIO_GRATIS))
+CARRITO_INI, CARRITO_FIN = '<script>/* carrito-comun:ini */\n', '/* carrito-comun:fin */</script>\n'
+
+
+def carrito_script():
+    return CARRITO_INI + CARRITO_JS + CARRITO_FIN
+
+
+def poner_envio(html):
+    """Los textos fijos del envío gratis (antes de que corra el guion) con el monto de ENVIO_GRATIS."""
+    html = re.sub(r'(<progress id="envio-barra" max=")\d+(")', lambda m: m.group(1) + str(ENVIO_GRATIS) + m.group(2), html)
+    return re.sub(r'Envío gratis desde \$\d{1,3}(?:\.\d{3})*', 'Envío gratis desde ' + pesos(ENVIO_GRATIS), html)
+
+
 def cabecera(actual=None):
     """Cabecera + atajos de celular + menú lateral. `actual` es el nombre de la categoría o de la página (Lo nuevo, Descuentos)."""
     cats = ''.join('        <li><a href="%s"%s>%s</a></li>\n' % (u, _cur(n == actual), n) for n, u in CATEGORIAS)
-    cats += '        <li><a class="sub" href="lamparas.html"%s>Lámparas</a></li>\n' % _cur(actual == 'Lámparas')
-    return '''<a class="salto" href="#contenido">Saltar al contenido</a>
+    cats += '        <li><a href="lamparas.html"%s>Lámparas</a></li>\n' % _cur(actual == 'Lámparas')
+    return carrito_script() + '''<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="ancho">
     <button class="util solo-movil" type="button" data-abrir-menu aria-label="Abrir el menú">''' + I_MENU + '''<span class="u-txt" aria-hidden="true">Menú</span></button>
-    <!-- [LOGO SVG PENDIENTE] -->
-    <a class="marca" href="inicio-estructura.html" translate="no">Historias que Habitan</a>
+    <a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
     <nav class="nav-escritorio" aria-label="Principal">
       <button type="button" data-abrir-menu>Tienda</button>
       <a class="nav-nuevo" href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a>
       <a class="nav-desc" href="descuentos.html"''' + _cur(actual == 'Descuentos') + '''>Descuentos</a>
       <a href="colecciones.html">Colecciones</a>
       <a class="nav-opcional" href="historias.html">Historias</a>
-      <a href="por-mayor.html">Por mayor</a>
     </nav>
     <div class="utiles">
       <button class="util solo-escritorio" type="button" data-abrir-menu data-buscar aria-label="Buscar en la tienda">''' + I_BUSCAR + '''<span class="u-txt" aria-hidden="true">Buscar</span></button>
@@ -62,8 +113,7 @@ def cabecera(actual=None):
     <button type="button" class="atajo" data-abrir-menu data-buscar>''' + I_BUSCAR_CHICO + '''Buscar</button>
     <a class="atajo atajo-nuevo" href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a>
     <a class="atajo atajo-desc" href="descuentos.html"''' + _cur(actual == 'Descuentos') + '''>Descuentos</a>
-    <a class="atajo" href="tienda.html"''' + _cur(actual == 'Toda la tienda') + '''>Toda la tienda</a>
-    <a class="atajo" href="colecciones.html">Colecciones</a>
+    <a class="atajo" href="tienda.html"''' + _cur(actual == 'Todos los artículos') + '''>Ver todos los artículos</a>
   </div>
 </nav>
 
@@ -75,30 +125,24 @@ def cabecera(actual=None):
       <input id="q" name="q" type="search" placeholder="Buscar: jarrón, vajilla…" autocomplete="off" enterkeyhint="search">
       <button class="boton secundario" type="submit">Buscar</button>
     </form>
-    <div class="menu-destacados">
-      <a class="menu-dest nuevo" href="lo-nuevo.html"><b>Lo nuevo</b><span>Las piezas que acaban de llegar</span></a>
-      <a class="menu-dest desc" href="descuentos.html"><b>Descuentos</b><span>Con el precio anterior a la vista</span></a>
-    </div>
     <nav aria-label="Menú de la tienda">
+      <ul class="menu-lista menu-primero">
+        <li><a href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a></li>
+        <li><a class="menu-desc" href="descuentos.html"''' + _cur(actual == 'Descuentos') + '''>Descuentos</a></li>
+      </ul>
       <p class="menu-titulo" id="m-tienda">Tienda</p>
-      <ul class="menu-lista grande" aria-labelledby="m-tienda">
-        <li><a href="tienda.html"''' + _cur(actual == 'Toda la tienda') + '''>Toda la tienda</a></li>
-''' + cats + '''      </ul>
-      <p class="menu-titulo" id="m-col">Colecciones</p>
-      <ul class="menu-lista" aria-labelledby="m-col">
-        <li><a href="coleccion.html">La mesa que recibe</a></li>
-        <li><a href="coleccion-primer-hogar.html">Primer hogar</a></li>
-        <li><a href="coleccion-regalos.html">Regalos que se guardan</a></li>
+      <ul class="menu-lista" aria-labelledby="m-tienda">
+''' + cats + '''        <li><a class="menu-todo" href="tienda.html"''' + _cur(actual == 'Todos los artículos') + '''>Ver todos los artículos</a></li>
       </ul>
-      <p class="menu-titulo" id="m-cuenta">Su cuenta</p>
-      <ul class="menu-lista" aria-labelledby="m-cuenta">
-        <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
-        <li><a href="favoritos.html">Mis favoritos y avisos de llegada</a></li>
-        <li><a href="seguimiento.html">Seguir mi pedido</a></li>
-      </ul>
-      <ul class="menu-lista">
+      <ul class="menu-lista menu-primero">
+        <li><a href="colecciones.html">Colecciones</a></li>
         <li><a href="historias.html">Historias</a></li>
-        <li><a href="quiz-orientacion.html">Orientación: le ayudamos a elegir</a></li>
+      </ul>
+      <ul class="menu-pie" aria-label="Su cuenta y ayuda">
+        <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
+        <li><a href="favoritos.html">Mis favoritos</a></li>
+        <li><a href="seguimiento.html">Seguir mi pedido</a></li>
+        <li><a href="quiz-orientacion.html">Ayuda para elegir</a></li>
         <li><a href="por-mayor.html">Por mayor</a></li>
         <li><a href="#" data-wa>Ayuda por WhatsApp</a></li>
       </ul>
@@ -115,46 +159,49 @@ def _col(titulo, enlaces):
 
 
 FOOTER = '''<footer class="pie">
-  <section class="pie-boletin" aria-labelledby="pie-t">
-    <div class="ancho">
-      <div>
-        <h2 class="pie-titulo" id="pie-t">Nuevas piezas y nuevas ofertas</h2>
-        <p class="pie-linea"><strong>Suscríbase y entérese de todo.</strong> Le avisamos sobre ofertas exclusivas y nuestros nuevos productos.</p>
-      </div>
-      <div>
-        <form class="pie-form" novalidate data-boletin>
-          <div class="pf-dos">
-            <div class="pf-campo"><label for="pf-nombre">Nombre y apellido</label>
-              <input id="pf-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="pf-e-nombre"><div id="pf-e-nombre" role="alert"></div></div>
-            <div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
-              <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
-          </div>
-          <div class="pf-dos">
-            <div class="pf-campo"><label for="pf-celular">Celular</label>
-              <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-a-celular pf-e-celular"><span class="pf-ayuda" id="pf-a-celular">Diez dígitos. Por ahí le avisamos por WhatsApp.</span><div id="pf-e-celular" role="alert"></div></div>
-            <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
-              <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
-          </div>
-          <label class="pf-casilla"><input type="checkbox" id="pf-datos" name="datos" aria-describedby="pf-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y ofertas por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
-          <div id="pf-e-datos" role="alert"></div>
-          <button type="submit" class="pf-boton">Sí, quiero suscribirme</button>
-          <p class="pf-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
-        </form>
-        <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, le avisaremos</p><p class="pf-ok-d"></p></div>
-      </div>
-    </div>
-  </section>
   <div class="ancho">
     <div class="pie-cols">
-''' + _col('Tienda', [('Toda la tienda', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Descuentos', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Lámparas', 'lamparas.html'), ('Por mayor', 'por-mayor.html')]) \
+      <div class="pie-invita">
+        <h2 class="pie-invita-t">Suscríbase y entérese de todo</h2>
+        <p>Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
+        <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Sí, quiero suscribirme</button>
+      </div>
+''' + _col('Tienda', [('Ver todos los artículos', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Descuentos', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Lámparas', 'lamparas.html'), ('Por mayor', 'por-mayor.html')]) \
   + _col('Ayuda', [('Envíos', 'envios.html'), ('Cambios y garantía', 'cambios-y-garantia.html'), ('Reportar una pieza rota', 'pieza-rota.html'), ('Seguir mi pedido', 'seguimiento.html'), ('Preguntas frecuentes', 'preguntas.html'), ('Ayuda por WhatsApp', '#wa')]) \
   + _col('Su cuenta', [('Mi cuenta', 'cuenta.html'), ('Mis favoritos', 'favoritos.html'), ('Avisos de llegada', 'favoritos.html#avisos')]) \
   + _col('La marca', [('Nosotros', 'nosotros.html'), ('Historias', 'historias.html'), ('Términos y condiciones', 'terminos.html'), ('Tratamiento de datos', 'politica-de-datos.html'), ('Política de cookies', 'politica-de-cookies.html')]) + '''    </div>
     <div class="pie-legal">
-      <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia · <span class="pendiente">[POR CONFIRMAR: razón social, NIT y correo]</span></p>
+      <a class="pie-logo" href="inicio-estructura.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
+      <p class="pie-lema">Objetos que se vuelven herencia.</p>
+      <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia<span class="pendiente"> · [POR CONFIRMAR: razón social, NIT y correo]</span></p>
       <p>Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a></p>
     </div>
   </div>
+  <dialog class="suscribir" id="suscribirse" aria-labelledby="sus-t">
+    <div class="sus-cab">
+      <h2 id="sus-t">Suscríbase al boletín</h2>
+      <button class="boton-icono" type="button" data-cerrar-suscribir aria-label="Cerrar">''' + I_CERRAR + '''</button>
+    </div>
+    <form class="pie-form" novalidate data-boletin>
+      <div class="pf-dos">
+        <div class="pf-campo"><label for="pf-nombre">Nombre y apellido</label>
+          <input id="pf-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="pf-e-nombre"><div id="pf-e-nombre" role="alert"></div></div>
+        <div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
+          <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
+      </div>
+      <div class="pf-dos">
+        <div class="pf-campo"><label for="pf-celular">Celular</label>
+          <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-a-celular pf-e-celular"><span class="pf-ayuda" id="pf-a-celular">Diez dígitos. Por ahí le avisamos por WhatsApp.</span><div id="pf-e-celular" role="alert"></div></div>
+        <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
+          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
+      </div>
+      <label class="pf-casilla"><input type="checkbox" id="pf-datos" name="datos" aria-describedby="pf-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
+      <div id="pf-e-datos" role="alert"></div>
+      <button type="submit" class="pf-boton">Sí, quiero suscribirme</button>
+      <p class="pf-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
+    </form>
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, le avisaremos</p><p class="pf-ok-d"></p></div>
+  </dialog>
 </footer>
 '''
 
@@ -178,38 +225,59 @@ dialog.panel:not([open]){display:none!important}
 #menu:modal{position:fixed;flex:none}
 .cabecera .ancho{display:flex;align-items:center;gap:0;min-height:64px}
 .marca{margin-right:auto;max-width:10em;line-height:1.3;padding:0 var(--s2)}
-.utiles{display:flex;align-items:center}
-.util{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;min-height:56px;padding:4px 2px;background:none;border:0;border-radius:4px;color:var(--tinta);font:500 .75rem/1.15 var(--texto);text-decoration:none;cursor:pointer}
+.utiles{display:flex;align-items:center;gap:4px}
+.util{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:54px;min-height:56px;padding:4px 2px;background:none;border:0;border-radius:2px;color:var(--tinta);font:500 .8125rem/1.15 var(--texto);text-decoration:none;cursor:pointer}
 .util:hover{background:var(--suave)}
 .util .icono{width:24px;height:24px}
 .util .contador{top:2px;right:calc(50% - 24px)}
+/* Celular y tableta: Menú, Ingresar, Favoritos y Carrito llevan su palabra de 13 px bajo el ícono (decidido el 07/12/2026:
+   un ícono solo no se reconoce). Áreas de 48 × 52 px con 4 px entre ellas. Para que las palabras no se toquen y la fila
+   quepa en 360 px, el logo pierde su margen hasta 419 px y baja a 23 px de alto hasta 374 px */
+@media (max-width:959px){
+  .cabecera .ancho{gap:var(--s1)}
+  .utiles{gap:4px}
+  .cabecera .util{min-width:48px;min-height:52px;padding:2px}
+  .utiles .util .contador{top:0;right:calc(50% - 22px)}
+}
+@media (max-width:419px){.cabecera .marca{padding:0}}
+@media (max-width:374px){.cabecera .marca img{height:23px}}
 .util.con-sesion .icono{color:var(--borgona)}
 .u-largo{display:none}
 .solo-escritorio{display:none!important}
 .icono.chico{width:18px;height:18px}
-/* Atajos de celular y tableta: Buscar, Lo nuevo y Descuentos siempre a la vista, con texto */
+/* Atajos de celular y tableta: botones de verdad, todos con la misma letra (Jost). Lo nuevo en champaña y Descuentos
+   en borgoña suave: se distinguen por el color, no por otra tipografía */
 .atajos{background:var(--hueso);border-bottom:1px solid var(--perla)}
-.atajos .ancho{display:flex;gap:var(--s2);overflow-x:auto;padding-top:var(--s2);padding-bottom:var(--s2);scrollbar-width:none;overscroll-behavior-x:contain}
-.atajos .ancho::-webkit-scrollbar{display:none}
-.atajo{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s4);border:1px solid var(--perla);border-radius:999px;background:#fff;color:var(--tinta);font:500 .9375rem/1 var(--texto);text-decoration:none;white-space:nowrap;cursor:pointer}
-.atajo:hover{background:var(--suave)}
-.atajo[aria-current]{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
-.atajo-nuevo::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#B7872F}
-.atajo-desc{background:#F6E9EA;color:var(--borgona);border-color:#E3C3C7}
-.atajo-desc:hover{background:#F0DCDE}
-/* Menú: Lo nuevo y Descuentos como dos tarjetas arriba */
+/* Cuatro atajos en 2 × 2, de 44 px: todos se ven sin deslizar (decidido el 07/12/2026) */
+.atajos .ancho{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding-top:var(--s2);padding-bottom:var(--s2)}
+.atajo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 12px;border:0;border-radius:2px;background:var(--suave);color:var(--tinta);font:400 .9375rem/1.2 var(--texto);text-align:center;text-decoration:none;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
+.atajo:hover{background:var(--oatmeal)}
+.atajo[aria-current]{background:var(--tinta);color:var(--hueso)}
+/* Descuentos se distingue solo por el color de la letra (borgoña); Lo nuevo va como los demás */
+:is(.atajo-desc,.nav-escritorio .nav-desc,.menu-dest.desc):not([aria-current]){color:var(--borgona);font-weight:500}
+/* Menú lateral: arriba los dos botones; abajo, cada grupo con su título pequeño y filas iguales en Jost, con flecha */
 .menu-destacados{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s5)}
-.menu-dest{display:flex;flex-direction:column;gap:4px;min-height:92px;padding:var(--s3);border-radius:6px;background:var(--suave);color:var(--tinta);text-decoration:none}
-.menu-dest b{font:600 1.375rem/1.15 var(--titulo)}
-.menu-dest span{font-size:.875rem;line-height:1.35;color:var(--cafe-humo)}
-.menu-dest.nuevo b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#B7872F;vertical-align:middle}
-.menu-dest.desc{background:#F6E9EA}
-.menu-dest.desc b{color:var(--borgona)}
-.menu-lista a.sub{padding-left:var(--s4);font:400 1rem/1.5 var(--texto)}
+.menu-dest{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s3);border:0;border-radius:2px;background:var(--suave);color:var(--tinta);font:400 1.0625rem/1.2 var(--texto);text-decoration:none;transition:background-color 160ms ease-out}
+.menu-dest:hover{background:var(--oatmeal)}
+#menu .menu-titulo{margin:var(--s6) 0 var(--s1)}
+#menu .menu-lista{margin:0}
+#menu .menu-lista.menu-primero{margin-top:var(--s5)}
+#menu nav>.menu-lista.menu-primero:first-child{margin-top:0}
+#menu .menu-lista a{justify-content:space-between;gap:var(--s3);min-height:56px;font:400 1.0625rem/1.3 var(--texto);color:var(--tinta)}
+#menu .menu-lista a.menu-desc{color:var(--borgona);font-weight:500}
+#menu .menu-lista a.menu-todo{font-weight:500}
+/* Lo secundario (cuenta, pedido, ayuda, por mayor) como enlaces pequeños al pie del menú */
+#menu .menu-pie{list-style:none;margin:var(--s6) 0 0;padding:var(--s4) 0 0;border-top:1px solid var(--perla);display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
+#menu .menu-pie a{display:flex;align-items:center;min-height:44px;color:var(--cafe-humo);font-size:.9375rem;text-decoration:none}
+#menu .menu-pie a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+#menu .menu-lista a::after{content:"";flex:none;width:7px;height:7px;margin-right:6px;border-right:1.5px solid var(--cafe-humo);border-bottom:1.5px solid var(--cafe-humo);rotate:-45deg}
+#menu .menu-lista a[aria-current]{font-weight:500}
+#menu .menu-lista a.sub{padding-left:var(--s4);font-size:1rem;color:var(--cafe-humo)}
 /* Favoritos: el corazón sobre la foto de cada pieza */
 .tarjeta{position:relative}
-.fav{position:absolute;top:var(--s2);right:var(--s2);z-index:3;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(251,250,249,.94);color:var(--tinta);box-shadow:0 1px 4px rgba(49,38,32,.14);cursor:pointer}
-.fav:hover{background:#fff}
+/* Un recuadro quieto del color del papel, con el mismo canto recto de los botones; sin sombra flotante */
+.fav{position:absolute;top:var(--s2);right:var(--s2);z-index:3;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(49,38,32,.16);border-radius:2px;background:rgba(251,250,249,.92);color:var(--tinta);cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}
+.fav:hover{background:var(--hueso);border-color:var(--tinta)}
 .fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .fav[aria-pressed=true]{color:var(--borgona)}
 .fav[aria-pressed=true] svg{fill:currentColor}
@@ -225,12 +293,20 @@ dialog.panel:not([open]){display:none!important}
   @keyframes latido{50%{transform:scale(1.2)}}
 }
 /* Pie con el boletín */
-.pie{display:block;margin-top:var(--s8);border-top:0;padding:0 0 calc(var(--s8) + var(--s6));font-size:.9375rem;color:var(--cafe-humo)}
-.pie-boletin{background:var(--oatmeal);color:var(--tinta);padding:var(--s7) 0}
-.pie-boletin .ancho{display:grid;gap:var(--s5)}
-.pie .pie-titulo{font-size:2rem;line-height:1.1}
-.pie .pie-linea{margin-top:var(--s2);max-width:44ch;color:var(--mocha)}
-.pie .pie-linea strong{color:var(--tinta);font-weight:500}
+.pie{display:block;margin-top:var(--s8);border-top:1px solid var(--perla);padding:0 0 calc(var(--s8) + var(--s6));font-size:.9375rem;color:var(--cafe-humo)}
+/* Invitación al boletín, dentro del pie: una línea, un botón; el formulario abre en una ventana */
+.pie-invita{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding-bottom:var(--s5);border-bottom:1px solid var(--perla)}
+.pie .pie-invita-t{margin:0;font:600 1.625rem/1.15 var(--titulo);color:var(--tinta)}
+.pie-invita p{margin:0;max-width:34ch;color:var(--cafe-humo)}
+.pie-invita .boton{margin-top:var(--s2)}
+/* Ventana de suscripción: centrada en escritorio, hoja desde abajo en celular */
+.suscribir{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:var(--s5);border:0;border-radius:2px;background:var(--hueso);color:var(--tinta);box-shadow:0 16px 40px rgba(49,38,32,.18);overflow:auto;overscroll-behavior:contain}
+.suscribir:not([open]){display:none}
+.suscribir::backdrop{background:rgba(49,38,32,.48)}
+.sus-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
+.sus-cab h2{margin:0;padding-top:6px;font:600 1.75rem/1.15 var(--titulo)}
+.suscribir .pf-ok{background:var(--suave)}
+@media (max-width:599px){.suscribir{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}}
 .pf-dos{display:grid;gap:0 var(--s3)}
 @media (min-width:480px){.pf-dos{grid-template-columns:1fr 1fr}}
 .pf-campo{margin-bottom:var(--s3)}
@@ -244,8 +320,8 @@ dialog.panel:not([open]){display:none!important}
 .pf-casilla a,.pie .pf-casilla a{display:inline;min-height:0}
 .pf-error{display:flex;gap:var(--s2);margin:var(--s1) 0 var(--s2);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--error);background:var(--error-fondo);border-radius:2px}
 .pf-error::before{content:"!";flex:none;width:18px;height:18px;display:grid;place-content:center;font-weight:500;font-size:.75rem;border:1.5px solid currentColor;border-radius:50%}
-.pf-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:var(--s3);padding:0 var(--s6);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--tinta);border-radius:2px;background:var(--tinta);color:var(--hueso);cursor:pointer}
-.pf-boton:hover{background:#1F1814}
+.pf-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:var(--s3);padding:0 var(--s6);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;border:1px solid var(--tinta);border-radius:2px;background:var(--tinta);color:var(--hueso);cursor:pointer}
+.pf-boton:hover{background:#3E322B}
 .pie .pf-chica{margin-top:var(--s2);font-size:.9375rem;color:var(--mocha)}
 .pf-ok{padding:var(--s5);background:var(--hueso);border-radius:6px;color:var(--tinta)}
 .pf-ok:focus{outline:2px solid var(--tinta);outline-offset:3px}
@@ -259,6 +335,13 @@ dialog.panel:not([open]){display:none!important}
 .pie-legal{padding-top:var(--s4);border-top:1px solid var(--perla)}
 .pie-legal p{margin:0 0 var(--s2)}
 .pie-legal a{display:inline;min-height:0}
+/* Botones de compra (ficha, barra, carrito, pago): champaña de la marca con canto ocre de 1,5 px.
+   Letra tinta (10,7:1), brillo fino arriba y sombra neutra; al pasar el cursor se entona y sube 1 px */
+.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(49,38,32,.32);transition:background-color 180ms ease-out,box-shadow 180ms ease-out,translate 180ms ease-out}
+.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22;translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 22px -10px rgba(49,38,32,.38)}
+.boton.comprar:active{translate:0 0;box-shadow:inset 0 1px 2px rgba(49,38,32,.2),0 4px 10px -6px rgba(49,38,32,.28)}
+/* Fotos de las tarjetas: el acercamiento al pasar el cursor queda dentro del marco */
+.rejilla:not(.estanteria) .tarjeta .foto,.combinan .foto,.blog-foto,.cierre-foto{overflow:hidden}
 @media (min-width:960px){
   .atajos{display:none}
   .solo-escritorio{display:inline-flex!important}
@@ -266,17 +349,23 @@ dialog.panel:not([open]){display:none!important}
   .cabecera .ancho{min-height:72px}
   .marca{max-width:none;margin-right:var(--s5)}
   .u-corto{display:none}.u-largo{display:inline}
-  .nav-escritorio{display:flex;align-items:center;gap:var(--s4);margin-right:auto}
-  .nav-escritorio a,.nav-escritorio button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
-  .nav-escritorio a:hover,.nav-escritorio button:hover{text-decoration:underline;text-underline-offset:4px}
-  .nav-escritorio a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-  .nav-escritorio .nav-nuevo::after{content:"";align-self:flex-start;width:7px;height:7px;margin-top:10px;border-radius:50%;background:#B7872F}
-  .nav-escritorio .nav-desc{min-height:38px;padding:0 var(--s4);border:1px solid #E3C3C7;border-radius:999px;background:#F6E9EA;color:var(--borgona);font-weight:500}
-  .nav-escritorio .nav-desc:hover{background:#F0DCDE;text-decoration:none}
+  .nav-escritorio{display:flex;align-items:center;gap:var(--s3);margin-right:auto}
+  .nav-escritorio a,.nav-escritorio button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .nav-escritorio a,.nav-escritorio button{position:relative}
+  .nav-escritorio a::after,.nav-escritorio button::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 240ms cubic-bezier(.2,.7,.2,1)}
+  .nav-escritorio a:hover::after,.nav-escritorio button:hover::after{transform:scaleX(1)}
+  .nav-escritorio a[aria-current]::after{transform:scaleX(1);height:2px}
+  .nav-escritorio{gap:var(--s5)}
   .util{min-width:66px}
-  .pie-boletin .ancho{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:var(--s7)}
   .pf-boton{width:auto}
-  .pie-cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pie-cols{grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));column-gap:var(--s5)}
+  .pie-invita{grid-column:auto;padding:0 var(--s5) 0 0;border-bottom:0;border-right:1px solid var(--perla)}
+}
+/* Escritorio ancho: ícono y palabra en línea, a 15 px, como en una tienda de barrio con letrero */
+@media (min-width:1200px){
+  .util{flex-direction:row;gap:8px;min-width:0;min-height:48px;padding:0 10px;font:400 .9375rem/1 var(--texto)}
+  .util .icono{width:22px;height:22px}
+  .util .contador{top:6px;right:auto;left:24px}
 }
 @media (min-width:960px) and (max-width:1199px){
   .nav-escritorio .nav-opcional{display:none}
@@ -285,8 +374,74 @@ dialog.panel:not([open]){display:none!important}
   .util{min-width:48px;min-height:48px}
   .util .contador{right:2px}
 }
-@media (max-width:359px){.util .u-txt{display:none}.util{min-width:44px}}
+@media (max-width:359px){.util .u-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cabecera .util{min-width:44px;min-height:48px;padding:0}.utiles{gap:0}.cabecera .marca img{height:22px}}
+
 '''
+ALTA_CSS = r'''
+/* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
+/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+@media (prefers-reduced-motion:no-preference){
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
+  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+}
+:is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
+/* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
+:focus-visible{outline-color:#C8792C}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+::selection{background:var(--champagne);color:var(--tinta)}
+.precio,.nuevo-precio,.contador,.p{font-variant-numeric:tabular-nums}
+/* Logo: el logotipo del logo aprobado, sin la H, para que se lea en la cabecera (la H va en el pie y en las piezas impresas) */
+.marca{display:inline-flex;align-items:center;min-height:48px;max-width:none}
+.marca img{display:block;width:auto;height:26px}
+/* Cierre del pie: el logo completo firma la página, centrado, con el eslogan del manual; debajo, lo legal en voz baja */
+.pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
+.pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
+.pie-logo img{display:block;width:auto;height:96px}
+.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:960px){
+  .marca img{height:34px}
+  .pie-logo img{height:112px}
+}
+/* Fotos: llenan su recuadro; un filo negro muy suave las separa del fondo claro */
+.foto:has(> .foto-img),.con-foto,.mini:has(> .foto-img){position:relative;overflow:hidden}
+.foto-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--suave);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px}
+.foto-detalle{scale:1.9;object-position:50% 45%}
+.tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
+@media (prefers-reduced-motion:no-preference){
+  .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
+  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
+  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+/* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
+/* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
+.arco-img .recorte-img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+/* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
+   (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
+.sin-fondo{display:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
+.estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
+/* Lo nuevo y el cierre: la escena es una foto */
+.nuevo-escena:has(> .escena-img){background:var(--mocha)}
+.nuevo-escena .escena-img{outline:0}
+.cierre2-img .foto-img{outline:0}
+.con-foto{background:var(--suave)!important;animation:none!important}
+/* Carrito y pago: la miniatura de cada pieza */
+.mini .foto-img{outline-offset:-1px}
+
+/* ===== Vista para el cliente: sin las notas de estructura. ?notas las muestra y ?notas=0 las oculta ===== */
+html:not(.ver-notas) :is(.nota,.proto,.pend-foto,.nota-foto,.cierre2-nota,.bv-proto,.escenario3d .etq){display:none!important}
+html:not(.ver-notas) .pendiente{display:none!important}
+html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:var(--cafe-humo);font-style:italic}
+html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
+'''
+SITIO_CSS += ALTA_CSS
+
 
 # ---------------------------------------------------------------- Comportamiento compartido
 SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletín del pie (herramientas/sitio.py) */
@@ -314,7 +469,7 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
 
   /* Carrito: el número de piezas guardadas, en la cabecera de todas las páginas */
   function pintarCarrito() {
-    const n = leer('hqh-carrito', []).reduce((t, x) => t + (x.cantidad || 0), 0);
+    const n = hqhCarrito.piezas(hqhCarrito.leer());
     document.querySelectorAll('[data-contador]').forEach(a => {
       a.setAttribute('aria-label', `Carrito, ${n} ${n === 1 ? 'pieza' : 'piezas'}`);
       let c = a.querySelector('.contador');
@@ -357,7 +512,7 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
   window.hqhSitio = { favs, avisos, guardarAvisos: v => guardar('hqh-avisos', v), pintarFavoritos, pintarCarrito, pintarCuenta };
   document.addEventListener('hqh:carrito', pintarCarrito);
   document.addEventListener('hqh:sesion', pintarCuenta);
-  addEventListener('storage', e => { if (e.key === 'hqh-carrito') pintarCarrito(); if (e.key === FAV || e.key === 'hqh-avisos') pintarFavoritos(); if (e.key === 'hqh-sesion') pintarCuenta(); });
+  addEventListener('storage', e => { if (e.key === hqhCarrito.CLAVE) pintarCarrito(); if (e.key === FAV || e.key === 'hqh-avisos') pintarFavoritos(); if (e.key === 'hqh-sesion') pintarCuenta(); });
   pintarCarrito(); pintarFavoritos();
 
   /* Boletín del pie: los mismos campos y reglas del modal de bienvenida. Quien ya se suscribió ve el agradecimiento */
@@ -366,9 +521,19 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
   const ok = f.parentElement.querySelector('.pf-ok');
   if ((leer('hqh-bienvenida', null) || {}).suscrito) {
     f.hidden = true; ok.hidden = false; ok.querySelector('.pf-ok-t').textContent = 'Ya está suscrito';
-    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre ofertas exclusivas y nuestros nuevos productos. Gracias.';
+    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
   }
   const $ = id => document.getElementById(id);
+  /* La invitación del pie abre el formulario en su ventana; se cierra con la X, con Esc o tocando fuera de ella */
+  const ventana = $('suscribirse');
+  if (ventana) document.addEventListener('click', e => {
+    if (e.target.closest('[data-abrir-suscribir]')) { ventana.showModal(); (f.hidden ? ok : $('pf-nombre')).focus(); return; }
+    if (e.target.closest('[data-cerrar-suscribir]')) return ventana.close();
+    if (e.target === ventana) {
+      const r = ventana.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ventana.close();
+    }
+  });
   function marcar(id, m) {
     const caja = $('pf-e-' + id), campo = $('pf-' + id);
     caja.replaceChildren();
@@ -391,11 +556,79 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
     guardar('hqh-bienvenida', { suscrito: true, fecha: Date.now() });   // [PROTOTIPO] en producción lo guarda la plataforma; el modal ya no aparece
     evento('suscripcion_boletin', { lugar: 'pie', negocio: !!el.empresa.value.trim() });
     f.hidden = true; ok.hidden = false;
-    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos a ${correo} y por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')} cuando lleguen piezas nuevas o haya ofertas.`;
+    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos a ${correo} y por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')} cuando lleguen piezas nuevas o haya precios especiales.`;
     ok.focus();
   });
 })();
+
 '''
+ALTA_JS = r'''
+/* Alta fidelidad: vista para el cliente (sin notas), nombres de ejemplo sin corchetes y fotos en el carrito y el pago */
+(() => {
+  const raiz = document.documentElement, FOTOS = __FOTOS__;
+  let notas = false;
+  try { notas = localStorage.getItem('hqh-notas') === '1'; } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (q.has('captura')) raiz.classList.add('captura');   // ?captura: sin avisos flotantes, para las capturas del lienzo
+  if (q.has('notas')) notas = q.get('notas') !== '0';
+  const clave = s => s.replace(/^\s*\[|\]\s*$/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // [EJEMPLO] Los nombres de ejemplo van entre corchetes; para el cliente se leen sin ellos (el pie lo explica)
+  function limpiar(nodo) {
+    if (notas || !nodo) return;
+    const w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT, { acceptNode: t =>
+      /^\s*\[[^\]]*[a-zà-ÿ][^\]]*\]\s*$/.test(t.nodeValue) && !t.parentElement.closest('.pendiente,script,style,code') ? 1 : 3 });
+    const cambiar = [];
+    while (w.nextNode()) cambiar.push(w.currentNode);
+    cambiar.forEach(t => { t.nodeValue = t.nodeValue.replace(/\[([^\]]*)\]/, '$1'); });
+  }
+  // Miniaturas del carrito y del pago: la foto de cada pieza por su nombre
+  function minis(nodo) {
+    (nodo.querySelectorAll ? nodo : document).querySelectorAll('.mini:empty').forEach(m => {
+      const li = m.closest('li'), t = li && [...li.querySelectorAll('strong,.n,span')].map(e => e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : '').find(x => x && x.trim().length > 2);
+      const src = t && FOTOS[clave(t)];
+      if (!src) return;
+      const img = new Image(); img.className = 'foto-img'; img.alt = ''; img.decoding = 'async'; img.src = src; m.append(img);
+    });
+  }
+  function poner(v) {
+    notas = v; raiz.classList.toggle('ver-notas', v);
+    try { localStorage.setItem('hqh-notas', v ? '1' : '0'); } catch (e) {}
+  }
+  poner(notas);
+  // El título de la pestaña tampoco lleva «[EJEMPLO]» ni corchetes en la vista para el cliente
+  if (!notas) document.title = document.title.replace(/\[EJEMPLO\]\s*/g, '').replace(/\[([^\]]*)\]/g, '$1');
+  const listo = () => { limpiar(document.body); minis(document); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', listo) : listo();
+  let pendiente = false;
+  new MutationObserver(() => { if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; listo(); }); })
+    .observe(document.body || raiz, { childList: true, subtree: true });
+})();
+
+/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
+   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
+   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
+    document.documentElement.classList.add('con-motion');
+    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
+      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
+      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+    });
+    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
+      const img = el.querySelector('img'); if (!img) return;
+      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
+      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
+    });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-fav]'); if (!b) return;
+      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
+    });
+    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
+  }).catch(() => {});
+})();
+'''.replace('__FOTOS__', _fotos.mapa_js())
+SITIO_JS += ALTA_JS
 
 # ---------------------------------------------------------------- Para páginas que no traen base.css (el inicio)
 PREFIJOS_BASE = ('.icono{', '.oculto-visual{', '.salto', '.cabecera', '.marca{', '.boton-icono', '.nav-escritorio{', 'dialog.panel', '.panel-cab',
@@ -432,6 +665,9 @@ def sincronizar(html, actual=None):
     salto = html.rfind('<a class="salto"', 0, i)
     if salto != -1 and i - salto < 200:
         i = salto
+    comun = html.rfind(CARRITO_INI, 0, i)
+    if comun != -1 and not html[html.find(CARRITO_FIN, comun) + len(CARRITO_FIN):i].strip():
+        i = comun   # el guion común que va pegado a la cabecera se reemplaza con ella
     _, j = _entre(html, '<dialog class="panel" id="menu"', '</dialog>')
     html = html[:i] + cabecera(actual).rstrip('\n') + html[j:]
     # Pie
@@ -452,4 +688,4 @@ def sincronizar(html, actual=None):
     else:
         k = html.rindex('</body>')
         html = html[:k] + js + html[k:]
-    return html
+    return poner_envio(html)

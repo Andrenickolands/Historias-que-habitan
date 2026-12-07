@@ -197,10 +197,10 @@ p{margin:0}
     <li class="variante recomendada">
       <span class="sello-rec">Elegida · ya está en el inicio</span>
       <span class="letra" aria-hidden="true">D</span>
-      <h2>Nuevas piezas y nuevas ofertas</h2>
+      <h2>Nuevas piezas y precios especiales</h2>
       <label class="frase-sel">Frase del título, para comparar
         <select id="frase-d">
-          <option>Nuevas piezas y nuevas ofertas</option>
+          <option>Nuevas piezas y precios especiales</option>
           <option>Que no se le pase lo nuevo ni los descuentos</option>
           <option>Le avisamos cuando llegue algo nuevo o haya descuento</option>
           <option>Nuevas piezas, nuevas historias para su casa</option>
@@ -208,7 +208,7 @@ p{margin:0}
           <option>Lo que llega a la tienda, primero para usted</option>
           <option>Guarde un lugar en su casa para lo que viene</option>
         </select></label>
-      <p>La más sencilla: una frase, los datos de contacto y una casilla. No regala un descuento por suscribirse; avisa de los productos nuevos y de ofertas para suscriptores.</p>
+      <p>La más sencilla: una frase, los datos de contacto y una casilla. No regala un descuento por suscribirse; avisa de los productos nuevos y de precios especiales para suscriptores.</p>
       <dl><dt>A favor</dt><dd>No le cuesta margen al negocio y deja nombre, correo y celular para avisar también por WhatsApp. Si escriben su empresa, se sabe que compran para un negocio.</dd><dt>En contra</dt><dd>Con el celular como obligatorio se suscriben menos personas que con solo el correo.</dd></dl>
       <button type="button" class="boton" data-abrir="modal-d">Abrir la variante D</button>
     </li>
@@ -245,7 +245,7 @@ p{margin:0}
   <div class="ma-banda">
     <p class="ante">Bienvenida</p>
     <h2 class="m-titulo" id="a-t">10 % de descuento en su primera compra</h2>
-    <p class="m-linea" id="a-d">Suscríbase y reciba piezas nuevas, ideas para decorar y ofertas con su precio anterior a la vista. El código le llega al correo.</p>
+    <p class="m-linea" id="a-d">Suscríbase y reciba piezas nuevas, ideas para decorar y precios especiales con el precio anterior a la vista. El código le llega al correo.</p>
     <span class="pendiente">[POR CONFIRMAR: porcentaje, tope y vigencia]</span>
   </div>
   <div class="m-cuerpo">
@@ -360,8 +360,8 @@ p{margin:0}
   </div>
   <div class="m-cuerpo md">
     <p class="ante">Boletín</p>
-    <h2 class="m-titulo" id="d-t">Nuevas piezas y nuevas ofertas</h2>
-    <p class="m-linea" id="d-d"><strong style="color:var(--tinta);font-weight:500">Suscríbase y entérese de todo.</strong> Le avisamos sobre ofertas exclusivas y nuestros nuevos productos.</p>
+    <h2 class="m-titulo" id="d-t">Nuevas piezas y precios especiales</h2>
+    <p class="m-linea" id="d-d"><strong style="color:var(--tinta);font-weight:500">Suscríbase y entérese de todo.</strong> Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
     <form class="mform" novalidate data-sin-codigo data-nombre-obligatorio data-celular-obligatorio data-msg-correo="Escriba su correo para avisarle." data-msg-datos="Para avisarle, autorice el tratamiento de sus datos.">
       <div class="dos">
       <div class="campo"><label for="d-nombre">Nombre y apellido</label>
@@ -375,7 +375,7 @@ p{margin:0}
       <div class="campo"><label for="d-empresa">Empresa <small>(opcional)</small></label>
         <input id="d-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="d-a-empresa"><span class="letra-chica" id="d-a-empresa" style="display:block;text-align:left;margin-top:var(--s1)">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
       </div>
-      <label class="casilla"><input type="checkbox" name="datos" id="d-datos" aria-describedby="d-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y ofertas por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
+      <label class="casilla"><input type="checkbox" name="datos" id="d-datos" aria-describedby="d-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
       <div id="d-e-datos" role="alert"></div>
       <div class="acciones">
         <button type="submit" class="boton">Sí, quiero suscribirme</button>
@@ -512,7 +512,7 @@ function mostrarAviso(d, correo) {
   const f = d.querySelector('form'), listo = d.querySelector('.listo');
   const cel = f.elements.celular.value.replace(/\D/g, '').slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
   d.dataset.suscrito = '1';
-  listo.innerHTML = `<h3 tabindex="-1">Listo, le avisaremos</h3><p class="beneficio">Le escribiremos a <b class="c"></b> y por WhatsApp al <b class="w"></b> cuando lleguen piezas nuevas o haya ofertas.</p>
+  listo.innerHTML = `<h3 tabindex="-1">Listo, le avisaremos</h3><p class="beneficio">Le escribiremos a <b class="c"></b> y por WhatsApp al <b class="w"></b> cuando lleguen piezas nuevas o haya precios especiales.</p>
     <p class="envio" style="margin-top:var(--s2)"><span class="pendiente">[PROTOTIPO: no se envía nada]</span></p><button type="button" class="boton" data-cerrar>Seguir mirando</button>`;
   listo.querySelector('.c').textContent = correo;
   listo.querySelector('.w').textContent = cel;

@@ -103,7 +103,7 @@ def panel(i, col):
                 precio_txt += ' <s>%s</s> <span class="chip-estado chip-oferta">−%d %%</span>' % (pesos_cat(e['antes']), round((1 - valor / e['antes']) * 100))
             if e['pocas']:
                 extra = '<span class="chip-estado chip-pocas">%s</span>' % texto_unidades(e['unidades'])
-        estado_lista = ' · Agotada' if e['agotada'] else ' · %s' % texto_pocas(e['unidades']) if e['pocas'] else ' · Oferta' if e['antes'] else ''
+        estado_lista = ' · Agotada' if e['agotada'] else ' · %s' % texto_pocas(e['unidades']) if e['pocas'] else ' · Precio especial' if e['antes'] else ''
         botones += ('<button type="button" class="punto" data-x="%d" data-y="%d" aria-expanded="false" aria-controls="%s" aria-label="Ver %s, %s"></button>'
                     % (px, py, tid, pn, pr))
         tarjetas += ('<div class="tarjeta-punto" id="%s" hidden><div class="mini">%s</div><div><h4>%s</h4><p>%s</p><span class="precio-punto">%s</span>%s'
@@ -170,8 +170,8 @@ p{margin:0}
 .en-foto .n{display:block;font-size:.9375rem;line-height:1.3}
 .en-foto .p{display:block;font-size:.8125rem;color:var(--cafe-humo)}
 .en-foto a:hover .n{text-decoration:underline}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:var(--s4);padding:0 var(--s5);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
-.boton:hover{background:#1F1814}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:var(--s4);padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;border-radius:2px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
+.boton:hover{background:#3E322B}
 
 /* Puntos «compre el look» */
 .puntos{position:absolute;inset:0}
@@ -192,7 +192,7 @@ p{margin:0}
 .chips-no{position:absolute;right:var(--s2);top:var(--s2);z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .chip-estado{font:500 .75rem/1.3 var(--texto);padding:3px 8px;border-radius:2px;white-space:nowrap}
 .chip-oferta{background:var(--borgona);color:var(--hueso)}
-.chip-pocas{background:#F6E7C6;color:#5B4632;border:1px solid #C9A46A}
+.chip-pocas{background:#F7EAD6;color:#8A4F0E;border:1px solid #E2C9A6}
 .chip-agotada{background:#E6E3DF;color:#5F5953;border:1px solid #BBB2A8}
 .pocas-txt{display:block;font-size:.8125rem;color:#7A5A1E;margin-top:2px}
 .agotado-txt{display:block;font-size:.8125rem;color:#8E2B33;margin-top:2px}
@@ -210,7 +210,7 @@ p{margin:0}
   .panel.activa{flex-grow:5}
   .escena-col{position:absolute;inset:0;aspect-ratio:auto}
   .abrir{display:flex;position:absolute;inset:0;z-index:4;width:100%;border:0;padding:var(--s4);cursor:pointer;align-items:flex-end;justify-content:flex-start;border-radius:8px;
-    background:linear-gradient(0deg,rgba(49,38,32,.6),rgba(49,38,32,0) 50%);color:var(--hueso);font:600 1.25rem/1.15 var(--titulo);text-align:left}
+    background:linear-gradient(0deg,rgba(31,24,20,.86),rgba(31,24,20,.56) 36%,rgba(31,24,20,0) 70%);color:var(--hueso);font:600 1.25rem/1.15 var(--titulo);text-align:left}
   .abrir:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
   /* En la abierta, el botón queda solo para el teclado: no tapa los puntos ni se ve */
   .panel.activa .abrir{pointer-events:none;background:none}
@@ -325,3 +325,7 @@ if os.path.exists(est):
     io.open(est, 'w', encoding='utf-8', newline='\n').write(e)
     print('inicio-estructura.html: galería', 'actualizada' if n else 'sin marcadores')
 print('galeria-colecciones.html', len(html) // 1024, 'KB', '· ids repetidos:', dup[:6] if dup else 'ninguno')
+
+# Alta fidelidad: fotos en lugar de los dibujos de marcador (herramientas/fotos.py)
+import alta_fidelidad
+alta_fidelidad.correr(DEST)

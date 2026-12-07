@@ -49,6 +49,7 @@ Lo que dice [POR CONFIRMAR] se decide al montar la tienda o con el negocio. Las 
 | `custom.alto`, `custom.ancho`, `custom.diametro` | Dimensión (cm) | Ficha técnica y tarjetas | Medidas reales de la pieza |
 | `custom.material` | Referencia a metaobjeto «Material» (lista) | Ficha, filtros, sección Materiales | Cerámica, porcelana, vidrio, tela |
 | `custom.origen` | Texto de una línea | **Solo** en la ficha técnica | Regla de marca: el origen no va en tarjetas ni títulos |
+| `custom.razones` | Lista de referencias a metaobjeto «Razón para comprar» | Ficha: las tres razones junto a los botones | Tres por pieza, en el orden en que se eligen; el tema muestra solo las tres primeras. Si queda vacío, el bloque no se muestra |
 | `custom.exclusivo` | Verdadero o falso | Sello «Exclusivo» sobre la foto | Solo como sello visual |
 | `custom.combina_con` | Lista de productos | Ficha: «Combínela con» | Elegidos a mano |
 | `custom.parecidas` | Lista de productos | Ficha agotada: «Parecidas y disponibles» | Si se deja vacío, el tema toma tres de la misma colección y precio cercano |
@@ -94,6 +95,7 @@ Regla: lo que aparece **una sola vez** (un título del inicio, por ejemplo) va e
 | **Temporada** | Nombre · Título · Texto · Foto · Fecha de inicio · Fecha de fin · Colección · Rangos de presupuesto (enlaces) | Sección de temporada: se muestra solo entre sus fechas |
 | **Escena** | Foto del ambiente · Colección · Puntos (lista de «Punto») | Galería de colecciones |
 | **Punto** | Producto · Posición horizontal (%) · Posición vertical (%) | Los puntos sobre cada foto de la galería |
+| **Razón para comprar** | Texto (una línea, hasta 60 caracteres) · Ícono (lista fija: rama, repisa, casa, regalo, sol, gota, mesa, luz) | Fichas: las tres razones de cada pieza. Una razón se escribe una vez y se elige en todas las piezas que la comparten; se escribe en lenguaje de uso (dónde luce, con qué va, para quién es), sin palabras prohibidas ni datos sin confirmar |
 | **Garantía** | Ícono · Título · Texto | «Antes de comprar», carrito, pago |
 | **Paso de una guía** | Título · Texto · Foto | Plantilla de entrada «Guía» |
 
@@ -104,19 +106,19 @@ Cada sección del prototipo es una sección del tema con ajustes. El movimiento 
 | # | Sección del prototipo | Qué se edita en Personalizar | De dónde salen los datos |
 |---|---|---|---|
 | 1 | Hero 3D | Pieza destacada, capas o fotos del giro, textos, dos botones | Producto elegido; imágenes de la sección |
-| 2 | Categorías por tipo (arcos) | Un bloque por categoría y el texto de «Ver todo» | Colección elegida y sus metacampos |
-| 3 | Lo nuevo | Colección (Lo nuevo), cuántas piezas (4), foto grande, texto «Lo quiero todo» | Colección Lo nuevo |
-| 4 | Testimonios | Título, mínimo de estrellas (3), velocidad | App de reseñas o metaobjeto «Testimonio» |
-| 5 | Temporada | Qué temporada mostrar | Metaobjeto «Temporada»; se oculta fuera de sus fechas |
-| 6 | ¿Qué lo trae hoy? | Bloques «Camino» | Metaobjeto «Camino» |
+| 2 | Categorías por tipo (arcos) | Un bloque por categoría y el texto del enlace («Ver todos los artículos») | Colección elegida y sus metacampos |
+| 3 | ¿Qué lo trae hoy? | Bloques «Camino» | Metaobjeto «Camino» |
+| 4 | Lo nuevo | Colección (Lo nuevo), cuántas piezas (4), foto grande, texto «Lo quiero todo» | Colección Lo nuevo |
+| 5 | Testimonios | Título, mínimo de estrellas (3), velocidad | App de reseñas o metaobjeto «Testimonio» |
+| 6 | Temporada | Qué temporada mostrar | Metaobjeto «Temporada»; se oculta fuera de sus fechas |
 | 7 | Galería de colecciones | Bloques «Escena» | Metaobjeto «Escena» y sus «Punto» |
-| 8 | Nosotros y lo que se pregunta | Foto, texto y botón de la marca; las tres dudas | Ajustes de la sección; dudas desde «Pregunta frecuente» marcadas para el inicio |
+| 8 | Nosotros | Foto, texto y botón de la marca | Ajustes de la sección |
 | 9 | Estantería | Colección (Selección del inicio), cuántas piezas, texto del enlace | Colección; «Agregar al carrito» con la API del carrito de Shopify |
 | 10 | Calidad que se ve de cerca | Bloques de material | Metaobjeto «Material» |
 | 11 | Historias | Blog y cuántas entradas | Últimas entradas del blog Historias |
-| 12 | Antes de comprar | Garantías, cuántas preguntas, enlace a todas | Metaobjetos «Garantía» y «Pregunta frecuente» |
+| 12 | Antes de comprar | Garantías, cuántas preguntas, enlace a todas. Es el único bloque de garantías del inicio | Metaobjetos «Garantía» y «Pregunta frecuente» (las marcadas «Mostrar en el inicio», en su orden; la primera, «¿Será como en la foto?») |
 | 13 | ¿Compra para un negocio? | Texto y botón | Ajustes de la sección |
-| 14 | Cierre | Foto, textos, botón, tres frases de confianza | Ajustes de la sección |
+| 14 | Cierre | Foto, textos y botón | Ajustes de la sección |
 
 **Partes globales** (grupos de secciones de Shopify, editables en todas las páginas):
 - **Cabecera:**
@@ -181,7 +183,7 @@ Cada sección del prototipo es una sección del tema con ajustes. El movimiento 
 
 ## 9. Textos fijos del tema
 
-Botones («Agregar al carrito», «Sí, quiero suscribirme», «Por el momento no»), estados («Oferta», «Quedan pocas», «Agotada»), errores de formulario, mensajes del carrito y de favoritos: van en `locales/es.default.json`. Se cambian en **Temas → Editar el contenido predeterminado del tema**, sin tocar código.
+Botones («Agregar al carrito», «Sí, quiero suscribirme», «Por el momento no»), estados («Precio especial», «Quedan pocas», «Agotada»), errores de formulario, mensajes del carrito y de favoritos: van en `locales/es.default.json`. Se cambian en **Temas → Editar el contenido predeterminado del tema**, sin tocar código.
 
 La fuente es `docs/copy-deck-home.md`; si se cambia un texto en Shopify, se actualiza también el copy deck.
 

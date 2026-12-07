@@ -23,38 +23,41 @@ Agregados después, a pedido del negocio: **Historias** (9), **preguntas frecuen
 
 ## 2. Orden final
 
-Versión 5 (19/11/2026). Sobre el orden aprobado el 18/11: entran los testimonios (4), encima de la temporada; «Nosotros» y «Lo que se pregunta antes de comprar» pasan a compartir una franja (8), lado a lado; y entra «Lo nuevo» (3), después de las categorías. Quedan 14 secciones.
+Versión 6 (07/12/2026), tras la auditoría del 07/12: «¿Qué lo trae hoy?» sube a la 3, junto a las categorías, para que los dos caminos de entrada queden en el primer tramo de la página; «Lo que se pregunta antes de comprar» sale de la 8 y su única pregunta nueva («¿Será como en la foto?») pasa a las desplegables de la 12; el cierre pierde sus tres frases de confianza. Así envío, embalaje y pago se dicen una sola vez, en «Antes de comprar». Quedan 14 secciones.
+
+Versión 5 (19/11/2026). Sobre el orden aprobado el 18/11: entran los testimonios, encima de la temporada; «Nosotros» y «Lo que se pregunta antes de comprar» pasan a compartir una franja, lado a lado; y entra «Lo nuevo», después de las categorías.
 
 | # | Sección | Etapa de compra | CTA principal | Movimiento |
 |---|---|---|---|---|
-| 1 | Hero 3D: la escultura se arma por capas, se posa en su pedestal y gira | Atención | Ver todas las piezas (tienda) | Fuerte: tres tiempos ligados al scroll |
-| 2 | Categorías por tipo de pieza (arcos) | Consideración | Uno por categoría · «Ver todo» al pie (tienda) | Suave: los arcos entran al verse |
-| 3 | Lo nuevo: foto grande a la izquierda y las 4 piezas más recientes a la derecha (2 × 2) | Consideración | Lo quiero todo (sobre la foto) · una por pieza | Suave: la pieza se acerca al pasar o enfocar |
-| 4 | Testimonios (infinite-moving-cards, sin el cargo) | Confianza | La pieza de cada reseña | Suave: pasan solas, con pausa |
-| 5 | Temporada (Navidad) | Deseo e intención | Encontrar un regalo | Ninguno |
-| 6 | ¿Qué lo trae hoy? (arcos con foto de fondo) | Consideración | Uno por camino (ideas, buscador, regalos, descuentos) | Suave: la foto se acerca al pasar o enfocar |
+| 1 | Hero 3D: la escultura se arma por capas, se posa en su pedestal y gira | Atención | Ver todos los artículos (tienda) | Fuerte: tres tiempos ligados al scroll |
+| 2 | Categorías por tipo de pieza (arcos) | Consideración | Uno por categoría · «Ver todos los artículos» al pie (tienda) | Suave: los arcos entran al verse |
+| 3 | ¿Qué lo trae hoy? (arcos con foto de fondo) | Consideración | Uno por camino (ideas, buscador, regalos, descuentos) | Suave: la foto se acerca al pasar o enfocar |
+| 4 | Lo nuevo: foto grande a la izquierda y las 4 piezas más recientes a la derecha (2 × 2) | Consideración | Lo quiero todo (sobre la foto) · una por pieza | Suave: la pieza se acerca al pasar o enfocar |
+| 5 | Testimonios (infinite-moving-cards, sin el cargo) | Confianza | La pieza de cada reseña | Suave: pasan solas, con pausa |
+| 6 | Temporada (Navidad) | Deseo e intención | Encontrar un regalo | Ninguno |
 | 7 | Galería de colecciones (diseño de image-gallery), con puntos sobre cada pieza | Deseo | Ver la pieza / Ver la colección | Medio: paneles que se abren al pasar el cursor |
-| 8 | Nosotros (izquierda) y Lo que se pregunta antes de comprar (derecha), separadas por un divisorio | Confianza | Conocer la marca · Ver envíos y cambios | Ninguno |
+| 8 | Nosotros: «Cómo contamos cada pieza», con su foto, a todo el ancho | Confianza | Conocer la marca | Ninguno |
 | 9 | Estantería: piezas de la selección en repisas, con «Agregar al carrito» | Decisión | Agregar al carrito · Ver toda la selección | Suave: la pieza viaja a su ficha |
 | 10 | Calidad que se ve de cerca: porcelana, cerámica, vidrio y tela | Deseo y confianza | Uno por material | Suave: paralaje de las texturas |
 | 11 | Historias (rejilla de image-gallery) | Confianza y búsqueda | Leer la guía · Ver todas las guías | Suave: la foto se oscurece al pasar o enfocar |
-| 12 | Antes de comprar: envíos, embalaje, pago, cambios y preguntas desplegables | Objeciones | Ver todas las preguntas | Ninguno |
+| 12 | Antes de comprar: envíos, embalaje, pago, cambios y preguntas desplegables (la primera, «¿Será como en la foto?»). Es el único bloque de garantías del inicio | Objeciones | Ver todas las preguntas | Ninguno |
 | 13 | ¿Compra para un negocio? | Otro público | Solicitar cotización por mayor | Ninguno |
-| 14 | Cierre a todo el ancho: repisas de la tienda | Acción | Ver todas las piezas (tienda) | Ninguno |
+| 14 | Cierre a todo el ancho: repisas de la tienda y una sola acción | Acción | Ver todos los artículos (tienda) | Ninguno |
 
 **Para tener en cuenta:**
 - **Las categorías justo después del hero** son un buen atajo: quien ya sabe qué busca entra en un toque.
-- **Lo nuevo en la 3, después de las categorías:** quien vuelve ve primero lo que llegó. Del primer diseño de referencia quedan los títulos centrados. En escritorio, la foto va a la izquierda, del alto de la cuadrícula, y a la derecha van las 4 piezas más recientes, dos por fila, con nombre y precio; el resto está en `lo-nuevo.html`. Solo muestra piezas que llegaron de verdad [POR CONFIRMAR: cada cuánto llegan y por cuánto tiempo una pieza cuenta como nueva]. «Lo quiero todo», sobre la foto, lleva a `lo-nuevo.html`.
-- **Los testimonios en la 4** dan confianza temprano, antes de la temporada y de las colecciones. Las reseñas del prototipo son de ejemplo; la sección solo se publica con reseñas reales. En el inicio van solo las de 3 estrellas o más, con al menos una de 3 y una de 4; las de 1 y 2 siguen en la ficha de cada pieza, con la respuesta de la tienda.
+- **Las dos entradas juntas (2 y 3):** quien sabe qué objeto busca entra por las categorías; quien llega con una intención (ideas, un regalo, descuentos) entra por «¿Qué lo trae hoy?». Antes, esta segunda entrada quedaba a más de 4.000 px de la primera en celular.
+- **Lo nuevo en la 4, después de las dos entradas:** quien vuelve ve primero lo que llegó. Del primer diseño de referencia quedan los títulos centrados. En escritorio, la foto va a la izquierda, del alto de la cuadrícula, y a la derecha van las 4 piezas más recientes, dos por fila, con nombre y precio; el resto está en `lo-nuevo.html`. Solo muestra piezas que llegaron de verdad [POR CONFIRMAR: cada cuánto llegan y por cuánto tiempo una pieza cuenta como nueva]. «Lo quiero todo», sobre la foto, lleva a `lo-nuevo.html`.
+- **Los testimonios en la 5** dan confianza temprano, antes de la temporada y de las colecciones. Las reseñas del prototipo son de ejemplo; la sección solo se publica con reseñas reales. En el inicio van solo las de 3 estrellas o más, con al menos una de 3 y una de 4; las de 1 y 2 siguen en la ficha de cada pieza, con la respuesta de la tienda.
 - **Las tarjetas pasan solas, pero se pueden detener:** con el cursor, con el foco del teclado y con el botón «Pausar las reseñas» (WCAG 2.2.2). El prompt pedía reseñas sin carrusel automático; con la pausa visible cumple la norma.
-- **La 2 y la 6 comparten la forma de arco,** pero la 2 muestra la pieza recortada y la 6 una foto que llena el arco. Así no se repiten.
-- **La 8 junta dos bloques en una franja, cada uno con sus textos de siempre.** A la izquierda, «Cómo contamos cada pieza» con la foto y «Conocer la marca»; a la derecha, las tres dudas en la voz del cliente y «Ver envíos y cambios». En escritorio van lado a lado con un divisorio vertical de bajo contraste; en celular y tableta, una debajo de la otra con el divisorio horizontal. Va justo antes de la estantería, para que la duda quede resuelta antes de «Agregar al carrito». La 12 trae los datos de envío, embalaje y pago, con las preguntas desplegables.
+- **La 2 y la 3 comparten la forma de arco,** pero la 2 muestra la pieza recortada y la 3 una foto que llena el arco. Así no se repiten aunque vayan seguidas.
+- **La 8 es solo «Nosotros»** (decidido el 07/12/2026): «Cómo contamos cada pieza» con la foto y «Conocer la marca», a todo el ancho; en escritorio, foto y texto lado a lado. Las tres dudas que la acompañaban salieron: «¿Llegará entera?» y «¿Y si tengo una duda?» ya estaban en la 12 (embalaje, si llega rota, WhatsApp) y «¿Será como en la foto?» pasó a sus preguntas desplegables. **La 12 es el único bloque de garantías** del inicio: envío, embalaje, pago, cambios, pieza rota, WhatsApp y las preguntas.
 
 Pie: boletín, enlace a por mayor, datos del vendedor y enlaces legales.
 
 **Modal de bienvenida (variante D, fuera de la numeración):** «Nuevas piezas y nuevas ofertas». Aparece una vez, desde la segunda página de la visita, a los 20 segundos o al bajar la mitad; pide nombre, correo, celular y empresa opcional, con «Sí, quiero suscribirme» y «Por el momento no». Detalle y reglas en `docs/handoff-desarrollo.md`; las cuatro variantes, en `prototipos/modal-bienvenida.html`.
 
-**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 5, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto.
+**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 4, 6, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto.
 
 ## 3. Qué pasa con las secciones del plan anterior
 
@@ -81,7 +84,7 @@ El hero toma los efectos del video de referencia y los encadena en **tres tiempo
 2. **Se posa en su lugar.** Sube una base baja de madera, la escultura queda apoyada y aparece la sala alrededor: la ventana, el cuadro y una luz cálida desde arriba.
 3. **Gira sobre sí misma.** La escultura da una vuelta completa y la luz recorre su superficie, como el «objeto firma» del video. Se mira por todos sus lados, igual que dice el titular.
 
-- **Pieza estrella:** la Escultura curva blanca, $179.900 [POR CONFIRMAR con el negocio]. Tiene una etiqueta en la escena que lleva a su ficha. El botón principal es «Ver todas las piezas» y lleva a la tienda.
+- **Pieza estrella:** la Escultura curva blanca, $179.900 [POR CONFIRMAR con el negocio]. Tiene una etiqueta en la escena que lleva a su ficha. El botón principal es «Ver todos los artículos» y lleva a la tienda.
 - **Titular:** «Piezas que se miran desde todos sus lados». Reemplaza a «La mesa puesta y la luz encendida», que hablaba de la lámpara.
 - **Técnica:** capas con transformaciones 3D de CSS ligadas al scroll, sin WebGL y sin JavaScript. Solo se animan `transform` y `opacity`.
 - **Escritorio:** la sección queda fija mientras se baja el equivalente a 1,4 pantallas. Quien baja controla la velocidad y puede detenerse o devolverse.
@@ -97,17 +100,17 @@ El hero toma los efectos del video de referencia y los encadena en **tres tiempo
 2. **Render de un modelo 3D de la escultura.** Cada capa sale con volumen, como en el video, y el mismo modelo sirve para la vista 3D de la ficha.
 3. **Video generado con IA (scroll-world).** Solo si se aprueba su costo y partiendo de fotos reales, porque la pieza mostrada tiene que ser la que se entrega (Ley 1480 de 2011).
 
-## 4b. Secciones de arcos (2 y 6)
+## 4b. Secciones de arcos (2 y 3)
 
-- **6 · ¿Qué lo trae hoy?** usa la forma de arco de team-showcase, pero cada arco lleva una foto de fondo que lo llena. El texto va abajo, sobre un degradado oscuro: antetítulo en champaña, título en serif, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones para que los cuatro queden alineados. Al pasar el cursor o enfocar, la foto se acerca y el botón se llena. En celular pasan de lado. El cuarto arco es «Busco descuentos» y lleva a la página de descuentos; el cuestionario sigue en el botón «Ayúdeme a elegir» del hero.
-- **2 · Categorías por tipo** usa los mismos arcos de la 6, con las siete categorías y su pieza. En escritorio van los siete en una fila; en celular pasan de lado, dos a la vista.
+- **3 · ¿Qué lo trae hoy?** usa la forma de arco de team-showcase, pero cada arco lleva una foto de fondo que lo llena. El texto va abajo, sobre un degradado oscuro: antetítulo en champaña, título en serif, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones para que los cuatro queden alineados. Al pasar el cursor o enfocar, la foto se acerca y el botón se llena. En celular pasan de lado. El cuarto arco es «Busco descuentos» y lleva a la página de descuentos; el cuestionario sigue en el botón «Ayúdeme a elegir» del hero.
+- **2 · Categorías por tipo** usa los mismos arcos de la 3, con las siete categorías y su pieza. En escritorio van los siete en una fila; en celular pasan de lado, dos a la vista.
 
 ## 4c. Cierre y páginas nuevas
 
 **Cierre (14).** Ya no es de regalos de Navidad: invita a recorrer toda la tienda y no cambia con la temporada.
-- **Texto:** antetítulo «Tienda en línea», H2 «Recorra la tienda, pieza por pieza», la línea «Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia», el botón grande «Ver todas las piezas» y, debajo, «Envío a todo el país · Embalaje para piezas frágiles · Compra sin crear cuenta».
+- **Texto:** antetítulo «Tienda en línea», H2 «Recorra la tienda, pieza por pieza», la línea «Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia», y el botón grande «Ver todos los artículos». Desde el 07/12/2026 no lleva frases de confianza debajo: ya están en «Antes de comprar» (12).
 - **SEO:** la línea nombra lo que la gente busca en una frase natural, sin repetir palabras. El enlace describe su destino y siempre apunta a `/tienda`, igual que el hero y la cabecera. Un cierre que no caduca evita que el inicio cambie de contenido cada temporada. En producción la foto va como `<img>` con texto alternativo, carga diferida y medidas fijas (CLS 0).
-- **Incentivo:** invitar a recorrer sin presión, mostrar surtido con las repisas llenas, una sola acción grande con el mismo texto del hero y tres frases que quitan los miedos del último paso. Sin urgencia ni escasez. Si se confirman, «Más de [N] piezas» y el envío gratis desde $300.000 suman, solo con datos reales.
+- **Incentivo:** invitar a recorrer sin presión, mostrar surtido con las repisas llenas, una sola acción grande con el mismo texto del hero. Los miedos del último paso se responden una sola vez, en la 12. Sin urgencia ni escasez. Si se confirman, «Más de [N] piezas» y el envío gratis desde $300.000 suman, solo con datos reales.
 
 **Páginas nuevas.** Se generan con la misma plantilla de categoría (estantería, filtros y viaje de la pieza a su ficha):
 - `tienda.html` (`/tienda`) · «Toda la tienda»: las 37 piezas, con enlaces a cada categoría, a Lámparas y a Descuentos. Es el destino de los botones del hero y del cierre. Para buscadores, el título podría ser «Decoración para el hogar en línea · Historias que Habitan» [POR CONFIRMAR con `/claude-seo:seo-plan`].
@@ -123,12 +126,12 @@ Metas en celular de gama media con 4G: LCP ≤ 2,0 s, INP ≤ 150 ms, CLS ≤ 0,
 |---|---|---|---|---|---|---|
 | 1 | Hero 3D (capas y giro) | 6 recortes ≈ 30 KB c/u + fondo ≈ 80 KB; giro: 24 fotos ≈ 360 KB después de la primera pantalla | 0 KB | Sí (sin el giro) | Capas con prioridad alta; el giro, diferido | Movimiento reducido: armada, de frente y quieta |
 | 2 | Categorías por tipo | 7 recortes ≈ 25 KB c/u | 0 KB | En escritorio, en parte | Diferida | Igual |
-| 3 | Lo nuevo | 1 foto ≈ 120 KB + 4 recortes ≈ 25 KB c/u | 0 KB | No | Diferida | Igual |
-| 4 | Testimonios | Ninguna | ≈ 1 KB (pausa) | No | Con la página | Fila quieta que se desliza a mano |
-| 5 | Temporada | 1 foto ≈ 120 KB | 0 KB | No | Diferida | Igual |
-| 6 | ¿Qué lo trae hoy? | 4 fotos ≈ 50 KB c/u | 0 KB | No | Diferida | Color de fondo sin foto |
+| 3 | ¿Qué lo trae hoy? | 4 fotos ≈ 50 KB c/u | 0 KB | No | Diferida | Color de fondo sin foto |
+| 4 | Lo nuevo | 1 foto ≈ 120 KB + 4 recortes ≈ 25 KB c/u | 0 KB | No | Diferida | Igual |
+| 5 | Testimonios | Ninguna | ≈ 1 KB (pausa) | No | Con la página | Fila quieta que se desliza a mano |
+| 6 | Temporada | 1 foto ≈ 120 KB | 0 KB | No | Diferida | Igual |
 | 7 | Galería de colecciones | 4 fotos ≈ 120 KB c/u | ≈ 3 KB | No | Diferida; en celular, solo la visible y la siguiente | Igual |
-| 8 | Nosotros y lo que se pregunta | 1 foto ≈ 100 KB | 0 KB | No | Diferida | Igual |
+| 8 | Nosotros | 1 foto ≈ 100 KB | 0 KB | No | Diferida | Igual |
 | 9 | Estantería | 4 recortes ≈ 25 KB c/u | ≈ 2 KB (viaje a la ficha y agregar al carrito) | No | Diferida | Sin transición a la ficha |
 | 10 | Materiales | 4 fotos de detalle ≈ 60 KB c/u | 0 KB | No | Diferida | Sin paralaje |
 | 11 | Historias | 4 fotos ≈ 40 KB c/u | 0 KB | No | Diferida | Sin fotos, solo títulos |

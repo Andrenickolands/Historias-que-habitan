@@ -17,7 +17,8 @@ def _abrir_con_reintento(archivo, modo='r', *a, **k):
 io.open = _abrir_con_reintento
 from catalogo import estado as estado_pieza, pct as pct_pieza, pesos as pesos_cat, texto_pocas, texto_unidades
 # Cabecera, menú, pie con boletín y favoritos: una sola fuente para todas las páginas
-from sitio import cabecera as cabecera_sitio, FOOTER as PIE_SITIO, EXTRAS as EXTRAS_SITIO, SITIO_CSS, SITIO_JS, sincronizar, CORAZON as CORAZON_SITIO
+from sitio import cabecera as cabecera_sitio, FOOTER as PIE_SITIO, EXTRAS as EXTRAS_SITIO, SITIO_CSS, SITIO_JS, sincronizar, CORAZON as CORAZON_SITIO, \
+    ENVIO_GRATIS as ENVIO_GRATIS_SITIO
 dest = sys.argv[1]
 
 FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -179,7 +180,7 @@ def tarjeta(nombre, meta, precio, antes=None, sello=False, agotado=False, datos=
     # Etiquetas sobre la foto: se ven de un vistazo en la rejilla y la estantería
     chips = ''
     if antes and not agotado:
-        chips += '<span class="chip-estado chip-oferta" aria-hidden="true">Oferta</span>'  # el porcentaje va junto al precio
+        chips += '<span class="chip-estado chip-oferta" aria-hidden="true">Precio especial</span>'  # el porcentaje va junto al precio
     if e['pocas'] and not agotado:
         chips += '<span class="chip-estado chip-pocas" aria-hidden="true">Quedan pocas</span>'  # el número va abajo
     if agotado:
@@ -353,8 +354,8 @@ CUERPO_INICIO = ('''<main id="contenido">
       <h2 id="t-tranquila">Antes de comprar</h2>
       <ul class="tranquila">
         <li><strong>Envíos a todo el país</strong><span>El costo y el tiempo se calculan con su ciudad antes de pagar. <span class="pendiente">[POR CONFIRMAR: operador]</span></span></li>
-        <li><strong>Embalaje para piezas frágiles</strong><span>Si una pieza llega rota, la reponemos o le devolvemos el dinero. <span class="pendiente">[POR CONFIRMAR: política]</span></span></li>
-        <li><strong>Precio con IVA incluido</strong><span>Tarjeta, PSE, Nequi y Daviplata. <span class="pendiente">[POR CONFIRMAR: pasarela]</span></span></li>
+        <li><strong>Embalaje para piezas frágiles</strong><span>Si una pieza llega rota, le reponemos la pieza o se la cambiamos por otra. <span class="pendiente">[POR CONFIRMAR: política]</span></span></li>
+        <li><strong>Varios medios de pago</strong><span>Tarjeta, PSE, Nequi y Daviplata. <span class="pendiente">[POR CONFIRMAR: pasarela]</span></span></li>
         <li><strong>Cambios, garantía y retracto</strong><span><a href="/cambios-y-garantia" data-proto>Lea las condiciones</a> antes de comprar. <span class="pendiente">[POR CONFIRMAR: revisión legal]</span></span></li>
       </ul>
     </section>
@@ -399,7 +400,7 @@ CSS_CAT = r'''
 .barra-lista select{min-height:44px;max-width:150px;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:2px;padding:0 var(--s2)}
 .estado-lista{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s3) 0 var(--s4)}
 .estado-lista p{margin-right:var(--s2);font-variant-numeric:tabular-nums}
-.ficha-filtro{display:inline-flex;align-items:center;gap:var(--s1);min-height:36px;padding:0 var(--s1) 0 var(--s3);font:inherit;font-size:.875rem;color:var(--tinta);background:var(--oatmeal);border:1px solid var(--tinta);border-radius:999px;cursor:pointer}
+.ficha-filtro{display:inline-flex;align-items:center;gap:var(--s1);min-height:36px;padding:0 var(--s1) 0 var(--s3);font:inherit;font-size:.875rem;color:var(--tinta);background:var(--oatmeal);border:1px solid var(--tinta);border-radius:2px;cursor:pointer}
 .ficha-filtro svg{width:18px;height:18px}
 .ficha-filtro:hover{background:var(--piedra)}
 .vacio{padding:var(--s6) var(--s4);background:var(--suave);border-radius:6px;display:grid;gap:var(--s3);justify-items:start}
@@ -773,10 +774,17 @@ for nombre in ['inicio.html', 'categoria.html', 'lamparas.html'] + EXTRA:
 print('enlaces listos')
 
 # La plantilla de la ficha recibe la misma cabecera y el mismo pie antes de copiarse a todas las fichas
-_fp = dest + '/ficha-producto.html'
-_html = sincronizar(io.open(_fp, encoding='utf-8').read())   # primero se lee: abrir para escribir vacía el archivo
-io.open(_fp, 'w', encoding='utf-8', newline='\n').write(_html)
+# La fuente es herramientas/plantillas/ficha-producto.html; prototipos/ficha-producto.html es la página publicada
+# (la pasada de alta fidelidad le pone fotos, así que nunca se vuelve a leer como plantilla)
+PLANTILLA_FICHA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plantillas', 'ficha-producto.html')
+_html = sincronizar(io.open(PLANTILLA_FICHA, encoding='utf-8').read())   # primero se lee: abrir para escribir vacía el archivo
+io.open(PLANTILLA_FICHA, 'w', encoding='utf-8', newline='\n').write(_html)
+io.open(dest + '/ficha-producto.html', 'w', encoding='utf-8', newline='\n').write(_html)
 print('cabecera y pie en la plantilla de la ficha')
 
 # Fichas de todas las piezas y lámparas
 exec(io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fichas.py'), encoding='utf-8').read())
+
+# Alta fidelidad: fotos en lugar de los dibujos de marcador (herramientas/fotos.py)
+import alta_fidelidad
+alta_fidelidad.correr(dest)

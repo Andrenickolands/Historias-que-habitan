@@ -286,7 +286,7 @@ nueva('envios.html', 'Envíos', 'Cobertura, costos, tiempos y embalaje de los en
     <h2>Costos y tiempos</h2><p>''' + P % '[POR CONFIRMAR: operador, tarifas por ciudad y tiempos de entrega]' + '''</p>
     <h2>Envío gratis</h2><p>''' + P % '[POR CONFIRMAR: monto mínimo y ciudades donde aplica]' + '''</p>
     <h2>Cómo embalamos las piezas frágiles</h2><p>Cada pieza viaja en caja, envuelta en papel de seda y con protección para el camino. ''' + P % '[POR CONFIRMAR: detalle del embalaje]' + '''</p>
-    <h2>Si una pieza llega rota</h2><p>Repórtela con una foto y la reponemos o le devolvemos el dinero. ''' + P % '[POR CONFIRMAR: plazo y condiciones]' + '''</p>
+    <h2>Si una pieza llega rota</h2><p>Repórtela con una foto y le reponemos la pieza o se la cambiamos por otra. ''' + P % '[POR CONFIRMAR: plazo y condiciones]' + '''</p>
     <p><a class="enlace" href="pieza-rota.html">Reportar una pieza rota</a></p>
     <h2>Seguimiento</h2><p>Cuando su pedido sale, le escribimos por WhatsApp con el número de guía.</p>
     <p><a class="enlace" href="seguimiento.html">Seguir mi pedido</a></p>
@@ -313,7 +313,7 @@ nueva('preguntas.html', 'Preguntas frecuentes', 'Respuestas sobre envíos, pagos
     <h2>Envíos</h2>
     <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.</p></details>
     <details class="faq"><summary>¿Cómo llegan embaladas las piezas?</summary><p>En caja, con papel de seda y protección. ''' + P % '[POR CONFIRMAR]' + '''</p></details>
-    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>La reponemos o le devolvemos el dinero. <a href="pieza-rota.html">Repórtela aquí</a>. ''' + P % '[POR CONFIRMAR: plazo]' + '''</p></details>
+    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Le reponemos la pieza o se la cambiamos por otra. <a href="pieza-rota.html">Repórtela aquí</a>. ''' + P % '[POR CONFIRMAR: plazo]' + '''</p></details>
     <h2>Pagos</h2>
     <details class="faq"><summary>¿Qué medios de pago reciben?</summary><p>Tarjeta, PSE, Nequi y Daviplata. ''' + P % '[POR CONFIRMAR: pasarela]' + '''</p></details>
     <details class="faq"><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Puede comprar como invitado. Si quiere, crea su cuenta al final, después de pagar.</p></details>
@@ -389,25 +389,30 @@ nueva('carrito.html', 'Su carrito', 'Revise las piezas de su carrito antes de pa
     <a class="boton secundario" href="categoria.html">Ver jarrones y recipientes</a><a class="enlace" href="coleccion.html">Ver la colección La mesa que recibe</a>
   </div>
   <div id="lleno" hidden>
-    <div class="gratis" style="max-width:800px;margin:var(--s5) 0 var(--s4)"><p id="envio-texto"></p><progress id="envio-barra" max="300000" value="0" aria-labelledby="envio-texto"></progress>
+    <div class="gratis" style="max-width:800px;margin:var(--s5) 0 var(--s4)"><p id="envio-texto"></p><progress id="envio-barra" max="''' + str(ENVIO_GRATIS_SITIO) + '''" value="0" aria-labelledby="envio-texto"></progress>
       <p style="margin-top:var(--s2)">''' + P % '[POR CONFIRMAR: monto real y ciudades donde aplica]' + '''</p></div>
     <ul class="carro" id="carro"></ul>
     <div class="resumen-carro">
-      <p class="fila"><span>Subtotal <span id="n-piezas"></span><br><small style="color:var(--cafe-humo)">IVA incluido. El envío se calcula con su ciudad en el siguiente paso.</small></span><strong id="subtotal"></strong></p>
+      <p class="fila"><span>Subtotal <span id="n-piezas"></span><br><small style="color:var(--cafe-humo)">El envío se calcula con su ciudad en el siguiente paso.</small></span><strong id="subtotal"></strong></p>
       <p style="font-size:.9375rem">¿Es un regalo? En el pago puede poner otro destinatario, un mensaje y el empaque. ''' + P % '[POR CONFIRMAR: si se ofrece]' + '''</p>
-      <p style="display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center"><a class="boton" href="pago.html">Ir a pagar</a><a class="enlace" href="categoria.html">Seguir mirando</a></p>
+      <p style="display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center"><a class="boton comprar" href="pago.html">Ir a pagar</a><a class="enlace" href="categoria.html">Seguir mirando</a></p>
       <p class="firma">Compra como invitado: no necesita crear cuenta.</p>
     </div>
   </div>''', guion=r'''<script>
-const $ = id => document.getElementById(id), pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n), GRATIS = 300000;
-let carro = []; try { carro = JSON.parse(localStorage.getItem('hqh-carrito')) || []; } catch (e) {}
+const $ = id => document.getElementById(id), pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n), GRATIS = hqhCarrito.GRATIS;
+let carro = hqhCarrito.leer();
+// [PROTOTIPO] carrito.html?ejemplo muestra un carrito de ejemplo si está vacío (para capturas y presentaciones)
+if (!carro.length && new URLSearchParams(location.search).has('ejemplo'))
+  carro = [{ nombre: 'Jarrón con relieve', variante: 'Blanco · Mediano', precio: 219900, cantidad: 1 },
+           { nombre: 'Juego de 6 copas de vino', variante: 'Transparente', precio: 149900, cantidad: 1 },
+           { nombre: 'Recipiente pequeño de cerámica', variante: '', precio: 79900, cantidad: 2 }];
 const X = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
 function pintar() {
-  try { localStorage.setItem('hqh-carrito', JSON.stringify(carro)); } catch (e) {}
+  hqhCarrito.guardar(carro);
   const n = carro.reduce((s, x) => s + x.cantidad, 0), sub = carro.reduce((s, x) => s + x.cantidad * x.precio, 0);
   $('vacio').hidden = n > 0; $('lleno').hidden = n === 0;
   $('subtotal').textContent = pesos(sub); $('n-piezas').textContent = `(${n} ${n === 1 ? 'pieza' : 'piezas'})`;
-  $('envio-barra').value = Math.min(sub, GRATIS); $('envio-texto').textContent = sub >= GRATIS ? 'Su pedido ya tiene envío gratis.' : `Le faltan ${pesos(GRATIS - sub)} para el envío gratis.`;
+  $('envio-barra').value = Math.min(sub, GRATIS); $('envio-texto').textContent = hqhCarrito.avisoEnvio(sub);
   $('carro').replaceChildren(...carro.map((x, i) => { const li = document.createElement('li'); li.dataset.i = i;
     li.innerHTML = '<div class="mini"></div><div class="info"><strong></strong><span></span></div><button class="boton-icono" type="button" data-quitar>' + X + '</button>'
       + '<div class="pie-linea"><div class="paso-cant"><button type="button" data-d="-1"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg></button><span></span>'
