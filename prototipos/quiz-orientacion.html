@@ -14,7 +14,8 @@
 :root{
   /* Tokens del manual de marca (secciones 07 a 09) */
   --tinta:#312620; --cafe-humo:#705C51; --topo:#9A8778; --piedra:#BBB2A8;
-  --perla:#CDC9C6; --hueso:#FBFAF9; --oatmeal:#E8DCC6;
+  --perla:#CDC9C6; --hueso:#FBFAF9; --oatmeal:#E8DCC6; --suave:#F3F0ED;
+  --borgona:#722F37; --mocha:#5B4632; --champagne:#F4D9A0; --s8:64px;
   --error:#8E2B33; --error-fondo:#F5E3E4; --info:#3E5A73; --info-fondo:#E4EAF0;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
   --r-boton:2px; --r-tarjeta:6px;
@@ -84,7 +85,7 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
 
 .acciones{position:fixed;left:0;right:0;bottom:0;background:var(--hueso);border-top:1px solid var(--perla);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom))}
 .acciones div{max-width:560px;margin:0 auto;display:flex;gap:var(--s3)}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center;border-radius:var(--r-boton);border:1px solid var(--tinta);cursor:pointer;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;text-align:center;border-radius:var(--r-boton);border:1px solid var(--tinta);cursor:pointer;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva)}
 .principal{background:var(--tinta);color:var(--hueso);flex:1}
 .principal:hover{background:#1F1814}
 .secundario{background:transparent;color:var(--tinta)}
@@ -123,12 +124,75 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
   main{padding-bottom:var(--s7)}
 }
 </style>
+<style>/* alta:ini */
+/* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
+/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+@media (prefers-reduced-motion:no-preference){
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
+  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+}
+:is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
+/* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
+:focus-visible{outline-color:#C8792C}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+::selection{background:var(--champagne);color:var(--tinta)}
+.precio,.nuevo-precio,.contador,.p{font-variant-numeric:tabular-nums}
+/* Logo: el logotipo del logo aprobado, sin la H, para que se lea en la cabecera (la H va en el pie y en las piezas impresas) */
+.marca{display:inline-flex;align-items:center;min-height:48px;max-width:none}
+.marca img{display:block;width:auto;height:26px}
+/* Cierre del pie: el logo completo firma la página, centrado, con el eslogan del manual; debajo, lo legal en voz baja */
+.pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
+.pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
+.pie-logo img{display:block;width:auto;height:96px}
+.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:960px){
+  .marca img{height:34px}
+  .pie-logo img{height:112px}
+}
+/* Fotos: llenan su recuadro; un filo negro muy suave las separa del fondo claro */
+.foto:has(> .foto-img),.con-foto,.mini:has(> .foto-img){position:relative;overflow:hidden}
+.foto-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--suave);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px}
+.foto-detalle{scale:1.9;object-position:50% 45%}
+.tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
+@media (prefers-reduced-motion:no-preference){
+  .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
+  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
+  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+/* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
+/* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
+.arco-img .recorte-img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+/* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
+   (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
+.sin-fondo{display:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
+.estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
+/* Lo nuevo y el cierre: la escena es una foto */
+.nuevo-escena:has(> .escena-img){background:var(--mocha)}
+.nuevo-escena .escena-img{outline:0}
+.cierre2-img .foto-img{outline:0}
+.con-foto{background:var(--suave)!important;animation:none!important}
+/* Carrito y pago: la miniatura de cada pieza */
+.mini .foto-img{outline-offset:-1px}
+
+/* ===== Vista para el cliente: sin las notas de estructura. ?notas las muestra y ?notas=0 las oculta ===== */
+html:not(.ver-notas) :is(.nota,.proto,.pend-foto,.nota-foto,.cierre2-nota,.bv-proto,.escenario3d .etq){display:none!important}
+html:not(.ver-notas) .pendiente{display:none!important}
+html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:var(--cafe-humo);font-style:italic}
+html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
+/* alta:fin */</style>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <!-- [LOGO SVG PENDIENTE]: reemplazar por el logo vectorizado del design system -->
-  <a class="marca" href="/" translate="no">Historias que Habitan</a>
+  <a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
   <a class="ayuda" href="#" data-wa="ayuda">Ayuda por WhatsApp</a>
 </header>
 
@@ -304,7 +368,7 @@ function recomendar() {
   }
   if (r.proposito === 'lucir') {
     const por = { escultura: c('esculturas', 'porcelanas'), jarron: c('jarrones', 'flores'), flores: c('flores', 'jarrones'), conjunto: c('centros', 'jarrones') };
-    return { tipo: 'Sección sugerida', nombre: 'Piezas protagonistas', url: '/colecciones/piezas-protagonistas', cats: por[r.pieza], pendiente: '[POR CONFIRMAR: nombre de la sección]',
+    return { tipo: 'Sección sugerida', nombre: 'Piezas protagonistas', url: 'coleccion-protagonistas.html', cats: por[r.pieza], pendiente: '[POR CONFIRMAR: nombre de la sección]',
       porque: 'Son las piezas de mayor presencia del catálogo: las que se ven al entrar a un espacio. En cada una encontrará las medidas para confirmar que cabe donde la imagina.' };
   }
   if (r.momento === 'primer') return { tipo: 'Colección sugerida', nombre: 'Primer hogar', url: 'coleccion-primer-hogar.html', cats: c('jarrones', 'mesa'),
@@ -441,5 +505,71 @@ document.addEventListener('click', e => {
 
 pintar(false);
 </script>
+<script>/* alta-js:ini */
+/* Alta fidelidad: vista para el cliente (sin notas), nombres de ejemplo sin corchetes y fotos en el carrito y el pago */
+(() => {
+  const raiz = document.documentElement, FOTOS = {"anfora-decorativa-de-ceramica":"https://images.pexels.com/photos/16810074/pexels-photo-16810074.jpeg?auto=compress&cs=tinysrgb&w=200","arreglo-bajo-en-cuenco":"https://images.pexels.com/photos/10970554/pexels-photo-10970554.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-ceramica-cafe":"https://images.pexels.com/photos/8066081/pexels-photo-8066081.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-porcelana-azul":"https://images.pexels.com/photos/34769610/pexels-photo-34769610.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-porcelana-blanca":"https://images.pexels.com/photos/6474158/pexels-photo-6474158.jpeg?auto=compress&cs=tinysrgb&w=200","azucarera-de-ceramica":"https://images.pexels.com/photos/4857892/pexels-photo-4857892.jpeg?auto=compress&cs=tinysrgb&w=200","bandeja-con-florero":"https://images.pexels.com/photos/2062430/pexels-photo-2062430.jpeg?auto=compress&cs=tinysrgb&w=200","centro-de-mesa-con-flores":"https://images.pexels.com/photos/34615486/pexels-photo-34615486.jpeg?auto=compress&cs=tinysrgb&w=200","centro-de-mesa-en-cuenco-blanco":"https://images.pexels.com/photos/2306282/pexels-photo-2306282.jpeg?auto=compress&cs=tinysrgb&w=200","cuenco-bajo-blanco":"https://images.pexels.com/photos/6944482/pexels-photo-6944482.jpeg?auto=compress&cs=tinysrgb&w=200","cuenco-para-servir":"https://images.pexels.com/photos/11065504/pexels-photo-11065504.jpeg?auto=compress&cs=tinysrgb&w=200","escultura-curva-blanca":"https://images.pexels.com/photos/36025193/pexels-photo-36025193.jpeg?auto=compress&cs=tinysrgb&w=200","escultura-curva-cafe":"https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-de-porcelana":"https://images.pexels.com/photos/6806407/pexels-photo-6806407.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-decorativa":"https://images.pexels.com/photos/2285428/pexels-photo-2285428.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-sobre-base":"https://images.pexels.com/photos/6825308/pexels-photo-6825308.jpeg?auto=compress&cs=tinysrgb&w=200","figura-de-ceramica-arena":"https://images.pexels.com/photos/4203100/pexels-photo-4203100.jpeg?auto=compress&cs=tinysrgb&w=200","figura-de-porcelana-rosa":"https://images.pexels.com/photos/5727041/pexels-photo-5727041.jpeg?auto=compress&cs=tinysrgb&w=200","florero-de-vidrio-transparente":"https://images.pexels.com/photos/8976495/pexels-photo-8976495.jpeg?auto=compress&cs=tinysrgb&w=200","jarra-de-vidrio":"https://images.pexels.com/photos/12934598/pexels-photo-12934598.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-alto-de-porcelana":"https://images.pexels.com/photos/10013403/pexels-photo-10013403.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-con-relieve":"https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-porcelana-con-relieve":"https://images.pexels.com/photos/4219038/pexels-photo-4219038.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-vidrio-ambar":"https://images.pexels.com/photos/5978582/pexels-photo-5978582.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-copas-ambar":"https://images.pexels.com/photos/11560702/pexels-photo-11560702.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-copas-de-vino":"https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-platos-arena":"https://images.pexels.com/photos/8251778/pexels-photo-8251778.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-platos-verdes":"https://images.pexels.com/photos/95218/pexels-photo-95218.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-alto-con-florero":"https://images.pexels.com/photos/4270151/pexels-photo-4270151.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-de-flores-rosa-y-champana":"https://images.pexels.com/photos/11281652/pexels-photo-11281652.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-en-cuenco-blanco":"https://images.pexels.com/photos/17754275/pexels-photo-17754275.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-con-tapa-de-ceramica":"https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-con-tapa-verde":"https://images.pexels.com/photos/6311870/pexels-photo-6311870.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-de-porcelana-con-tapa":"https://images.pexels.com/photos/18977904/pexels-photo-18977904.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-pequeno-de-ceramica":"https://images.pexels.com/photos/7191403/pexels-photo-7191403.jpeg?auto=compress&cs=tinysrgb&w=200","vajilla-de-16-piezas-blanca":"https://images.pexels.com/photos/18977894/pexels-photo-18977894.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-ceramica-blanca-con-asas":"https://images.pexels.com/photos/11507900/pexels-photo-11507900.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-1":"https://images.pexels.com/photos/18725629/pexels-photo-18725629.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-2":"https://images.pexels.com/photos/34237532/pexels-photo-34237532.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-3":"https://images.pexels.com/photos/34726411/pexels-photo-34726411.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-4":"https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-5":"https://images.pexels.com/photos/6825324/pexels-photo-6825324.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-6":"https://images.pexels.com/photos/1643280/pexels-photo-1643280.jpeg?auto=compress&cs=tinysrgb&w=200"};
+  let notas = false;
+  try { notas = localStorage.getItem('hqh-notas') === '1'; } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (q.has('captura')) raiz.classList.add('captura');   // ?captura: sin avisos flotantes, para las capturas del lienzo
+  if (q.has('notas')) notas = q.get('notas') !== '0';
+  const clave = s => s.replace(/^\s*\[|\]\s*$/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // [EJEMPLO] Los nombres de ejemplo van entre corchetes; para el cliente se leen sin ellos (el pie lo explica)
+  function limpiar(nodo) {
+    if (notas || !nodo) return;
+    const w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT, { acceptNode: t =>
+      /^\s*\[[^\]]*[a-zà-ÿ][^\]]*\]\s*$/.test(t.nodeValue) && !t.parentElement.closest('.pendiente,script,style,code') ? 1 : 3 });
+    const cambiar = [];
+    while (w.nextNode()) cambiar.push(w.currentNode);
+    cambiar.forEach(t => { t.nodeValue = t.nodeValue.replace(/\[([^\]]*)\]/, '$1'); });
+  }
+  // Miniaturas del carrito y del pago: la foto de cada pieza por su nombre
+  function minis(nodo) {
+    (nodo.querySelectorAll ? nodo : document).querySelectorAll('.mini:empty').forEach(m => {
+      const li = m.closest('li'), t = li && [...li.querySelectorAll('strong,.n,span')].map(e => e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : '').find(x => x && x.trim().length > 2);
+      const src = t && FOTOS[clave(t)];
+      if (!src) return;
+      const img = new Image(); img.className = 'foto-img'; img.alt = ''; img.decoding = 'async'; img.src = src; m.append(img);
+    });
+  }
+  function poner(v) {
+    notas = v; raiz.classList.toggle('ver-notas', v);
+    try { localStorage.setItem('hqh-notas', v ? '1' : '0'); } catch (e) {}
+  }
+  poner(notas);
+  // El título de la pestaña tampoco lleva «[EJEMPLO]» ni corchetes en la vista para el cliente
+  if (!notas) document.title = document.title.replace(/\[EJEMPLO\]\s*/g, '').replace(/\[([^\]]*)\]/g, '$1');
+  const listo = () => { limpiar(document.body); minis(document); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', listo) : listo();
+  let pendiente = false;
+  new MutationObserver(() => { if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; listo(); }); })
+    .observe(document.body || raiz, { childList: true, subtree: true });
+})();
+
+/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
+   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
+   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
+    document.documentElement.classList.add('con-motion');
+    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
+      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
+      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+    });
+    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
+      const img = el.querySelector('img'); if (!img) return;
+      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
+      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
+    });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-fav]'); if (!b) return;
+      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
+    });
+    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
+  }).catch(() => {});
+})();
+/* alta-js:fin */</script>
 </body>
 </html>

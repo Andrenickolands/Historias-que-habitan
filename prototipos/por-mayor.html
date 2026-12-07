@@ -50,8 +50,8 @@ p{margin:0}
 .nav-escritorio{display:none}
 
 /* Botones y enlaces */
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);font:500 .875rem/1.43 var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center;border-radius:2px;border:1px solid var(--tinta);cursor:pointer;background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
-.boton:hover{background:#1F1814}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;text-align:center;border-radius:2px;border:1px solid var(--tinta);cursor:pointer;background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
+.boton:hover{background:#3E322B}
 .boton.secundario{background:transparent;color:var(--tinta)}
 .boton.secundario:hover{background:var(--oatmeal)}
 .boton.claro{background:transparent;color:var(--hueso);border-color:var(--hueso)}
@@ -86,15 +86,26 @@ dialog.panel::backdrop{background:rgba(49,38,32,.45)}
 .rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s3);list-style:none;margin:0;padding:0}
 .tarjeta a{display:block;text-decoration:none}
 .tarjeta .foto{position:relative;aspect-ratio:4/5;margin-bottom:var(--s2)}
-.tarjeta h3{font-size:1.25rem;line-height:1.2}
+.tarjeta h3{font-size:1.375rem;line-height:1.2}
 .tarjeta a:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.tarjeta .meta{font-size:.875rem;color:var(--cafe-humo);margin-top:2px}
+.tarjeta .meta{font-size:.9375rem;color:var(--cafe-humo);margin-top:2px}
 .tarjeta .precio{margin-top:var(--s1);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2)}
-.tarjeta .precio strong{font-weight:500}
-.tarjeta .precio s{font-size:.875rem;color:var(--cafe-humo)}
-.oferta{font-size:.8125rem;font-weight:500;color:var(--hueso);background:var(--borgona);padding:3px 8px;border-radius:2px}
+.tarjeta .precio strong{font-weight:600;font-size:1.0625rem}
+.tarjeta .precio s{font-size:.9375rem;color:var(--cafe-humo)}
+.oferta{font-size:.875rem;font-weight:500;color:var(--hueso);background:var(--borgona);padding:4px 9px;border-radius:2px}
 .sello{position:absolute;left:var(--s2);top:var(--s2);font:500 .6875rem/1.4 var(--texto);letter-spacing:.12em;text-transform:uppercase;background:var(--hueso);border:1px solid var(--tinta);padding:2px 6px;border-radius:2px}
-.agotado-txt{font-size:.875rem;color:var(--error)}
+/* Estados de la pieza (catálogo único): oferta, quedan pocas, agotada. Mismos textos y colores en todo el sitio */
+.chips{position:absolute;right:var(--s2);top:var(--s2);z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.chip-estado{font:500 .8125rem/1.3 var(--texto);padding:4px 9px;border-radius:2px;white-space:nowrap}
+.chip-oferta{background:var(--borgona);color:var(--hueso)}
+.chip-pocas{background:#F7EAD6;color:#8A4F0E;border:1px solid #E2C9A6}
+.chip-agotada{background:#E6E3DF;color:#5F5953;border:1px solid #BBB2A8}
+.agotado-txt{font-size:.875rem;color:var(--error);margin-top:2px}
+.agotado-txt b{font-weight:600}
+.pocas-txt{font-size:.875rem;color:#7A5A1E;margin-top:2px}
+.tarjeta.agotada .arte,.tarjeta.agotada .recorte{opacity:.5;filter:grayscale(.6)}
+.tarjeta.agotada .precio strong{color:var(--cafe-humo);font-weight:400}
+.estanteria .chips{top:0;right:0}
 
 /* Estantería: las piezas se apoyan en una repisa flotante. Cada tarjeta dibuja su tramo y los tramos se unen por fila,
    así funciona con cualquier número de columnas y con los filtros. Necesita fotos recortadas, sin fondo. */
@@ -149,6 +160,227 @@ dialog.panel::backdrop{background:rgba(49,38,32,.45)}
   .rejilla{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wa-flotante{right:var(--s5);bottom:var(--s5)}
 }
+
+/* ===== Sitio: cabecera, atajos, menú, favoritos y pie con boletín (herramientas/sitio.py) ===== */
+[hidden]{display:none!important}
+/* El menú cerrado no se ve nunca, aunque la página use otra clase .panel (la galería del inicio la usa) */
+dialog.panel:not([open]){display:none!important}
+#menu:modal{position:fixed;flex:none}
+.cabecera .ancho{display:flex;align-items:center;gap:0;min-height:64px}
+.marca{margin-right:auto;max-width:10em;line-height:1.3;padding:0 var(--s2)}
+.utiles{display:flex;align-items:center;gap:4px}
+.util{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:54px;min-height:56px;padding:4px 2px;background:none;border:0;border-radius:2px;color:var(--tinta);font:500 .8125rem/1.15 var(--texto);text-decoration:none;cursor:pointer}
+.util:hover{background:var(--suave)}
+.util .icono{width:24px;height:24px}
+.util .contador{top:2px;right:calc(50% - 24px)}
+/* Celular y tableta: Menú, Ingresar, Favoritos y Carrito llevan su palabra de 13 px bajo el ícono (decidido el 07/12/2026:
+   un ícono solo no se reconoce). Áreas de 48 × 52 px con 4 px entre ellas. Para que las palabras no se toquen y la fila
+   quepa en 360 px, el logo pierde su margen hasta 419 px y baja a 23 px de alto hasta 374 px */
+@media (max-width:959px){
+  .cabecera .ancho{gap:var(--s1)}
+  .utiles{gap:4px}
+  .cabecera .util{min-width:48px;min-height:52px;padding:2px}
+  .utiles .util .contador{top:0;right:calc(50% - 22px)}
+}
+@media (max-width:419px){.cabecera .marca{padding:0}}
+@media (max-width:374px){.cabecera .marca img{height:23px}}
+.util.con-sesion .icono{color:var(--borgona)}
+.u-largo{display:none}
+.solo-escritorio{display:none!important}
+.icono.chico{width:18px;height:18px}
+/* Atajos de celular y tableta: botones de verdad, todos con la misma letra (Jost). Lo nuevo en champaña y Precios especiales
+   en borgoña suave: se distinguen por el color, no por otra tipografía */
+.atajos{background:var(--hueso);border-bottom:1px solid var(--perla)}
+/* Cuatro atajos en 2 × 2, de 44 px: todos se ven sin deslizar (decidido el 07/12/2026) */
+.atajos .ancho{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding-top:var(--s2);padding-bottom:var(--s2)}
+.atajo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 12px;border:0;border-radius:2px;background:var(--suave);color:var(--tinta);font:400 .9375rem/1.2 var(--texto);text-align:center;text-decoration:none;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
+.atajo:hover{background:var(--oatmeal)}
+.atajo[aria-current]{background:var(--tinta);color:var(--hueso)}
+/* Precios especiales se distingue solo por el color de la letra (borgoña); Lo nuevo va como los demás */
+:is(.atajo-desc,.nav-escritorio .nav-desc,.menu-dest.desc):not([aria-current]){color:var(--borgona);font-weight:500}
+/* Menú lateral: arriba los dos botones; abajo, cada grupo con su título pequeño y filas iguales en Jost, con flecha */
+.menu-destacados{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s5)}
+.menu-dest{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s3);border:0;border-radius:2px;background:var(--suave);color:var(--tinta);font:400 1.0625rem/1.2 var(--texto);text-decoration:none;transition:background-color 160ms ease-out}
+.menu-dest:hover{background:var(--oatmeal)}
+#menu .menu-titulo{margin:var(--s6) 0 var(--s1)}
+#menu .menu-lista{margin:0}
+#menu .menu-lista.menu-primero{margin-top:var(--s5)}
+#menu nav>.menu-lista.menu-primero:first-child{margin-top:0}
+#menu .menu-lista a{justify-content:space-between;gap:var(--s3);min-height:56px;font:400 1.0625rem/1.3 var(--texto);color:var(--tinta)}
+#menu .menu-lista a.menu-desc{color:var(--borgona);font-weight:500}
+#menu .menu-lista a.menu-todo{font-weight:500}
+/* Lo secundario (cuenta, pedido, ayuda, por mayor) como enlaces pequeños al pie del menú */
+#menu .menu-pie{list-style:none;margin:var(--s6) 0 0;padding:var(--s4) 0 0;border-top:1px solid var(--perla);display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
+#menu .menu-pie a{display:flex;align-items:center;min-height:44px;color:var(--cafe-humo);font-size:.9375rem;text-decoration:none}
+#menu .menu-pie a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+#menu .menu-lista a::after{content:"";flex:none;width:7px;height:7px;margin-right:6px;border-right:1.5px solid var(--cafe-humo);border-bottom:1.5px solid var(--cafe-humo);rotate:-45deg}
+#menu .menu-lista a[aria-current]{font-weight:500}
+#menu .menu-lista a.sub{padding-left:var(--s4);font-size:1rem;color:var(--cafe-humo)}
+/* Favoritos: el corazón sobre la foto de cada pieza */
+.tarjeta{position:relative}
+/* Un recuadro quieto del color del papel, con el mismo canto recto de los botones; sin sombra flotante */
+.fav{position:absolute;top:var(--s2);right:var(--s2);z-index:3;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(49,38,32,.16);border-radius:2px;background:rgba(251,250,249,.92);color:var(--tinta);cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}
+.fav:hover{background:var(--hueso);border-color:var(--tinta)}
+.fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.fav[aria-pressed=true]{color:var(--borgona)}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.tarjeta:has(.fav) .chips{top:60px}
+/* En la ficha: botón con texto, grande y con borde */
+.fav-ficha{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:52px;margin-top:var(--s3);padding:0 var(--s5);border:2px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:500 1rem/1.2 var(--texto);cursor:pointer}
+.fav-ficha:hover{background:var(--suave)}
+.fav-ficha svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.fav-ficha[aria-pressed=true]{border-color:var(--borgona);color:var(--borgona)}
+.fav-ficha[aria-pressed=true] svg{fill:currentColor}
+@media (prefers-reduced-motion:no-preference){
+  .fav[aria-pressed=true] svg,.fav-ficha[aria-pressed=true] svg{animation:latido 320ms var(--curva)}
+  @keyframes latido{50%{transform:scale(1.2)}}
+}
+/* Pie con el boletín */
+.pie{display:block;margin-top:var(--s8);border-top:1px solid var(--perla);padding:0 0 calc(var(--s8) + var(--s6));font-size:.9375rem;color:var(--cafe-humo)}
+/* Invitación al boletín, dentro del pie: una línea, un botón; el formulario abre en una ventana */
+.pie-invita{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding-bottom:var(--s5);border-bottom:1px solid var(--perla)}
+.pie .pie-invita-t{margin:0;font:600 1.625rem/1.15 var(--titulo);color:var(--tinta)}
+.pie-invita p{margin:0;max-width:34ch;color:var(--cafe-humo)}
+.pie-invita .boton{margin-top:var(--s2)}
+/* Ventana de suscripción: centrada en escritorio, hoja desde abajo en celular */
+.suscribir{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:var(--s5);border:0;border-radius:2px;background:var(--hueso);color:var(--tinta);box-shadow:0 16px 40px rgba(49,38,32,.18);overflow:auto;overscroll-behavior:contain}
+.suscribir:not([open]){display:none}
+.suscribir::backdrop{background:rgba(49,38,32,.48)}
+.sus-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
+.sus-cab h2{margin:0;padding-top:6px;font:600 1.75rem/1.15 var(--titulo)}
+.suscribir .pf-ok{background:var(--suave)}
+@media (max-width:599px){.suscribir{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}}
+.pf-dos{display:grid;gap:0 var(--s3)}
+@media (min-width:480px){.pf-dos{grid-template-columns:1fr 1fr}}
+.pf-campo{margin-bottom:var(--s3)}
+.pf-campo label{display:block;margin-bottom:var(--s1);font-weight:500;color:var(--tinta)}
+.pf-campo label small{font-weight:400;font-size:.9375rem;color:var(--mocha)}
+.pf-campo input{width:100%;min-height:48px;padding:var(--s3) var(--s4);font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:2px}
+.pf-campo [aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.pf-ayuda{display:block;margin-top:var(--s1);font-size:.9375rem;color:var(--mocha)}
+.pf-casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s1) 0;color:var(--tinta);cursor:pointer}
+.pf-casilla input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tinta)}
+.pf-casilla a,.pie .pf-casilla a{display:inline;min-height:0}
+.pf-error{display:flex;gap:var(--s2);margin:var(--s1) 0 var(--s2);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--error);background:var(--error-fondo);border-radius:2px}
+.pf-error::before{content:"!";flex:none;width:18px;height:18px;display:grid;place-content:center;font-weight:500;font-size:.75rem;border:1.5px solid currentColor;border-radius:50%}
+.pf-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:var(--s3);padding:0 var(--s6);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;border:1px solid var(--tinta);border-radius:2px;background:var(--tinta);color:var(--hueso);cursor:pointer}
+.pf-boton:hover{background:#3E322B}
+.pie .pf-chica{margin-top:var(--s2);font-size:.9375rem;color:var(--mocha)}
+.pf-ok{padding:var(--s5);background:var(--hueso);border-radius:6px;color:var(--tinta)}
+.pf-ok:focus{outline:2px solid var(--tinta);outline-offset:3px}
+.pie .pf-ok-t{font:600 1.5rem/1.2 var(--titulo)}
+.pie .pf-ok-d{margin-top:var(--s2)}
+.pie-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s4);padding:var(--s7) 0 var(--s5)}
+.pie-h{margin-bottom:var(--s2);font:500 .8125rem/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta)}
+.pie .pie-cols ul{display:block;margin:0;padding:0;list-style:none}
+.pie-cols a{display:flex;align-items:center;min-height:44px;color:var(--tinta);text-decoration:none}
+.pie-cols a:hover{text-decoration:underline;text-underline-offset:3px}
+.pie-legal{padding-top:var(--s4);border-top:1px solid var(--perla)}
+.pie-legal p{margin:0 0 var(--s2)}
+.pie-legal a{display:inline;min-height:0}
+/* Botones de compra (ficha, barra, carrito, pago): champaña de la marca con canto ocre de 1,5 px.
+   Letra tinta (10,7:1), brillo fino arriba y sombra neutra; al pasar el cursor se entona y sube 1 px */
+.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(49,38,32,.32);transition:background-color 180ms ease-out,box-shadow 180ms ease-out,translate 180ms ease-out}
+.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22;translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 22px -10px rgba(49,38,32,.38)}
+.boton.comprar:active{translate:0 0;box-shadow:inset 0 1px 2px rgba(49,38,32,.2),0 4px 10px -6px rgba(49,38,32,.28)}
+/* Fotos de las tarjetas: el acercamiento al pasar el cursor queda dentro del marco */
+.rejilla:not(.estanteria) .tarjeta .foto,.combinan .foto,.blog-foto,.cierre-foto{overflow:hidden}
+@media (min-width:960px){
+  .atajos{display:none}
+  .solo-escritorio{display:inline-flex!important}
+  .solo-movil{display:none!important}
+  .cabecera .ancho{min-height:72px}
+  .marca{max-width:none;margin-right:var(--s5)}
+  .u-corto{display:none}.u-largo{display:inline}
+  .nav-escritorio{display:flex;align-items:center;gap:var(--s3);margin-right:auto}
+  .nav-escritorio a,.nav-escritorio button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .nav-escritorio a,.nav-escritorio button{position:relative}
+  .nav-escritorio a::after,.nav-escritorio button::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 240ms cubic-bezier(.2,.7,.2,1)}
+  .nav-escritorio a:hover::after,.nav-escritorio button:hover::after{transform:scaleX(1)}
+  .nav-escritorio a[aria-current]::after{transform:scaleX(1);height:2px}
+  .nav-escritorio{gap:var(--s5)}
+  .util{min-width:66px}
+  .pf-boton{width:auto}
+  .pie-cols{grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));column-gap:var(--s5)}
+  .pie-invita{grid-column:auto;padding:0 var(--s5) 0 0;border-bottom:0;border-right:1px solid var(--perla)}
+}
+/* Escritorio ancho: ícono y palabra en línea, a 15 px, como en una tienda de barrio con letrero */
+@media (min-width:1200px){
+  .util{flex-direction:row;gap:8px;min-width:0;min-height:48px;padding:0 10px;font:400 .9375rem/1 var(--texto)}
+  .util .icono{width:22px;height:22px}
+  .util .contador{top:6px;right:auto;left:24px}
+}
+@media (min-width:960px) and (max-width:1199px){
+  .nav-escritorio .nav-opcional{display:none}
+  .nav-escritorio{gap:var(--s3)}
+  .util .u-txt{display:none}
+  .util{min-width:48px;min-height:48px}
+  .util .contador{right:2px}
+}
+@media (max-width:359px){.util .u-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cabecera .util{min-width:44px;min-height:48px;padding:0}.utiles{gap:0}.cabecera .marca img{height:22px}}
+
+
+/* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
+/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+@media (prefers-reduced-motion:no-preference){
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
+  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+}
+:is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
+/* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
+:focus-visible{outline-color:#C8792C}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+::selection{background:var(--champagne);color:var(--tinta)}
+.precio,.nuevo-precio,.contador,.p{font-variant-numeric:tabular-nums}
+/* Logo: el logotipo del logo aprobado, sin la H, para que se lea en la cabecera (la H va en el pie y en las piezas impresas) */
+.marca{display:inline-flex;align-items:center;min-height:48px;max-width:none}
+.marca img{display:block;width:auto;height:26px}
+/* Cierre del pie: el logo completo firma la página, centrado, con el eslogan del manual; debajo, lo legal en voz baja */
+.pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
+.pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
+.pie-logo img{display:block;width:auto;height:96px}
+.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:960px){
+  .marca img{height:34px}
+  .pie-logo img{height:112px}
+}
+/* Fotos: llenan su recuadro; un filo negro muy suave las separa del fondo claro */
+.foto:has(> .foto-img),.con-foto,.mini:has(> .foto-img){position:relative;overflow:hidden}
+.foto-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--suave);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px}
+.foto-detalle{scale:1.9;object-position:50% 45%}
+.tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
+@media (prefers-reduced-motion:no-preference){
+  .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
+  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
+  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+/* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
+/* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
+.arco-img .recorte-img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+/* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
+   (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
+.sin-fondo{display:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
+.estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
+/* Lo nuevo y el cierre: la escena es una foto */
+.nuevo-escena:has(> .escena-img){background:var(--mocha)}
+.nuevo-escena .escena-img{outline:0}
+.cierre2-img .foto-img{outline:0}
+.con-foto{background:var(--suave)!important;animation:none!important}
+/* Carrito y pago: la miniatura de cada pieza */
+.mini .foto-img{outline-offset:-1px}
+
+/* ===== Vista para el cliente: sin las notas de estructura. ?notas las muestra y ?notas=0 las oculta ===== */
+html:not(.ver-notas) :is(.nota,.proto,.pend-foto,.nota-foto,.cierre2-nota,.bv-proto,.escenario3d .etq){display:none!important}
+html:not(.ver-notas) .pendiente{display:none!important}
+html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:var(--cafe-humo);font-style:italic}
+html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
 </style>
 <style>
 .migas{font-size:.875rem;padding:var(--s2) 0}
@@ -165,7 +397,7 @@ dialog.panel::backdrop{background:rgba(49,38,32,.45)}
 .barra-lista select{min-height:44px;max-width:150px;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:2px;padding:0 var(--s2)}
 .estado-lista{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s3) 0 var(--s4)}
 .estado-lista p{margin-right:var(--s2);font-variant-numeric:tabular-nums}
-.ficha-filtro{display:inline-flex;align-items:center;gap:var(--s1);min-height:36px;padding:0 var(--s1) 0 var(--s3);font:inherit;font-size:.875rem;color:var(--tinta);background:var(--oatmeal);border:1px solid var(--tinta);border-radius:999px;cursor:pointer}
+.ficha-filtro{display:inline-flex;align-items:center;gap:var(--s1);min-height:36px;padding:0 var(--s1) 0 var(--s3);font:inherit;font-size:.875rem;color:var(--tinta);background:var(--oatmeal);border:1px solid var(--tinta);border-radius:2px;cursor:pointer}
 .ficha-filtro svg{width:18px;height:18px}
 .ficha-filtro:hover{background:var(--piedra)}
 .vacio{padding:var(--s6) var(--s4);background:var(--suave);border-radius:6px;display:grid;gap:var(--s3);justify-items:start}
@@ -282,26 +514,61 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 </style>
 </head>
 <body>
+<script>/* carrito-comun:ini */
+/* Carrito común (herramientas/sitio.py): monto del envío gratis, carrito guardado en el navegador y aviso de cuánto falta */
+window.hqhCarrito = (() => {
+  const CLAVE = 'hqh-carrito', GRATIS = 300000;
+  const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
+  const leer = () => { try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
+  const guardar = c => { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} };
+  const piezas = c => c.reduce((t, x) => t + (x.cantidad || 0), 0);
+  const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
+  const falta = sub => Math.max(0, GRATIS - sub);
+  const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
+    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+  // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
+  function sumar(item, tope = Infinity) {
+    const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
+    if ((igual ? igual.cantidad : 0) + item.cantidad > tope) return null;
+    igual ? igual.cantidad += item.cantidad : c.push({ ...item });
+    guardar(c);
+    document.dispatchEvent(new Event('hqh:carrito'));
+    return c;
+  }
+  return { CLAVE, GRATIS, pesos, leer, guardar, piezas, subtotal, falta, avisoEnvio, sumar };
+})();
+/* carrito-comun:fin */</script>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="ancho">
-    <button class="boton-icono solo-movil" type="button" data-abrir-menu aria-label="Abrir el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <!-- [LOGO SVG PENDIENTE] -->
-    <a class="marca" href="inicio.html" translate="no">Historias que Habitan</a>
+    <button class="util solo-movil" type="button" data-abrir-menu aria-label="Abrir el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="u-txt" aria-hidden="true">Menú</span></button>
+    <a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
     <nav class="nav-escritorio" aria-label="Principal">
       <button type="button" data-abrir-menu>Tienda</button>
+      <a class="nav-nuevo" href="lo-nuevo.html">Lo nuevo</a>
+      <a class="nav-desc" href="descuentos.html">Precios especiales</a>
       <a href="colecciones.html">Colecciones</a>
-      <a href="historias.html">Historias</a>
-      <a href="quiz-orientacion.html">Orientación</a>
-      <a href="por-mayor.html">Por mayor</a>
+      <a class="nav-opcional" href="historias.html">Historias</a>
     </nav>
-    <button class="boton-icono" type="button" data-abrir-menu aria-label="Buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-    <a class="boton-icono" href="carrito.html" aria-label="Carrito, 0 piezas" data-contador><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    <div class="utiles">
+      <button class="util solo-escritorio" type="button" data-abrir-menu data-buscar aria-label="Buscar en la tienda"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="u-txt" aria-hidden="true">Buscar</span></button>
+      <a class="util" href="cuenta.html" data-cuenta><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20.2c1.2-3.5 3.9-5.4 7.2-5.4s6 1.9 7.2 5.4"/></svg><span class="u-txt"><span class="u-corto">Ingresar</span><span class="u-largo">Ingresar</span></span></a>
+      <a class="util" href="favoritos.html" data-favoritos aria-label="Favoritos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3 4.8 13.4a4.7 4.7 0 0 1 0-6.6 4.6 4.6 0 0 1 6.5 0l.7.7.7-.7a4.6 4.6 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/></svg><span class="u-txt" aria-hidden="true">Favoritos</span></a>
+      <a class="util" href="carrito.html" id="carrito" data-contador data-carrito aria-label="Carrito, 0 piezas"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="u-txt" aria-hidden="true">Carrito</span><span class="contador" id="contador" aria-hidden="true" hidden>0</span></a>
+    </div>
   </div>
 </header>
+<nav class="atajos" aria-label="Atajos de la tienda">
+  <div class="ancho">
+    <button type="button" class="atajo" data-abrir-menu data-buscar><svg class="icono chico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Buscar</button>
+    <a class="atajo atajo-nuevo" href="lo-nuevo.html">Lo nuevo</a>
+    <a class="atajo atajo-desc" href="descuentos.html">Precios especiales</a>
+    <a class="atajo" href="tienda.html">Ver todos los artículos</a>
+  </div>
+</nav>
 
 <dialog class="panel" id="menu" aria-labelledby="t-menu">
-  <div class="panel-cab"><h2 id="t-menu" tabindex="-1">Menú</h2><button class="boton-icono" type="button" data-cerrar aria-label="Cerrar el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="panel-cab"><h2 id="t-menu" tabindex="-1">Menú</h2><button class="boton-icono" type="button" data-cerrar aria-label="Cerrar el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="panel-cuerpo">
     <form class="buscar" role="search">
       <label class="oculto-visual" for="q">Buscar en la tienda</label>
@@ -309,8 +576,12 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
       <button class="boton secundario" type="submit">Buscar</button>
     </form>
     <nav aria-label="Menú de la tienda">
+      <ul class="menu-lista menu-primero">
+        <li><a href="lo-nuevo.html">Lo nuevo</a></li>
+        <li><a class="menu-desc" href="descuentos.html">Precios especiales</a></li>
+      </ul>
       <p class="menu-titulo" id="m-tienda">Tienda</p>
-      <ul class="menu-lista grande" aria-labelledby="m-tienda">
+      <ul class="menu-lista" aria-labelledby="m-tienda">
         <li><a href="porcelanas.html">Porcelanas y figuras</a></li>
         <li><a href="categoria.html">Jarrones y recipientes</a></li>
         <li><a href="flores-artificiales.html">Flores artificiales</a></li>
@@ -318,19 +589,19 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
         <li><a href="centros-de-mesa.html">Centros de mesa</a></li>
         <li><a href="esculturas.html">Esculturas pequeñas</a></li>
         <li><a href="decoracion.html">Decoraciones del hogar</a></li>
-        <li><a href="lamparas.html" style="padding-left:var(--s4);font:400 1rem/1.5 var(--texto)">Lámparas</a></li>
+        <li><a href="lamparas.html">Lámparas</a></li>
+        <li><a class="menu-todo" href="tienda.html">Ver todos los artículos</a></li>
       </ul>
-      <p class="menu-titulo" id="m-col">Colecciones</p>
-      <ul class="menu-lista" aria-labelledby="m-col">
-        <li><a href="coleccion.html">La mesa que recibe</a></li>
-        <li><a href="coleccion-primer-hogar.html">Primer hogar</a></li>
-        <li><a href="coleccion-regalos.html">Regalos que se guardan</a></li>
-      </ul>
-      <ul class="menu-lista">
+      <ul class="menu-lista menu-primero">
+        <li><a href="colecciones.html">Colecciones</a></li>
         <li><a href="historias.html">Historias</a></li>
-        <li><a href="quiz-orientacion.html">Orientación: le ayudamos a elegir</a></li>
-        <li><a href="por-mayor.html">Por mayor</a></li>
+      </ul>
+      <ul class="menu-pie" aria-label="Su cuenta y ayuda">
+        <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
+        <li><a href="favoritos.html">Mis favoritos</a></li>
         <li><a href="seguimiento.html">Seguir mi pedido</a></li>
+        <li><a href="quiz-orientacion.html">Ayuda para elegir</a></li>
+        <li><a href="por-mayor.html">Por mayor</a></li>
         <li><a href="#" data-wa>Ayuda por WhatsApp</a></li>
       </ul>
     </nav>
@@ -338,7 +609,7 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 </dialog>
 
 <main id="contenido" class="ancho">
-<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio.html">Inicio</a></li><li><span aria-current="page">Por mayor</span></li></ol></nav>
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio-estructura.html">Inicio</a></li><li><span aria-current="page">Por mayor</span></li></ol></nav>
   <article class="doc">
     <header class="intro"><h1>Compras por mayor</h1>
       <p>Cotizamos por volumen para tiendas de decoración y regalos, floristerías, eventos, hoteles, restaurantes y regalos corporativos. Le responde una persona por WhatsApp.</p></header>
@@ -361,17 +632,50 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 
 <footer class="pie">
   <div class="ancho">
-    <ul>
-      <li><a href="envios.html">Envíos</a></li><li><a href="cambios-y-garantia.html">Cambios y garantía</a></li>
-      <li><a href="pieza-rota.html">Reportar una pieza rota</a></li><li><a href="seguimiento.html">Seguir mi pedido</a></li>
-      <li><a href="nosotros.html">Nosotros</a></li><li><a href="por-mayor.html">Por mayor</a></li>
-      <li><a href="politica-de-datos.html">Tratamiento de datos</a></li><li><a href="#" data-wa>Ayuda por WhatsApp</a></li>
-    </ul>
-    <p>Historias que Habitan · Decoración y objetos para el hogar · <span class="pendiente">[POR CONFIRMAR: razón social, NIT y correo]</span></p>
-    <p>Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener" style="min-height:0;display:inline">www.sic.gov.co</a></p>
+    <div class="pie-cols">
+      <div class="pie-invita">
+        <h2 class="pie-invita-t">Suscríbase y entérese de todo</h2>
+        <p>Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
+        <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Sí, quiero suscribirme</button>
+      </div>
+      <div><h2 class="pie-h">Tienda</h2><ul><li><a href="tienda.html">Ver todos los artículos</a></li><li><a href="lo-nuevo.html">Lo nuevo</a></li><li><a href="descuentos.html">Precios especiales</a></li><li><a href="colecciones.html">Colecciones</a></li><li><a href="lamparas.html">Lámparas</a></li><li><a href="por-mayor.html">Por mayor</a></li></ul></div>
+      <div><h2 class="pie-h">Ayuda</h2><ul><li><a href="envios.html">Envíos</a></li><li><a href="cambios-y-garantia.html">Cambios y garantía</a></li><li><a href="pieza-rota.html">Reportar una pieza rota</a></li><li><a href="seguimiento.html">Seguir mi pedido</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="#" data-wa>Ayuda por WhatsApp</a></li></ul></div>
+      <div><h2 class="pie-h">Su cuenta</h2><ul><li><a href="cuenta.html">Mi cuenta</a></li><li><a href="favoritos.html">Mis favoritos</a></li><li><a href="favoritos.html#avisos">Avisos de llegada</a></li></ul></div>
+      <div><h2 class="pie-h">La marca</h2><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="historias.html">Historias</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="politica-de-datos.html">Tratamiento de datos</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li></ul></div>
+    </div>
+    <div class="pie-legal">
+      <a class="pie-logo" href="inicio-estructura.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
+      <p class="pie-lema">Objetos que se vuelven herencia.</p>
+      <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia<span class="pendiente"> · [POR CONFIRMAR: razón social, NIT y correo]</span></p>
+      <p>Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a></p>
+    </div>
   </div>
+  <dialog class="suscribir" id="suscribirse" aria-labelledby="sus-t">
+    <div class="sus-cab">
+      <h2 id="sus-t">Suscríbase al boletín</h2>
+      <button class="boton-icono" type="button" data-cerrar-suscribir aria-label="Cerrar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <form class="pie-form" novalidate data-boletin>
+      <div class="pf-dos">
+        <div class="pf-campo"><label for="pf-nombre">Nombre y apellido</label>
+          <input id="pf-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="pf-e-nombre"><div id="pf-e-nombre" role="alert"></div></div>
+        <div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
+          <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
+      </div>
+      <div class="pf-dos">
+        <div class="pf-campo"><label for="pf-celular">Celular</label>
+          <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-a-celular pf-e-celular"><span class="pf-ayuda" id="pf-a-celular">Diez dígitos. Por ahí le avisamos por WhatsApp.</span><div id="pf-e-celular" role="alert"></div></div>
+        <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
+          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
+      </div>
+      <label class="pf-casilla"><input type="checkbox" id="pf-datos" name="datos" aria-describedby="pf-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
+      <div id="pf-e-datos" role="alert"></div>
+      <button type="submit" class="pf-boton">Sí, quiero suscribirme</button>
+      <p class="pf-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
+    </form>
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, le avisaremos</p><p class="pf-ok-d"></p></div>
+  </dialog>
 </footer>
-
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <p>Usamos cookies necesarias para que la tienda funcione y, si usted acepta, otras para medir las visitas. <a href="politica-de-cookies.html">Política de cookies</a> <span class="pendiente">[POR CONFIRMAR: texto legal]</span></p>
   <div><button class="boton secundario" type="button" data-cookies="necesarias">Solo las necesarias</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
@@ -406,11 +710,7 @@ document.addEventListener('click', e => {
   const arte = a.querySelector('.arte'); if (arte) arte.style.viewTransitionName = 'pieza';
 });
 
-/* El ícono del carrito muestra cuántas piezas hay guardadas */
-try {
-  const guardado = JSON.parse(localStorage.getItem('hqh-carrito')) || [], n = guardado.reduce((t, x) => t + x.cantidad, 0), icono = document.querySelector('[data-contador]');
-  if (icono && n) { icono.setAttribute('aria-label', `Carrito, ${n} ${n === 1 ? 'pieza' : 'piezas'}`); const b = document.createElement('span'); b.className = 'contador'; b.textContent = n; icono.append(b); }
-} catch (e) {}
+/* El contador del carrito, la cuenta y los favoritos de la cabecera: ver SITIO_JS en herramientas/sitio.py */
 
 /* Aviso de cookies: no bloquea la página, las dos opciones pesan lo mismo y nada viene aceptado */
 try {
@@ -418,6 +718,189 @@ try {
   if (aviso && !localStorage.getItem('hqh-cookies')) aviso.hidden = false;
   aviso?.addEventListener('click', e => { const b = e.target.closest('[data-cookies]'); if (!b) return; localStorage.setItem('hqh-cookies', b.dataset.cookies); aviso.hidden = true; anunciar(b.dataset.cookies === 'todas' ? 'Cookies aceptadas' : 'Solo cookies necesarias'); });
 } catch (e) {}
+
+/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletín del pie (herramientas/sitio.py) */
+(() => {
+  const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const decir = t => { if (window.anunciar) window.anunciar(t); };
+  const evento = (e, x) => (window.dataLayer = window.dataLayer || []).push({ event: e, ...x });
+  const archivo = () => location.pathname.split('/').pop() || 'inicio-estructura.html';
+
+  /* Cuenta: con sesión saluda por el nombre; sin sesión invita a ingresar. Se repinta al ingresar o salir */
+  function pintarCuenta() {
+    const ses = leer('hqh-sesion', null), nombre = ses ? (ses.nombre || '').trim().split(' ')[0] : '';
+    document.querySelectorAll('[data-cuenta]').forEach(a => {
+      a.classList.toggle('con-sesion', !!ses);
+      a.querySelector('.u-corto').textContent = ses ? 'Mi cuenta' : 'Ingresar';
+      a.querySelector('.u-largo').textContent = ses ? (nombre ? 'Hola, ' + nombre : 'Mi cuenta') : 'Ingresar';
+    });
+    document.querySelectorAll('[data-cuenta-menu]').forEach(a => { a.textContent = ses ? (nombre ? `Mi cuenta (${nombre})` : 'Mi cuenta') : 'Ingresar a mi cuenta'; });
+  }
+  pintarCuenta();
+
+  /* Buscar: abre el menú con el buscador listo para escribir */
+  document.addEventListener('click', e => { if (e.target.closest('[data-buscar]')) setTimeout(() => document.getElementById('q')?.focus(), 60); });
+
+  /* Carrito: el número de piezas guardadas, en la cabecera de todas las páginas */
+  function pintarCarrito() {
+    const n = hqhCarrito.piezas(hqhCarrito.leer());
+    document.querySelectorAll('[data-contador]').forEach(a => {
+      a.setAttribute('aria-label', `Carrito, ${n} ${n === 1 ? 'pieza' : 'piezas'}`);
+      let c = a.querySelector('.contador');
+      if (!c) { c = document.createElement('span'); c.className = 'contador'; c.setAttribute('aria-hidden', 'true'); a.append(c); }
+      c.hidden = !n; c.textContent = n;
+    });
+  }
+
+  /* Favoritos y avisos de llegada: el corazón guarda la pieza; las agotadas con aviso también cuentan como guardadas */
+  const FAV = 'hqh-favoritos';
+  const favs = () => leer(FAV, []), avisos = () => leer('hqh-avisos', []);
+  const urlDe = b => (b.dataset.fav === 'auto' ? archivo() : b.dataset.fav);
+  const nombreDe = b => (b.dataset.nombre || document.querySelector('h1')?.textContent.trim() || 'La pieza').replace(/^\[|\]$/g, '');   // sin los corchetes de los nombres de ejemplo
+  function pintarFavoritos() {
+    const urls = favs().map(x => x.url);
+    document.querySelectorAll('[data-fav]').forEach(b => {
+      const on = urls.includes(urlDe(b)), nombre = nombreDe(b), txt = b.querySelector('.fav-txt');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (txt) txt.textContent = on ? 'Guardada en favoritos' : 'Guardar en favoritos';
+      else b.setAttribute('aria-label', `Guardar ${nombre} en favoritos`);
+    });
+    const n = favs().length + avisos().length;
+    document.querySelectorAll('[data-favoritos]').forEach(a => {
+      a.setAttribute('aria-label', n ? `Favoritos, ${n} ${n === 1 ? 'guardada' : 'guardadas'}` : 'Favoritos');
+      let c = a.querySelector('.contador');
+      if (!c) { c = document.createElement('span'); c.className = 'contador'; c.setAttribute('aria-hidden', 'true'); a.append(c); }
+      c.hidden = !n; c.textContent = n;
+    });
+    document.dispatchEvent(new CustomEvent('hqh:favoritos'));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-fav]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const url = urlDe(b), nombre = nombreDe(b), ya = favs().some(x => x.url === url);
+    guardar(FAV, ya ? favs().filter(x => x.url !== url) : favs().concat({ url, nombre, fecha: Date.now() }));
+    pintarFavoritos();
+    decir(ya ? `${nombre} salió de sus favoritos.` : `${nombre} quedó guardada en sus favoritos.`);
+    evento(ya ? 'favorito_quitar' : 'favorito_agregar', { pieza: nombre });
+  });
+  window.hqhSitio = { favs, avisos, guardarAvisos: v => guardar('hqh-avisos', v), pintarFavoritos, pintarCarrito, pintarCuenta };
+  document.addEventListener('hqh:carrito', pintarCarrito);
+  document.addEventListener('hqh:sesion', pintarCuenta);
+  addEventListener('storage', e => { if (e.key === hqhCarrito.CLAVE) pintarCarrito(); if (e.key === FAV || e.key === 'hqh-avisos') pintarFavoritos(); if (e.key === 'hqh-sesion') pintarCuenta(); });
+  pintarCarrito(); pintarFavoritos();
+
+  /* Boletín del pie: los mismos campos y reglas del modal de bienvenida. Quien ya se suscribió ve el agradecimiento */
+  const f = document.querySelector('form[data-boletin]');
+  if (!f) return;
+  const ok = f.parentElement.querySelector('.pf-ok');
+  if ((leer('hqh-bienvenida', null) || {}).suscrito) {
+    f.hidden = true; ok.hidden = false; ok.querySelector('.pf-ok-t').textContent = 'Ya está suscrito';
+    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
+  }
+  const $ = id => document.getElementById(id);
+  /* La invitación del pie abre el formulario en su ventana; se cierra con la X, con Esc o tocando fuera de ella */
+  const ventana = $('suscribirse');
+  if (ventana) document.addEventListener('click', e => {
+    if (e.target.closest('[data-abrir-suscribir]')) { ventana.showModal(); (f.hidden ? ok : $('pf-nombre')).focus(); return; }
+    if (e.target.closest('[data-cerrar-suscribir]')) return ventana.close();
+    if (e.target === ventana) {
+      const r = ventana.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) ventana.close();
+    }
+  });
+  function marcar(id, m) {
+    const caja = $('pf-e-' + id), campo = $('pf-' + id);
+    caja.replaceChildren();
+    if (m) { const p = document.createElement('p'); p.className = 'pf-error'; p.textContent = m; caja.append(p); }
+    if (campo.type !== 'checkbox') campo.setAttribute('aria-invalid', m ? 'true' : 'false');
+  }
+  f.addEventListener('change', e => { if (e.target.id === 'pf-datos' && e.target.checked) marcar('datos', ''); });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
+    const fallas = [
+      ['nombre', el.nombre.value.trim().includes(' ') ? '' : 'Escriba su nombre y su apellido.'],
+      ['correo', !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
+      ['celular', !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', el.datos.checked ? '' : 'Para avisarle, autorice el tratamiento de sus datos.'],
+    ];
+    fallas.forEach(([id, m]) => marcar(id, m));
+    const primera = fallas.find(([, m]) => m);
+    if (primera) return $('pf-' + primera[0]).focus();
+    guardar('hqh-bienvenida', { suscrito: true, fecha: Date.now() });   // [PROTOTIPO] en producción lo guarda la plataforma; el modal ya no aparece
+    evento('suscripcion_boletin', { lugar: 'pie', negocio: !!el.empresa.value.trim() });
+    f.hidden = true; ok.hidden = false;
+    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos a ${correo} y por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')} cuando lleguen piezas nuevas o haya precios especiales.`;
+    ok.focus();
+  });
+})();
+
+
+/* Alta fidelidad: vista para el cliente (sin notas), nombres de ejemplo sin corchetes y fotos en el carrito y el pago */
+(() => {
+  const raiz = document.documentElement, FOTOS = {"anfora-decorativa-de-ceramica":"https://images.pexels.com/photos/16810074/pexels-photo-16810074.jpeg?auto=compress&cs=tinysrgb&w=200","arreglo-bajo-en-cuenco":"https://images.pexels.com/photos/10970554/pexels-photo-10970554.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-ceramica-cafe":"https://images.pexels.com/photos/8066081/pexels-photo-8066081.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-porcelana-azul":"https://images.pexels.com/photos/34769610/pexels-photo-34769610.jpeg?auto=compress&cs=tinysrgb&w=200","ave-de-porcelana-blanca":"https://images.pexels.com/photos/6474158/pexels-photo-6474158.jpeg?auto=compress&cs=tinysrgb&w=200","azucarera-de-ceramica":"https://images.pexels.com/photos/4857892/pexels-photo-4857892.jpeg?auto=compress&cs=tinysrgb&w=200","bandeja-con-florero":"https://images.pexels.com/photos/2062430/pexels-photo-2062430.jpeg?auto=compress&cs=tinysrgb&w=200","centro-de-mesa-con-flores":"https://images.pexels.com/photos/34615486/pexels-photo-34615486.jpeg?auto=compress&cs=tinysrgb&w=200","centro-de-mesa-en-cuenco-blanco":"https://images.pexels.com/photos/2306282/pexels-photo-2306282.jpeg?auto=compress&cs=tinysrgb&w=200","cuenco-bajo-blanco":"https://images.pexels.com/photos/6944482/pexels-photo-6944482.jpeg?auto=compress&cs=tinysrgb&w=200","cuenco-para-servir":"https://images.pexels.com/photos/11065504/pexels-photo-11065504.jpeg?auto=compress&cs=tinysrgb&w=200","escultura-curva-blanca":"https://images.pexels.com/photos/36025193/pexels-photo-36025193.jpeg?auto=compress&cs=tinysrgb&w=200","escultura-curva-cafe":"https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-de-porcelana":"https://images.pexels.com/photos/6806407/pexels-photo-6806407.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-decorativa":"https://images.pexels.com/photos/2285428/pexels-photo-2285428.jpeg?auto=compress&cs=tinysrgb&w=200","esfera-sobre-base":"https://images.pexels.com/photos/6825308/pexels-photo-6825308.jpeg?auto=compress&cs=tinysrgb&w=200","figura-de-ceramica-arena":"https://images.pexels.com/photos/4203100/pexels-photo-4203100.jpeg?auto=compress&cs=tinysrgb&w=200","figura-de-porcelana-rosa":"https://images.pexels.com/photos/5727041/pexels-photo-5727041.jpeg?auto=compress&cs=tinysrgb&w=200","florero-de-vidrio-transparente":"https://images.pexels.com/photos/8976495/pexels-photo-8976495.jpeg?auto=compress&cs=tinysrgb&w=200","jarra-de-vidrio":"https://images.pexels.com/photos/12934598/pexels-photo-12934598.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-alto-de-porcelana":"https://images.pexels.com/photos/10013403/pexels-photo-10013403.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-con-relieve":"https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-porcelana-con-relieve":"https://images.pexels.com/photos/4219038/pexels-photo-4219038.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-vidrio-ambar":"https://images.pexels.com/photos/5978582/pexels-photo-5978582.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-copas-ambar":"https://images.pexels.com/photos/11560702/pexels-photo-11560702.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-copas-de-vino":"https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-platos-arena":"https://images.pexels.com/photos/8251778/pexels-photo-8251778.jpeg?auto=compress&cs=tinysrgb&w=200","juego-de-6-platos-verdes":"https://images.pexels.com/photos/95218/pexels-photo-95218.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-alto-con-florero":"https://images.pexels.com/photos/4270151/pexels-photo-4270151.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-de-flores-rosa-y-champana":"https://images.pexels.com/photos/11281652/pexels-photo-11281652.jpeg?auto=compress&cs=tinysrgb&w=200","ramo-en-cuenco-blanco":"https://images.pexels.com/photos/17754275/pexels-photo-17754275.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-con-tapa-de-ceramica":"https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-con-tapa-verde":"https://images.pexels.com/photos/6311870/pexels-photo-6311870.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-de-porcelana-con-tapa":"https://images.pexels.com/photos/18977904/pexels-photo-18977904.jpeg?auto=compress&cs=tinysrgb&w=200","recipiente-pequeno-de-ceramica":"https://images.pexels.com/photos/7191403/pexels-photo-7191403.jpeg?auto=compress&cs=tinysrgb&w=200","vajilla-de-16-piezas-blanca":"https://images.pexels.com/photos/18977894/pexels-photo-18977894.jpeg?auto=compress&cs=tinysrgb&w=200","jarron-de-ceramica-blanca-con-asas":"https://images.pexels.com/photos/11507900/pexels-photo-11507900.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-1":"https://images.pexels.com/photos/18725629/pexels-photo-18725629.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-2":"https://images.pexels.com/photos/34237532/pexels-photo-34237532.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-3":"https://images.pexels.com/photos/34726411/pexels-photo-34726411.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-4":"https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-5":"https://images.pexels.com/photos/6825324/pexels-photo-6825324.jpeg?auto=compress&cs=tinysrgb&w=200","lampara-6":"https://images.pexels.com/photos/1643280/pexels-photo-1643280.jpeg?auto=compress&cs=tinysrgb&w=200"};
+  let notas = false;
+  try { notas = localStorage.getItem('hqh-notas') === '1'; } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (q.has('captura')) raiz.classList.add('captura');   // ?captura: sin avisos flotantes, para las capturas del lienzo
+  if (q.has('notas')) notas = q.get('notas') !== '0';
+  const clave = s => s.replace(/^\s*\[|\]\s*$/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // [EJEMPLO] Los nombres de ejemplo van entre corchetes; para el cliente se leen sin ellos (el pie lo explica)
+  function limpiar(nodo) {
+    if (notas || !nodo) return;
+    const w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT, { acceptNode: t =>
+      /^\s*\[[^\]]*[a-zà-ÿ][^\]]*\]\s*$/.test(t.nodeValue) && !t.parentElement.closest('.pendiente,script,style,code') ? 1 : 3 });
+    const cambiar = [];
+    while (w.nextNode()) cambiar.push(w.currentNode);
+    cambiar.forEach(t => { t.nodeValue = t.nodeValue.replace(/\[([^\]]*)\]/, '$1'); });
+  }
+  // Miniaturas del carrito y del pago: la foto de cada pieza por su nombre
+  function minis(nodo) {
+    (nodo.querySelectorAll ? nodo : document).querySelectorAll('.mini:empty').forEach(m => {
+      const li = m.closest('li'), t = li && [...li.querySelectorAll('strong,.n,span')].map(e => e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : '').find(x => x && x.trim().length > 2);
+      const src = t && FOTOS[clave(t)];
+      if (!src) return;
+      const img = new Image(); img.className = 'foto-img'; img.alt = ''; img.decoding = 'async'; img.src = src; m.append(img);
+    });
+  }
+  function poner(v) {
+    notas = v; raiz.classList.toggle('ver-notas', v);
+    try { localStorage.setItem('hqh-notas', v ? '1' : '0'); } catch (e) {}
+  }
+  poner(notas);
+  // El título de la pestaña tampoco lleva «[EJEMPLO]» ni corchetes en la vista para el cliente
+  if (!notas) document.title = document.title.replace(/\[EJEMPLO\]\s*/g, '').replace(/\[([^\]]*)\]/g, '$1');
+  const listo = () => { limpiar(document.body); minis(document); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', listo) : listo();
+  let pendiente = false;
+  new MutationObserver(() => { if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; listo(); }); })
+    .observe(document.body || raiz, { childList: true, subtree: true });
+})();
+
+/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
+   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
+   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
+    document.documentElement.classList.add('con-motion');
+    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
+      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
+      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+    });
+    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
+      const img = el.querySelector('img'); if (!img) return;
+      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
+      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
+    });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-fav]'); if (!b) return;
+      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
+    });
+    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
+  }).catch(() => {});
+})();
 </script>
 </body>
 </html>

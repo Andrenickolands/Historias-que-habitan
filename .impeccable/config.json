@@ -11,6 +11,34 @@
         ],
         "createdAt": "2026-11-15T04:14:14.788Z",
         "reason": "Claude: falso positivo verificado en captura a 375 px; el titulo del acordeon va centrado en 64 px de alto y el selector de cantidad llena su caja a proposito"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "herramientas/plantillas/ficha-producto.html"
+        ],
+        "createdAt": "2026-11-28T21:04:12.927Z",
+        "reason": "Agent: las filas del acordeón (.seccion > summary, min-height 64px centrado) y el selector de cantidad (botones de 44x48 centrados) tienen aire visual; el detector solo lee el padding. El sello de oferta, que sí estaba justo, se corrigió (4px 10px)."
+      },
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "prototipos/pago.html"
+        ],
+        "createdAt": "2026-11-28T21:04:13.826Z",
+        "reason": "Agent: es la barra de notas del prototipo (estado simulado y carrito de ejemplo), oculta en la vista para el cliente; no es copy de la tienda."
+      },
+      {
+        "rule": "monotonous-spacing",
+        "value": "*",
+        "files": [
+          "herramientas/plantillas/ficha-producto.html",
+          "prototipos/ficha-producto.html"
+        ],
+        "createdAt": "2026-11-30T17:36:58.122Z",
+        "reason": "Claude: falso positivo verificado con detect; solo cuenta los px literales (~4px en 13 de 21: huecos de estrellas, sellos y píldoras). El espaciado real usa la escala --s1 a --s8 con grupos apretados (precio y nota a 4 px, bajada a 8 px) y secciones separadas (24 a 64 px)"
       }
     ]
   }
