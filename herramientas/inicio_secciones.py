@@ -212,7 +212,7 @@ ESCENAS = {
                      + colocar('figura', '#F4F2EE', False, 154, 214, .5) +
                      '<rect x="80" y="206" width="140" height="104" fill="#F1E7D6"/><rect x="80" y="206" width="140" height="10" fill="#E2D3BB"/>'
                      '<path d="M150 206 V310" stroke="#722F37" stroke-width="12"/>'),
-    # Descuentos: piezas sobre una repisa, una con su etiqueta de precio rebajado
+    # Precios especiales: piezas sobre una repisa, una con su etiqueta de precio rebajado
     'descuentos': escena(degradado('fa-5', '#EFE5D6', '#D8C7AE'),
                          '<rect x="0" y="262" width="300" height="10" fill="#B89B7C"/><rect x="0" y="272" width="300" height="178" fill="#9C8467"/>'
                          + colocar('cuenco', '#D9C7AE', False, 92, 264, .62) + colocar('esfera', '#F1EEE8', False, 208, 264, .6) +
@@ -233,7 +233,7 @@ CAMINOS = [
     ('Inspiración', 'Busco ideas para mi casa', 'Sala, comedor, alcoba o entrada', 'Ver ideas por espacio', 'historias.html', 'ideas'),
     ('Búsqueda', 'Ya sé qué pieza quiero', 'Búsquela por su nombre', 'Buscar una pieza', 'buscar.html', 'pieza'),
     ('Regalos', 'Busco un regalo', 'Por ocasión o por presupuesto', 'Ver regalos', 'coleccion-regalos.html', 'regalo'),
-    ('Descuentos', 'Busco descuentos', 'Piezas rebajadas, con el precio anterior a la vista', 'Ver descuentos', 'descuentos.html', 'descuentos'),
+    ('Precios especiales', 'Busco precios especiales', 'Piezas rebajadas, con el precio anterior a la vista', 'Ver precios especiales', 'descuentos.html', 'descuentos'),
 ]
 FLECHA_CTA = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
@@ -249,7 +249,7 @@ ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
     '<span class="arco-k">%s</span><span class="arco-t">%s</span><span class="arco-d">%s</span><span class="arco-cta">%s %s</span></span></span></a></li>\n'
     % (i, href, ESCENAS[esc], k, t, d, cta, FLECHA_CTA) for i, (k, t, d, cta, href, esc) in enumerate(CAMINOS)),
     '<span class="pendiente">[FOTO: sala con piezas de la tienda]</span> <span class="pendiente">[FOTO: repisa con piezas]</span> '
-    '<span class="pendiente">[FOTO: regalo abierto con una figura]</span> <span class="pendiente">[FOTO: piezas con su etiqueta de descuento]</span>')
+    '<span class="pendiente">[FOTO: regalo abierto con una figura]</span> <span class="pendiente">[FOTO: piezas con su etiqueta de precio especial]</span>')
 
 ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
    enlaces reales, foco igual que el cursor, sin superponer en celular, tonos de la marca, entra al verse una vez) */

@@ -36,7 +36,7 @@ def piezas_html(piezas):
     return html, valores
 
 
-TODAS = []  # todas las piezas de las categorías, para «Toda la tienda» y «Descuentos»
+TODAS = []  # todas las piezas de las categorías, para «Toda la tienda» y «Precios especiales»
 
 
 def categoria_pag(archivo, nombre, intro, piezas, elegir, faqs, migas_medio=(), subnav=None, despues_intro='', descripcion='', tienda=False):
@@ -142,7 +142,7 @@ categoria_pag('decoracion.html', 'Decoraciones del hogar',
               despues_intro='  <section class="destacado" aria-labelledby="t-luz"><div><h2 id="t-luz">Lámparas</h2><p>Véalas apagadas y encendidas, y en luz cálida, neutra o fría.</p></div><a class="boton" href="lamparas.html">Ver lámparas</a></section>')
 
 
-# ---------------------------------------------------------------- Toda la tienda y Descuentos
+# ---------------------------------------------------------------- Toda la tienda y Precios especiales
 # Las piezas de Jarrones y recipientes se escriben en construir_paginas.py con tarjeta(); aquí van como datos para la tienda
 JARRONES = [('Jarrón de cerámica blanca con asas', 'Cerámica · ' + CH, '$189.900', ('Cerámica', 'Blanco', 'Mediano', 'Entrada'), ('anfora', '#F1EEE8'), {'sello': True, 'href': 'ficha-producto.html'}),
             ('[Jarrón de vidrio ámbar]', 'Vidrio · ' + CH, '$129.900', ('Vidrio', 'Ámbar', 'Mediano', 'Sala'), ('panza', '#B8752A', True)),
@@ -156,7 +156,7 @@ TODAS[:0] = [pz for pz in JARRONES if pz[0] not in [x[0] for x in TODAS]]
 CATS_TIENDA = ('  <nav class="subcats" aria-label="Categorías de la tienda">'
                + ''.join('<a href="%s">%s</a>' % (u, t) for t, u in [('Porcelanas y figuras', 'porcelanas.html'), ('Jarrones y recipientes', 'categoria.html'),
                                                                      ('Flores artificiales', 'flores-artificiales.html'), ('Mesa', 'mesa.html'), ('Centros de mesa', 'centros-de-mesa.html'),
-                                                                     ('Esculturas pequeñas', 'esculturas.html'), ('Decoraciones del hogar', 'decoracion.html'), ('Lámparas', 'lamparas.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Descuentos', 'descuentos.html')])
+                                                                     ('Esculturas pequeñas', 'esculturas.html'), ('Decoraciones del hogar', 'decoracion.html'), ('Lámparas', 'lamparas.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html')])
                + '</nav>')
 categoria_pag('tienda.html', 'Todos los artículos',
               'Porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas para decorar su casa, con envío a todo Colombia. En cada pieza encuentra el material, las medidas y el origen.',
@@ -164,16 +164,16 @@ categoria_pag('tienda.html', 'Todos los artículos',
               [ENVIOS, EMBALAJE, ('¿Tengo que crear una cuenta para comprar?', 'No. Puede comprar como invitado y crear su cuenta al final, si quiere.')],
               despues_intro=CATS_TIENDA, tienda=True,
               descripcion='Decoración para el hogar en línea: porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas. Envíos a todo Colombia.')
-# Descuentos: lo decide el catálogo único (y una pieza agotada no se anuncia como oferta)
+# Precios especiales (descuentos.html): lo decide el catálogo único (y una pieza agotada no se anuncia como oferta)
 DESCUENTOS = [pz for pz in TODAS if estado_pieza(pz[0])['antes'] and not estado_pieza(pz[0])['agotada']]
-categoria_pag('descuentos.html', 'Descuentos',
-              'Piezas con el precio rebajado. Al lado de cada precio está el anterior, para que vea cuánto ahorra. ' + P % '[POR CONFIRMAR: fechas y condiciones de cada descuento]',
-              DESCUENTOS, 'Cómo leemos un descuento',
+categoria_pag('descuentos.html', 'Precios especiales',
+              'Piezas con el precio rebajado. Al lado de cada precio está el anterior, para que vea cuánto ahorra. ' + P % '[POR CONFIRMAR: fechas y condiciones de cada precio especial]',
+              DESCUENTOS, 'Cómo leemos un precio especial',
               [('¿El precio anterior es real?', 'Sí. Es el precio al que se vendió la pieza antes de la rebaja. ' + P % '[POR CONFIRMAR: regla del precio anterior, por ejemplo el de los últimos 30 días]'),
-               ('¿Hasta cuándo dura cada descuento?', P % '[POR CONFIRMAR: fecha de fin de cada descuento]'),
-               ('¿Las piezas con descuento tienen cambio?', 'Sí, con las mismas condiciones de Cambios, garantía y retracto. ' + P % '[POR CONFIRMAR]')],
+               ('¿Hasta cuándo dura cada precio especial?', P % '[POR CONFIRMAR: fecha de fin de cada precio especial]'),
+               ('¿Las piezas con precio especial tienen cambio?', 'Sí, con las mismas condiciones de Cambios, garantía y retracto. ' + P % '[POR CONFIRMAR]')],
               migas_medio=[('Todos los artículos', 'tienda.html')], tienda=True,
-              descripcion='Piezas de decoración con descuento, con el precio anterior a la vista. Envíos a todo Colombia.')
+              descripcion='Piezas de decoración con precio especial, con el precio anterior a la vista. Envíos a todo Colombia.')
 
 # Lo nuevo: lo decide el catálogo único (catalogo.NUEVAS), en el mismo orden que la sección 3 del inicio
 from catalogo import NUEVAS, clave as clave_cat

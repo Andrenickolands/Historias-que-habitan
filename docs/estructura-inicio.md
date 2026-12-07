@@ -31,7 +31,7 @@ Versión 5 (19/11/2026). Sobre el orden aprobado el 18/11: entran los testimonio
 |---|---|---|---|---|
 | 1 | Hero 3D: la escultura se arma por capas, se posa en su pedestal y gira | Atención | Ver todos los artículos (tienda) | Fuerte: tres tiempos ligados al scroll |
 | 2 | Categorías por tipo de pieza (arcos) | Consideración | Uno por categoría · «Ver todos los artículos» al pie (tienda) | Suave: los arcos entran al verse |
-| 3 | ¿Qué lo trae hoy? (arcos con foto de fondo) | Consideración | Uno por camino (ideas, buscador, regalos, descuentos) | Suave: la foto se acerca al pasar o enfocar |
+| 3 | ¿Qué lo trae hoy? (arcos con foto de fondo) | Consideración | Uno por camino (ideas, buscador, regalos, precios especiales) | Suave: la foto se acerca al pasar o enfocar |
 | 4 | Lo nuevo: foto grande a la izquierda y las 4 piezas más recientes a la derecha (2 × 2) | Consideración | Lo quiero todo (sobre la foto) · una por pieza | Suave: la pieza se acerca al pasar o enfocar |
 | 5 | Testimonios (infinite-moving-cards, sin el cargo) | Confianza | La pieza de cada reseña | Suave: pasan solas, con pausa |
 | 6 | Temporada (Navidad) | Deseo e intención | Encontrar un regalo | Ninguno |
@@ -46,7 +46,7 @@ Versión 5 (19/11/2026). Sobre el orden aprobado el 18/11: entran los testimonio
 
 **Para tener en cuenta:**
 - **Las categorías justo después del hero** son un buen atajo: quien ya sabe qué busca entra en un toque.
-- **Las dos entradas juntas (2 y 3):** quien sabe qué objeto busca entra por las categorías; quien llega con una intención (ideas, un regalo, descuentos) entra por «¿Qué lo trae hoy?». Antes, esta segunda entrada quedaba a más de 4.000 px de la primera en celular.
+- **Las dos entradas juntas (2 y 3):** quien sabe qué objeto busca entra por las categorías; quien llega con una intención (ideas, un regalo, precios especiales) entra por «¿Qué lo trae hoy?». Antes, esta segunda entrada quedaba a más de 4.000 px de la primera en celular.
 - **Lo nuevo en la 4, después de las dos entradas:** quien vuelve ve primero lo que llegó. Del primer diseño de referencia quedan los títulos centrados. En escritorio, la foto va a la izquierda, del alto de la cuadrícula, y a la derecha van las 4 piezas más recientes, dos por fila, con nombre y precio; el resto está en `lo-nuevo.html`. Solo muestra piezas que llegaron de verdad [POR CONFIRMAR: cada cuánto llegan y por cuánto tiempo una pieza cuenta como nueva]. «Lo quiero todo», sobre la foto, lleva a `lo-nuevo.html`.
 - **Los testimonios en la 5** dan confianza temprano, antes de la temporada y de las colecciones. Las reseñas del prototipo son de ejemplo; la sección solo se publica con reseñas reales. En el inicio van solo las de 3 estrellas o más, con al menos una de 3 y una de 4; las de 1 y 2 siguen en la ficha de cada pieza, con la respuesta de la tienda.
 - **Las tarjetas pasan solas, pero se pueden detener:** con el cursor, con el foco del teclado y con el botón «Pausar las reseñas» (WCAG 2.2.2). El prompt pedía reseñas sin carrusel automático; con la pausa visible cumple la norma.
@@ -102,7 +102,7 @@ El hero toma los efectos del video de referencia y los encadena en **tres tiempo
 
 ## 4b. Secciones de arcos (2 y 3)
 
-- **3 · ¿Qué lo trae hoy?** usa la forma de arco de team-showcase, pero cada arco lleva una foto de fondo que lo llena. El texto va abajo, sobre un degradado oscuro: antetítulo en champaña, título en serif, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones para que los cuatro queden alineados. Al pasar el cursor o enfocar, la foto se acerca y el botón se llena. En celular pasan de lado. El cuarto arco es «Busco descuentos» y lleva a la página de descuentos; el cuestionario sigue en el botón «Ayúdeme a elegir» del hero.
+- **3 · ¿Qué lo trae hoy?** usa la forma de arco de team-showcase, pero cada arco lleva una foto de fondo que lo llena. El texto va abajo, sobre un degradado oscuro: antetítulo en champaña, título en serif, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones para que los cuatro queden alineados. Al pasar el cursor o enfocar, la foto se acerca y el botón se llena. En celular pasan de lado. El cuarto arco es «Busco precios especiales» y lleva a la página de precios especiales (`descuentos.html`); el cuestionario sigue en el botón «Ayúdeme a elegir» del hero.
 - **2 · Categorías por tipo** usa los mismos arcos de la 3, con las siete categorías y su pieza. En escritorio van los siete en una fila; en celular pasan de lado, dos a la vista.
 
 ## 4c. Cierre y páginas nuevas
@@ -113,8 +113,8 @@ El hero toma los efectos del video de referencia y los encadena en **tres tiempo
 - **Incentivo:** invitar a recorrer sin presión, mostrar surtido con las repisas llenas, una sola acción grande con el mismo texto del hero. Los miedos del último paso se responden una sola vez, en la 12. Sin urgencia ni escasez. Si se confirman, «Más de [N] piezas» y el envío gratis desde $300.000 suman, solo con datos reales.
 
 **Páginas nuevas.** Se generan con la misma plantilla de categoría (estantería, filtros y viaje de la pieza a su ficha):
-- `tienda.html` (`/tienda`) · «Toda la tienda»: las 37 piezas, con enlaces a cada categoría, a Lámparas y a Descuentos. Es el destino de los botones del hero y del cierre. Para buscadores, el título podría ser «Decoración para el hogar en línea · Historias que Habitan» [POR CONFIRMAR con `/claude-seo:seo-plan`].
-- `descuentos.html` (`/descuentos`) · «Descuentos»: las piezas con precio rebajado y el precio anterior a la vista, con preguntas sobre la regla del precio anterior, las fechas y los cambios. Si queda sin piezas, se muestra un aviso y no se indexa.
+- `tienda.html` (`/tienda`) · «Toda la tienda»: las 37 piezas, con enlaces a cada categoría, a Lámparas y a Precios especiales. Es el destino de los botones del hero y del cierre. Para buscadores, el título podría ser «Decoración para el hogar en línea · Historias que Habitan» [POR CONFIRMAR con `/claude-seo:seo-plan`].
+- `descuentos.html` (`/descuentos`) · «Precios especiales»: las piezas con precio rebajado y el precio anterior a la vista, con preguntas sobre la regla del precio anterior, las fechas y los cambios. Si queda sin piezas, se muestra un aviso y no se indexa.
 - `lo-nuevo.html` (`/lo-nuevo`) · «Lo nuevo»: las piezas recién llegadas, de la más reciente a la más antigua, según `NUEVAS` en `herramientas/catalogo.py`. Es el destino de «Lo quiero todo» (sección 3) y aparece entre las categorías de la tienda. [POR CONFIRMAR: por cuánto tiempo una pieza cuenta como nueva]
 - **Arquitectura:** las dos rutas se agregan a `docs/arquitectura-informacion.md` cuando se aprueben. Las migas de cada pieza siguen siendo las de su categoría.
 

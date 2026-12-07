@@ -58,7 +58,7 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 
 ## Catálogo de estados (oferta, quedan pocas, agotada)
 
-`catalogo.py` es la única fuente del precio anterior y de las unidades de cada pieza. Lo leen `construir_paginas.py` (tarjetas, fichas, búsqueda, Descuentos), `inicio_secciones.py` (estantería del inicio) y `galeria_colecciones.py`. Para cambiar un estado se edita `ESTADO` y se vuelve a construir todo:
+`catalogo.py` es la única fuente del precio anterior y de las unidades de cada pieza. Lo leen `construir_paginas.py` (tarjetas, fichas, búsqueda, Precios especiales), `inicio_secciones.py` (estantería del inicio) y `galeria_colecciones.py`. Para cambiar un estado se edita `ESTADO` y se vuelve a construir todo:
 
     python herramientas/construir_paginas.py prototipos
     python herramientas/galeria_colecciones.py prototipos
@@ -66,7 +66,7 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 
 ## Cabecera, menú y pie (sitio.py)
 
-`sitio.py` es la única fuente de la cabecera (con Lo nuevo, Descuentos, cuenta, favoritos y carrito), los atajos de celular, el menú lateral y el pie con el boletín, con sus estilos (`SITIO_CSS`) y su comportamiento (`SITIO_JS`: cuenta, contador del carrito, favoritos, avisos de llegada y boletín). Llega a tres lugares:
+`sitio.py` es la única fuente de la cabecera (con Lo nuevo, Precios especiales, cuenta, favoritos y carrito), los atajos de celular, el menú lateral y el pie con el boletín, con sus estilos (`SITIO_CSS`) y su comportamiento (`SITIO_JS`: cuenta, contador del carrito, favoritos, avisos de llegada y boletín). Llega a tres lugares:
 
 - las páginas de `construir_paginas.py`, por `cabecera()` y `PIE`;
 - la plantilla `prototipos/ficha-producto.html`, con `sincronizar()` antes de copiarla a todas las fichas y lámparas;

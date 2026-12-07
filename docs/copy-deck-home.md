@@ -41,7 +41,7 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 - **Espacios:** sala, comedor, alcoba y entrada, para el camino «Busco ideas para mi casa». Pide un campo «espacio» en cada pieza [POR CONFIRMAR].
 - **Usted en todo.** Los ejemplos del prompt vienen en tú; aquí «Baje para verla armarse y girar», «Mírela de cerca».
 - **Navidad:** se puede pedir cualquier día, sin fecha de corte. Ningún texto promete entrega antes del 24 de diciembre; el tiempo por ciudad se ve antes de pagar.
-- **Descuentos (arco 4 de la sección 3 y página `descuentos.html`):** solo descuentos reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
+- **Precios especiales (arco 4 de la sección 3 y página `descuentos.html`):** solo rebajas reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
 - **Retracto:** el inicio no fija días. El plazo lo definen la página legal y el aviso antes de pagar.
 - **Envío gratis desde $300.000** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
 
@@ -133,10 +133,10 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: título | Busco un regalo | 15 | atrapar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: línea | Por ocasión o por presupuesto | 29 | confiar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: CTA | Ver regalos | 11 | actuar | — |
-| 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: antetítulo | Descuentos | 10 | atrapar | — |
-| 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: título | Busco descuentos | 16 | atrapar | — |
+| 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: antetítulo | Precios especiales | 18 | atrapar | — |
+| 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: título | Busco precios especiales | 24 | atrapar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: línea | Piezas rebajadas, con el precio anterior a la vista | 51 | confiar | — |
-| 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: CTA | Ver descuentos | 14 | actuar | — |
+| 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: CTA | Ver precios especiales | 22 | actuar | — |
 | 4 · Lo nuevo | H2 | Lo nuevo | 8 | desear | — |
 | 4 · Lo nuevo | Apoyo | Las piezas que acaban de llegar a la tienda. [POR CONFIRMAR: cada cuánto llegan piezas nuevas] | 44 | desear | — |
 | 4 · Lo nuevo | Botón sobre la foto (lleva a Lo nuevo) | Lo quiero todo | 14 | actuar | — |
@@ -231,10 +231,10 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | Página nueva · Todos los artículos | H1 | Todos los artículos | 19 | actuar | — |
 | Página nueva · Todos los artículos | Introducción | Porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas para decorar su casa, con envío a todo Colombia. En cada pieza encuentra el material, las medidas y el origen. | 185 | confiar | — |
 | Página nueva · Todos los artículos | Descripción para buscadores | Decoración para el hogar en línea: porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas. Envíos a todo Colombia. | 134 | atrapar | — |
-| Página nueva · Descuentos | H1 | Descuentos | 10 | actuar | — |
-| Página nueva · Descuentos | Introducción | Piezas con el precio rebajado. Al lado de cada precio está el anterior, para que vea cuánto ahorra. [POR CONFIRMAR: fechas y condiciones de cada descuento] | 99 | confiar | — |
-| Página nueva · Descuentos | Pregunta 1 | ¿El precio anterior es real? Sí. Es el precio al que se vendió la pieza antes de la rebaja. [POR CONFIRMAR: regla del precio anterior] | 91 | confiar | — |
-| Página nueva · Descuentos | Descripción para buscadores | Piezas de decoración con descuento, con el precio anterior a la vista. Envíos a todo Colombia. | 94 | atrapar | — |
+| Página nueva · Precios especiales (descuentos.html) | H1 | Precios especiales | 18 | actuar | — |
+| Página nueva · Precios especiales (descuentos.html) | Introducción | Piezas con el precio rebajado. Al lado de cada precio está el anterior, para que vea cuánto ahorra. [POR CONFIRMAR: fechas y condiciones de cada precio especial] | 99 | confiar | — |
+| Página nueva · Precios especiales (descuentos.html) | Pregunta 1 | ¿El precio anterior es real? Sí. Es el precio al que se vendió la pieza antes de la rebaja. [POR CONFIRMAR: regla del precio anterior] | 91 | confiar | — |
+| Página nueva · Precios especiales (descuentos.html) | Descripción para buscadores | Piezas de decoración con precio especial, con el precio anterior a la vista. Envíos a todo Colombia. | 100 | atrapar | — |
 | Página nueva · Lo nuevo | Introducción | Las piezas que acaban de llegar a la tienda, de la más reciente a la más antigua. [POR CONFIRMAR: cada cuánto llegan piezas nuevas y por cuánto tiempo una pieza se muestra aquí] | 81 | desear | — |
 | Página nueva · Lo nuevo | Pregunta 1 | ¿Cada cuánto llegan piezas nuevas? [POR CONFIRMAR] | 34 | confiar | — |
 | Página nueva · Lo nuevo | Descripción para buscadores | Piezas de decoración recién llegadas: porcelanas, jarrones, centros de mesa y vajilla. Envíos a todo Colombia. | 110 | atrapar | — |
@@ -258,7 +258,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | Cargas | Giro de la escultura (> 1 s) | Preparando la escultura… | 24 | confiar | — |
 | Cargas | Búsqueda (> 1 s) | Buscando piezas… | 16 | confiar | — |
 
-**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 6, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto. La 2 y la 3 van seguidas y comparten la forma de arco, pero la 3 lleva una foto de fondo en cada arco, así que no se repiten: la 2 es por tipo de objeto y la 3 por intención (ideas, buscar, regalo, descuentos).
+**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 6, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto. La 2 y la 3 van seguidas y comparten la forma de arco, pero la 3 lleva una foto de fondo en cada arco, así que no se repiten: la 2 es por tipo de objeto y la 3 por intención (ideas, buscar, regalo, precios especiales).
 
 **Lo nuevo (3).** En escritorio, una foto grande a la izquierda con el botón «Lo quiero todo» (lleva a `lo-nuevo.html`) y, a la derecha, las 4 piezas más recientes en una cuadrícula de 2 × 2, con su nombre y su precio. La foto toma el alto de la cuadrícula. En celular, la foto va arriba y las piezas debajo. Solo muestra piezas que llegaron de verdad; oferta y «Quedan pocas» salen del catálogo, igual que en la tienda.
 

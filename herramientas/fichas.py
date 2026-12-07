@@ -225,7 +225,7 @@ def personalizar(t, info, hermanos):
     t = re.sub(r'<s id="antes-barra" hidden>[^<]*</s>', '<s id="antes-barra" hidden>%s</s>' % base, t)
     if antes:
         pct = round((1 - precio / antes) * 100)
-        t = t.replace('Descuento del 20 %', 'Descuento del %d %%' % pct).replace('<span aria-hidden="true">−20 %</span>', '<span aria-hidden="true">−%d %%</span>' % pct)
+        t = t.replace('Precio especial, 20 % menos', 'Precio especial, %d %% menos' % pct).replace('<span aria-hidden="true">−20 %</span>', '<span aria-hidden="true">−%d %%</span>' % pct)
         t = t.replace('const DESCUENTO = 20;', 'const DESCUENTO = %d;' % pct)
     if not info.get('sello'):
         t = re.sub(r'\n      <details class="destacada">.*?</details>\n', '\n', t, count=1, flags=re.S)

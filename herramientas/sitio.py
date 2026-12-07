@@ -3,8 +3,8 @@
 - la plantilla de la ficha (ficha-producto.html, de la que salen todas las fichas), con sincronizar(),
 - el inicio aprobado (inicio-estructura.html), que lo inyecta inicio_secciones.py.
 
-Qué trae la cabecera: Lo nuevo y Descuentos destacados; cuenta (Ingresar o «Hola, [nombre]»); Favoritos, con las piezas
-guardadas y los avisos de llegada de las agotadas; carrito. En celular, cuatro atajos en 2 × 2 (Buscar, Lo nuevo, Descuentos y Ver todos los artículos).
+Qué trae la cabecera: Lo nuevo y Precios especiales (enlace a descuentos.html) destacados; cuenta (Ingresar o «Hola, [nombre]»); Favoritos, con las piezas
+guardadas y los avisos de llegada de las agotadas; carrito. En celular, cuatro atajos en 2 × 2 (Buscar, Lo nuevo, Precios especiales y Ver todos los artículos).
 El pie trae una invitación al boletín que abre el formulario en una ventana (los mismos campos del modal de bienvenida)
 y los enlaces en columnas."""
 import os
@@ -85,7 +85,7 @@ def poner_envio(html):
 
 
 def cabecera(actual=None):
-    """Cabecera + atajos de celular + menú lateral. `actual` es el nombre de la categoría o de la página (Lo nuevo, Descuentos)."""
+    """Cabecera + atajos de celular + menú lateral. `actual` es el nombre de la categoría o de la página (Lo nuevo, Precios especiales)."""
     cats = ''.join('        <li><a href="%s"%s>%s</a></li>\n' % (u, _cur(n == actual), n) for n, u in CATEGORIAS)
     cats += '        <li><a href="lamparas.html"%s>Lámparas</a></li>\n' % _cur(actual == 'Lámparas')
     return carrito_script() + '''<a class="salto" href="#contenido">Saltar al contenido</a>
@@ -96,7 +96,7 @@ def cabecera(actual=None):
     <nav class="nav-escritorio" aria-label="Principal">
       <button type="button" data-abrir-menu>Tienda</button>
       <a class="nav-nuevo" href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a>
-      <a class="nav-desc" href="descuentos.html"''' + _cur(actual == 'Descuentos') + '''>Descuentos</a>
+      <a class="nav-desc" href="descuentos.html"''' + _cur(actual in ('Precios especiales', 'Descuentos')) + '''>Precios especiales</a>
       <a href="colecciones.html">Colecciones</a>
       <a class="nav-opcional" href="historias.html">Historias</a>
     </nav>
@@ -112,7 +112,7 @@ def cabecera(actual=None):
   <div class="ancho">
     <button type="button" class="atajo" data-abrir-menu data-buscar>''' + I_BUSCAR_CHICO + '''Buscar</button>
     <a class="atajo atajo-nuevo" href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a>
-    <a class="atajo atajo-desc" href="descuentos.html"''' + _cur(actual == 'Descuentos') + '''>Descuentos</a>
+    <a class="atajo atajo-desc" href="descuentos.html"''' + _cur(actual in ('Precios especiales', 'Descuentos')) + '''>Precios especiales</a>
     <a class="atajo" href="tienda.html"''' + _cur(actual == 'Todos los artículos') + '''>Ver todos los artículos</a>
   </div>
 </nav>
@@ -128,7 +128,7 @@ def cabecera(actual=None):
     <nav aria-label="Menú de la tienda">
       <ul class="menu-lista menu-primero">
         <li><a href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a></li>
-        <li><a class="menu-desc" href="descuentos.html"''' + _cur(actual == 'Descuentos') + '''>Descuentos</a></li>
+        <li><a class="menu-desc" href="descuentos.html"''' + _cur(actual in ('Precios especiales', 'Descuentos')) + '''>Precios especiales</a></li>
       </ul>
       <p class="menu-titulo" id="m-tienda">Tienda</p>
       <ul class="menu-lista" aria-labelledby="m-tienda">
@@ -166,7 +166,7 @@ FOOTER = '''<footer class="pie">
         <p>Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
         <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Sí, quiero suscribirme</button>
       </div>
-''' + _col('Tienda', [('Ver todos los artículos', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Descuentos', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Lámparas', 'lamparas.html'), ('Por mayor', 'por-mayor.html')]) \
+''' + _col('Tienda', [('Ver todos los artículos', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Lámparas', 'lamparas.html'), ('Por mayor', 'por-mayor.html')]) \
   + _col('Ayuda', [('Envíos', 'envios.html'), ('Cambios y garantía', 'cambios-y-garantia.html'), ('Reportar una pieza rota', 'pieza-rota.html'), ('Seguir mi pedido', 'seguimiento.html'), ('Preguntas frecuentes', 'preguntas.html'), ('Ayuda por WhatsApp', '#wa')]) \
   + _col('Su cuenta', [('Mi cuenta', 'cuenta.html'), ('Mis favoritos', 'favoritos.html'), ('Avisos de llegada', 'favoritos.html#avisos')]) \
   + _col('La marca', [('Nosotros', 'nosotros.html'), ('Historias', 'historias.html'), ('Términos y condiciones', 'terminos.html'), ('Tratamiento de datos', 'politica-de-datos.html'), ('Política de cookies', 'politica-de-cookies.html')]) + '''    </div>
@@ -245,7 +245,7 @@ dialog.panel:not([open]){display:none!important}
 .u-largo{display:none}
 .solo-escritorio{display:none!important}
 .icono.chico{width:18px;height:18px}
-/* Atajos de celular y tableta: botones de verdad, todos con la misma letra (Jost). Lo nuevo en champaña y Descuentos
+/* Atajos de celular y tableta: botones de verdad, todos con la misma letra (Jost). Lo nuevo en champaña y Precios especiales
    en borgoña suave: se distinguen por el color, no por otra tipografía */
 .atajos{background:var(--hueso);border-bottom:1px solid var(--perla)}
 /* Cuatro atajos en 2 × 2, de 44 px: todos se ven sin deslizar (decidido el 07/12/2026) */
@@ -253,7 +253,7 @@ dialog.panel:not([open]){display:none!important}
 .atajo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 12px;border:0;border-radius:2px;background:var(--suave);color:var(--tinta);font:400 .9375rem/1.2 var(--texto);text-align:center;text-decoration:none;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
 .atajo:hover{background:var(--oatmeal)}
 .atajo[aria-current]{background:var(--tinta);color:var(--hueso)}
-/* Descuentos se distingue solo por el color de la letra (borgoña); Lo nuevo va como los demás */
+/* Precios especiales se distingue solo por el color de la letra (borgoña); Lo nuevo va como los demás */
 :is(.atajo-desc,.nav-escritorio .nav-desc,.menu-dest.desc):not([aria-current]){color:var(--borgona);font-weight:500}
 /* Menú lateral: arriba los dos botones; abajo, cada grupo con su título pequeño y filas iguales en Jost, con flecha */
 .menu-destacados{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s5)}

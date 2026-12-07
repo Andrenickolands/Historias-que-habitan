@@ -41,7 +41,7 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 - **Espacios:** sala, comedor, alcoba y entrada, para el camino «Busco ideas para mi casa». Pide un campo «espacio» en cada pieza [POR CONFIRMAR].
 - **Usted en todo.** Los ejemplos del prompt vienen en tú; aquí «Baje para verla armarse y girar», «Mírela de cerca».
 - **Navidad:** se puede pedir cualquier día, sin fecha de corte. Ningún texto promete entrega antes del 24 de diciembre; el tiempo por ciudad se ve antes de pagar.
-- **Descuentos (arco 4 de la sección 3 y página `descuentos.html`):** solo descuentos reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
+- **Precios especiales (arco 4 de la sección 3 y página `descuentos.html`):** solo rebajas reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
 - **Retracto:** el inicio no fija días. El plazo lo definen la página legal y el aviso antes de pagar.
 - **Envío gratis desde {{ENVIO_GRATIS}}** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
 
@@ -79,7 +79,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 
 {{TABLA}}
 
-**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 6, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto. La 2 y la 3 van seguidas y comparten la forma de arco, pero la 3 lleva una foto de fondo en cada arco, así que no se repiten: la 2 es por tipo de objeto y la 3 por intención (ideas, buscar, regalo, descuentos).
+**Ritmo:** solo el hero tiene movimiento fuerte. Las secciones de imagen (1, 3, 6, 7, 8, 10, 11 y 14) se alternan con secciones claras de producto o texto. La 2 y la 3 van seguidas y comparten la forma de arco, pero la 3 lleva una foto de fondo en cada arco, así que no se repiten: la 2 es por tipo de objeto y la 3 por intención (ideas, buscar, regalo, precios especiales).
 
 **Lo nuevo (3).** En escritorio, una foto grande a la izquierda con el botón «Lo quiero todo» (lleva a `lo-nuevo.html`) y, a la derecha, las 4 piezas más recientes en una cuadrícula de 2 × 2, con su nombre y su precio. La foto toma el alto de la cuadrícula. En celular, la foto va arriba y las piezas debajo. Solo muestra piezas que llegaron de verdad; oferta y «Quedan pocas» salen del catálogo, igual que en la tienda.
 

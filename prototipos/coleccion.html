@@ -188,7 +188,7 @@ dialog.panel:not([open]){display:none!important}
 .u-largo{display:none}
 .solo-escritorio{display:none!important}
 .icono.chico{width:18px;height:18px}
-/* Atajos de celular y tableta: botones de verdad, todos con la misma letra (Jost). Lo nuevo en champaña y Descuentos
+/* Atajos de celular y tableta: botones de verdad, todos con la misma letra (Jost). Lo nuevo en champaña y Precios especiales
    en borgoña suave: se distinguen por el color, no por otra tipografía */
 .atajos{background:var(--hueso);border-bottom:1px solid var(--perla)}
 /* Cuatro atajos en 2 × 2, de 44 px: todos se ven sin deslizar (decidido el 07/12/2026) */
@@ -196,7 +196,7 @@ dialog.panel:not([open]){display:none!important}
 .atajo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 12px;border:0;border-radius:2px;background:var(--suave);color:var(--tinta);font:400 .9375rem/1.2 var(--texto);text-align:center;text-decoration:none;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
 .atajo:hover{background:var(--oatmeal)}
 .atajo[aria-current]{background:var(--tinta);color:var(--hueso)}
-/* Descuentos se distingue solo por el color de la letra (borgoña); Lo nuevo va como los demás */
+/* Precios especiales se distingue solo por el color de la letra (borgoña); Lo nuevo va como los demás */
 :is(.atajo-desc,.nav-escritorio .nav-desc,.menu-dest.desc):not([aria-current]){color:var(--borgona);font-weight:500}
 /* Menú lateral: arriba los dos botones; abajo, cada grupo con su título pequeño y filas iguales en Jost, con flecha */
 .menu-destacados{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s5)}
@@ -561,7 +561,7 @@ window.hqhCarrito = (() => {
     <nav class="nav-escritorio" aria-label="Principal">
       <button type="button" data-abrir-menu>Tienda</button>
       <a class="nav-nuevo" href="lo-nuevo.html">Lo nuevo</a>
-      <a class="nav-desc" href="descuentos.html">Descuentos</a>
+      <a class="nav-desc" href="descuentos.html">Precios especiales</a>
       <a href="colecciones.html">Colecciones</a>
       <a class="nav-opcional" href="historias.html">Historias</a>
     </nav>
@@ -577,7 +577,7 @@ window.hqhCarrito = (() => {
   <div class="ancho">
     <button type="button" class="atajo" data-abrir-menu data-buscar><svg class="icono chico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Buscar</button>
     <a class="atajo atajo-nuevo" href="lo-nuevo.html">Lo nuevo</a>
-    <a class="atajo atajo-desc" href="descuentos.html">Descuentos</a>
+    <a class="atajo atajo-desc" href="descuentos.html">Precios especiales</a>
     <a class="atajo" href="tienda.html">Ver todos los artículos</a>
   </div>
 </nav>
@@ -593,7 +593,7 @@ window.hqhCarrito = (() => {
     <nav aria-label="Menú de la tienda">
       <ul class="menu-lista menu-primero">
         <li><a href="lo-nuevo.html">Lo nuevo</a></li>
-        <li><a class="menu-desc" href="descuentos.html">Descuentos</a></li>
+        <li><a class="menu-desc" href="descuentos.html">Precios especiales</a></li>
       </ul>
       <p class="menu-titulo" id="m-tienda">Tienda</p>
       <ul class="menu-lista" aria-labelledby="m-tienda">
@@ -659,7 +659,7 @@ window.hqhCarrito = (() => {
         <p>Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
         <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Sí, quiero suscribirme</button>
       </div>
-      <div><h2 class="pie-h">Tienda</h2><ul><li><a href="tienda.html">Ver todos los artículos</a></li><li><a href="lo-nuevo.html">Lo nuevo</a></li><li><a href="descuentos.html">Descuentos</a></li><li><a href="colecciones.html">Colecciones</a></li><li><a href="lamparas.html">Lámparas</a></li><li><a href="por-mayor.html">Por mayor</a></li></ul></div>
+      <div><h2 class="pie-h">Tienda</h2><ul><li><a href="tienda.html">Ver todos los artículos</a></li><li><a href="lo-nuevo.html">Lo nuevo</a></li><li><a href="descuentos.html">Precios especiales</a></li><li><a href="colecciones.html">Colecciones</a></li><li><a href="lamparas.html">Lámparas</a></li><li><a href="por-mayor.html">Por mayor</a></li></ul></div>
       <div><h2 class="pie-h">Ayuda</h2><ul><li><a href="envios.html">Envíos</a></li><li><a href="cambios-y-garantia.html">Cambios y garantía</a></li><li><a href="pieza-rota.html">Reportar una pieza rota</a></li><li><a href="seguimiento.html">Seguir mi pedido</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="#" data-wa>Ayuda por WhatsApp</a></li></ul></div>
       <div><h2 class="pie-h">Su cuenta</h2><ul><li><a href="cuenta.html">Mi cuenta</a></li><li><a href="favoritos.html">Mis favoritos</a></li><li><a href="favoritos.html#avisos">Avisos de llegada</a></li></ul></div>
       <div><h2 class="pie-h">La marca</h2><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="historias.html">Historias</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="politica-de-datos.html">Tratamiento de datos</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li></ul></div>

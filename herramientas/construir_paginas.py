@@ -175,7 +175,7 @@ def tarjeta(nombre, meta, precio, antes=None, sello=False, agotado=False, datos=
     if antes:
         pct = round((1 - numero(precio) / numero(antes)) * 100) if numero(precio) and numero(antes) else 20
         p = ('<span class="oculto-visual">Ahora </span><strong>%s</strong><span class="oculto-visual">. Antes </span><s>%s</s>'
-             '<span class="oferta"><span class="oculto-visual">. Descuento del %d %%. </span><span aria-hidden="true">−%d %%</span></span>') % (precio, antes, pct, pct)
+             '<span class="oferta"><span class="oculto-visual">. Precio especial, %d %% menos. </span><span aria-hidden="true">−%d %%</span></span>') % (precio, antes, pct, pct)
     a = '<a href="%s">' % href if href else '<a href="/jarrones/ejemplo" data-proto>'
     # Etiquetas sobre la foto: se ven de un vistazo en la rejilla y la estantería
     chips = ''

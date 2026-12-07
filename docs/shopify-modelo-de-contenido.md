@@ -13,10 +13,10 @@ Lo que dice [POR CONFIRMAR] se decide al montar la tienda o con el negocio. Las 
 | Contenido | Dónde se edita en Shopify | Nota |
 |---|---|---|
 | Piezas: nombre, descripción, precio, fotos, variantes, modelo 3D | **Productos** | El modelo 3D en formato GLB lo trae Shopify |
-| Oferta | **Productos** → «Precio de comparación» | La pieza sale en oferta y entra sola a Descuentos |
+| Oferta | **Productos** → «Precio de comparación» | La pieza sale en oferta y entra sola a Precios especiales |
 | Quedan pocas y Agotada | **Productos** → inventario | Salen solos del inventario; no se marcan a mano |
 | Hecho, Diseño, Historia, medidas, origen, sello «Exclusivo», piezas que combinan | **Productos** → metacampos (sección 2) | Campos propios en el formulario de cada pieza |
-| Categorías, Toda la tienda, Lo nuevo, Descuentos, colecciones de ambiente | **Productos → Colecciones** (sección 3) | Automáticas con reglas, o manuales |
+| Categorías, Toda la tienda, Lo nuevo, Precios especiales, colecciones de ambiente | **Productos → Colecciones** (sección 3) | Automáticas con reglas, o manuales |
 | Testimonios, preguntas frecuentes, materiales, caminos, temporada, escenas de la galería | **Contenido → Metaobjetos** (sección 4) | Fichas con campos fijos, que se llenan como un formulario |
 | Inicio: orden de las secciones, títulos, fotos, botones | **Tienda online → Personalizar** (sección 5) | Las secciones se arrastran, se ocultan y se editan |
 | Historias | **Tienda online → Blog** (sección 6) | Cada historia es una entrada, con plantilla elegida |
@@ -72,7 +72,7 @@ Para los filtros por color y material, se usan los metacampos estándar de la ca
 | Porcelanas y figuras, Jarrones y recipientes, Flores artificiales, Mesa, Centros de mesa, Esculturas pequeñas, Decoraciones del hogar, Lámparas | Automática | «Tipo de producto» igual a la categoría |
 | Toda la tienda | La de Shopify | `/collections/all` ya existe |
 | Lo nuevo | Automática | Etiqueta igual a `nuevo`, ordenada «de la más nueva a la más antigua». Shopify no tiene regla por fecha de creación; se quita la etiqueta cuando la pieza deja de ser nueva [POR CONFIRMAR: después de cuántos días; se puede automatizar con Shopify Flow] |
-| Descuentos | Automática, «cumplir todas» | Precio de comparación mayor que 0 **y** inventario mayor que 0: así una agotada no sale en Descuentos |
+| Precios especiales (identificador `descuentos`) | Automática, «cumplir todas» | Precio de comparación mayor que 0 **y** inventario mayor que 0: así una agotada no sale en Precios especiales |
 | La mesa que recibe, Primer hogar, Regalos que se guardan | Manual | Las piezas se eligen a mano |
 | Selección del inicio (estantería) | Manual | Las piezas que el negocio quiere mostrar en el inicio |
 
@@ -88,7 +88,7 @@ Regla: lo que aparece **una sola vez** (un título del inicio, por ejemplo) va e
 
 | Metaobjeto | Campos | Lo usan |
 |---|---|---|
-| **Pregunta frecuente** | Pregunta · Respuesta (texto enriquecido) · Tema (envíos, pagos, cambios, piezas, mayoristas) · «Mostrar en el inicio» (sí o no) · Orden | Página de preguntas, «Antes de comprar» del inicio, categorías, Descuentos |
+| **Pregunta frecuente** | Pregunta · Respuesta (texto enriquecido) · Tema (envíos, pagos, cambios, piezas, mayoristas) · «Mostrar en el inicio» (sí o no) · Orden | Página de preguntas, «Antes de comprar» del inicio, categorías, Precios especiales |
 | **Testimonio** (si no se usa una app de reseñas) | Estrellas (1 a 5) · Título · Texto · Nombre e inicial · Ciudad · Pieza (producto) · Respuesta de la tienda · Fecha · Permiso de publicar (sí o no) | Testimonios del inicio (solo 3 estrellas o más) y fichas (todas) |
 | **Material** | Nombre · Foto de detalle · Texto corto · Colección a la que lleva | «Calidad que se ve de cerca», ficha, filtros |
 | **Camino** | Antetítulo · Título · Línea · Foto de fondo · Enlace · Texto del botón | «¿Qué lo trae hoy?» |
@@ -122,10 +122,10 @@ Cada sección del prototipo es una sección del tema con ajustes. El movimiento 
 
 **Partes globales** (grupos de secciones de Shopify, editables en todas las páginas):
 - **Cabecera:**
-  - Menú «Principal» de Navegación: Tienda, Lo nuevo, Descuentos, Colecciones, Historias, Por mayor. Lo nuevo y Descuentos llevan su estilo destacado por ajuste.
+  - Menú «Principal» de Navegación: Tienda, Lo nuevo, Precios especiales, Colecciones, Historias, Por mayor. Lo nuevo y Precios especiales llevan su estilo destacado por ajuste.
   - Menú «Atajos de celular» de Navegación.
   - Íconos de cuenta, favoritos y carrito.
-- **Menú lateral:** menú «Tienda», más las dos tarjetas destacadas (Lo nuevo y Descuentos) como ajustes.
+- **Menú lateral:** menú «Tienda», más las dos tarjetas destacadas (Lo nuevo y Precios especiales) como ajustes.
 - **Pie:**
   - Franja del boletín, con títulos y textos por ajuste.
   - Cuatro menús de Navegación: Tienda, Ayuda, Su cuenta y La marca.

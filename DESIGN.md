@@ -16,7 +16,7 @@ Tienda de decoración para el hogar, cálida y editorial, sin lujo impostado. Se
 | Texto secundario | `--cafe-humo` | #705C51 | Bajadas, metadatos, precio anterior | Texto de menos de 14 px |
 | Líneas | `--perla` | #CDC9C6 | Divisores decorativos | Bordes de controles |
 | **Compra** | `--compra` | #F4D9A0 (champaña) + canto #B8862B | **Solo** los botones de comprar: Agregar al carrito, Ir a pagar, Pagar | Fondos, textos, íconos |
-| Borgoña | `--borgona` | #722F37 | Sello de precio especial «−N %», Descuentos (letra), favoritos marcados | Botones de compra |
+| Borgoña | `--borgona` | #722F37 | Sello de precio especial «−N %», «Precios especiales» de la cabecera (letra), favoritos marcados | Botones de compra |
 | Dorado | #A8823E | | Estrellas, íconos finos de razones y calidad | Texto pequeño |
 | Éxito | `--exito` / `--exito-fondo` | #3F6B4E / #E6EEE7 | Aviso de entrega, confirmaciones, hover de «Comprar ahora» | |
 | Aviso | #8A4F0E sobre #F7EAD6 | | «Quedan pocas», solo con conteo real | Urgencia inventada |
@@ -48,9 +48,9 @@ Un solo par en toda la tienda:
 
 ## 6. Cabecera y menú
 
-- **Escritorio:** logo, cinco palabras (Tienda, Lo nuevo, Descuentos, Colecciones, Historias) en Jost 15 px; Descuentos solo con letra borgoña; al pasar el cursor se dibuja una línea; la página actual la deja puesta (2 px). A la derecha: Buscar, Ingresar, Favoritos, Carrito.
-- **Celular y tableta:** Menú, logo, Ingresar, Favoritos y Carrito, cada uno con su palabra de 13 px bajo el ícono (áreas de 48 × 52 px; por debajo de 360 px de ancho quedan solo los íconos). Debajo, cuatro atajos iguales en papel suave, en 2 × 2 y de 44 px de alto, todos a la vista sin deslizar: Buscar, Lo nuevo, Descuentos y Ver todos los artículos (decidido el 07/12/2026).
-- **Menú lateral:** buscador; Lo nuevo y Descuentos como filas; «Tienda» con sus categorías (filas de 56 px con flecha) y «Ver todos los artículos»; Colecciones e Historias; al pie, en letra pequeña y dos columnas: cuenta, favoritos, seguir el pedido, ayuda para elegir, por mayor y WhatsApp. Un solo título de grupo («Tienda»). Nada de tarjetas ni colores de fondo distintos.
+- **Escritorio:** logo, cinco palabras (Tienda, Lo nuevo, Precios especiales, Colecciones, Historias) en Jost 15 px; Precios especiales solo con letra borgoña (lleva a la página de precios especiales, `descuentos.html`; nombre decidido el 07/12/2026); al pasar el cursor se dibuja una línea; la página actual la deja puesta (2 px). A la derecha: Buscar, Ingresar, Favoritos, Carrito.
+- **Celular y tableta:** Menú, logo, Ingresar, Favoritos y Carrito, cada uno con su palabra de 13 px bajo el ícono (áreas de 48 × 52 px; por debajo de 360 px de ancho quedan solo los íconos). Debajo, cuatro atajos iguales en papel suave, en 2 × 2 y de 44 px de alto, todos a la vista sin deslizar: Buscar, Lo nuevo, Precios especiales y Ver todos los artículos (decidido el 07/12/2026).
+- **Menú lateral:** buscador; Lo nuevo y Precios especiales como filas; «Tienda» con sus categorías (filas de 56 px con flecha) y «Ver todos los artículos»; Colecciones e Historias; al pie, en letra pequeña y dos columnas: cuenta, favoritos, seguir el pedido, ayuda para elegir, por mayor y WhatsApp. Un solo título de grupo («Tienda»). Nada de tarjetas ni colores de fondo distintos.
 
 ## 7. Tarjetas de pieza
 
