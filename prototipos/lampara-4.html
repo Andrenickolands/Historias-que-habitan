@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FBFAF9">
 <title>[EJEMPLO] [Lámpara de mesa tipo hongo] · Historias que Habitan</title>
 <meta name="description" content="Lámpara de mesa tipo hongo. $219.900. Envíos a todo Colombia.">
-<script type="application/ld+json" id="datos-producto">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Lámpara de mesa tipo hongo","brand":{"@type":"Brand","name":"Historias que Habitan"},"category":"Lámparas","offers":{"@type":"Offer","priceCurrency":"COP","price":"219900","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"inicio-estructura.html"},{"@type":"ListItem","position":2,"name":"Decoraciones del hogar","item":"decoracion.html"},{"@type":"ListItem","position":3,"name":"Lámparas","item":"lamparas.html"},{"@type":"ListItem","position":4,"name":"Lámpara de mesa tipo hongo"}]}]}</script>
+<script type="application/ld+json" id="datos-producto">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Lámpara de mesa tipo hongo","brand":{"@type":"Brand","name":"Historias que Habitan"},"category":"Lámparas","offers":{"@type":"Offer","priceCurrency":"COP","price":"219900","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"inicio.html"},{"@type":"ListItem","position":2,"name":"Decoraciones del hogar","item":"decoracion.html"},{"@type":"ListItem","position":3,"name":"Lámparas","item":"lamparas.html"},{"@type":"ListItem","position":4,"name":"Lámpara de mesa tipo hongo"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..600;1,500&family=Jost:wght@400..500&display=swap" rel="stylesheet">
@@ -62,9 +62,23 @@ img,svg{display:block}
 .fotos::-webkit-scrollbar{display:none}
 .fotos li{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;background:var(--perla);display:grid;place-content:center;text-align:center;padding:var(--s5);font-size:.8125rem}
 .fotos li:nth-child(2){background:var(--oatmeal)} .fotos li:nth-child(3){background:var(--piedra)}
-.galeria-pie{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s4) 0}
-.galeria-pie p{margin:0;font-size:.875rem;color:var(--cafe-humo);font-variant-numeric:tabular-nums}
-.galeria-pie div{display:flex;gap:var(--s2)}
+.carrusel-fotos{--fl-x:var(--s3)}
+/* Contador «1 / 5» en la esquina de abajo a la derecha, pequeño y sin sombra para no estorbar la foto (el corazón va
+   arriba a la derecha, el rótulo del lugar arriba a la izquierda y las flechas a media altura); el lector oye «Foto 1 de 5» */
+.cuenta-foto{position:absolute;right:var(--s3);bottom:var(--s3);z-index:2;margin:0;padding:2px 10px;border-radius:999px;background:rgba(251,250,249,.86);color:var(--tinta);font-size:.875rem;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+/* Miniaturas debajo de la foto: llevan directo a cada foto y marcan cuál se está viendo; se deslizan de lado */
+.miniaturas{position:relative;display:flex;gap:var(--s2);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--s4);margin:var(--s2) 0 0;padding:4px var(--s4);list-style:none}
+.miniaturas:empty{display:none}
+.miniaturas li{flex:none;scroll-snap-align:start}
+.miniaturas button{position:relative;display:grid;place-content:center;width:64px;height:64px;padding:0;border:1px solid var(--perla);border-radius:2px;background:var(--suave);overflow:hidden;cursor:pointer;color:var(--cafe-humo)}
+/* La marca va por dentro (el botón recorta lo que sale) y lleva un aro claro que la separa de las fotos oscuras */
+.miniaturas button::after{content:"";position:absolute;inset:0;border:2px solid transparent;border-radius:2px;pointer-events:none}
+.miniaturas button[aria-current=true]::after{border-color:var(--tinta);box-shadow:inset 0 0 0 2px var(--hueso)}
+@media (hover:hover){.miniaturas button:not([aria-current=true]):hover::after{border-color:var(--cafe-humo);box-shadow:inset 0 0 0 2px var(--hueso)}}
+/* Foco: el ámbar de todo el sitio, por fuera (la selección va por dentro), a 2 px para que la fila no lo recorte */
+.miniaturas button:focus-visible{outline-offset:2px}
+.mini-img,.mini-arte{display:block;width:62px;height:62px;object-fit:cover}
+.mini-num{font:600 1.375rem/1 var(--titulo)}
 .boton-borde{display:inline-grid;place-content:center;width:44px;height:44px;background:var(--hueso);border:1px solid var(--cafe-humo);color:var(--tinta);border-radius:2px;cursor:pointer}
 .boton-borde:hover{background:var(--oatmeal)}
 .boton-borde[disabled]{opacity:.45;cursor:default}
@@ -255,11 +269,6 @@ html:not(.ver-notas) .sin-dato{display:none}
 /* Celular: foto cuadrada y sus controles encima, para que el nombre y el precio se vean en la primera pantalla */
 @media (max-width:639px){
   .fotos li{aspect-ratio:1/1}
-  .galeria-pie{position:absolute;left:0;right:0;top:calc(100vw - 60px);padding:0 var(--s3);pointer-events:none}
-  .galeria-pie>*{pointer-events:auto}
-  #cuenta-foto{display:inline-flex;align-items:center;min-height:36px;padding:8px 14px;border-radius:999px;background:rgba(251,250,249,.92);color:var(--tinta)}
-  .galeria-pie .boton-borde{border:0;border-radius:50%;background:rgba(251,250,249,.92);box-shadow:0 1px 4px rgba(49,38,32,.18)}
-  .galeria-pie .boton-borde[disabled]{opacity:.55}
 }
 /* Capturas de página completa: la barra fija se ve en la captura de la primera pantalla, no a media página */
 html.pagina-completa .barra-compra{display:none}
@@ -296,7 +305,7 @@ html.pagina-completa .barra-compra{display:none}
 
 .bloque{margin-top:var(--s7)}
 .bloque>h2{font:600 1.75rem/1.21 var(--titulo);margin:0 0 var(--s4)}
-.combinan{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:var(--s3);overflow-x:auto;margin:0 calc(var(--s4) * -1);padding:0 var(--s4) var(--s2);list-style:none;scroll-snap-type:x proximity}
+.combinan{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:var(--s3);overflow-x:auto;margin:0 calc(var(--s4) * -1);padding:0 var(--s4) var(--s2);list-style:none;scroll-snap-type:x proximity;scroll-padding:0 var(--s4)}
 .combinan li{scroll-snap-align:start;display:flex;flex-direction:column}
 /* Cada pieza que combina se agrega sin salir de la ficha */
 .agregar-combina{margin-top:var(--s3);width:100%;min-height:48px;gap:var(--s2);border-width:1.5px;font-size:1rem}
@@ -340,7 +349,9 @@ html.pagina-completa .barra-compra{display:none}
   .barra-botones{flex:none;width:440px}
 }
 /* El botón de WhatsApp sube cuando aparece la barra, para no taparla */
-.wa-flotante{transition:bottom var(--dur) var(--curva)}
+html .wa-flotante{transition:bottom var(--dur) var(--curva),background-color var(--dur) var(--curva)}
+/* En celular y tableta, si el botón quedaría encima de una miniatura, se aparta (sin fundido) solo mientras la toca */
+@media (max-width:959.98px){html.wa-tapa-minis .wa-flotante{visibility:hidden}}
 html.con-barra .wa-flotante{bottom:calc(var(--alto-barra,132px) + var(--s3))}
 
 #zoom{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--tinta);color:var(--hueso);overscroll-behavior:contain}
@@ -526,12 +537,16 @@ html.con-barra .wa-flotante{bottom:calc(var(--alto-barra,132px) + var(--s3))}
 .escena svg{position:absolute;inset:0;width:100%;height:100%}
 .escena .pantalla{fill:#EDE7DE;stroke:#B9AFA3;stroke-width:1;transition:fill 350ms var(--curva),filter 350ms var(--curva),stroke 350ms var(--curva)}
 .escena .metal{fill:#3B2A20}.escena .ceramica{fill:#F1EEE8;stroke:#B9AFA3}.escena .mesa{fill:#C9BFB2}
+/* La miniatura de la primera foto: el mismo dibujo, con la luz apagada */
+.mini-arte .pantalla{fill:#EDE7DE;stroke:#B9AFA3;stroke-width:1}.mini-arte .metal{fill:#3B2A20}.mini-arte .ceramica{fill:#F1EEE8;stroke:#B9AFA3}.mini-arte .mesa{fill:#C9BFB2}
 .luces[data-luz=on] .escena::before{opacity:.5;transition-duration:700ms}
 .luces[data-luz=on] .halo{opacity:1;transition-duration:700ms}
 .luces[data-luz=on] .pantalla{fill:var(--nucleo);stroke:var(--tono);filter:drop-shadow(0 0 9px var(--tono));transition-duration:700ms}
 .luz-foto small{position:absolute;left:0;right:0;top:var(--s3);padding:0 var(--s4);text-align:center;font-size:.75rem;transition:color 350ms var(--curva)}
 .luces[data-luz=on] .luz-foto small{color:var(--hueso)}
 @media (min-width:640px){.barra-luz{padding-left:0;padding-right:0}}
+/* Escritorio: las fotos van en columna, como en toda ficha; el interruptor sube encima de la primera foto, que es la que se enciende */
+@media (min-width:960px){.galeria:has(.luces){display:flex;flex-direction:column}.galeria .barra-luz{order:-1;padding:0 0 var(--s3)}}
 @media (prefers-reduced-motion:reduce){.escena::before,.escena .halo,.escena .pantalla,.luz-foto small{transition:none!important}}
 
 /* Esqueletos con la forma real del contenido */
@@ -546,17 +561,21 @@ html.con-barra .wa-flotante{bottom:calc(var(--alto-barra,132px) + var(--s3))}
 }
 @media (min-width:640px){
   .galeria{margin:0}
-  .galeria-pie,.acciones-foto{padding-left:0;padding-right:0}
+  .acciones-foto{padding-left:0;padding-right:0}
+  .miniaturas{margin-left:-4px;margin-right:-4px;padding:4px;scroll-padding:0 4px}
+  .miniaturas button{width:72px;height:72px}
+  .mini-img,.mini-arte{width:70px;height:70px}
   .combinan{grid-auto-columns:minmax(0,1fr);overflow:visible;margin:0;padding:0}
   h1{font-size:2.25rem}
 }
 @media (min-width:960px){
   .ancho{padding:0 var(--s6)}
   .producto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s8);align-items:start}
-  .fotos:not(.luces){flex-direction:column;overflow:visible;scroll-snap-type:none;gap:var(--s3)}
-  .fotos:not(.luces) li{flex:none;width:100%}
-  .galeria:not(:has(.luces)) .galeria-pie{display:none}
-  .galeria:has(.luces){position:sticky;top:88px}
+  /* Escritorio: todas las fotos en columna al costado del bloque de compra (lámparas incluidas); las miniaturas y el
+     contador son solo para celular y tableta, donde se ve una foto a la vez (decidido el 08/12/2026) */
+  .fotos{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:var(--s3)}
+  .fotos li{flex:none;width:100%}
+  .galeria :is(.cuenta-foto,.miniaturas,.flechas-fotos){display:none}
   .compra{padding-top:0;position:sticky;top:var(--compra-top,88px)}
   .calidad-lista{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}
   .cierre-compra{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:center}
@@ -786,6 +805,40 @@ html:not(.ver-notas) :is(.nota,.proto,.pend-foto,.nota-foto,.cierre2-nota,.bv-pr
 html:not(.ver-notas) .pendiente{display:none!important}
 html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:var(--cafe-humo);font-style:italic}
 html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
+/* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
+   La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
+   la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
+   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
+   ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
+.carrusel{position:relative}
+.pista{scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista.en-bucle{scroll-snap-type:none}
+/* Solo button.flecha: las filas de garantías de la ficha usan íconos <svg class="icono flecha"> que no son botones */
+.flechas{position:absolute;top:0;bottom:0;left:var(--fl-x,0px);right:var(--fl-x,0px);z-index:3;pointer-events:none}
+.flechas[hidden]{display:none}
+@media (min-width:640px){.flechas.hasta-640{display:none}}
+@media (min-width:960px){.flechas.hasta-960{display:none}}
+button.flecha{position:absolute;top:var(--fl-centro,50%);display:grid;place-content:center;width:44px;height:44px;margin-top:-22px;padding:0;border:1px solid rgba(251,250,249,.4);border-radius:50%;background:rgba(49,38,32,.44);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--hueso);box-shadow:0 4px 14px rgba(49,38,32,.16);cursor:pointer;pointer-events:auto;transition:opacity 200ms ease-out,visibility 0s,background-color 150ms ease-out,scale 120ms ease-out}
+button.flecha[data-dir="-1"]{left:0}
+button.flecha[data-dir="1"]{right:0}
+button.flecha svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1.5px rgba(30,22,18,.55))}
+button.flecha:active{scale:.94}
+button.flecha:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 2px var(--hueso)}
+button.flecha[aria-disabled=true]{opacity:0;visibility:hidden;transition:opacity 200ms ease-out,visibility 0s 200ms}
+.flecha-tip{position:absolute;bottom:calc(100% + 8px);padding:5px 10px;border-radius:2px;background:var(--tinta);color:var(--hueso);font:400 .875rem/1.3 var(--texto);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 120ms ease-out}
+button.flecha[data-dir="-1"] .flecha-tip{left:0}
+button.flecha[data-dir="1"] .flecha-tip{right:0}
+@media (hover:hover){
+  button.flecha:hover{background:rgba(49,38,32,.68)}
+  button.flecha:hover .flecha-tip{opacity:1}
+}
+button.flecha:focus-visible .flecha-tip{opacity:1}
+@media (hover:hover) and (pointer:fine){.pista.arrastrable{cursor:grab}}
+.pista.arrastrando,.pista.arrastrando a{cursor:grabbing}
+.pista.arrastrando{scroll-snap-type:none;scroll-behavior:auto;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){button.flecha,.flecha-tip{transition:none}}
 /* sitio:fin */
 </style>
 </head>
@@ -826,10 +879,10 @@ window.hqhCarrito = (() => {
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="ancho">
-    <button class="util solo-movil" type="button" data-abrir-menu aria-label="Abrir el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="u-txt" aria-hidden="true">Menú</span></button>
-    <a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
+    <button class="util solo-movil" type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="u-txt" aria-hidden="true">Menú</span></button>
+    <a class="marca" href="inicio.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
     <nav class="nav-escritorio" aria-label="Principal">
-      <button type="button" data-abrir-menu>Tienda</button>
+      <button type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu">Tienda</button>
       <a class="nav-nuevo" href="lo-nuevo.html">Lo nuevo</a>
       <a class="nav-desc" href="descuentos.html">Precios especiales</a>
       <a href="colecciones.html">Colecciones</a>
@@ -895,27 +948,26 @@ window.hqhCarrito = (() => {
 
 <main id="contenido" class="ancho">
   <nav class="migas" aria-label="Ruta de navegación">
-    <ol><li><a href="inicio-estructura.html">Inicio</a></li><li><a href="decoracion.html">Decoraciones del hogar</a></li><li><a href="lamparas.html">Lámparas</a></li></ol>
+    <ol><li><a href="inicio.html">Inicio</a></li><li><a href="decoracion.html">Decoraciones del hogar</a></li><li><a href="lamparas.html">Lámparas</a></li></ol>
   </nav>
 
   <!-- AIDCA · Atención: las fotos, el nombre, la calificación y el precio; el bloque de compra ya trae las razones y los botones -->
   <div class="producto" id="producto">
     <section class="galeria" aria-label="Fotos de la pieza">
-      <ul class="fotos luces" data-luz="off" data-tono="calida" id="fotos" tabindex="0" aria-label="Fotos: use las flechas para pasar">
+      <div class="carrusel carrusel-fotos">
+      <ul class="fotos pista luces" data-luz="off" data-tono="calida" id="fotos" tabindex="0" aria-label="Fotos: use las flechas para pasar">
         <li class="luz-foto" data-tonos="calida neutra"><div class="escena" style="--lx:50%;--ly:40%"><span class="halo"></span><svg viewBox="0 0 200 250" aria-hidden="true" focusable="false"><rect class="mesa" x="0" y="232" width="200" height="18"/><path class="metal" d="M76 232 H124 L118 222 H82 Z"/><rect class="metal" x="96" y="118" width="8" height="106"/><path class="pantalla" d="M58 122 Q58 70 100 70 Q142 70 142 122 Z"/></svg></div><small>[ILUSTRACIÓN DE EJEMPLO] Aquí van las fotos reales: apagada y encendida en cada tono</small></li>
         <li class="con-foto"><img class="foto-img" src="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 50vw, 100vw" alt="La lámpara en un ambiente" loading="lazy" decoding="async" data-clave="ambiente-sala" data-escena><span class="foto-lugar">En la sala</span></li>
         <li class="con-foto"><img class="foto-img" src="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 50vw, 100vw" alt="Lámpara: detalle del acabado" loading="lazy" decoding="async" data-clave="lampara-4"></li>
         <li class="con-foto"><img class="foto-img" src="https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 50vw, 100vw" alt="La lámpara en otro ambiente" loading="lazy" decoding="async" data-clave="ambiente-repisa" data-escena><span class="foto-lugar">En una repisa</span></li>
         <li class="con-foto"><img class="foto-img" src="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 50vw, 100vw" alt="Lámpara: escala, junto a un objeto conocido" loading="lazy" decoding="async" data-clave="lampara-4"></li>
       </ul>
+      <div class="flechas flechas-fotos"><button type="button" class="flecha" data-dir="-1" id="foto-antes" aria-controls="fotos" aria-label="Foto anterior" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg><span class="flecha-tip" aria-hidden="true">Foto anterior</span></button><button type="button" class="flecha" data-dir="1" id="foto-despues" aria-controls="fotos" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg><span class="flecha-tip" aria-hidden="true">Foto siguiente</span></button></div>
+      <p class="cuenta-foto" id="cuenta-foto"><span id="cuenta-ver" aria-hidden="true">1 / 5</span><span class="oculto-visual" id="cuenta-leer" aria-live="polite">Foto 1 de 5</span></p>
       <button type="button" class="fav-foto" data-fav="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3 4.8 13.4a4.7 4.7 0 0 1 0-6.6 4.6 4.6 0 0 1 6.5 0l.7.7.7-.7a4.6 4.6 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/></svg></button>
-      <div class="galeria-pie">
-        <p id="cuenta-foto" aria-live="polite">Foto 1 de 5</p>
-        <div>
-          <button class="boton-borde" type="button" id="foto-antes" aria-label="Foto anterior" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-          <button class="boton-borde" type="button" id="foto-despues" aria-label="Foto siguiente"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-        </div>
       </div>
+      <!-- Miniaturas: una por foto, en el mismo orden; las arma alta_fidelidad.py · miniaturas() a partir de la lista #fotos -->
+      <ul class="miniaturas pista" id="miniaturas" aria-label="Elegir una foto"><li><button type="button" data-foto="0" aria-controls="fotos" aria-current="true" aria-label="Foto 1 de 5"><svg class="mini-arte" viewBox="0 0 200 250" aria-hidden="true" focusable="false"><rect class="mesa" x="0" y="232" width="200" height="18"/><path class="metal" d="M76 232 H124 L118 222 H82 Z"/><rect class="metal" x="96" y="118" width="8" height="106"/><path class="pantalla" d="M58 122 Q58 70 100 70 Q142 70 142 122 Z"/></svg></button></li><li><button type="button" data-foto="1" aria-controls="fotos" aria-label="Foto 2 de 5"><img class="mini-img" src="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="80px" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" data-foto="2" aria-controls="fotos" aria-label="Foto 3 de 5"><img class="mini-img" src="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="80px" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" data-foto="3" aria-controls="fotos" aria-label="Foto 4 de 5"><img class="mini-img" src="https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/35266313/pexels-photo-35266313.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="80px" alt="" loading="lazy" decoding="async"></button></li><li><button type="button" data-foto="4" aria-controls="fotos" aria-label="Foto 5 de 5"><img class="mini-img" src="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6207344/pexels-photo-6207344.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="80px" alt="" loading="lazy" decoding="async"></button></li></ul>
       <div class="barra-luz">
         <div class="interruptor"><span id="et-luz">Luz</span>
           <button type="button" role="switch" aria-checked="false" aria-labelledby="et-luz" id="luz"><span class="perilla"></span></button>
@@ -1045,7 +1097,7 @@ window.hqhCarrito = (() => {
     <div class="visor" id="visor">
       <canvas id="lienzo-3d" hidden tabindex="0" aria-label="Modelo 3D del jarrón. Use las flechas del teclado o los botones para girarlo y acercarlo."></canvas>
       <div class="visor-inicio" id="inicio-3d">
-        <p>[IMAGEN FIJA DE LA PIEZA]</p>
+        <p class="nota">[IMAGEN FIJA DE LA PIEZA]</p>
         <button class="boton secundario" type="button" id="abrir-3d">Ver la pieza en 3D</button>
         <p id="estado-3d" role="status"></p>
       </div>
@@ -1143,11 +1195,14 @@ window.hqhCarrito = (() => {
   <section class="bloque" aria-labelledby="t-combinan">
     <h2 id="t-combinan">Piezas que combinan</h2>
     <!-- Espacio previsto para recomendaciones con IA en una fase posterior; hoy se elige a mano. -->
-    <ul class="combinan">
-      <li><a href="#" data-proto><div class="foto">[FOTO DEL PRODUCTO]</div><h3>[Flores artificiales]</h3><p>[Precio]</p></a><button class="boton secundario agregar-combina" type="button" data-agregar-pieza="Ramo de flores artificiales" data-precio="49900"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>Agregar al carrito</button></li>
-      <li><a href="#" data-proto><div class="foto">[FOTO DEL PRODUCTO]</div><h3>[Recipiente pequeño]</h3><p>[Precio]</p></a><button class="boton secundario agregar-combina" type="button" data-agregar-pieza="Recipiente pequeño de cerámica" data-precio="79900"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>Agregar al carrito</button></li>
-      <li><a href="#" data-proto><div class="foto">[FOTO DEL PRODUCTO]</div><h3>[Figura de porcelana]</h3><p>[Precio]</p></a><button class="boton secundario agregar-combina" type="button" data-agregar-pieza="Figura de porcelana" data-precio="69900"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>Agregar al carrito</button></li>
+    <div class="carrusel">
+    <ul class="combinan pista" id="pista-combinan" data-centro=".foto">
+      <li><a href="pieza-jarron-con-relieve.html"><div class="foto"><img class="foto-img" src="https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/14608172/pexels-photo-14608172.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 25vw, 50vw" alt="" loading="lazy" decoding="async" data-clave="jarron-con-relieve"></div><h3>[Jarrón con relieve]</h3><p><b>$219.900</b></p></a><button class="boton secundario agregar-combina" type="button" data-agregar-pieza="Jarrón con relieve" data-precio="219900"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>Agregar al carrito</button></li>
+      <li><a href="pieza-escultura-curva-cafe.html"><div class="foto"><img class="foto-img" src="https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 25vw, 50vw" alt="" loading="lazy" decoding="async" data-clave="escultura-curva-cafe"></div><h3>[Escultura curva café]</h3><p><b>$179.900</b> <span class="chip-estado chip-pocas">Queda 1</span></p></a><button class="boton secundario agregar-combina" type="button" data-agregar-pieza="Escultura curva café" data-precio="179900"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>Agregar al carrito</button></li>
+      <li><a href="pieza-recipiente-con-tapa-de-ceramica.html"><div class="foto"><img class="foto-img" src="https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=400 400w, https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" data-ref="banco" sizes="(min-width: 960px) 25vw, 50vw" alt="" loading="lazy" decoding="async" data-clave="recipiente-con-tapa-de-ceramica"></div><h3>[Recipiente con tapa de cerámica]</h3><p><b>$99.900</b></p></a><button class="boton secundario agregar-combina" type="button" data-agregar-pieza="Recipiente con tapa de cerámica" data-precio="99900"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>Agregar al carrito</button></li>
     </ul>
+    <div class="flechas hasta-640" data-pista="pista-combinan"><button type="button" class="flecha" data-dir="-1" aria-controls="pista-combinan" aria-label="Ver piezas anteriores"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg><span class="flecha-tip" aria-hidden="true">Ver piezas anteriores</span></button><button type="button" class="flecha" data-dir="1" aria-controls="pista-combinan" aria-label="Ver piezas siguientes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg><span class="flecha-tip" aria-hidden="true">Ver piezas siguientes</span></button></div>
+    </div>
   </section>
 
   <footer class="pie">
@@ -1164,7 +1219,7 @@ window.hqhCarrito = (() => {
       <div><h2 class="pie-h">La marca</h2><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="historias.html">Historias</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="politica-de-datos.html">Tratamiento de datos</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li></ul></div>
     </div>
     <div class="pie-legal">
-      <a class="pie-logo" href="inicio-estructura.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
+      <a class="pie-logo" href="inicio.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
       <p class="pie-lema">Objetos que se vuelven herencia.</p>
       <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia<span class="pendiente"> · [POR CONFIRMAR: razón social, NIT y correo]</span></p>
       <p>Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a></p>
@@ -1230,8 +1285,8 @@ window.hqhCarrito = (() => {
       <h3>Combinan con esta pieza</h3>
       <!-- Dos piezas complementarias elegidas a mano; espacio previsto para recomendaciones con IA más adelante. -->
       <ul class="lineas">
-        <li><div class="mini"></div><div><strong>[Ramo de flores artificiales]</strong><span>$49.900 [EJEMPLO]</span></div><button class="boton secundario chico" type="button" data-rec="[Ramo de flores artificiales]" data-precio="49900">Agregar</button></li>
-        <li><div class="mini"></div><div><strong>[Recipiente pequeño de cerámica]</strong><span>$79.900 [EJEMPLO]</span></div><button class="boton secundario chico" type="button" data-rec="[Recipiente pequeño de cerámica]" data-precio="79900">Agregar</button></li>
+        <li><div class="mini"></div><div><strong>[Jarrón con relieve]</strong><span>$219.900</span></div><button class="boton secundario chico" type="button" data-rec="Jarrón con relieve" data-precio="219900">Agregar</button></li>
+        <li><div class="mini"></div><div><strong>[Escultura curva café]</strong><span>$179.900</span></div><button class="boton secundario chico" type="button" data-rec="Escultura curva café" data-precio="179900">Agregar</button></li>
       </ul>
     </div>
   </div>
@@ -1258,18 +1313,70 @@ const track = (event, datos) => (window.dataLayer = window.dataLayer || []).push
 const WHATSAPP = ''; // [POR CONFIRMAR]
 let agotado = false;
 
-/* Galería: botones, teclado y desplazamiento con el dedo */
-const fotos = $('fotos'), total = fotos.children.length;
+/* Galería: botones, miniaturas, teclado y desplazamiento con el dedo */
+const fotos = $('fotos'), total = fotos.children.length, minis = $('miniaturas');
+const modoFoto = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 const fotoActual = () => Math.round(fotos.scrollLeft / fotos.clientWidth);
-const irA = n => fotos.scrollTo({ left: n * fotos.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+const irA = n => fotos.scrollTo({ left: n * fotos.clientWidth, behavior: modoFoto() });
 let ultima = 0;
 fotos.addEventListener('scroll', () => {
   const n = fotoActual(); if (n === ultima) return; ultima = n;
-  $('cuenta-foto').textContent = `Foto ${n + 1} de ${total}`;
-  $('foto-antes').disabled = n === 0; $('foto-despues').disabled = n === total - 1;
+  marcarFoto(n);
 }, { passive: true });
-$('foto-antes').onclick = () => irA(fotoActual() - 1);
-$('foto-despues').onclick = () => irA(fotoActual() + 1);
+/* Las flechas van sobre la foto, como en todas las galerías (sitio.py · flechas()); en un extremo se esconden y, si
+   tenían el foco, lo pasan a la otra. El contador dice «2 / 5» y la miniatura de la foto que se ve queda marcada. */
+function marcarFoto(n) {
+  $('cuenta-ver').textContent = `${n + 1} / ${total}`;
+  // Se anuncia solo la foto donde se detiene, no cada una por la que pasa
+  clearTimeout(marcarFoto.espera);
+  marcarFoto.espera = setTimeout(() => { $('cuenta-leer').textContent = `Foto ${fotoActual() + 1} de ${total}`; }, 350);
+  [[$('foto-antes'), $('foto-despues'), n === 0], [$('foto-despues'), $('foto-antes'), n === total - 1]].forEach(([b, otra, fin]) => {
+    b.setAttribute('aria-disabled', fin);
+    if (fin && document.activeElement === b) otra.focus({ preventScroll: true });
+  });
+  if (!minis) return;
+  minis.querySelectorAll('button[data-foto]').forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  // La miniatura marcada siempre se ve: si quedó fuera, la fila de miniaturas se corre (la página no se mueve)
+  const li = minis.children[n];
+  if (li && (li.offsetLeft < minis.scrollLeft || li.offsetLeft + li.offsetWidth > minis.scrollLeft + minis.clientWidth))
+    minis.scrollTo({ left: li.offsetLeft - (minis.clientWidth - li.offsetWidth) / 2, behavior: modoFoto() });
+}
+/* Cada miniatura lleva directo a su foto (si la fila se arrastró con el ratón, el clic no cuenta: sitio.py) */
+if (minis) minis.addEventListener('click', e => {
+  const b = e.target.closest('button[data-foto]');
+  if (b) irA(+b.dataset.foto);
+});
+/* El WhatsApp flotante se aparta solo si quedaría encima de una miniatura que se ve (bajo 960 px, en el CSS) */
+const wa = document.querySelector('.wa-flotante');
+if (minis && minis.children.length && wa) {
+  let pedido = 0;
+  const revisar = () => {
+    pedido = 0;
+    const f = wa.getBoundingClientRect(), s = minis.getBoundingClientRect(), m = 8;
+    const tapa = [...minis.children].some(li => {
+      const r = li.getBoundingClientRect();   // solo la parte que deja ver la fila
+      const izq = Math.max(r.left, s.left), der = Math.min(r.right, s.right);
+      return der > izq && der > f.left - m && izq < f.right + m && r.bottom > f.top - m && r.top < f.bottom + m;
+    });
+    document.documentElement.classList.toggle('wa-tapa-minis', tapa);
+  };
+  const pedir = () => { if (!pedido) pedido = requestAnimationFrame(revisar); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  minis.addEventListener('scroll', pedir, { passive: true });
+  wa.addEventListener('transitionend', pedir);
+  pedir();
+}
+/* En escritorio las fotos van en columna y no se pasan con flechas: la lista deja de ser una parada de Tab */
+const escritorio = matchMedia('(min-width:960px)');
+const modoLista = () => {
+  if (escritorio.matches) { fotos.removeAttribute('tabindex'); fotos.setAttribute('aria-label', 'Fotos de la pieza'); }
+  else { fotos.tabIndex = 0; fotos.setAttribute('aria-label', 'Fotos: use las flechas para pasar'); }
+};
+modoLista();
+escritorio.addEventListener('change', modoLista);
+$('foto-antes').onclick = () => { if (fotoActual() > 0) irA(fotoActual() - 1); };
+$('foto-despues').onclick = () => { if (fotoActual() < total - 1) irA(fotoActual() + 1); };
 fotos.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); irA(Math.min(total - 1, fotoActual() + 1)); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); irA(Math.max(0, fotoActual() - 1)); }
@@ -1638,7 +1745,7 @@ document.addEventListener('click', e => {
   const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const decir = t => { if (window.anunciar) window.anunciar(t); };
   const evento = (e, x) => (window.dataLayer = window.dataLayer || []).push({ event: e, ...x });
-  const archivo = () => location.pathname.split('/').pop() || 'inicio-estructura.html';
+  const archivo = () => location.pathname.split('/').pop() || 'inicio.html';
 
   /* Cuenta: con sesión saluda por el nombre; sin sesión invita a ingresar. Se repinta al ingresar o salir */
   function pintarCuenta() {
@@ -1813,6 +1920,176 @@ document.addEventListener('click', e => {
     });
     document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
   }).catch(() => {});
+})();
+
+/* Galerías que se deslizan de lado (herramientas/sitio.py · flechas()).
+   · Cada flecha avanza las tarjetas que se ven completas y deja la galería en el borde de una tarjeta. En un extremo, la
+     flecha de ese lado se esconde (aria-disabled) y, si tenía el foco, lo pasa a la otra. Si todo cabe o la galería no
+     se desliza en ese ancho, no hay flechas.
+   · Con el ratón, toda .pista también se arrastra; al soltar, se acomoda en la tarjeta más cercana y el clic no abre nada.
+   · data-bucle: la fila no tiene fin. Se copian las tarjetas al final, ocultas para lectores de pantalla y teclado (inert).
+   · data-pasa-solo: la fila avanza sola, despacio. Se detiene con el cursor encima, con el foco dentro, al tocarla (queda
+     quieta hasta que sale de la pantalla), fuera de pantalla, en las capturas (?captura) y siempre que la persona pidió menos movimiento. */
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const modo = () => quieto.matches ? 'auto' : 'smooth';
+  const desliza = p => p.scrollWidth - p.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(p).overflowX);
+  const puestos = p => {   // dónde empieza cada tarjeta, medido desde la primera
+    const li = p.querySelectorAll(':scope > li');
+    return li.length ? [...li].map(x => x.offsetLeft - li[0].offsetLeft) : [0];
+  };
+  const cercano = (lista, meta) => lista.reduce((a, b) => Math.abs(b - meta) < Math.abs(a - meta) ? b : a);
+  const alTerminar = (p, hecho) => {   // cuando acaba un desplazamiento suave (o a los 600 ms, si no hubo)
+    let listo = false; const una = () => { if (!listo) { listo = true; hecho(); } };
+    p.addEventListener('scrollend', una, { once: true }); setTimeout(una, 600);
+  };
+
+  function arrastrar(p) {
+    let x0 = 0, s0 = 0, xa = 0, ta = 0, v = 0, activo = false, movio = false;
+    const marca = () => p.classList.toggle('arrastrable', desliza(p));
+    if ('ResizeObserver' in window) new ResizeObserver(marca).observe(p);
+    marca();
+    p.addEventListener('dragstart', e => e.preventDefault());
+    p.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !desliza(p)) return;
+      activo = true; movio = false; x0 = xa = e.clientX; ta = e.timeStamp; s0 = p.scrollLeft; v = 0;
+    });
+    p.addEventListener('pointermove', e => {
+      if (!activo) return;
+      const dx = e.clientX - x0;
+      if (!movio) {
+        if (Math.abs(dx) < 6) return;
+        movio = true; p.setPointerCapture(e.pointerId); p.classList.add('arrastrando');
+      }
+      if (e.timeStamp > ta) { v = (e.clientX - xa) / (e.timeStamp - ta); xa = e.clientX; ta = e.timeStamp; }
+      p.scrollLeft = s0 - dx;
+    });
+    const soltar = () => {
+      if (!activo) return;
+      activo = false;
+      if (!movio) return;
+      setTimeout(() => { movio = false; }, 0);   // el clic que sigue a un arrastre no abre la tarjeta
+      const max = p.scrollWidth - p.clientWidth, meta = p.scrollLeft - v * 180;   // un poco de impulso
+      p.scrollTo({ left: Math.max(0, Math.min(max, cercano(puestos(p), meta))), behavior: modo() });
+      alTerminar(p, () => p.classList.remove('arrastrando'));
+    };
+    p.addEventListener('pointerup', soltar);
+    p.addEventListener('pointercancel', soltar);
+    p.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+
+  function bucle(p) {
+    const orig = [...p.children];
+    if (orig.length < 2) return null;
+    const copiar = () => orig.forEach(li => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+      c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      p.append(c);
+    });
+    const vuelta = () => p.children[orig.length].offsetLeft - orig[0].offsetLeft;
+    copiar();
+    while (p.children.length < orig.length * 5 && p.scrollWidth - p.clientWidth < vuelta()) copiar();
+    p.classList.add('en-bucle');
+    // Quieta en una punta, la fila salta a la vuelta idéntica: el salto no se ve y siempre se puede seguir
+    let espera = 0;
+    p.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        if (p.classList.contains('arrastrando')) return;
+        const w = vuelta();
+        if (p.scrollLeft >= w + 1) p.scrollLeft -= w; else if (p.scrollLeft < 1) p.scrollLeft += w;
+      }, 160);
+    }, { passive: true });
+    return vuelta;
+  }
+
+  function pasaSolo(p, vuelta) {
+    const zona = p.closest('.carrusel') || p, motivos = new Set(['fuera']);
+    const VEL = 28;   // px por segundo: se alcanza a leer sin perseguir la tarjeta
+    let pos = 0, t0 = 0, raf = 0;
+    const cuadro = t => {
+      raf = 0;
+      if (motivos.size) return;
+      const dt = t0 ? Math.min(t - t0, 50) : 0; t0 = t;
+      if (Math.abs(p.scrollLeft - pos) > 2) pos = p.scrollLeft;   // la persona la movió
+      pos += VEL * dt / 1000;
+      const w = vuelta(); if (pos >= w) pos -= w;
+      p.scrollLeft = pos;
+      raf = requestAnimationFrame(cuadro);
+    };
+    const poner = (m, si) => {
+      si ? motivos.add(m) : motivos.delete(m);
+      if (motivos.size) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf) { t0 = 0; pos = p.scrollLeft; raf = requestAnimationFrame(cuadro); }
+    };
+    poner('quieto', quieto.matches);
+    quieto.addEventListener('change', () => poner('quieto', quieto.matches));
+    if (document.documentElement.classList.contains('captura')) poner('captura', true);
+    zona.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') poner('cursor', true); });
+    zona.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') poner('cursor', false); });
+    zona.addEventListener('focusin', () => poner('foco', true));
+    zona.addEventListener('focusout', e => { if (!zona.contains(e.relatedTarget)) poner('foco', false); });
+    // Al tocarla queda quieta para leer con calma; vuelve a pasar sola cuando sale de la pantalla y regresa
+    zona.addEventListener('touchstart', () => poner('toque', true), { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { poner('fuera', !e.isIntersecting); if (!e.isIntersecting) poner('toque', false); }).observe(p);
+    else poner('fuera', false);
+  }
+
+  document.querySelectorAll('.pista').forEach(arrastrar);
+
+  document.querySelectorAll('.flechas[data-pista]').forEach(caja => {
+    const p = document.getElementById(caja.dataset.pista); if (!p) return;
+    const [antes, despues] = caja.querySelectorAll('.flecha');
+    const vuelta = 'bucle' in p.dataset ? bucle(p) : null;
+    const paso = () => {   // las tarjetas que se ven completas
+      const li = p.querySelectorAll(':scope > li');
+      if (li.length < 2) return p.clientWidth;
+      const salto = li[1].offsetLeft - li[0].offsetLeft;   // una tarjeta más el hueco
+      const visible = p.clientWidth - parseFloat(getComputedStyle(p).paddingLeft);
+      return Math.max(1, Math.floor((visible + 1) / salto)) * salto;
+    };
+    const marcar = (b, otra, fin) => {
+      if ((b.getAttribute('aria-disabled') === 'true') === fin) return;
+      b.setAttribute('aria-disabled', fin);
+      if (fin && document.activeElement === b) otra.focus({ preventScroll: true });
+    };
+    const centrar = () => {   // con data-centro, las flechas quedan a media altura de la foto (o a data-centro-en de su alto)
+      const m = p.dataset.centro && p.querySelector(p.dataset.centro);
+      if (!m) return;
+      const a = m.getBoundingClientRect(), b = caja.getBoundingClientRect(), en = parseFloat(p.dataset.centroEn) || .5;
+      caja.style.setProperty('--fl-centro', Math.round(a.top - b.top + a.height * en) + 'px');
+    };
+    let pendiente = false;
+    const estado = () => {
+      pendiente = false;
+      caja.hidden = !desliza(p);
+      if (caja.hidden) return;
+      const max = p.scrollWidth - p.clientWidth;
+      marcar(antes, despues, !vuelta && p.scrollLeft < 2);
+      marcar(despues, antes, !vuelta && p.scrollLeft > max - 2);
+    };
+    const ir = dir => {
+      const d = paso();
+      if (vuelta) {   // en la fila sin fin, antes de llegar a una punta salta a la vuelta idéntica
+        const w = vuelta(), max = p.scrollWidth - p.clientWidth;
+        if (dir < 0 && p.scrollLeft < d + 1) p.scrollLeft += w;
+        else if (dir > 0 && p.scrollLeft + d > max - 1) p.scrollLeft -= w;
+      }
+      const lista = puestos(p), ahora = p.scrollLeft;
+      let destino = cercano(lista, ahora + dir * d);
+      if (dir > 0 && destino <= ahora + 1) destino = lista.find(x => x > ahora + 1) ?? destino;
+      if (dir < 0 && destino >= ahora - 1) destino = [...lista].reverse().find(x => x < ahora - 1) ?? destino;
+      p.scrollTo({ left: destino, behavior: modo() });
+    };
+    [[antes, -1], [despues, 1]].forEach(([b, dir]) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-disabled') !== 'true') ir(dir);
+    }));
+    p.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(estado); } }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { estado(); centrar(); }).observe(p);
+    estado(); centrar();
+    if (vuelta && 'pasaSolo' in p.dataset) pasaSolo(p, vuelta);
+  });
 })();
 </script>
 <!-- sitio-js:fin -->

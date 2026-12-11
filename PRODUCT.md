@@ -32,7 +32,7 @@ Cada pieza se presenta con lo que se sabe de ella y lo que puede significar en u
 
 ## Capabilities and Constraints
 
-- Prototipos navegables existentes: inicio aprobado (`prototipos/inicio-estructura.html`, 14 secciones), tienda, categorías, colecciones, fichas de todas las piezas, carrito, pago, cuenta, favoritos, búsqueda y páginas de ayuda.
+- Prototipos navegables existentes: inicio aprobado (`prototipos/inicio.html`, 14 secciones), tienda, categorías, colecciones, fichas de todas las piezas, carrito, pago, cuenta, favoritos, búsqueda y páginas de ayuda.
 - Fuente única del estado comercial: `herramientas/catalogo.py`.
 - Cabecera y pie compartidos: `herramientas/sitio.py`.
 - El checkout de Shopify solo se personaliza a fondo con Plus.

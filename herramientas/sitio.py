@@ -1,7 +1,7 @@
 """Cabecera, menú y pie del sitio, con sus estilos y su comportamiento. Una sola fuente para:
 - las páginas que arma construir_paginas.py (cabecera() y PIE),
 - la plantilla de la ficha (ficha-producto.html, de la que salen todas las fichas), con sincronizar(),
-- el inicio aprobado (inicio-estructura.html), que lo inyecta inicio_secciones.py.
+- el inicio aprobado (inicio.html), que lo inyecta inicio_secciones.py.
 
 Qué trae la cabecera: Lo nuevo y Precios especiales (enlace a descuentos.html) destacados; cuenta (Ingresar o «Hola, [nombre]»); Favoritos, con las piezas
 guardadas y los avisos de llegada de las agotadas; carrito. En celular, cuatro atajos en 2 × 2 (Buscar, Lo nuevo, Precios especiales y Ver todos los artículos).
@@ -27,6 +27,233 @@ I_CORAZON = icono(CORAZON)
 I_BOLSA = icono('<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')
 I_CERRAR = icono('<path d="m6 6 12 12M18 6 6 18"/>')
 I_BUSCAR_CHICO = icono('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', 'icono chico')
+I_ANTES = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg>'
+I_DESPUES = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg>'
+
+
+# ---------------------------------------------------------------- Galerías que se deslizan de lado
+def flechas(pista, que, hasta=None):
+    """Flechas «anterior» y «siguiente» para una galería que se desliza de lado (decidido el 07/12/2026: toda galería
+    horizontal se puede pasar sin deslizar). `pista` es el id de la lista que se desliza; `que`, lo que muestra, en plural
+    («categorías»); `hasta`, el ancho en px desde el que la galería deja de deslizarse y las flechas sobran (None: siempre).
+    La lista lleva la clase `pista` y va, con estas flechas, dentro de un `<div class="carrusel">`: las flechas flotan sobre
+    la galería. Atributos opcionales de la lista: `data-centro` (selector de la foto, para centrar las flechas en ella; `data-centro-en=".3"` las sube a ese punto de su alto),
+    `data-bucle` (fila sin fin) y `data-pasa-solo` (avanza sola, despacio; solo con data-bucle).
+    En Shopify es un snippet del tema (`flechas.liquid`) que cada sección con carrusel incluye; no tiene nada que editar."""
+    boton = ('<button type="button" class="flecha" data-dir="%s" aria-controls="%s" aria-label="%s">%s'
+             '<span class="flecha-tip" aria-hidden="true">%s</span></button>')
+    a, s = 'Ver %s anteriores' % que, 'Ver %s siguientes' % que
+    return ('<div class="flechas%s" data-pista="%s">' % (' hasta-%d' % hasta if hasta else '', pista)
+            + boton % ('-1', pista, a, I_ANTES, a) + boton % ('1', pista, s, I_DESPUES, s) + '</div>')
+
+
+FLECHAS_CSS = r'''/* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
+   La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
+   la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
+   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
+   ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
+.carrusel{position:relative}
+.pista{scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista.en-bucle{scroll-snap-type:none}
+/* Solo button.flecha: las filas de garantías de la ficha usan íconos <svg class="icono flecha"> que no son botones */
+.flechas{position:absolute;top:0;bottom:0;left:var(--fl-x,0px);right:var(--fl-x,0px);z-index:3;pointer-events:none}
+.flechas[hidden]{display:none}
+@media (min-width:640px){.flechas.hasta-640{display:none}}
+@media (min-width:960px){.flechas.hasta-960{display:none}}
+button.flecha{position:absolute;top:var(--fl-centro,50%);display:grid;place-content:center;width:44px;height:44px;margin-top:-22px;padding:0;border:1px solid rgba(251,250,249,.4);border-radius:50%;background:rgba(49,38,32,.44);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--hueso);box-shadow:0 4px 14px rgba(49,38,32,.16);cursor:pointer;pointer-events:auto;transition:opacity 200ms ease-out,visibility 0s,background-color 150ms ease-out,scale 120ms ease-out}
+button.flecha[data-dir="-1"]{left:0}
+button.flecha[data-dir="1"]{right:0}
+button.flecha svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1.5px rgba(30,22,18,.55))}
+button.flecha:active{scale:.94}
+button.flecha:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 2px var(--hueso)}
+button.flecha[aria-disabled=true]{opacity:0;visibility:hidden;transition:opacity 200ms ease-out,visibility 0s 200ms}
+.flecha-tip{position:absolute;bottom:calc(100% + 8px);padding:5px 10px;border-radius:2px;background:var(--tinta);color:var(--hueso);font:400 .875rem/1.3 var(--texto);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 120ms ease-out}
+button.flecha[data-dir="-1"] .flecha-tip{left:0}
+button.flecha[data-dir="1"] .flecha-tip{right:0}
+@media (hover:hover){
+  button.flecha:hover{background:rgba(49,38,32,.68)}
+  button.flecha:hover .flecha-tip{opacity:1}
+}
+button.flecha:focus-visible .flecha-tip{opacity:1}
+@media (hover:hover) and (pointer:fine){.pista.arrastrable{cursor:grab}}
+.pista.arrastrando,.pista.arrastrando a{cursor:grabbing}
+.pista.arrastrando{scroll-snap-type:none;scroll-behavior:auto;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){button.flecha,.flecha-tip{transition:none}}
+'''
+
+FLECHAS_JS = r'''
+/* Galerías que se deslizan de lado (herramientas/sitio.py · flechas()).
+   · Cada flecha avanza las tarjetas que se ven completas y deja la galería en el borde de una tarjeta. En un extremo, la
+     flecha de ese lado se esconde (aria-disabled) y, si tenía el foco, lo pasa a la otra. Si todo cabe o la galería no
+     se desliza en ese ancho, no hay flechas.
+   · Con el ratón, toda .pista también se arrastra; al soltar, se acomoda en la tarjeta más cercana y el clic no abre nada.
+   · data-bucle: la fila no tiene fin. Se copian las tarjetas al final, ocultas para lectores de pantalla y teclado (inert).
+   · data-pasa-solo: la fila avanza sola, despacio. Se detiene con el cursor encima, con el foco dentro, al tocarla (queda
+     quieta hasta que sale de la pantalla), fuera de pantalla, en las capturas (?captura) y siempre que la persona pidió menos movimiento. */
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const modo = () => quieto.matches ? 'auto' : 'smooth';
+  const desliza = p => p.scrollWidth - p.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(p).overflowX);
+  const puestos = p => {   // dónde empieza cada tarjeta, medido desde la primera
+    const li = p.querySelectorAll(':scope > li');
+    return li.length ? [...li].map(x => x.offsetLeft - li[0].offsetLeft) : [0];
+  };
+  const cercano = (lista, meta) => lista.reduce((a, b) => Math.abs(b - meta) < Math.abs(a - meta) ? b : a);
+  const alTerminar = (p, hecho) => {   // cuando acaba un desplazamiento suave (o a los 600 ms, si no hubo)
+    let listo = false; const una = () => { if (!listo) { listo = true; hecho(); } };
+    p.addEventListener('scrollend', una, { once: true }); setTimeout(una, 600);
+  };
+
+  function arrastrar(p) {
+    let x0 = 0, s0 = 0, xa = 0, ta = 0, v = 0, activo = false, movio = false;
+    const marca = () => p.classList.toggle('arrastrable', desliza(p));
+    if ('ResizeObserver' in window) new ResizeObserver(marca).observe(p);
+    marca();
+    p.addEventListener('dragstart', e => e.preventDefault());
+    p.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !desliza(p)) return;
+      activo = true; movio = false; x0 = xa = e.clientX; ta = e.timeStamp; s0 = p.scrollLeft; v = 0;
+    });
+    p.addEventListener('pointermove', e => {
+      if (!activo) return;
+      const dx = e.clientX - x0;
+      if (!movio) {
+        if (Math.abs(dx) < 6) return;
+        movio = true; p.setPointerCapture(e.pointerId); p.classList.add('arrastrando');
+      }
+      if (e.timeStamp > ta) { v = (e.clientX - xa) / (e.timeStamp - ta); xa = e.clientX; ta = e.timeStamp; }
+      p.scrollLeft = s0 - dx;
+    });
+    const soltar = () => {
+      if (!activo) return;
+      activo = false;
+      if (!movio) return;
+      setTimeout(() => { movio = false; }, 0);   // el clic que sigue a un arrastre no abre la tarjeta
+      const max = p.scrollWidth - p.clientWidth, meta = p.scrollLeft - v * 180;   // un poco de impulso
+      p.scrollTo({ left: Math.max(0, Math.min(max, cercano(puestos(p), meta))), behavior: modo() });
+      alTerminar(p, () => p.classList.remove('arrastrando'));
+    };
+    p.addEventListener('pointerup', soltar);
+    p.addEventListener('pointercancel', soltar);
+    p.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+
+  function bucle(p) {
+    const orig = [...p.children];
+    if (orig.length < 2) return null;
+    const copiar = () => orig.forEach(li => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+      c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      p.append(c);
+    });
+    const vuelta = () => p.children[orig.length].offsetLeft - orig[0].offsetLeft;
+    copiar();
+    while (p.children.length < orig.length * 5 && p.scrollWidth - p.clientWidth < vuelta()) copiar();
+    p.classList.add('en-bucle');
+    // Quieta en una punta, la fila salta a la vuelta idéntica: el salto no se ve y siempre se puede seguir
+    let espera = 0;
+    p.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        if (p.classList.contains('arrastrando')) return;
+        const w = vuelta();
+        if (p.scrollLeft >= w + 1) p.scrollLeft -= w; else if (p.scrollLeft < 1) p.scrollLeft += w;
+      }, 160);
+    }, { passive: true });
+    return vuelta;
+  }
+
+  function pasaSolo(p, vuelta) {
+    const zona = p.closest('.carrusel') || p, motivos = new Set(['fuera']);
+    const VEL = 28;   // px por segundo: se alcanza a leer sin perseguir la tarjeta
+    let pos = 0, t0 = 0, raf = 0;
+    const cuadro = t => {
+      raf = 0;
+      if (motivos.size) return;
+      const dt = t0 ? Math.min(t - t0, 50) : 0; t0 = t;
+      if (Math.abs(p.scrollLeft - pos) > 2) pos = p.scrollLeft;   // la persona la movió
+      pos += VEL * dt / 1000;
+      const w = vuelta(); if (pos >= w) pos -= w;
+      p.scrollLeft = pos;
+      raf = requestAnimationFrame(cuadro);
+    };
+    const poner = (m, si) => {
+      si ? motivos.add(m) : motivos.delete(m);
+      if (motivos.size) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf) { t0 = 0; pos = p.scrollLeft; raf = requestAnimationFrame(cuadro); }
+    };
+    poner('quieto', quieto.matches);
+    quieto.addEventListener('change', () => poner('quieto', quieto.matches));
+    if (document.documentElement.classList.contains('captura')) poner('captura', true);
+    zona.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') poner('cursor', true); });
+    zona.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') poner('cursor', false); });
+    zona.addEventListener('focusin', () => poner('foco', true));
+    zona.addEventListener('focusout', e => { if (!zona.contains(e.relatedTarget)) poner('foco', false); });
+    // Al tocarla queda quieta para leer con calma; vuelve a pasar sola cuando sale de la pantalla y regresa
+    zona.addEventListener('touchstart', () => poner('toque', true), { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { poner('fuera', !e.isIntersecting); if (!e.isIntersecting) poner('toque', false); }).observe(p);
+    else poner('fuera', false);
+  }
+
+  document.querySelectorAll('.pista').forEach(arrastrar);
+
+  document.querySelectorAll('.flechas[data-pista]').forEach(caja => {
+    const p = document.getElementById(caja.dataset.pista); if (!p) return;
+    const [antes, despues] = caja.querySelectorAll('.flecha');
+    const vuelta = 'bucle' in p.dataset ? bucle(p) : null;
+    const paso = () => {   // las tarjetas que se ven completas
+      const li = p.querySelectorAll(':scope > li');
+      if (li.length < 2) return p.clientWidth;
+      const salto = li[1].offsetLeft - li[0].offsetLeft;   // una tarjeta más el hueco
+      const visible = p.clientWidth - parseFloat(getComputedStyle(p).paddingLeft);
+      return Math.max(1, Math.floor((visible + 1) / salto)) * salto;
+    };
+    const marcar = (b, otra, fin) => {
+      if ((b.getAttribute('aria-disabled') === 'true') === fin) return;
+      b.setAttribute('aria-disabled', fin);
+      if (fin && document.activeElement === b) otra.focus({ preventScroll: true });
+    };
+    const centrar = () => {   // con data-centro, las flechas quedan a media altura de la foto (o a data-centro-en de su alto)
+      const m = p.dataset.centro && p.querySelector(p.dataset.centro);
+      if (!m) return;
+      const a = m.getBoundingClientRect(), b = caja.getBoundingClientRect(), en = parseFloat(p.dataset.centroEn) || .5;
+      caja.style.setProperty('--fl-centro', Math.round(a.top - b.top + a.height * en) + 'px');
+    };
+    let pendiente = false;
+    const estado = () => {
+      pendiente = false;
+      caja.hidden = !desliza(p);
+      if (caja.hidden) return;
+      const max = p.scrollWidth - p.clientWidth;
+      marcar(antes, despues, !vuelta && p.scrollLeft < 2);
+      marcar(despues, antes, !vuelta && p.scrollLeft > max - 2);
+    };
+    const ir = dir => {
+      const d = paso();
+      if (vuelta) {   // en la fila sin fin, antes de llegar a una punta salta a la vuelta idéntica
+        const w = vuelta(), max = p.scrollWidth - p.clientWidth;
+        if (dir < 0 && p.scrollLeft < d + 1) p.scrollLeft += w;
+        else if (dir > 0 && p.scrollLeft + d > max - 1) p.scrollLeft -= w;
+      }
+      const lista = puestos(p), ahora = p.scrollLeft;
+      let destino = cercano(lista, ahora + dir * d);
+      if (dir > 0 && destino <= ahora + 1) destino = lista.find(x => x > ahora + 1) ?? destino;
+      if (dir < 0 && destino >= ahora - 1) destino = [...lista].reverse().find(x => x < ahora - 1) ?? destino;
+      p.scrollTo({ left: destino, behavior: modo() });
+    };
+    [[antes, -1], [despues, 1]].forEach(([b, dir]) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-disabled') !== 'true') ir(dir);
+    }));
+    p.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(estado); } }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { estado(); centrar(); }).observe(p);
+    estado(); centrar();
+    if (vuelta && 'pasaSolo' in p.dataset) pasaSolo(p, vuelta);
+  });
+})();
+'''
 
 CATEGORIAS = [('Porcelanas y figuras', 'porcelanas.html'), ('Jarrones y recipientes', 'categoria.html'), ('Flores artificiales', 'flores-artificiales.html'),
               ('Mesa', 'mesa.html'), ('Centros de mesa', 'centros-de-mesa.html'), ('Esculturas pequeñas', 'esculturas.html'),
@@ -91,10 +318,10 @@ def cabecera(actual=None):
     return carrito_script() + '''<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="ancho">
-    <button class="util solo-movil" type="button" data-abrir-menu aria-label="Abrir el menú">''' + I_MENU + '''<span class="u-txt" aria-hidden="true">Menú</span></button>
-    <a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
+    <button class="util solo-movil" type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir el menú">''' + I_MENU + '''<span class="u-txt" aria-hidden="true">Menú</span></button>
+    <a class="marca" href="inicio.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
     <nav class="nav-escritorio" aria-label="Principal">
-      <button type="button" data-abrir-menu>Tienda</button>
+      <button type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu">Tienda</button>
       <a class="nav-nuevo" href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a>
       <a class="nav-desc" href="descuentos.html"''' + _cur(actual in ('Precios especiales', 'Descuentos')) + '''>Precios especiales</a>
       <a href="colecciones.html">Colecciones</a>
@@ -171,7 +398,7 @@ FOOTER = '''<footer class="pie">
   + _col('Su cuenta', [('Mi cuenta', 'cuenta.html'), ('Mis favoritos', 'favoritos.html'), ('Avisos de llegada', 'favoritos.html#avisos')]) \
   + _col('La marca', [('Nosotros', 'nosotros.html'), ('Historias', 'historias.html'), ('Términos y condiciones', 'terminos.html'), ('Tratamiento de datos', 'politica-de-datos.html'), ('Política de cookies', 'politica-de-cookies.html')]) + '''    </div>
     <div class="pie-legal">
-      <a class="pie-logo" href="inicio-estructura.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
+      <a class="pie-logo" href="inicio.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
       <p class="pie-lema">Objetos que se vuelven herencia.</p>
       <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia<span class="pendiente"> · [POR CONFIRMAR: razón social, NIT y correo]</span></p>
       <p>Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a></p>
@@ -441,6 +668,7 @@ html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:v
 html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
 '''
 SITIO_CSS += ALTA_CSS
+SITIO_CSS += FLECHAS_CSS
 
 
 # ---------------------------------------------------------------- Comportamiento compartido
@@ -450,7 +678,7 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
   const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const decir = t => { if (window.anunciar) window.anunciar(t); };
   const evento = (e, x) => (window.dataLayer = window.dataLayer || []).push({ event: e, ...x });
-  const archivo = () => location.pathname.split('/').pop() || 'inicio-estructura.html';
+  const archivo = () => location.pathname.split('/').pop() || 'inicio.html';
 
   /* Cuenta: con sesión saluda por el nombre; sin sesión invita a ingresar. Se repinta al ingresar o salir */
   function pintarCuenta() {
@@ -629,6 +857,7 @@ ALTA_JS = r'''
 })();
 '''.replace('__FOTOS__', _fotos.mapa_js())
 SITIO_JS += ALTA_JS
+SITIO_JS += FLECHAS_JS
 
 # ---------------------------------------------------------------- Para páginas que no traen base.css (el inicio)
 PREFIJOS_BASE = ('.icono{', '.oculto-visual{', '.salto', '.cabecera', '.marca{', '.boton-icono', '.nav-escritorio{', 'dialog.panel', '.panel-cab',

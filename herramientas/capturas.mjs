@@ -14,7 +14,7 @@ const SALIDA = process.argv[3] || 'capturas';
 const PUERTO = 9333;
 // nombre, ruta, alto máximo en escritorio y en celular (la tienda es larga: basta con las primeras filas)
 let PANTALLAS = [
-  ['inicio', 'inicio-estructura.html?captura', 99999, 99999],
+  ['inicio', 'inicio.html?captura', 99999, 99999],
   ['tienda', 'tienda.html?captura', 3400, 4600],
   ['ficha', 'pieza-jarron-con-relieve.html?captura', 99999, 99999, true],   // true: también la primera pantalla del celular
   ['carrito', 'carrito.html?captura&ejemplo', 99999, 99999],

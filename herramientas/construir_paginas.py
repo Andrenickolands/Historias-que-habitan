@@ -48,7 +48,7 @@ def cabecera(actual):
   <div class="ancho">
     <button class="boton-icono solo-movil" type="button" data-abrir-menu aria-label="Abrir el menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <!-- [LOGO SVG PENDIENTE] -->
-    <a class="marca" href="inicio-estructura.html" translate="no">Historias que Habitan</a>
+    <a class="marca" href="inicio.html" translate="no">Historias que Habitan</a>
     <nav class="nav-escritorio" aria-label="Principal">
       <button type="button" data-abrir-menu>Tienda</button>
       <a href="/colecciones" data-proto>Colecciones</a>
@@ -219,171 +219,6 @@ def pagina(titulo, descripcion, estilos, cuerpo, actual=None, guion=''):
 ''' % (titulo, descripcion, FUENTES, estilos, cabecera(actual), cuerpo, PIE, guion)
 
 
-# ---------------------------------------------------------------- INICIO
-CSS_INICIO = r'''
-.portada{display:grid;gap:var(--s5);padding:var(--s5) 0 var(--s6)}
-.portada h1{font-size:2.375rem;line-height:1.08}
-.portada .apoyo{font-size:1.125rem;line-height:1.5;margin-top:var(--s3);max-width:44ch}
-.portada .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s5)}
-.portada .foto{aspect-ratio:4/5;margin:0 calc(var(--s4) * -1)}
-.frase{font:italic 500 1.5rem/1.25 var(--titulo);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--perla);max-width:28ch}
-.tramo{padding:var(--s7) 0 0}
-.tramo>h2,.tramo .cab h2{font-size:2rem;line-height:1.12}
-.tramo .cab{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-bottom:var(--s4)}
-.categorias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3);list-style:none;margin:var(--s4) 0 0;padding:0}
-.categorias a{display:block;text-decoration:none}
-.categorias .foto{aspect-ratio:1;margin-bottom:var(--s2)}
-.categorias span{font:600 1.25rem/1.2 var(--titulo)}
-.categorias a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.categorias li:last-child{grid-column:1/-1}
-.categorias li:last-child .foto{aspect-ratio:2/1}
-.coleccion{color:var(--hueso);display:grid}
-.coleccion .foto{aspect-ratio:4/3;background:rgba(251,250,249,.16);color:var(--hueso)}
-.coleccion div{padding:var(--s5) var(--s4) var(--s6)}
-.coleccion h3{font-size:2rem;line-height:1.1}
-.coleccion p{margin:var(--s2) 0 var(--s5);max-width:40ch}
-.coleccion :focus-visible{outline-color:var(--hueso)}
-.colecciones{margin:var(--s4) calc(var(--s4) * -1) 0;display:grid}
-.c-mesa{background:var(--borgona)} .c-mesa h3{color:var(--champagne)}
-.c-hogar{background:var(--mocha)} .c-regalo{background:var(--espresso)}
-.c-hogar .foto,.c-regalo .foto{display:none}
-.metodo{display:grid;gap:var(--s5)}
-.metodo dl{margin:0;border-top:1px solid var(--tinta)}
-.metodo dt{font:600 1.5rem/1.2 var(--titulo);padding-top:var(--s4)}
-.metodo dd{margin:var(--s1) 0 0;padding-bottom:var(--s4);border-bottom:1px solid var(--perla);max-width:56ch}
-.metodo .origen{font:italic 500 1.375rem/1.3 var(--titulo);max-width:30ch}
-.tranquila{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--tinta)}
-.tranquila li{padding:var(--s4) 0;border-bottom:1px solid var(--perla);display:grid;gap:var(--s1)}
-.tranquila strong{font-weight:500}
-.banda{background:var(--oatmeal);margin:var(--s7) calc(var(--s4) * -1) 0;padding:var(--s6) var(--s4)}
-.banda h2{font-size:1.875rem;line-height:1.15;max-width:18ch}
-.banda p{margin:var(--s2) 0 var(--s5);max-width:44ch}
-.guias{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
-.guias li{border-bottom:1px solid var(--perla)}
-.guias a{display:block;padding:var(--s4) 0;text-decoration:none}
-.guias h3{font-size:1.375rem;line-height:1.25}
-.guias a:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.guias p{font-size:.875rem;color:var(--cafe-humo);margin-top:var(--s1)}
-.mayor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:var(--s4) 0;margin-top:var(--s7)}
-@media (min-width:640px){
-  .portada h1{font-size:3rem}
-  .portada .foto{margin:0}
-  .categorias{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .categorias li:last-child{grid-column:span 2}
-  .colecciones{margin-left:0;margin-right:0;grid-template-columns:1fr 1fr}
-  .c-mesa{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}
-  .banda{margin-left:0;margin-right:0;padding:var(--s7) var(--s6)}
-}
-@media (min-width:960px){
-  .portada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:center;padding:var(--s7) 0}
-  .portada h1{font-size:3.75rem;line-height:1.04}
-  .portada .foto{aspect-ratio:1}
-  .tramo{padding-top:var(--s8)}
-  .tramo>h2,.tramo .cab h2{font-size:2.5rem}
-  .metodo{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8)}
-  .tranquila{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s8)}
-  .banda{margin-top:var(--s8)}
-}
-'''
-
-cats_inicio = '\n'.join('      <li>%s</li>' % enlace('<div class="foto">[FOTO DE LA CATEGORÍA]</div><span>%s</span>' % n, u, a) for n, u, a in CATEGORIAS)
-
-CUERPO_INICIO = ('''<main id="contenido">
-  <div class="ancho">
-    <section class="portada">
-      <div>
-        <h1>Porcelanas, jarrones y piezas para su mesa y su casa</h1>
-        <p class="apoyo">Decoración y objetos para el hogar, elegidos uno por uno. De cada pieza le contamos el material, las medidas, el origen y lo que sabemos de su forma. Envíos a todo el país.</p>
-        <div class="acciones">
-          <a class="boton" href="#categorias">Ver la tienda</a>
-          <a class="enlace" href="quiz-orientacion.html">Ayúdeme a elegir</a>
-        </div>
-        <p class="frase">Hay objetos que no solo decoran. Cuentan historias.</p>
-      </div>
-      <!-- Imagen principal: en el HTML, con prioridad de carga y sin carga diferida -->
-      <div class="foto">[FOTO PRINCIPAL: una pieza real en una casa, con luz natural]</div>
-    </section>
-
-    <section class="tramo" id="categorias" aria-labelledby="t-cat">
-      <h2 id="t-cat">La tienda, por tipo de objeto</h2>
-      <ul class="categorias">
-''' + cats_inicio + '''
-      </ul>
-    </section>
-
-    <section class="tramo" aria-labelledby="t-col">
-      <h2 id="t-col">O empiece por el momento</h2>
-      <div class="colecciones">
-        <article class="coleccion c-mesa">
-          <div class="foto">[FOTO DE LA COLECCIÓN: mesa servida]</div>
-          <div><h3>La mesa que recibe</h3><p>Vajillas, cristalería y centros de mesa que funcionan juntos. <span class="pendiente">[TEXTO DE EJEMPLO]</span></p><a class="boton claro" href="/colecciones/la-mesa-que-recibe" data-proto>Ver la colección</a></div>
-        </article>
-        <article class="coleccion c-hogar">
-          <div class="foto"></div>
-          <div><h3>Primer hogar</h3><p>Pocas piezas que combinan, para empezar una casa. <span class="pendiente">[TEXTO DE EJEMPLO]</span></p><a class="boton claro" href="/colecciones/primer-hogar" data-proto>Ver la colección</a></div>
-        </article>
-        <article class="coleccion c-regalo">
-          <div class="foto"></div>
-          <div><h3>Regalos que se guardan</h3><p>Para bodas, inauguraciones y fechas especiales. <span class="pendiente">[TEXTO DE EJEMPLO]</span></p><a class="boton claro" href="/colecciones/regalos-que-se-guardan" data-proto>Ver la colección</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="tramo" aria-labelledby="t-piezas">
-      <div class="cab"><h2 id="t-piezas">Piezas de la selección</h2><a class="enlace" href="categoria.html">Ver jarrones y recipientes</a></div>
-      <ul class="rejilla estanteria" id="piezas">
-''' + tarjeta('Jarrón de cerámica blanca con asas', 'Cerámica · Hecho en China', '$189.900 <span class="pendiente">[EJEMPLO]</span>', sello=True, href='ficha-producto.html', dibujo=('anfora', '#F1EEE8'))
-    + tarjeta('[Jarrón alto de porcelana]', 'Porcelana · Hecho en China', '$319.900', dibujo=('alto', '#F4F2EE'))
-    + tarjeta('[Recipiente pequeño de cerámica]', 'Cerámica · Hecho en Panamá', '$79.900', antes='$99.900', dibujo=('cuenco', '#D9C7AE'))
-    + tarjeta('[Florero de vidrio transparente]', 'Vidrio · Hecho en China', '$69.900', dibujo=('florero', '#DDE6E8', True)) + '''      </ul>
-    </section>
-
-    <section class="tramo metodo" aria-labelledby="t-metodo">
-      <div>
-        <h2 id="t-metodo">Cómo contamos cada pieza</h2>
-        <p class="origen" style="margin-top:var(--s4)">De cada pieza decimos su origen en la ficha técnica, junto al material y las medidas.</p>
-      </div>
-      <dl>
-        <dt>Hecho</dt><dd>Lo que se puede comprobar: material, medidas, origen y, cuando existe, un dato histórico con su fuente.</dd>
-        <dt>Diseño</dt><dd>Nuestra lectura de la forma y los acabados. Es una interpretación y así la presentamos.</dd>
-        <dt>Historia</dt><dd>Una propuesta sobre el lugar que la pieza puede tener en su casa. No es un hecho que ya ocurrió.</dd>
-      </dl>
-    </section>
-
-    <section class="tramo" aria-labelledby="t-tranquila">
-      <h2 id="t-tranquila">Antes de comprar</h2>
-      <ul class="tranquila">
-        <li><strong>Envíos a todo el país</strong><span>El costo y el tiempo se calculan con su ciudad antes de pagar. <span class="pendiente">[POR CONFIRMAR: operador]</span></span></li>
-        <li><strong>Embalaje para piezas frágiles</strong><span>Si una pieza llega rota, le reponemos la pieza o se la cambiamos por otra. <span class="pendiente">[POR CONFIRMAR: política]</span></span></li>
-        <li><strong>Varios medios de pago</strong><span>Tarjeta, PSE, Nequi y Daviplata. <span class="pendiente">[POR CONFIRMAR: pasarela]</span></span></li>
-        <li><strong>Cambios, garantía y retracto</strong><span><a href="/cambios-y-garantia" data-proto>Lea las condiciones</a> antes de comprar. <span class="pendiente">[POR CONFIRMAR: revisión legal]</span></span></li>
-      </ul>
-    </section>
-
-    <section class="banda" aria-labelledby="t-orienta">
-      <h2 id="t-orienta">¿No sabe por dónde empezar?</h2>
-      <p>Responda cuatro o cinco preguntas y le mostramos una colección o dos categorías para su espacio. No le pedimos datos para ver el resultado.</p>
-      <a class="boton secundario" href="quiz-orientacion.html">Empezar el cuestionario</a>
-    </section>
-
-    <section class="tramo" aria-labelledby="t-historias">
-      <div class="cab"><h2 id="t-historias">Historias</h2><a class="enlace" href="/historias" data-proto>Ver todas las guías</a></div>
-      <ul class="guias">
-        <li><a href="/historias/como-poner-la-mesa-para-recibir" data-proto><h3>[GUÍA PENDIENTE] Cómo poner la mesa para recibir</h3><p>Guía · [Autora] · Actualizada el [fecha]</p></a></li>
-        <li><a href="/historias/el-pesebre-en-casa" data-proto><h3>[GUÍA PENDIENTE] El pesebre en casa</h3><p>Costumbres · [Autora] · Actualizada el [fecha]</p></a></li>
-      </ul>
-    </section>
-
-    <p class="mayor"><span>¿Compra para un negocio? Cotizamos por volumen y le respondemos por WhatsApp.</span><a class="enlace" href="/por-mayor" data-proto>Solicitar cotización por mayor</a></p>
-  </div>
-</main>
-''')
-
-io.open(dest + '/inicio.html', 'w', encoding='utf-8', newline='\n').write(pagina(
-    'Historias que Habitan · Decoración y objetos para el hogar',
-    'Porcelanas, jarrones, flores artificiales, vajillas y cristalería. Tienda en línea de decoración y objetos para el hogar, con envíos a todo el país.',
-    CSS_INICIO, CUERPO_INICIO))
-
 # ---------------------------------------------------------------- CATEGORÍA
 CSS_CAT = r'''
 .migas{font-size:.875rem;padding:var(--s2) 0}
@@ -480,7 +315,7 @@ CUERPO_CAT = '''<div class="proto" role="region" aria-label="Controles del proto
   <label>Ver estado <select id="ver-estado"><option value="lista">Lista</option><option value="cargando">Cargando</option></select></label>
 </div>
 <main id="contenido" class="ancho">
-  <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio-estructura.html">Inicio</a></li><li><span aria-current="page">Jarrones y recipientes</span></li></ol></nav>
+  <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio.html">Inicio</a></li><li><span aria-current="page">Jarrones y recipientes</span></li></ol></nav>
   <header class="intro">
     <h1>Jarrones y recipientes</h1>
     <p>Jarrones, floreros y recipientes decorativos de cerámica, porcelana y vidrio, para usar solos o con flores y ramas. En cada pieza encuentra las medidas, el material y el origen. <span class="pendiente">[TEXTO DE EJEMPLO]</span></p>
@@ -665,7 +500,7 @@ CUERPO_LUZ = ("""<div class="proto" role="region" aria-label="Controles del prot
   <span>Prototipo: las lámparas son dibujos y la luz está simulada. En producción cada estado es una foto real de la misma lámpara, con el mismo encuadre: apagada y encendida en cada tono.</span>
 </div>
 <main id="contenido" class="ancho">
-  <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio-estructura.html">Inicio</a></li><li><a href="/decoracion" data-proto>Decoraciones del hogar</a></li><li><span aria-current="page">Lámparas</span></li></ol></nav>
+  <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio.html">Inicio</a></li><li><a href="/decoracion" data-proto>Decoraciones del hogar</a></li><li><span aria-current="page">Lámparas</span></li></ol></nav>
   <header class="intro">
     <h1>Lámparas</h1>
     <p>Lámparas de mesa, colgantes y apliques. Enciéndalas para ver cómo iluminan; algunas cambian entre luz cálida, neutra y fría. <span class="pendiente">[TEXTO DE EJEMPLO]</span> <span class="pendiente">[POR CONFIRMAR: si es categoría propia]</span></p>
@@ -730,7 +565,7 @@ exec(io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paginas_e
 # Los estilos y el guion compartidos se incrustan: así cada prototipo abre solo, sin depender de otros archivos.
 css = io.open(dest + '/base.css', encoding='utf-8').read() + '\n' + SITIO_CSS
 js = io.open(dest + '/base.js', encoding='utf-8').read() + '\n' + SITIO_JS
-for nombre in ['inicio.html', 'categoria.html', 'lamparas.html'] + EXTRA:
+for nombre in ['categoria.html', 'lamparas.html'] + EXTRA:
     h = io.open(dest + '/' + nombre, encoding='utf-8').read()
     a, b = '<link rel="stylesheet" href="base.css">', '<script src="base.js"></script>'
     assert h.count(a) == 1 and h.count(b) == 1
@@ -755,7 +590,7 @@ addEventListener('pagereveal', e => {
 });
 </script>
 </head>"""
-for nombre in ['inicio.html', 'categoria.html', 'lamparas.html'] + EXTRA:
+for nombre in ['categoria.html', 'lamparas.html'] + EXTRA:
     h = io.open(dest + '/' + nombre, encoding='utf-8').read()
     if 'class="rejilla' not in h:
         continue
@@ -765,7 +600,7 @@ print('viaje listo')
 
 # Enlaces reales entre las páginas del prototipo
 MAPA = [('/historias/el-pesebre-en-casa', 'historia-pesebre.html'), ('/historias/la-forma-del-anfora', 'historia-anfora.html'), ('/historias/el-primer-jarron', 'historia-primer-jarron.html'), ('/colecciones/primer-hogar', 'coleccion-primer-hogar.html'), ('/colecciones/regalos-que-se-guardan', 'coleccion-regalos.html'), ('/porcelanas', 'porcelanas.html'), ('/flores-artificiales', 'flores-artificiales.html'), ('/mesa', 'mesa.html'), ('/centros-de-mesa', 'centros-de-mesa.html'), ('/esculturas', 'esculturas.html'), ('/decoracion', 'decoracion.html'), ('/jarrones', 'categoria.html'), ('/colecciones', 'colecciones.html'), ('/politica-de-datos', 'politica-de-datos.html'), ('/terminos', 'terminos.html'), ('/politica-de-cookies', 'politica-de-cookies.html'), ('/carrito', 'carrito.html'), ('/colecciones/la-mesa-que-recibe', 'coleccion.html'), ('/historias/como-poner-la-mesa-para-recibir', 'historia.html'), ('/historias', 'historias.html'), ('/por-mayor', 'por-mayor.html'), ('/seguimiento', 'seguimiento.html'), ('/pieza-rota', 'pieza-rota.html'), ('/envios', 'envios.html'), ('/cambios-y-garantia', 'cambios-y-garantia.html'), ('/nosotros', 'nosotros.html'), ('/preguntas', 'preguntas.html')]
-for nombre in ['inicio.html', 'categoria.html', 'lamparas.html'] + EXTRA:
+for nombre in ['categoria.html', 'lamparas.html'] + EXTRA:
     h = io.open(dest + '/' + nombre, encoding='utf-8').read()
     for ruta, archivo in MAPA:
         h = h.replace('href="%s" data-proto' % ruta, 'href="%s"' % archivo)

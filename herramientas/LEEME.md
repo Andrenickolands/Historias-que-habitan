@@ -15,7 +15,7 @@ Se editan a mano: `herramientas/plantillas/ficha-producto.html` (plantilla de la
 | `fichas.py` | Una ficha por cada pieza (`pieza-*.html`) y por cada lámpara (`ficha-lampara.html`, `lampara-*.html`), a partir de `plantillas/ficha-producto.html` |
 | `construir_ficha_lampara.py` | La plantilla de lámpara; la llama `fichas.py` |
 | `fotos.py` | Las fotos de cada pieza y escena: la foto del negocio si existe, si no una de banco (Pexels) marcada como referencia |
-| `alta_fidelidad.py` | Pone las fotos en las páginas ya construidas, el logo y la capa de alta fidelidad en `pago.html` y `quiz-orientacion.html` |
+| `alta_fidelidad.py` | Pone las fotos en las páginas ya construidas, el logo y la capa de alta fidelidad en `pago.html` y `quiz-orientacion.html`. En cada ficha rehace las miniaturas de la galería y el contador «1 / N» a partir de la lista `#fotos` (`miniaturas()`), después de poner las fotos |
 | `construir_todo.py` | Corre todo en orden: páginas y fichas, galería de colecciones, inicio y fotos |
 | `capturas.mjs` | Capturas de página completa de las cinco pantallas, en escritorio y celular (para el lienzo de Claude Design) |
 
@@ -52,7 +52,7 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 
 ## Secciones 1, 4 y 6 del wireframe del inicio
 
-`inicio_secciones.py` escribe en `prototipos/inicio-estructura.html` el hero que se arma por capas, los arcos de «¿Qué lo trae hoy?» y las tarjetas de categorías con flechas. Cada bloque va entre marcadores `hero`, `arcos`, `vitrina` y `vitrina-js`. Después de correr `galeria_colecciones.py`:
+`inicio_secciones.py` escribe en `prototipos/inicio.html` el hero que se arma por capas, los arcos de «¿Qué lo trae hoy?» y las tarjetas de categorías con flechas. Cada bloque va entre marcadores `hero`, `arcos`, `vitrina` y `vitrina-js`. Después de correr `galeria_colecciones.py`:
 
     python herramientas/inicio_secciones.py prototipos
 
@@ -66,11 +66,13 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 
 ## Cabecera, menú y pie (sitio.py)
 
-`sitio.py` es la única fuente de la cabecera (con Lo nuevo, Precios especiales, cuenta, favoritos y carrito), los atajos de celular, el menú lateral y el pie con el boletín, con sus estilos (`SITIO_CSS`) y su comportamiento (`SITIO_JS`: cuenta, contador del carrito, favoritos, avisos de llegada y boletín). Llega a tres lugares:
+`sitio.py` es la única fuente de la cabecera (con Lo nuevo, Precios especiales, cuenta, favoritos y carrito), los atajos de celular, el menú lateral, el pie con el boletín y las flechas de toda galería que se desliza de lado (`flechas()`), con sus estilos (`SITIO_CSS`) y su comportamiento (`SITIO_JS`: cuenta, contador del carrito, favoritos, avisos de llegada y boletín). Llega a tres lugares:
 
 - las páginas de `construir_paginas.py`, por `cabecera()` y `PIE`;
 - la plantilla `prototipos/ficha-producto.html`, con `sincronizar()` antes de copiarla a todas las fichas y lámparas;
 - el inicio aprobado, que lo inyecta `inicio_secciones.py`.
+
+**Cómo se arma una galería con flechas.** La lista lleva la clase `pista` y va dentro de un contenedor `.carrusel`; justo después va `flechas('id-de-la-lista', 'categorías', hasta=960)` (`hasta` esconde las flechas desde ese ancho). Atributos opcionales en la lista: `data-centro=".clase-de-la-foto"` (centra las flechas a la altura de esa foto y no de toda la tarjeta), `data-bucle` (fila sin fin; las copias son inertes) y `data-pasa-solo` (avanza sola a 28 px/s; solo con `data-bucle`, hoy solo en las reseñas). Las flechas son círculos translúcidos sobre la galería; el color, el desenfoque y el halo del chevrón están en `FLECHAS_CSS`.
 
 El carrito también sale de `sitio.py`: `ENVIO_GRATIS` es el único lugar del monto del envío gratis, y `hqhCarrito` (el guion que va delante de la cabecera; en `pago.html` lo pone `alta_fidelidad.py`) lee, guarda y suma piezas en `hqh-carrito` y escribe el aviso de cuánto falta. Para cambiar el monto: se cambia ahí y se vuelve a correr `construir_todo.py` (y `copy_deck_home.py` para el copy deck).
 

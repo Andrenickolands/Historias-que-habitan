@@ -2,7 +2,7 @@
 
 Historias que Habitan · Versión 1 · 18/11/2026 · Estado: propuesta sobre el orden que pidió el negocio, sin validar con usuarios.
 
-Wireframe: `prototipos/inicio-estructura.html`. Textos: `docs/copy-deck-home.md` (se actualiza cuando se apruebe este orden).
+Prototipo: `prototipos/inicio.html` (hasta el 07/12/2026 se llamó `inicio-estructura.html`; ese día se borraron el inicio anterior y la página de variantes del hero, después de pasar al copy deck lo que servía). Textos: `docs/copy-deck-home.md` (se actualiza cuando se apruebe este orden).
 
 ## 1. El orden propuesto, sección por sección
 
@@ -33,7 +33,7 @@ Versión 5 (19/11/2026). Sobre el orden aprobado el 18/11: entran los testimonio
 | 2 | Categorías por tipo de pieza (arcos) | Consideración | Uno por categoría · «Ver todos los artículos» al pie (tienda) | Suave: los arcos entran al verse |
 | 3 | ¿Qué lo trae hoy? (arcos con foto de fondo) | Consideración | Uno por camino (ideas, buscador, regalos, precios especiales) | Suave: la foto se acerca al pasar o enfocar |
 | 4 | Lo nuevo: foto grande a la izquierda y las 4 piezas más recientes a la derecha (2 × 2) | Consideración | Lo quiero todo (sobre la foto) · una por pieza | Suave: la pieza se acerca al pasar o enfocar |
-| 5 | Testimonios (infinite-moving-cards, sin el cargo) | Confianza | La pieza de cada reseña | Suave: pasan solas, con pausa |
+| 5 | Testimonios (fila de notas, sin el cargo) | Confianza | La pieza de cada reseña | Pasan solas, despacio y sin fin (se detienen con el cursor, el foco, al tocar, fuera de la vista y con «reducir movimiento»); también flechas y deslizamiento |
 | 6 | Temporada (Navidad) | Deseo e intención | Encontrar un regalo | Ninguno |
 | 7 | Galería de colecciones (diseño de image-gallery), con puntos sobre cada pieza | Deseo | Ver la pieza / Ver la colección | Medio: paneles que se abren al pasar el cursor |
 | 8 | Nosotros: «Cómo contamos cada pieza», con su foto, a todo el ancho | Confianza | Conocer la marca | Ninguno |
@@ -49,7 +49,7 @@ Versión 5 (19/11/2026). Sobre el orden aprobado el 18/11: entran los testimonio
 - **Las dos entradas juntas (2 y 3):** quien sabe qué objeto busca entra por las categorías; quien llega con una intención (ideas, un regalo, precios especiales) entra por «¿Qué lo trae hoy?». Antes, esta segunda entrada quedaba a más de 4.000 px de la primera en celular.
 - **Lo nuevo en la 4, después de las dos entradas:** quien vuelve ve primero lo que llegó. Del primer diseño de referencia quedan los títulos centrados. En escritorio, la foto va a la izquierda, del alto de la cuadrícula, y a la derecha van las 4 piezas más recientes, dos por fila, con nombre y precio; el resto está en `lo-nuevo.html`. Solo muestra piezas que llegaron de verdad [POR CONFIRMAR: cada cuánto llegan y por cuánto tiempo una pieza cuenta como nueva]. «Lo quiero todo», sobre la foto, lleva a `lo-nuevo.html`.
 - **Los testimonios en la 5** dan confianza temprano, antes de la temporada y de las colecciones. Las reseñas del prototipo son de ejemplo; la sección solo se publica con reseñas reales. En el inicio van solo las de 3 estrellas o más, con al menos una de 3 y una de 4; las de 1 y 2 siguen en la ficha de cada pieza, con la respuesta de la tienda.
-- **Las tarjetas pasan solas, pero se pueden detener:** con el cursor, con el foco del teclado y con el botón «Pausar las reseñas» (WCAG 2.2.2). El prompt pedía reseñas sin carrusel automático; con la pausa visible cumple la norma.
+- **Las reseñas pasan solas (decisión del negocio del 07/12/2026, reemplaza las reseñas quietas de D1):** la fila avanza sola y sin fin a 28 px por segundo, sin botón de pausa. Se detiene con el cursor encima, con el foco dentro, al tocarla (queda quieta hasta que sale de la pantalla), fuera de la vista y con «reducir movimiento». También se pasan con las flechas «Ver reseñas anteriores» y «Ver reseñas siguientes», deslizando o arrastrando. En celular y tableta las flechas van debajo de la fila, a la derecha, para no tapar el texto; desde 960 px flotan a los lados.
 - **La 2 y la 3 comparten la forma de arco,** pero la 2 muestra la pieza recortada y la 3 una foto que llena el arco. Así no se repiten aunque vayan seguidas.
 - **La 8 es solo «Nosotros»** (decidido el 07/12/2026): «Cómo contamos cada pieza» con la foto y «Conocer la marca», a todo el ancho; en escritorio, foto y texto lado a lado. Las tres dudas que la acompañaban salieron: «¿Llegará entera?» y «¿Y si tengo una duda?» ya estaban en la 12 (embalaje, si llega rota, WhatsApp) y «¿Será como en la foto?» pasó a sus preguntas desplegables. **La 12 es el único bloque de garantías** del inicio: envío, embalaje, pago, cambios, pieza rota, WhatsApp y las preguntas.
 
@@ -102,8 +102,8 @@ El hero toma los efectos del video de referencia y los encadena en **tres tiempo
 
 ## 4b. Secciones de arcos (2 y 3)
 
-- **3 · ¿Qué lo trae hoy?** usa la forma de arco de team-showcase, pero cada arco lleva una foto de fondo que lo llena. El texto va abajo, sobre un degradado oscuro: antetítulo en champaña, título en serif, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones para que los cuatro queden alineados. Al pasar el cursor o enfocar, la foto se acerca y el botón se llena. En celular pasan de lado. El cuarto arco es «Busco precios especiales» y lleva a la página de precios especiales (`descuentos.html`); el cuestionario sigue en el botón «Ayúdeme a elegir» del hero.
-- **2 · Categorías por tipo** usa los mismos arcos de la 3, con las siete categorías y su pieza. En escritorio van los siete en una fila; en celular pasan de lado, dos a la vista.
+- **3 · ¿Qué lo trae hoy?** usa la forma de arco de team-showcase, pero cada arco lleva una foto de fondo que lo llena. El texto va abajo, sobre un degradado oscuro: antetítulo en champaña, título en serif, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones para que los cuatro queden alineados. Al pasar el cursor o enfocar, la foto se acerca y el botón se llena. En celular pasan de lado, con las flechas circulares encima de los arcos, a media altura. El cuarto arco es «Busco precios especiales» y lleva a la página de precios especiales (`descuentos.html`); el cuestionario sigue en el botón «Ayúdeme a elegir» del hero.
+- **2 · Categorías por tipo** usa los mismos arcos de la 3, con las siete categorías y su pieza **sola, sin fondo** (recorte en PNG transparente; mientras no exista, el dibujo de la pieza), nunca una foto de ambiente. En escritorio van los siete en una fila; en celular pasan de lado, dos a la vista, con las flechas circulares encima, a media altura del arco.
 
 ## 4c. Cierre y páginas nuevas
 
@@ -128,7 +128,7 @@ Metas en celular de gama media con 4G: LCP ≤ 2,0 s, INP ≤ 150 ms, CLS ≤ 0,
 | 2 | Categorías por tipo | 7 recortes ≈ 25 KB c/u | 0 KB | En escritorio, en parte | Diferida | Igual |
 | 3 | ¿Qué lo trae hoy? | 4 fotos ≈ 50 KB c/u | 0 KB | No | Diferida | Color de fondo sin foto |
 | 4 | Lo nuevo | 1 foto ≈ 120 KB + 4 recortes ≈ 25 KB c/u | 0 KB | No | Diferida | Igual |
-| 5 | Testimonios | Ninguna | ≈ 1 KB (pausa) | No | Con la página | Fila quieta que se desliza a mano |
+| 5 | Testimonios | Pasa sola, despacio | 0 KB propios (usa las flechas y el avance común del sitio) | No | Con la página | Quieta con «reducir movimiento» |
 | 6 | Temporada | 1 foto ≈ 120 KB | 0 KB | No | Diferida | Igual |
 | 7 | Galería de colecciones | 4 fotos ≈ 120 KB c/u | ≈ 3 KB | No | Diferida; en celular, solo la visible y la siguiente | Igual |
 | 8 | Nosotros | 1 foto ≈ 100 KB | 0 KB | No | Diferida | Igual |

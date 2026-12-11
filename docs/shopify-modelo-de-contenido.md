@@ -33,7 +33,7 @@ Lo que dice [POR CONFIRMAR] se decide al montar la tienda o con el negocio. Las 
 - Precio y «precio de comparación»: la oferta.
 - Inventario, con seguimiento activado en cada variante.
 - Variantes: color y tamaño.
-- Multimedia: cuatro fotos por pieza, recorte para la estantería y modelo 3D (GLB).
+- Multimedia: cuatro fotos por pieza, recorte para la estantería y modelo 3D (GLB). El orden en que se arrastran en el administrador es el orden de la galería, y cada foto sale también como miniatura debajo de la principal, con el contador «1 / N»: no hay nada más que configurar. El texto alternativo de cada foto (en el administrador, «Agregar texto alternativo») es lo que oye el lector de pantalla en su miniatura («Foto 2 de 5: …»), así que conviene describir la toma («El jarrón en una mesa de comedor»).
 - Tipo de producto: la categoría.
 - Proveedor: la marca, si la hay.
 - Etiquetas: `nuevo`, entre otras.
@@ -78,7 +78,7 @@ Para los filtros por color y material, se usan los metacampos estándar de la ca
 
 **Metacampos de colección** (para los arcos y las colecciones de ambiente):
 - `custom.linea`: texto corto bajo el nombre.
-- `custom.recorte`: la pieza que se ve en el arco.
+- `custom.recorte`: la pieza que se ve en el arco, siempre sin fondo (PNG transparente); nunca una foto de ambiente.
 - `custom.color`: el color de fondo.
 - `custom.escena`: referencia a una «Escena» de la galería.
 
@@ -109,7 +109,7 @@ Cada sección del prototipo es una sección del tema con ajustes. El movimiento 
 | 2 | Categorías por tipo (arcos) | Un bloque por categoría y el texto del enlace («Ver todos los artículos») | Colección elegida y sus metacampos |
 | 3 | ¿Qué lo trae hoy? | Bloques «Camino» | Metaobjeto «Camino» |
 | 4 | Lo nuevo | Colección (Lo nuevo), cuántas piezas (4), foto grande, texto «Lo quiero todo» | Colección Lo nuevo |
-| 5 | Testimonios | Título, mínimo de estrellas (3), velocidad | App de reseñas o metaobjeto «Testimonio» |
+| 5 | Testimonios | Título, mínimo de estrellas (3) | App de reseñas o metaobjeto «Testimonio» |
 | 6 | Temporada | Qué temporada mostrar | Metaobjeto «Temporada»; se oculta fuera de sus fechas |
 | 7 | Galería de colecciones | Bloques «Escena» | Metaobjeto «Escena» y sus «Punto» |
 | 8 | Nosotros | Foto, texto y botón de la marca | Ajustes de la sección |
@@ -131,6 +131,8 @@ Cada sección del prototipo es una sección del tema con ajustes. El movimiento 
   - Cuatro menús de Navegación: Tienda, Ayuda, Su cuenta y La marca.
   - Datos legales desde los ajustes del tema.
 - **Modal de bienvenida (variante D):** sección o bloque de aplicación con sus textos, los segundos de espera, los días sin volver a mostrarse y un interruptor para apagarlo.
+
+Las secciones con una galería que se desliza de lado (categorías, «¿Qué lo trae hoy?», testimonios, galería de colecciones y «Piezas que combinan» de la ficha) traen sus flechas desde el snippet `flechas.liquid` del tema. No hay nada que configurar: aparecen solas donde la galería no cabe. Los testimonios pasan solos, despacio y sin fin (decidido el 07/12/2026); la velocidad queda fija en el tema (28 px por segundo) para que nadie la suba por error, y se detienen solos con el cursor, el foco, al tocar, fuera de la vista y con «reducir movimiento». Los arcos de categorías por tipo usan el metacampo de colección `custom.recorte` (PNG con fondo transparente); si falta, se ve el dibujo de la pieza, nunca la foto de ambiente de la colección.
 
 ## 6. Historias: el blog de Shopify
 

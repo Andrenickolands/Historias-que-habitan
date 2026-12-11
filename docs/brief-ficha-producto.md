@@ -30,7 +30,7 @@ Fecha: 07/12/2026. Todo lo marcado [EJEMPLO] o [POR CONFIRMAR] sigue sin dato re
 | **Botones** | Un solo par en toda la tienda. «Agregar al carrito»: champaña #F4D9A0, canto #B8862B, letra tinta 600, 56 px de alto en la ficha. «Comprar ahora»: borde tinta, sin relleno; al pasar el cursor se pone verde claro. |
 | **Espacio** | Grupos apretados (4 a 8 px entre lo que va junto) y separaciones generosas (24 a 64 px entre secciones); más aire arriba de un título que debajo. |
 | **Fotografía** | Cuatro tomas por pieza: fondo limpio, ambiente, detalle y escala junto a un objeto conocido. La principal, sin texto encima. Mientras no lleguen las fotos del negocio, los marcadores dicen qué foto va en cada lugar. |
-| **Disposición** | Escritorio: fotos en columna a la izquierda y el bloque de compra fijo a la derecha. Celular: foto cuadrada arriba con sus controles encima, y debajo todo el bloque de compra. |
+| **Disposición** | Escritorio: fotos en columna a la izquierda (todas las fichas, lámparas incluidas; sin miniaturas ni contador) y el bloque de compra fijo a la derecha. Celular: foto cuadrada arriba con sus controles encima y el contador «1 / 5» pequeño en la esquina de abajo a la derecha; debajo, las miniaturas que se deslizan (llevan a cada foto y marcan la que se ve; reemplazan «Foto 1 de 5» desde el 08/12/2026) y luego todo el bloque de compra. |
 | **Lo que no se usa** | Violeta, degradados de colores, vidrio esmerilado, etiquetas encima de los títulos, animaciones al hacer scroll, halos de color en los botones. |
 
 ---

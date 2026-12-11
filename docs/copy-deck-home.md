@@ -2,7 +2,7 @@
 
 Historias que Habitan · Versión 3 · 19/11/2026 · Estado: propuesta, sin validar con usuarios ni con el negocio.
 
-Esta versión sigue el orden de 14 secciones aprobado por el negocio (`docs/estructura-inicio.md`) y el wireframe `prototipos/inicio-estructura.html`. Reemplaza a la versión 1, que tenía 22 secciones y el hero de la lámpara. El 19/11/2026 se agregó la sección 3 de testimonios y «Nosotros» y «Lo que se pregunta antes de comprar» pasaron a compartir franja (hoy la 8): en escritorio, lado a lado con un divisorio; cada una conserva sus textos. Después entró «Lo nuevo» en la 3, tras las categorías. El 07/12/2026 (versión 6) «¿Qué lo trae hoy?» subió a la 3, junto a las categorías; Lo nuevo pasó a la 4, los testimonios a la 5 y la temporada a la 6; la 8 quedó solo con «Nosotros» y su pregunta nueva, «¿Será como en la foto?», pasó a las desplegables de «Antes de comprar» (12).
+Esta versión sigue el orden de 14 secciones aprobado por el negocio (`docs/estructura-inicio.md`) y el prototipo `prototipos/inicio.html` (hasta el 07/12/2026 se llamó `inicio-estructura.html`). Reemplaza a la versión 1, que tenía 22 secciones y el hero de la lámpara. El 19/11/2026 se agregó la sección 3 de testimonios y «Nosotros» y «Lo que se pregunta antes de comprar» pasaron a compartir franja (hoy la 8): en escritorio, lado a lado con un divisorio; cada una conserva sus textos. Después entró «Lo nuevo» en la 3, tras las categorías. El 07/12/2026 (versión 6) «¿Qué lo trae hoy?» subió a la 3, junto a las categorías; Lo nuevo pasó a la 4, los testimonios a la 5 y la temporada a la 6; la 8 quedó solo con «Nosotros» y su pregunta nueva, «¿Será como en la foto?», pasó a las desplegables de «Antes de comprar» (12).
 
 Lo que está entre corchetes falta confirmarlo con el negocio. Nada de este documento es una cifra, una reseña o una promoción real.
 
@@ -69,7 +69,9 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 
 **Prueba A/B:** A contra B con el mismo movimiento. B responde al miedo de comprar algo frágil sin verlo, y el giro le da la prueba. Métrica principal: clics en «Ver todos los artículos» sobre sesiones. Secundaria: piezas agregadas al carrito desde el inicio. Control: rebote. El tamaño de muestra depende del tráfico mensual [POR CONFIRMAR].
 
-**Qué pasó con las variantes anteriores.** La A de la lámpara («La mesa puesta y la luz encendida») salió cuando la lámpara dejó el hero. La C de Navidad («Regalos que se guardan, para esta Navidad») ya no es hero: es la sección 5 y cambia con cada temporada. Las tres siguen en `prototipos/inicio-variantes.html` como referencia.
+**Qué pasó con las variantes anteriores.** La A de la lámpara («La mesa puesta y la luz encendida») salió cuando la lámpara dejó el hero. La C de Navidad («Regalos que se guardan, para esta Navidad») ya no es hero: es la sección 6 y cambia con cada temporada; su nota de fechas quedó bajo el botón: «Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar.». La B sigue como la variante de la prueba A/B. La página que comparaba las tres (`inicio-variantes.html`) se borró el 07/12/2026, después de pasar aquí lo que servía; queda en el historial de git.
+
+**El inicio anterior.** Hasta el 07/12/2026 había otro `inicio.html`, el primer diseño, con el H1 «Porcelanas, jarrones y piezas para su mesa y su casa». Sus secciones están todas en el inicio aprobado, salvo dos que el negocio quitó: el retracto en «Antes de comprar» y el camino al cuestionario en «¿Qué lo trae hoy?», que se cambió por precios especiales. El cuestionario sigue a un clic, en «Ayúdeme a elegir» del hero. Ese H1 nombra lo que más se busca; si la prueba A/B no mejora los clics, es la alternativa para el posicionamiento.
 
 La frase del manual («Hay objetos que no solo decoran. Cuentan historias.») firma la portada: va bajo los botones, en la cursiva de los títulos (antes iba como antetítulo sobre el H1; se movió el 27/11/2026 porque la etiqueta en mayúsculas sobre el título es un recurso de plantilla). Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí.
 
@@ -119,6 +121,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 2 · Categorías por tipo (arcos) | Decoraciones del hogar: línea | Lámparas y objetos para cada rincón | 35 | desear | — |
 | 2 · Categorías por tipo (arcos) | Decoraciones del hogar: CTA | Ver decoración | 14 | actuar | — |
 | 2 · Categorías por tipo (arcos) | Botón al pie (centrado, lleva a la tienda) | Ver todos los artículos | 23 | actuar | — |
+| 2 · Categorías por tipo (arcos) | Flechas en celular y tableta (nombre y etiqueta) | Ver categorías anteriores · Ver categorías siguientes | 53 | actuar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | H2 | ¿Qué lo trae hoy? | 17 | actuar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Apoyo | Elija por dónde empezar. | 24 | actuar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: antetítulo | Inspiración | 11 | atrapar | — |
@@ -137,14 +140,14 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: título | Busco precios especiales | 24 | atrapar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: línea | Piezas rebajadas, con el precio anterior a la vista | 51 | confiar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | Arco: CTA | Ver precios especiales | 22 | actuar | — |
+| 3 · ¿Qué lo trae hoy? (arcos con foto) | Flechas en celular y tableta (nombre y etiqueta) | Ver opciones anteriores · Ver opciones siguientes | 49 | actuar | — |
 | 4 · Lo nuevo | H2 | Lo nuevo | 8 | desear | — |
 | 4 · Lo nuevo | Apoyo | Las piezas que acaban de llegar a la tienda. [POR CONFIRMAR: cada cuánto llegan piezas nuevas] | 44 | desear | — |
 | 4 · Lo nuevo | Botón sobre la foto (lleva a Lo nuevo) | Lo quiero todo | 14 | actuar | — |
 | 4 · Lo nuevo | Tarjeta de cada pieza (4, las más recientes) | [Nombre de la pieza] · [Precio]. Oferta y «Quedan pocas» salen del catálogo | 46 | desear | — |
 | 5 · Testimonios | H2 | Lo que dicen quienes ya compraron | 33 | confiar | — |
 | 5 · Testimonios | Apoyo | Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas. [POR CONFIRMAR: política de reseñas] | 100 | confiar | — |
-| 5 · Testimonios | Botón | Pausar las reseñas | 18 | confiar | — |
-| 5 · Testimonios | Botón en pausa | Reanudar las reseñas | 20 | confiar | — |
+| 5 · Testimonios | Flechas (nombre y etiqueta) | Ver reseñas anteriores · Ver reseñas siguientes | 47 | confiar | — |
 | 5 · Testimonios | Aviso del prototipo | [Reseñas de ejemplo para el diseño. Esta sección se publica solo con reseñas reales y con permiso de quien las escribe.] | 0 | confiar | — |
 | 5 · Testimonios | Reseña de ejemplo · 5 estrellas | Llegó entera y bien empacada. Pedí el jarrón con asas para Medellín. Venía en caja, con papel de seda, y es igual al de la foto. | 128 | confiar | — |
 | 5 · Testimonios | Reseña de ejemplo · 5 estrellas | La mesa quedó lista para la visita. Compré la vajilla blanca y las copas. Combinan entre sí y no tuve que buscar nada más. | 122 | desear | — |
@@ -160,12 +163,14 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 6 · Temporada | Apoyo | Porcelanas, cristalería y figuras para regalar, embaladas para viajar. Envíos a todo el país. | 93 | desear | — |
 | 6 · Temporada | Presupuestos | Hasta $100.000 · De $100.000 a $250.000 · Más de $250.000 | 57 | actuar | — |
 | 6 · Temporada | CTA | Encontrar un regalo | 19 | actuar | — |
+| 6 · Temporada | Fechas (bajo el botón) | Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar. | 81 | confiar | — |
 | 7 · Galería de colecciones | H2 | Mire cada colección puesta en casa | 34 | desear | — |
 | 7 · Galería de colecciones | Apoyo | Toque una pieza de la foto para ver su precio y abrir su ficha. | 63 | actuar | — |
 | 7 · Galería de colecciones | Franja cerrada (escritorio) | [Nombre de la colección] | 0 | actuar | — |
 | 7 · Galería de colecciones | Punto: nombre accesible | Ver [nombre de la pieza], [precio] | 5 | actuar | — |
 | 7 · Galería de colecciones | Tarjeta del punto: CTA | Ver la pieza | 12 | actuar | — |
 | 7 · Galería de colecciones | Lista bajo la foto (celular) | [n] piezas en esta foto | 19 | confiar | — |
+| 7 · Galería de colecciones | Flechas en celular y tableta (nombre y etiqueta) | Ver colecciones anteriores · Ver colecciones siguientes | 55 | actuar | — |
 | 7 · Galería de colecciones | La mesa que recibe | Vajillas, cristalería y centros de mesa que funcionan juntos, para cuando llega visita. | 87 | desear | — |
 | 7 · Galería de colecciones | CTA | Ver La mesa que recibe | 22 | actuar | — |
 | 7 · Galería de colecciones | Primer hogar | Pocas piezas que combinan, para empezar una casa sin comprarlo todo de una vez. | 79 | desear | — |
@@ -262,9 +267,9 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 
 **Lo nuevo (3).** En escritorio, una foto grande a la izquierda con el botón «Lo quiero todo» (lleva a `lo-nuevo.html`) y, a la derecha, las 4 piezas más recientes en una cuadrícula de 2 × 2, con su nombre y su precio. La foto toma el alto de la cuadrícula. En celular, la foto va arriba y las piezas debajo. Solo muestra piezas que llegaron de verdad; oferta y «Quedan pocas» salen del catálogo, igual que en la tienda.
 
-**Galería de colecciones (7).** Una foto por colección, con un punto sobre cada pieza que abre su tarjeta (nombre, material, precio y «Ver la pieza»). Es el diseño de image-gallery: en escritorio la colección se abre al pasar el cursor, al llegar con el teclado o al tocarla, y no se cierra mientras haya una tarjeta abierta. En celular las fotos pasan de lado y cada una lleva debajo la lista de sus piezas. En Shopify es una sección del tema con un bloque por colección y un bloque por punto.
+**Galería de colecciones (7).** Una foto por colección, con un punto sobre cada pieza que abre su tarjeta (nombre, material, precio y «Ver la pieza»). Es el diseño de image-gallery: en escritorio la colección se abre al pasar el cursor, al llegar con el teclado o al tocarla, y no se cierra mientras haya una tarjeta abierta. En celular las fotos pasan de lado, con flechas debajo, y cada una lleva debajo la lista de sus piezas. En Shopify es una sección del tema con un bloque por colección y un bloque por punto.
 
-**Testimonios (4).** Tarjetas que pasan solas, despacio, con el diseño de infinite-moving-cards y sin el cargo de la persona. Se detienen al pasar el cursor, al llegar con el teclado o con el botón «Pausar las reseñas», y quietas si se pidió movimiento reducido. Cada reseña enlaza a la pieza que se compró.
+**Testimonios (4).** Tarjetas quietas en una fila, sin el cargo de la persona. Se pasan con las flechas «Ver reseñas anteriores» y «Ver reseñas siguientes» o deslizando; nada pasa solo (decisión D1). Cada reseña enlaza a la pieza que se compró.
 
 **¿Qué lo trae hoy? (6).** Cada arco lleva una foto que lo llena por completo y el texto va abajo, sobre un degradado oscuro: antetítulo, título, una línea y un botón píldora con flecha. Título y línea tienen alto fijo de dos renglones, así los cuatro arcos quedan alineados. Fotos por producir: una sala con piezas de la tienda, una repisa con piezas, un regalo abierto con una figura y tres piezas distintas sobre una mesa.
 
@@ -319,7 +324,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 
 ## 9. Revisión automática del copy deck
 
-178 textos revisados con un guion: límite de palabras por tipo, palabras prohibidas del manual (incluidas las de la lista ampliada), CTA genéricos («Ver más», «Enviar», «OK»), tuteo y rayas en textos cortos.
+181 textos revisados con un guion: límite de palabras por tipo, palabras prohibidas del manual (incluidas las de la lista ampliada), CTA genéricos («Ver más», «Enviar», «OK»), tuteo y rayas en textos cortos.
 
 Sin avisos: ningún texto pasa su límite de palabras, no aparece ninguna palabra prohibida, no hay CTA genéricos, tuteo ni rayas en textos cortos.
 

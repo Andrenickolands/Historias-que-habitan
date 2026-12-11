@@ -19,8 +19,8 @@ rep('<title>[EJEMPLO] Jarrón de cerámica blanca con asas · Historias que Habi
 rep('<h1>Jarrón de cerámica blanca con asas</h1>', '<h1>Lámpara de mesa con base de cerámica</h1>')
 rep('Jarrón de cerámica esmaltada de 28 cm, para ramas, flores artificiales o solo. Va bien en una mesa de entrada o en un aparador.',
     'Lámpara de mesa con base de cerámica y pantalla de tela. Tiene tres tonos de luz: cálida, neutra y fría.')
-rep('<li><a href="inicio-estructura.html">Inicio</a></li><li><a href="categoria.html">Jarrones y recipientes</a></li>', '<li><a href="inicio-estructura.html">Inicio</a></li><li><a href="lamparas.html">Lámparas</a></li>')
-rep('<ul class="fotos" id="fotos"', '<ul class="fotos luces" data-luz="off" data-tono="calida" id="fotos"')
+rep('<li><a href="inicio.html">Inicio</a></li><li><a href="categoria.html">Jarrones y recipientes</a></li>', '<li><a href="inicio.html">Inicio</a></li><li><a href="lamparas.html">Lámparas</a></li>')
+rep('<ul class="fotos pista" id="fotos"', '<ul class="fotos pista luces" data-luz="off" data-tono="calida" id="fotos"')
 
 i = s.index('<li class="con-arte">')
 j = s.index('</li>', i) + 5
@@ -86,12 +86,16 @@ rep('\n/* Esqueletos', r'''
 .escena svg{position:absolute;inset:0;width:100%;height:100%}
 .escena .pantalla{fill:#EDE7DE;stroke:#B9AFA3;stroke-width:1;transition:fill 350ms var(--curva),filter 350ms var(--curva),stroke 350ms var(--curva)}
 .escena .metal{fill:#3B2A20}.escena .ceramica{fill:#F1EEE8;stroke:#B9AFA3}.escena .mesa{fill:#C9BFB2}
+/* La miniatura de la primera foto: el mismo dibujo, con la luz apagada */
+.mini-arte .pantalla{fill:#EDE7DE;stroke:#B9AFA3;stroke-width:1}.mini-arte .metal{fill:#3B2A20}.mini-arte .ceramica{fill:#F1EEE8;stroke:#B9AFA3}.mini-arte .mesa{fill:#C9BFB2}
 .luces[data-luz=on] .escena::before{opacity:.5;transition-duration:700ms}
 .luces[data-luz=on] .halo{opacity:1;transition-duration:700ms}
 .luces[data-luz=on] .pantalla{fill:var(--nucleo);stroke:var(--tono);filter:drop-shadow(0 0 9px var(--tono));transition-duration:700ms}
 .luz-foto small{position:absolute;left:0;right:0;top:var(--s3);padding:0 var(--s4);text-align:center;font-size:.75rem;transition:color 350ms var(--curva)}
 .luces[data-luz=on] .luz-foto small{color:var(--hueso)}
 @media (min-width:640px){.barra-luz{padding-left:0;padding-right:0}}
+/* Escritorio: las fotos van en columna, como en toda ficha; el interruptor sube encima de la primera foto, que es la que se enciende */
+@media (min-width:960px){.galeria:has(.luces){display:flex;flex-direction:column}.galeria .barra-luz{order:-1;padding:0 0 var(--s3)}}
 @media (prefers-reduced-motion:reduce){.escena::before,.escena .halo,.escena .pantalla,.luz-foto small{transition:none!important}}
 
 /* Esqueletos''')

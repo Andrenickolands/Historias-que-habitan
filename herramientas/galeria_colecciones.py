@@ -6,6 +6,7 @@ import io, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arte import arte, FORMAS
 from catalogo import estado as estado_pieza, pesos as pesos_cat, texto_pocas, texto_unidades
+from sitio import flechas, FLECHAS_CSS, FLECHAS_JS   # flechas comunes de las galerías que se deslizan de lado
 
 DEST = sys.argv[1]
 W, H = 800, 600  # lienzo de cada escena
@@ -37,6 +38,8 @@ CAJA = ('<g transform="translate(-44 0)"><path d="M128 398 L160 374 L200 392 L16
 PEDESTAL = '<rect x="430" y="446" width="100" height="74" fill="#CFC5B8"/><rect x="422" y="440" width="116" height="8" fill="#DDD5CA"/>'
 
 # Colección: nombre, página, texto, CTA, fondo y piezas (nombre, material, precio, ficha, forma, color, vidrio, cx, base, escala)
+# En celular la escena se recorta a los lados: de 800 de ancho se ve más o menos de x = 203 a x = 597. Cada pieza con punto
+# va entre 215 y 585 para que su punto no desaparezca (el guion esconde los puntos de piezas recortadas).
 COLECCIONES = [
     ('La mesa que recibe', 'coleccion.html',
      'Vajillas, cristalería y centros de mesa que funcionan juntos, para cuando llega visita.', 'Ver La mesa que recibe',
@@ -52,7 +55,7 @@ COLECCIONES = [
      [('Jarrón de vidrio ámbar', 'Vidrio', '$129.900', 'pieza-jarron-de-vidrio-ambar.html', 'panza', '#B8752A', True, 225, 420, 1.25),
       ('Ramo de flores rosa y champaña', 'Tela', '$49.900', 'pieza-ramo-de-flores-rosa-y-champana.html', 'flores', '#DDE6E8', True, 345, 420, 1.4),
       ('Juego de 6 platos arena', 'Cerámica', '$179.900', 'pieza-juego-de-6-platos-arena.html', 'plato', '#D9C7AE', False, 480, 424, 1.2),
-      ('Escultura curva blanca', 'Cerámica', '$179.900', 'pieza-escultura-curva-blanca.html', 'escultura', '#F4F2EE', False, 598, 420, 1.2)],
+      ('Escultura curva blanca', 'Cerámica', '$179.900', 'pieza-escultura-curva-blanca.html', 'escultura', '#F4F2EE', False, 584, 420, 1.2)],
      [('plato', '#D9C7AE', False, 480, 410, 1.12)]),
     ('Regalos que se guardan', 'coleccion-regalos.html',
      'Para bodas, inauguraciones y fechas especiales, con medidas y material a la vista.', 'Ver regalos',
@@ -60,7 +63,7 @@ COLECCIONES = [
      [('Ave de porcelana blanca', 'Porcelana', '$89.900', 'pieza-ave-de-porcelana-blanca.html', 'figura', '#F4F2EE', False, 240, 450, 1.25),
       ('Juego de 6 copas de vino', 'Vidrio', '$149.900', 'pieza-juego-de-6-copas-de-vino.html', 'copa', '#DDE6E8', True, 340, 450, 1.2),
       ('Centro de mesa con flores', 'Tela y cerámica', '$129.900', 'pieza-centro-de-mesa-con-flores.html', 'centro', '#D9C7AE', False, 462, 450, 1.4),
-      ('Jarrón de cerámica blanca con asas', 'Cerámica', '$189.900', 'ficha-producto.html', 'anfora', '#F1EEE8', False, 592, 450, 1.1)],
+      ('Jarrón de cerámica blanca con asas', 'Cerámica', '$189.900', 'ficha-producto.html', 'anfora', '#F1EEE8', False, 584, 450, 1.1)],
      []),
     ('Piezas protagonistas', 'coleccion-protagonistas.html',
      'Las piezas de mayor presencia, las que se ven al entrar a una sala.', 'Ver las protagonistas',
@@ -68,7 +71,7 @@ COLECCIONES = [
      [('Jarrón alto de porcelana', 'Porcelana', '$319.900', 'pieza-jarron-alto-de-porcelana.html', 'alto', '#F4F2EE', False, 222, 520, 1.4),
       ('Ánfora decorativa de cerámica', 'Cerámica', '$259.900', 'pieza-anfora-decorativa-de-ceramica.html', 'anfora', '#D9C7AE', False, 348, 520, 1.3),
       ('Escultura curva café', 'Cerámica', '$179.900', 'pieza-escultura-curva-cafe.html', 'escultura', '#5B4632', False, 480, 440, 1.1),
-      ('Ramo alto con florero', 'Tela y vidrio', '$119.900', 'pieza-ramo-alto-con-florero.html', 'flores', '#E8E2D8', True, 608, 520, 1.6)],
+      ('Ramo alto con florero', 'Tela y vidrio', '$119.900', 'pieza-ramo-alto-con-florero.html', 'flores', '#E8E2D8', True, 584, 520, 1.6)],
      []),
 ]
 
@@ -95,9 +98,10 @@ def panel(i, col):
         # Mismo estado que en la tienda y la ficha
         e = estado_pieza(pn)
         valor = int(pr.replace('$', '').replace('.', ''))
-        precio_txt, extra, cta, destino = '<strong>%s</strong>' % pr, '', 'Ver la pieza', ph
+        # cta_p es el botón de la tarjeta del punto; cta (el de la colección) no se toca
+        precio_txt, extra, cta_p, destino = '<strong>%s</strong>' % pr, '', 'Ver la pieza', ph
         if e['agotada']:
-            extra, cta, destino = '<span class="chip-estado chip-agotada">Agotada</span>', 'Avisarme cuando llegue', ph + '#aviso-llegada'
+            extra, cta_p, destino = '<span class="chip-estado chip-agotada">Agotada</span>', 'Avisarme cuando llegue', ph + '#aviso-llegada'
         else:
             if e['antes']:
                 precio_txt += ' <s>%s</s> <span class="chip-estado chip-oferta">−%d %%</span>' % (pesos_cat(e['antes']), round((1 - valor / e['antes']) * 100))
@@ -107,7 +111,7 @@ def panel(i, col):
         botones += ('<button type="button" class="punto" data-x="%d" data-y="%d" aria-expanded="false" aria-controls="%s" aria-label="Ver %s, %s"></button>'
                     % (px, py, tid, pn, pr))
         tarjetas += ('<div class="tarjeta-punto" id="%s" hidden><div class="mini">%s</div><div><h4>%s</h4><p>%s</p><span class="precio-punto">%s</span>%s'
-                     '<a href="%s">%s</a></div></div>' % (tid, arte(*dib), pn, mat, precio_txt, extra, destino, cta))
+                     '<a href="%s">%s</a></div></div>' % (tid, arte(*dib), pn, mat, precio_txt, extra, destino, cta_p))
         lista += '<li><a href="%s"><span class="mini">%s</span><span><span class="n">%s</span><span class="p">%s%s</span></span></a></li>' % (destino, arte(*dib), pn, pr, estado_lista)
     activa = ' activa' if i == 0 else ''
     return ('<li class="panel%s" data-panel>'
@@ -224,19 +228,22 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.panel,.panel.activa .puntos,.panel.activa .info{transition:none}}
 .notas{padding:0 0 var(--s8);color:var(--cafe-humo);font-size:.9375rem;max-width:72ch}
 .notas li+li{margin-top:var(--s2)}
-</style>
+__FLECHAS_CSS__</style>
 </head>
 <body>
-<div class="proto" role="region" aria-label="Nota del prototipo">Prototipo de una sección del inicio. Las escenas y las piezas son dibujos; en producción, cada escena es una foto real del ambiente con las piezas de la colección. <a href="inicio-variantes.html">Ver las variantes del hero</a></div>
+<div class="proto" role="region" aria-label="Nota del prototipo">Prototipo de una sección del inicio. Las escenas y las piezas son dibujos; en producción, cada escena es una foto real del ambiente con las piezas de la colección.</div>
 <main class="ancho">
   <section class="colecciones" aria-labelledby="t-col">
     <header class="galeria-cab">
       <h2 id="t-col">Mire cada colección puesta en casa</h2>
       <p>Toque una pieza de la foto para ver su precio y abrir su ficha.</p>
     </header>
-    <ul class="galeria">
+    <div class="carrusel">
+    <ul class="galeria pista" id="pista-colecciones" data-centro=".escena-col" data-centro-en=".3">
 %(paneles)s
     </ul>
+    __FLECHAS__
+    </div>
   </section>
   <ul class="notas">
     <li>En escritorio, como en image-gallery, la colección se abre al pasar el cursor, al llegar con el teclado o al tocarla. Mientras una tarjeta de pieza está abierta, su colección no se cierra, para que los puntos no se muevan.</li>
@@ -304,26 +311,29 @@ document.querySelectorAll('[data-panel]').forEach(panel => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjeta-punto')) cerrarTodas(); });
 </script>
+<script>/* Flechas comunes del sitio (en el inicio llegan con el guion del sitio) */__FLECHAS_JS__</script>
 </body>
 </html>
 '''
 
 paneles = '\n'.join('      ' + panel(i, c) for i, c in enumerate(COLECCIONES))
-html = PAGINA.replace('%(paneles)s', paneles)
+FLECHAS_COL = flechas('pista-colecciones', 'colecciones', 960)
+html = (PAGINA.replace('%(paneles)s', paneles).replace('__FLECHAS__', FLECHAS_COL)
+        .replace('__FLECHAS_CSS__', FLECHAS_CSS).replace('__FLECHAS_JS__', FLECHAS_JS))
 io.open(os.path.join(DEST, 'galeria-colecciones.html'), 'w', encoding='utf-8', newline='\n').write(html)
 ids = re.findall(r' id="([^"]+)"', html)
 dup = sorted({i for i in ids if ids.count(i) > 1})
 # La misma galería entra en el wireframe del inicio, entre sus marcadores
-est = os.path.join(DEST, 'inicio-estructura.html')
+est = os.path.join(DEST, 'inicio.html')
 if os.path.exists(est):
     css = PAGINA[PAGINA.index('/* Sección: así va en el inicio */'):PAGINA.index('.notas{')]
     css = css.replace('.boton{', '.galeria .boton{').replace('.boton:hover', '.galeria .boton:hover')
     js = PAGINA[PAGINA.index('<script>'):PAGINA.index('</script>') + 9]
-    bloque = '<style>\n' + css + '</style>\n    <ul class="galeria">\n' + paneles + '\n    </ul>\n' + js
+    bloque = '<style>\n' + css + '</style>\n    <div class="carrusel">\n    <ul class="galeria pista" id="pista-colecciones" data-centro=".escena-col" data-centro-en=".3">\n' + paneles + '\n    </ul>\n    ' + FLECHAS_COL + '\n    </div>\n' + js
     e = io.open(est, encoding='utf-8').read()
     e, n = re.subn(r'(<!-- galeria:inicio -->).*?(\s*<!-- galeria:fin -->)', lambda m: m.group(1) + '\n' + bloque + m.group(2), e, flags=re.S)
     io.open(est, 'w', encoding='utf-8', newline='\n').write(e)
-    print('inicio-estructura.html: galería', 'actualizada' if n else 'sin marcadores')
+    print('inicio.html: galería', 'actualizada' if n else 'sin marcadores')
 print('galeria-colecciones.html', len(html) // 1024, 'KB', '· ids repetidos:', dup[:6] if dup else 'ninguno')
 
 # Alta fidelidad: fotos en lugar de los dibujos de marcador (herramientas/fotos.py)

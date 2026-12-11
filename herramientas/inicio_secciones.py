@@ -1,4 +1,4 @@
-"""Secciones 1, 4 y 6 del wireframe del inicio (prototipos/inicio-estructura.html).
+"""Secciones 1, 4 y 6 del inicio (prototipos/inicio.html).
 1: hero con la lámpara que se arma por capas al bajar y se enciende (como el video de referencia), sin JavaScript.
 4: «¿Qué lo trae hoy?» con tarjetas en arco y la pieza saliendo del arco (diseño de team-showcase, adaptado).
 6: categorías por tipo en tarjetas con flechas, como en el video.
@@ -13,7 +13,7 @@ from catalogo import estado as estado_pieza, texto_pocas, texto_unidades
 import sitio as _sitio   # cabecera, menú, pie con boletín y favoritos
 _arte._n[0] = 1000  # ids propios: la galería de colecciones, en la misma página, usa pz1, pz2…
 
-ARCHIVO = os.path.join(sys.argv[1], 'inicio-estructura.html')
+ARCHIVO = os.path.join(sys.argv[1], 'inicio.html')
 
 # ---------- 1 · Hero: la escultura se arma por capas, se posa en su pedestal y gira ----------
 ESC = 'M86 286 H114 V272 Q144 252 136 204 Q130 164 100 140 Q74 164 66 202 Q58 248 86 272 Z'
@@ -240,8 +240,11 @@ ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
     <p class="nota"><b>3</b><span>Consideración: según lo que busca</span><span>Un CTA por camino</span><span>Suave: la foto se acerca al pasar o enfocar; los arcos entran al bajar</span><span>4 fotos ≈ 50 KB c/u, diferidas · 0 KB de JavaScript</span></p>
     <h2 class="t" id="s4">¿Qué lo trae hoy?</h2>
     <p class="apoyo">Elija por dónde empezar.</p>
-    <ul class="arcos arcos-foto">
+    <div class="carrusel">
+    <ul class="arcos arcos-foto pista" id="pista-motivos">
 %s    </ul>
+    __FLECHAS__
+    </div>
     <p class="arcos-nota">Fotos por producir: %s</p>
   </section>
 """ % (''.join(
@@ -250,6 +253,7 @@ ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
     % (i, href, ESCENAS[esc], k, t, d, cta, FLECHA_CTA) for i, (k, t, d, cta, href, esc) in enumerate(CAMINOS)),
     '<span class="pendiente">[FOTO: sala con piezas de la tienda]</span> <span class="pendiente">[FOTO: repisa con piezas]</span> '
     '<span class="pendiente">[FOTO: regalo abierto con una figura]</span> <span class="pendiente">[FOTO: piezas con su etiqueta de precio especial]</span>')
+ARCOS_HTML = ARCOS_HTML.replace('__FLECHAS__', _sitio.flechas('pista-motivos', 'opciones', 960))
 
 ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
    enlaces reales, foco igual que el cursor, sin superponer en celular, tonos de la marca, entra al verse una vez) */
@@ -304,6 +308,8 @@ ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco 
   .arcos-foto{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s5) calc(var(--s4) * -1) 0;padding:var(--s4) var(--s4) var(--s2);scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
   .arcos-foto li{flex:0 0 72%;scroll-snap-align:start;animation:none}
   .arcos-foto .arco{height:330px}
+  /* Las flechas van en la parte alta del arco (la foto), no a media altura: ahí empieza el texto del arco vecino */
+  #pista-motivos ~ .flechas{--fl-centro:106px}
 }
 @media (prefers-reduced-motion:reduce){.arcos-foto .arco-img svg,.arcos-foto .arco-cta{transition:none}.arcos-foto a:hover .arco-img svg,.arcos-foto a:focus-visible .arco-img svg{transform:none}}
 @media (min-width:960px){
@@ -328,13 +334,18 @@ VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
       <div><h2 class="t" id="s6">Elija por tipo de pieza</h2>
       <p class="apoyo">Siete categorías, de la porcelana a las lámparas. Cada pieza tiene su ficha con material, medidas y origen.</p></div>
     </div>
-    <ul class="arcos arcos-cat">
+    <div class="carrusel">
+    <ul class="arcos arcos-cat pista" id="pista-categorias">
 %s    </ul>
+    __FLECHAS__
+    </div>
     <p class="ver-todo"><a href="tienda.html">Ver todos los artículos</a></p>
   </section>
 ''' % ''.join(
     '      <li style="--tono:%s;--i:%d"><a href="%s"><span class="arco"><span class="arco-t">%s</span><span class="arco-d">%s</span><span class="arco-img">%s</span></span><span class="arco-cta">%s</span></a></li>\n'
     % (TONOS_CAT[i], i, href, n, d, arte(*dib), cta) for i, (n, d, cta, href, dib) in enumerate(CATS))
+
+VITRINA_HTML = VITRINA_HTML.replace('__FLECHAS__', _sitio.flechas('pista-categorias', 'categorías', 960))
 
 VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio: los siete en una fila.
    Celular: pasan de lado (en un carrusel la entrada ligada al scroll no avanza, así que ahí no se anima). */
@@ -778,82 +789,68 @@ MIN_ESTRELLAS = 3
 RESENAS_INICIO = [r for r in RESENAS if r[0] >= MIN_ESTRELLAS]
 
 
-def tarjeta_resena(n, titulo, texto, pieza, href, ciudad, nombre, copia):
+def tarjeta_resena(n, titulo, texto, pieza, href, ciudad, nombre):
     respuesta = ('<p class="testi-resp"><b>Respuesta de la tienda:</b> <span class="pendiente">[RESPUESTA REAL PENDIENTE]</span></p>' if n <= 3 else '')
-    return ('        <li class="testi-t"%s><span class="testi-estrellas" role="img" aria-label="%d de 5 estrellas">%s<span class="vacias">%s</span></span>'
+    return ('        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="%d de 5 estrellas">%s<span class="vacias">%s</span></span>'
             '<h3 class="testi-titulo">%s</h3><p class="testi-texto">%s</p>%s'
             '<p class="testi-tags"><a href="%s">%s</a><span>%s</span></p>'
             '<p class="testi-nombre">%s <span class="pendiente">[RESEÑA REAL PENDIENTE]</span></p></li>\n'
-            % (' aria-hidden="true" inert' if copia else '', n, '★' * n, '★' * (5 - n), titulo, texto, respuesta, href, pieza, ciudad, nombre))
+            % (n, '★' * n, '★' * (5 - n), titulo, texto, respuesta, href, pieza, ciudad, nombre))
 
 
+# Las reseñas van quietas (decisión D1 del 07/12/2026): se pasan con las flechas comunes o deslizando
 TESTI_HTML = """  <section class="sec sec-testi" aria-labelledby="s-testi">
-    <p class="nota"><b>5</b><span>Confianza: lo que dicen otros clientes</span><span>CTA: la pieza de cada reseña</span><span>Suave: las tarjetas pasan solas; se pausan con el cursor, el foco o el botón</span><span>0 imágenes · ≈ 1 KB de JavaScript</span></p>
+    <p class="nota"><b>5</b><span>Confianza: lo que dicen otros clientes</span><span>CTA: la pieza de cada reseña</span><span>Pasan solas, despacio y sin fin; se detienen con el cursor, el foco o el dedo, y quedan quietas si se pidió menos movimiento</span><span>0 imágenes · usa la galería común del sitio</span></p>
     <div class="testi-cab">
       <div><h2 class="t" id="s-testi">Lo que dicen quienes ya compraron</h2>
       <p class="apoyo">Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas. <span class="pendiente">[POR CONFIRMAR: política de reseñas]</span></p></div>
-      <button type="button" class="testi-pausa" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pausa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 3l9 5-9 5z"/></svg><span>Pausar las reseñas</span></button>
     </div>
     <p class="testi-aviso pendiente">[Reseñas de ejemplo para el diseño. Esta sección se publica solo con reseñas reales y con permiso de quien las escribe.]</p>
-    <div class="testi">
-      <ul class="testi-pista">
+    <div class="testi carrusel">
+      <ul class="testi-pista pista" id="pista-resenas" data-bucle data-pasa-solo>
 %s      </ul>
+      %s
     </div>
   </section>
-""" % (''.join(tarjeta_resena(*r, copia=False) for r in RESENAS_INICIO) + ''.join(tarjeta_resena(*r, copia=True) for r in RESENAS_INICIO))
+""" % (''.join(tarjeta_resena(*r) for r in RESENAS_INICIO), _sitio.flechas('pista-resenas', 'reseñas'))
 
-TESTI_CSS = """/* 3 · Testimonios: el diseño de infinite-moving-cards sin el cargo de la persona.
-   Pasan solas, despacio (≈ 26 px/s), y se detienen con el cursor, con el foco del teclado o con el botón de pausa (WCAG 2.2.2).
-   Solo transform. La segunda copia de las tarjetas es solo visual: aria-hidden e inert. Movimiento reducido: fila quieta que se desliza a mano. */
+TESTI_CSS = """/* 3 · Testimonios: una fila de notas sin fin que pasa sola, despacio (sitio.py · flechas(), data-bucle y data-pasa-solo).
+   El 07/12/2026 se dejó quieta (D1) y ese mismo día el negocio pidió que volviera a moverse, sin botón de pausa: se
+   detiene con el cursor encima, con el foco dentro, al tocarla y fuera de pantalla, y queda quieta con movimiento reducido. */
 .testi-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s5)}
-.testi-pausa{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1.5px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:500 .9375rem/1 var(--texto);cursor:pointer}
-.testi-pausa:hover{background:var(--oatmeal)}
-.testi-pausa svg{width:14px;height:14px;fill:currentColor}
-.testi-pausa .i-play,.testi-pausa[aria-pressed=true] .i-pausa{display:none}
-.testi-pausa[aria-pressed=true] .i-play{display:inline}
 .testi-aviso{margin-top:var(--s3)}
-.testi{--hueco:var(--s4);position:relative;margin:var(--s5) calc(var(--s4) * -1) 0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.testi-pista{display:flex;gap:var(--hueco);width:max-content;margin:0;padding:var(--s2) var(--s4);list-style:none;animation:desfile 80s linear infinite}
-.testi:hover .testi-pista,.testi:focus-within .testi-pista,.testi.pausado .testi-pista,.testi.fuera .testi-pista{animation-play-state:paused}
-@keyframes desfile{to{transform:translateX(calc(-50% - var(--hueco) / 2))}}
+.testi{margin:var(--s5) calc(var(--s4) * -1) 0;--fl-x:4px}
+.testi-pista{display:flex;gap:var(--s4);margin:0;padding:var(--s2) var(--s4) var(--s3);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
 /* Cada opinión es una nota sobre papel suave: canto recto, sin borde ni sombra flotante; estrellas en el dorado del manual */
-.testi-t{flex:0 0 auto;width:min(20rem,calc(100vw - 4rem));display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5);background:var(--suave);border-radius:2px;transition:background-color 200ms ease-out}
+.testi-t{flex:0 0 auto;width:min(20rem,calc(100vw - 4rem));scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5);background:var(--suave);border-radius:2px;transition:background-color 200ms ease-out}
 .testi-t:hover{background:var(--oatmeal)}
 .testi-estrellas{font-size:1.0625rem;letter-spacing:2px;color:#A8823E}
 .testi-estrellas .vacias{color:var(--perla)}
 .testi-titulo{font:600 1.25rem/1.2 var(--titulo)}
 .testi-texto{font-size:.9375rem;line-height:1.55;color:#5E4C42}
 .testi-resp{font-size:.875rem;color:#5E4C42;padding:var(--s2) var(--s3);background:var(--hueso);border-radius:2px}
+html:not(.ver-notas) .testi-resp:has(.pendiente){display:none}   /* sin respuesta real, no se muestra el rótulo solo */
 .testi-tags{display:flex;flex-wrap:wrap;gap:6px var(--s3)}
 .testi-tags a,.testi-tags span{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;font-size:.875rem;color:#5E4C42;text-decoration:none}.testi-tags a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
 .testi-tags a:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .testi-nombre{margin-top:auto;padding-top:var(--s2);font-size:.875rem;font-weight:500}
 .testi-nombre .pendiente{font-weight:400;font-size:.6875rem}
-@media (prefers-reduced-motion:reduce){
-  .testi{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x mandatory}
-  .testi-pista{animation:none}
-  .testi-pista [aria-hidden=true]{display:none}
-  .testi-t{scroll-snap-align:start;transition:none}
-  .testi-pausa{display:none}
-}
-@media (min-width:960px){.testi{margin:var(--s5) 0 0}}
+@media (prefers-reduced-motion:reduce){.testi-t{transition:none}}
+/* Las notas son texto, no fotos: en celular y tableta una flecha encima taparía palabras, así que el par va debajo de la
+   fila, a la derecha, con el mismo círculo. Sobre el papel liso no hay foto que se transparente: el círculo va más lleno
+   para verse del mismo tono que sobre una foto y mantener el contraste del chevrón (más de 3:1), en todos los anchos.
+   Desde 960 px hay margen a los lados y vuelven a flotar a media altura. */
+.testi button.flecha{background:rgba(49,38,32,.72)}
+@media (hover:hover){.testi button.flecha:hover{background:rgba(49,38,32,.88)}}
+@media (max-width:959.98px){.testi .flechas{position:static;display:flex;justify-content:flex-end;gap:var(--s3);padding:0 var(--s4)}
+  .testi .flechas .flecha{position:relative;top:auto;left:auto;right:auto;margin-top:0}
+  /* El par va pegado al borde derecho: las dos etiquetas crecen hacia la izquierda para no salirse de la pantalla */
+  .testi .flechas .flecha .flecha-tip{left:auto;right:0}}
+@media (min-width:960px){.testi{margin:var(--s5) 0 0;--fl-x:-22px}.testi-pista{padding-inline:0;scroll-padding:0}}
 
 """
 
-TESTI_JS = """<script>
-// Sección 3: botón de pausa de las reseñas; además se detienen cuando la sección no está en pantalla
-(() => {
-  const caja = document.querySelector('.testi'), b = document.querySelector('.testi-pausa'); if (!caja || !b) return;
-  b.addEventListener('click', () => {
-    const pausar = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', pausar); caja.classList.toggle('pausado', pausar);
-    b.querySelector('span').textContent = pausar ? 'Reanudar las reseñas' : 'Pausar las reseñas';
-  });
-  new IntersectionObserver(([e]) => caja.classList.toggle('fuera', !e.isIntersecting)).observe(caja);
-})();
-</script>
-"""
+TESTI_JS = ''   # flechas, bucle y paso solo van en el guion común del sitio (sitio.py · FLECHAS_JS)
 
 
 # ---------- 14 · Cierre: invitar a recorrer la tienda (no de temporada) ----------
@@ -1031,6 +1028,8 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
 /* Modal de bienvenida. Reglas de aparición: ver docs/handoff-desarrollo.md */
 (() => {
   const d = document.getElementById('bienvenida'); if (!d || !d.showModal) return;
+  // ?captura (capturas y auditorías) esconde el modal con CSS; abrirlo igual dejaría la página inerte detrás de algo invisible
+  if (new URLSearchParams(location.search).has('captura')) return;
   const f = d.querySelector('form'), listo = d.querySelector('.bv-listo');
   const CLAVE = 'hqh-bienvenida', DIAS = 14, SEGUNDOS = 20;   // [POR CONFIRMAR con prueba A/B]
   const evento = (e, x = {}) => (window.dataLayer = window.dataLayer || []).push({ event: e, variante: 'D', ...x });
@@ -1119,7 +1118,7 @@ if '<main class="ancho">' in t:
     t = t.replace('<main class="ancho">', '<main class="ancho" id="contenido">', 1)
 io.open(ARCHIVO, 'w', encoding='utf-8', newline='\n').write(t)
 ids = re.findall(r' id="([^"]+)"', t)
-print('inicio-estructura.html', len(t) // 1024, 'KB · ids repetidos:', sorted({i for i in ids if ids.count(i) > 1}) or 'ninguno')
+print('inicio.html', len(t) // 1024, 'KB · ids repetidos:', sorted({i for i in ids if ids.count(i) > 1}) or 'ninguno')
 
 # Alta fidelidad: fotos en lugar de los dibujos de marcador (herramientas/fotos.py)
 import alta_fidelidad

@@ -1,6 +1,6 @@
 # Auditoría multidisciplinaria · Inicio y ficha de producto
 
-Fecha: 07/12/2026 · Protocolo V3.0 · Alcance: `prototipos/inicio-estructura.html` (inicio aprobado) y `prototipos/pieza-jarron-con-relieve.html` (ficha; la plantilla se repite en 37 fichas).
+Fecha: 07/12/2026 · Protocolo V3.0 · Alcance: `prototipos/inicio.html` (inicio aprobado; en la fecha de la auditoría se llamaba `inicio-estructura.html`) y `prototipos/pieza-jarron-con-relieve.html` (ficha; la plantilla se repite en 37 fichas).
 Evidencia: `docs/auditoria/2026-12-07/` (capturas «antes» y reportes de Lighthouse). Ningún archivo se cambió durante la auditoría.
 
 ## 1. Resumen ejecutivo
@@ -101,10 +101,12 @@ H-26 selectores de color y tamaño con una sola opción (UX-13) · H-27 el orige
 
 ### Decisiones tomadas (07/12/2026)
 
-- **D1:** se mantiene el hero que se arma al bajar la página, como excepción única escrita en DESIGN.md §9. Las reseñas van quietas.
+- **D1:** se mantiene el hero que se arma al bajar la página, como excepción única escrita en DESIGN.md §9. Las reseñas iban quietas. **Revertido por el negocio el mismo 07/12/2026:** las reseñas vuelven a pasar solas, sin botón de pausa, ahora despacio (28 px/s) y deteniéndose con el cursor, el foco, al tocar, fuera de la vista y con «reducir movimiento». H-07 queda abierto en ese punto como riesgo aceptado (WCAG 2.2.2 pide un control de pausa); la salida discreta es un disco de 32 px en la esquina de la fila.
+- **Flechas sobre la galería (ajuste del negocio, 07/12/2026):** pasan de cuadradas debajo de la galería a círculos translúcidos (.44) con desenfoque, a media altura de la foto; en los extremos se esconden; barra oculta y arrastre con el ratón. Auditoría con skills registrada en `docs/auditoria/2026-12-07/`.
+- **Flechas en toda galería horizontal (pedido del negocio, 07/12/2026):** componente común en `sitio.py` puesto en categorías, «¿Qué lo trae hoy?», reseñas, galería de colecciones y «Piezas que combinan». Verificado en el navegador interno a 320, 375, 768 y 1440 px: avanzan, se atenúan en los extremos, se esconden donde la galería cabe, etiqueta al pasar el cursor y con el foco del teclado, sin desborde lateral, sin ids repetidos y sin errores en la consola. De paso se corrigió que «Piezas que combinan» arrancara corrida 16 px (le faltaba `scroll-padding`).
 - **D4:** el modal se suaviza: no se abre al intentar salir, y solo el correo y el celular son obligatorios (DESIGN.md §9).
 - **H-11:** se nombra primero el tipo de objeto y después el material. Todo jarrón va en Jarrones y recipientes (DESIGN.md §10). Falta confirmar si los dos jarrones con relieve son la misma pieza.
-- **D2, D3 y C4:** el negocio vio la propuesta y la aprobó («Sí, aplicarlos»). **Aplicados el 07/12/2026** en los generadores (`sitio.py`, `inicio_secciones.py`) y en `prototipos/inicio-estructura.html`; la propuesta temporal se borró.
+- **D2, D3 y C4:** el negocio vio la propuesta y la aprobó («Sí, aplicarlos»). **Aplicados el 07/12/2026** en los generadores (`sitio.py`, `inicio_secciones.py`) y en el inicio aprobado (hoy `prototipos/inicio.html`); la propuesta temporal se borró.
   - Celular y tableta: Ingresar, Favoritos y Carrito con su palabra de 13 px bajo el ícono (48 × 52 px, 4 px entre ellos). Para que las palabras no se toquen, el logo pierde su margen hasta 419 px y baja a 23 px de alto hasta 374 px; bajo 360 px quedan solo los íconos.
   - Atajos en 2 × 2, de 44 px, todos a la vista sin deslizar.
   - «¿Qué lo trae hoy?» pasa a la 3, junto a las categorías: en celular sube de 4.479 a 1.962 px. Página de 13.465 a 12.998 px.
@@ -157,3 +159,34 @@ Un puntaje más alto no anularía los P0: H-01 y H-02 bloquean la publicación s
 **Ronda 4. Especificación del tema de Shopify:** H-10 y los campos que faltan en el modelo de contenido.
 
 Después de cada ronda: capturas de «después», comparación con `docs/auditoria/2026-12-07/antes/`, y validación por un auditor independiente.
+
+## 8. Auditoría del 08/12/2026: flechas translúcidas, reseñas que pasan solas y arcos sin fondo
+
+Auditor independiente de UX e interacción (`ux-agent-skills:usability-auditor`): informe en `docs/auditoria/2026-12-07/auditoria-ux-interaccion.md`, capturas en `.ux/audits/assets/`. Revisión visual con skills: `docs/auditoria/2026-12-07/auditoria-visual-skills.md` y `capturas/`. Cada hallazgo se comprobó en el código y en el navegador integrado antes de tocarlo.
+
+| Id | Hallazgo | Estado |
+|---|---|---|
+| H-UX-01 | «Piezas que combinan» de la ficha del jarrón de asas (`ficha-producto.html`) y de las 6 lámparas mostraba «[FOTO DEL PRODUCTO]», «[Precio]» y enlaces `#` | **Corregido** en `fichas.py`: un solo bloque (`relacionadas()`) llena las tres piezas y las dos del carrito en todas las fichas, el jarrón y las lámparas; además, las tres sugeridas ya no repiten el mismo objeto entre sí. También quedó oculto para la clienta el aviso «[IMAGEN FIJA DE LA PIEZA]» del visor 3D. Verificado: 0 marcadores en las 44 fichas |
+| H-UX-02 | El botón de cada colección decía «Ver la pieza» y abría la colección | **Corregido** en `galeria_colecciones.py`: la variable del botón de la colección se reutilizaba dentro del ciclo de los puntos. Hoy dice «Ver La mesa que recibe», «Ver Primer hogar», «Ver regalos», «Ver las protagonistas» |
+| H-UX-03 | Galería de colecciones: 36 paradas con Tab en celular; a «Protagonistas» le faltaba un punto | **Punto corregido**: la última pieza de tres escenas quedaba fuera del recorte de celular; se movió dentro (4 de 4 puntos a 320 y 375 px). **Paradas con Tab: pendiente**, es diseño (cada pieza tiene punto y fila en la lista) |
+| H-UX-04 | La etiqueta de «Ver reseñas anteriores» se salía 36 px de la pantalla bajo 960 px | **Corregido** (lo causó el cambio de flechas): las dos etiquetas crecen hacia la izquierda. Medido a 320 y 375 px: dentro de la pantalla y sin desplazamiento lateral |
+| H-UX-05 | «Tienda» abre el cajón «Menú» y no avisa | **Corregido**: `aria-haspopup="dialog"` y `aria-controls="menu"` en «Tienda» y «Menú» (el menú es un `dialog` modal, así que no lleva `aria-expanded`) |
+| H-UX-06 | Las lámparas no tienen un lugar fijo (el inicio dice siete categorías «hasta las lámparas», el menú las pone como octava) | **Cerrado** por el negocio el 08/12/2026: las categorías son variantes; no se cambia |
+| H-UX-07 | 15 controles de menos de 44 px en el inicio (eran 24), más migas y cantidad en la ficha | Pendiente (ronda de C4) |
+| H-UX-08 | Al enfocar una flecha, su etiqueta tapa el texto del arco vecino | Aceptado: dura solo mientras la flecha tiene el foco; la etiqueta la pide la skill `icon-buttons` |
+| Visual | En la ficha aparecían discos oscuros sueltos sobre la foto y fuera de las filas de garantías | **Corregido** (lo causó el cambio de flechas): las filas de garantías usan íconos `<svg class="icono flecha">` y tomaban el estilo del botón circular. El estilo ahora es solo para `button.flecha` |
+| Visual | En «¿Qué lo trae hoy?» (celular), la flecha caía sobre el título del arco vecino | **Corregido**: en celular la flecha va en la parte alta del arco, sobre la foto (25 px por encima del texto) |
+| Visual | Títulos de los arcos cortados por la curva | Solo con la fuente de reemplazo (Georgia), cuando Cormorant no carga; con la fuente real caben. Riesgo bajo, sin cambio |
+| Herramientas | Con `?captura`, desde la segunda página el modal de bienvenida se abría oculto y dejaba la página inerte | **Corregido**: con `?captura` el modal no se abre |
+| V-01 (alta) | Flechas al .44: 2,76:1 chevrón contra círculo sobre foto clara en la ficha; 2,6:1 en las reseñas de escritorio sobre papel | **Reseñas corregido**: .72 en todos los anchos (5,79:1). **Resto: riesgo aceptado** (decidido por el negocio el 08/12/2026: las flechas sobre foto se quedan en .44, más transparentes, como pidió). Queda por debajo de 3:1 sobre fotos muy claras (2,49:1 sobre blanco puro); lo compensan el halo oscuro del chevrón, el fondo que se oscurece a .68 al pasar el cursor y que deslizar y arrastrar siguen funcionando. Si se quiere cumplir WCAG 1.4.11 al pie de la letra: .52 (3,10:1) o .56 (≈3,5:1), un solo valor en `sitio.py` |
+| V-02 | En colecciones, la flecha «siguiente» tapaba un punto de la tarjeta vecina a 375 y 768 px | **Corregido**: `data-centro-en=".3"` sube las flechas al tercio alto de la escena. Medido: 0 puntos tapados a 375 y 768 px |
+| V-03 | Los arcos entran con fundido al bajar y la foto de «Calidad que se ve de cerca» se mueve en paralaje; DESIGN.md §9 solo exceptúa el hero 3D | **Decisión del negocio**: quitarlos o sumarlos como excepción. Venían del inicio aprobado; no se tocan sin su visto bueno |
+| V-04 | Antetítulos en mayúsculas de 11-12 px en champaña («Temporada de Navidad», «Inspiración»); DESIGN.md §2 reserva la champaña para comprar y §10 evita etiquetas sobre títulos | **Decisión del negocio** (son del inicio aprobado) |
+| V-05 | La descripción de los arcos de tipo de pieza mide 12 px en escritorio y 13 px en celular; DESIGN.md pide 15 px | Pendiente: a 15 px el texto baja sobre la pieza en arcos de 150 px; hay que elegir entre arco más alto, texto más corto o quitar la línea |
+| V-06 | La curva del arco corta los títulos | Solo con la fuente de reemplazo; con Cormorant caben (medido). Sin cambio |
+| V-07 | En celular las reseñas volvían a avanzar 4 s después de soltar el dedo | **Corregido**: al tocarlas quedan quietas hasta que salen de la pantalla; siguen pasando solas y sin botón. Medido en Chrome sin ventana: 28 px/s antes, 0 durante 5 s tras tocar, vuelve a 28 px/s al regresar |
+| V-08 (baja) | Las piezas se ven pequeñas dentro de los arcos | Pendiente; se resuelve mejor con los recortes reales (PNG sin fondo) |
+| V-09 (baja) | Tres radios en tarjetas (2, 4 y 8 px) | Pendiente; DESIGN.md pide 2 px |
+| V-10 (baja) | La caja «Respuesta de la tienda» quedaba vacía | **Corregido** y era más que con `?captura`: la clienta veía el rótulo solo. Sin respuesta real, la caja no se muestra (con `?notas` sí) |
+
+**Choques con decisiones del negocio (registrados, no son errores):** reseñas sin botón de pausa (WCAG 2.2.2; si se agrega, que mida 44 px); flechas al 44 % (2,49:1 sobre blanco puro; 52 % da 3,10:1; se mantiene el 44 % por decisión del 08/12/2026); hero 3D (a 1440 px la primera categoría empieza a 2.329 px).

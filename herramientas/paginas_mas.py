@@ -131,7 +131,7 @@ nueva('404.html', 'Página no encontrada', 'La página que busca no existe o cam
       <input id="b404" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Jarrón, vajilla, lámpara…">
       <button class="boton" type="submit">Buscar</button>
     </form>
-    <p style="margin-top:var(--s5)"><a class="enlace" href="inicio-estructura.html">Ir al inicio</a> · <a class="enlace" href="colecciones.html">Ver las colecciones</a> · <a class="enlace" href="#" data-wa>Escribirnos por WhatsApp</a></p>
+    <p style="margin-top:var(--s5)"><a class="enlace" href="inicio.html">Ir al inicio</a> · <a class="enlace" href="colecciones.html">Ver las colecciones</a> · <a class="enlace" href="#" data-wa>Escribirnos por WhatsApp</a></p>
   </article>''')
 
 

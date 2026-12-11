@@ -41,7 +41,7 @@ def cat_por_nombre(nombre):
 def migas_html(cat):
     nombre, archivo, madre = cat
     medio = '<li><a href="%s">%s</a></li>' % (CATEGORIAS_ARCH[madre], madre) if madre else ''
-    return '<li><a href="inicio-estructura.html">Inicio</a></li>%s<li><a href="%s">%s</a></li>' % (medio, archivo, nombre)
+    return '<li><a href="inicio.html">Inicio</a></li>%s<li><a href="%s">%s</a></li>' % (medio, archivo, nombre)
 
 
 # Tono de la muestra de cada color (el de los dibujos de la pieza)
@@ -147,7 +147,7 @@ def datos_estructurados(info, material):
     nombre, precio = info['nombre'].strip('[]'), info['precio']
     disp = 'OutOfStock' if info.get('agotado') else 'LimitedAvailability' if info.get('pocas') else 'InStock'
     nombre_cat, arch_cat, madre = info['cat']
-    migas = [{'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': 'inicio-estructura.html'}]
+    migas = [{'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': 'inicio.html'}]
     if madre:
         migas.append({'@type': 'ListItem', 'position': 2, 'name': madre, 'item': CATEGORIAS_ARCH[madre]})
     migas.append({'@type': 'ListItem', 'position': len(migas) + 1, 'name': nombre_cat, 'item': arch_cat})
@@ -204,6 +204,23 @@ def precio_mini(h):
     return txt
 
 
+def relacionadas(t, hermanos):
+    """«Combinan con esta pieza» en el carrito y «Piezas que combinan» al final de la ficha, con piezas reales."""
+    if hermanos:   # «Combinan con esta pieza» en el carrito: las dos primeras complementarias
+        recs = ''.join('        <li><div class="mini"></div><div><strong>%s</strong><span>%s</span></div><button class="boton secundario chico" type="button" data-rec="%s" data-precio="%d">Agregar</button></li>\n'
+                       % (h['nombre'], pesos(h['precio']), h['nombre'].strip('[]'), h['precio']) for h in hermanos[:2])
+        t = re.sub(r'(<div id="recomendadas">.*?<ul class="lineas">\n).*?(      </ul>)', lambda m: m.group(1) + recs + m.group(2), t, count=1, flags=re.S)
+    # Piezas que combinan: otras de la misma categoría
+    if hermanos:
+        MAS = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>'
+        boton = lambda h: '' if h.get('agotado') else ('<button class="boton secundario agregar-combina" type="button" data-agregar-pieza="%s" data-precio="%d">%sAgregar al carrito</button>'
+                                                       % (h['nombre'].strip('[]'), h['precio'], MAS))
+        lis = ''.join('      <li><a href="%s"><div class="foto">%s</div><h3>%s</h3><p>%s</p></a>%s</li>\n'
+                      % (h['archivo'], arte(*h['dibujo']) if h.get('dibujo') else '[FOTO DEL PRODUCTO]', h['nombre'], precio_mini(h), boton(h)) for h in hermanos)
+        t = re.sub(r'(<ul class="combinan[^"]*"[^>]*>\n).*?(    </ul>)', lambda m: m.group(1) + lis + m.group(2), t, count=1, flags=re.S)
+    return t
+
+
 def personalizar(t, info, hermanos):
     """Cambia en la plantilla todo lo que depende de la pieza."""
     global VIEJAS_VARIANTES
@@ -229,7 +246,7 @@ def personalizar(t, info, hermanos):
         t = t.replace('const DESCUENTO = 20;', 'const DESCUENTO = %d;' % pct)
     if not info.get('sello'):
         t = re.sub(r'\n      <details class="destacada">.*?</details>\n', '\n', t, count=1, flags=re.S)
-    t = re.sub(r'(<ol><li><a href="inicio-estructura.html">Inicio</a></li>)<li><a href="[^"]*">[^<]*</a></li>(</ol>)', lambda m: '<ol>' + migas_html(info['cat']) + '</ol>', t, count=1)
+    t = re.sub(r'(<ol><li><a href="inicio.html">Inicio</a></li>)<li><a href="[^"]*">[^<]*</a></li>(</ol>)', lambda m: '<ol>' + migas_html(info['cat']) + '</ol>', t, count=1)
     # Estado del catálogo único: la ficha lo lee al cargar
     attrs = (' data-oferta' if antes and not info.get('agotado') else '') + (' data-agotada' if info.get('agotado') else '') \
         + (' data-unidades="%d"' % info['unidades'] if info.get('pocas') else '')
@@ -263,18 +280,7 @@ def personalizar(t, info, hermanos):
     t = re.sub(r'<a class="enlace-boton" href="coleccion-primer-hogar.html">Ver la colección Primer hogar</a>',
                '<a class="enlace-boton" href="%s">Ver más en %s</a>' % (info['cat'][1], info['cat'][0]), t, count=1)
     t = contenido_aidca(t, info)   # razones, calificación, historia, blog, calidad, descripción y SEO de la pieza
-    if hermanos:   # «Combinan con esta pieza» en el carrito: las dos primeras complementarias
-        recs = ''.join('        <li><div class="mini"></div><div><strong>%s</strong><span>%s</span></div><button class="boton secundario chico" type="button" data-rec="%s" data-precio="%d">Agregar</button></li>\n'
-                       % (h['nombre'], pesos(h['precio']), h['nombre'].strip('[]'), h['precio']) for h in hermanos[:2])
-        t = re.sub(r'(<div id="recomendadas">.*?<ul class="lineas">\n).*?(      </ul>)', lambda m: m.group(1) + recs + m.group(2), t, count=1, flags=re.S)
-    # Piezas que combinan: otras de la misma categoría
-    if hermanos:
-        MAS = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>'
-        boton = lambda h: '' if h.get('agotado') else ('<button class="boton secundario agregar-combina" type="button" data-agregar-pieza="%s" data-precio="%d">%sAgregar al carrito</button>'
-                                                       % (h['nombre'].strip('[]'), h['precio'], MAS))
-        lis = ''.join('      <li><a href="%s"><div class="foto">%s</div><h3>%s</h3><p>%s</p></a>%s</li>\n'
-                      % (h['archivo'], arte(*h['dibujo']) if h.get('dibujo') else '[FOTO DEL PRODUCTO]', h['nombre'], precio_mini(h), boton(h)) for h in hermanos)
-        t = re.sub(r'(<ul class="combinan">\n).*?(    </ul>)', lambda m: m.group(1) + lis + m.group(2), t, count=1, flags=re.S)
+    return relacionadas(t, hermanos)
     return t
 
 
@@ -307,11 +313,16 @@ def complementos(info, n=3):
               and not h.get('agotado') and grupo_de(h) != propio and objeto(h) != objeto(info)]
     cerca = lambda h: abs(h['precio'] - info['precio'])
     elegidos = []
+    nuevo = lambda h: h not in elegidos and objeto(h) not in {objeto(e) for e in elegidos}   # tres objetos distintos entre sí
     for g in COMPLEMENTO.get(propio, []):
-        cand = sorted([h for h in libres if grupo_de(h) == g and h not in elegidos], key=cerca)
+        cand = sorted([h for h in libres if grupo_de(h) == g and nuevo(h)], key=cerca)
         if cand:
             elegidos.append(cand[0])
-    elegidos += [h for h in sorted(libres, key=cerca) if h not in elegidos][:max(0, n - len(elegidos))]
+    for h in sorted(libres, key=cerca):
+        if len(elegidos) >= n:
+            break
+        if nuevo(h):
+            elegidos.append(h)
     return elegidos[:n]
 
 
@@ -324,6 +335,14 @@ for archivo, info in REG.items():
     hechas += 1
 print('fichas de piezas:', hechas)
 
+# ficha-producto.html es la ficha del jarrón de cerámica blanca con asas (la escribe construir_paginas.py desde la plantilla):
+# sus piezas que combinan y las del carrito salen del mismo registro, no de los marcadores de la plantilla
+_fp = os.path.join(dest, 'ficha-producto.html')
+_jarron = dict(nombre='Jarrón de cerámica blanca con asas', precio=189900, archivo='ficha-producto.html',
+               cat=cat_por_nombre('Jarrón de cerámica blanca con asas'))
+_t = relacionadas(io.open(_fp, encoding='utf-8').read(), complementos(_jarron))   # se lee antes de abrir para escribir
+io.open(_fp, 'w', encoding='utf-8', newline='\n').write(_t)
+
 # ---------------------------------------------------------------- lámparas
 exec(io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'construir_ficha_lampara.py'), encoding='utf-8').read())
 plantilla_luz = io.open(os.path.join(dest, 'ficha-lampara.html'), encoding='utf-8').read()
@@ -333,7 +352,7 @@ for k, (nombre, precio, tonos, lx, ly, dibujo) in enumerate(LAMPARAS):
                     archivo='ficha-lampara.html' if k == 0 else 'lampara-%d.html' % (k + 1), material='[Material]', origen=P % '[POR CONFIRMAR]',
                     color=SIN_COLOR, tamano=SIN_TAMANO, cat=('Lámparas', 'lamparas.html', 'Decoraciones del hogar')))
 for info in LUZ:
-    t = personalizar(plantilla_luz, info, [l2 for l2 in LUZ if l2 is not info][:0])
+    t = personalizar(plantilla_luz, info, complementos(info))
     t = re.sub(r'<li class="luz-foto" data-tonos="[^"]*"><div class="escena" style="[^"]*"><span class="halo"></span><svg viewBox="0 0 200 250" aria-hidden="true" focusable="false">.*?</svg>',
                lambda m: '<li class="luz-foto" data-tonos="%s"><div class="escena" style="--lx:%d%%;--ly:%d%%"><span class="halo"></span><svg viewBox="0 0 200 250" aria-hidden="true" focusable="false">%s</svg>'
                % (' '.join(info['tonos']), info['lx'], info['ly'], info['dibujo_svg']), t, count=1, flags=re.S)
@@ -344,7 +363,7 @@ for info in LUZ:
     for v in ('calida', 'neutra', 'fria'):
         if v not in tonos:
             t = r1(t, '<label><input type="radio" name="tono-luz" value="%s"' % v, '<label hidden><input type="radio" name="tono-luz" value="%s"' % v)
-    t = r1(t, '<ul class="fotos luces" data-luz="off" data-tono="calida"', '<ul class="fotos luces" data-luz="off" data-tono="%s"' % tonos[0])
+    t = r1(t, '<ul class="fotos pista luces" data-luz="off" data-tono="calida"', '<ul class="fotos pista luces" data-luz="off" data-tono="%s"' % tonos[0])
     nombres = [NOMBRE_TONO[v] for v in tonos]
     texto_luz = 'Tres tonos: cálida, neutra y fría.' if len(tonos) == 3 else 'Dos tonos: %s y %s.' % tuple(nombres) if len(tonos) == 2 else 'Solo luz %s.' % nombres[0]
     t = re.sub(r'<dt>Luz</dt><dd>.*?</dd>', '<dt>Luz</dt><dd>%s %s</dd>' % (texto_luz, P % '[POR CONFIRMAR: bombillo, potencia y voltaje]'), t, count=1)

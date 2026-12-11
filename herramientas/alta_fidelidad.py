@@ -106,6 +106,47 @@ def galeria_ficha(html, archivo):
     return html
 
 
+FOTOS_FICHA = re.compile(r'<ul class="fotos pista[^>]*id="fotos"[^>]*>(.*?)</ul>', re.S)
+MINIS = re.compile(r'<ul class="miniaturas pista" id="miniaturas" aria-label="Elegir una foto">.*?</ul>', re.S)
+ATRIB = lambda tag, nombre: (re.search(r'\s%s="([^"]*)"' % nombre, tag) or [None, ''])[1]
+
+
+def miniaturas(html):
+    """Ficha: una miniatura por foto de #fotos, en el mismo orden, y el contador «1 / N». Se rehace en cada pasada
+    (así sigue a las fotos que se acaban de poner o refrescar). En Shopify: un {% for media in product.media %}."""
+    lista, caja = FOTOS_FICHA.search(html), MINIS.search(html)
+    if not lista or not caja:
+        return html
+    items = re.findall(r'<li\b[^>]*>(.*?)</li>', lista.group(1), re.S)
+    total = len(items)
+    botones = []
+    for i, c in enumerate(items):
+        img, svg = re.search(r'<img\b[^>]*>', c), re.search(r'<svg\b[^>]*>.*?</svg>', c, re.S)
+        if img:   # la misma foto en tamaño chico: con srcset y sizes de 80 px el navegador baja la versión de 400 px
+            srcset = ATRIB(img.group(0), 'srcset')
+            # si la foto grande es un detalle recortado de otra (clase foto-detalle), la miniatura lleva el mismo recorte
+            detalle = ' foto-detalle' if 'foto-detalle' in (ATRIB(img.group(0), 'class') or '') else ''
+            dentro = '<img class="mini-img%s" src="%s"%s sizes="80px" alt="" loading="lazy" decoding="async">' % (
+                detalle, ATRIB(img.group(0), 'src'), ' srcset="%s"' % srcset if srcset else '')
+        elif svg:   # el dibujo de la pieza (o de la lámpara), con sus id propios para no repetirlos en la página
+            pre = 'mini%d-' % (i + 1)
+            dentro = re.sub(r'\bid="([^"]+)"', lambda m: 'id="%s%s"' % (pre, m.group(1)), svg.group(0))
+            dentro = re.sub(r'(url\(#|href="#)([^")]+)', lambda m: m.group(1) + pre + m.group(2), dentro)
+            dentro = re.sub(r'^<svg(?: class="[^"]*")?', '<svg class="mini-arte"', dentro, count=1)
+        else:   # aún sin foto: el número de la foto
+            dentro = '<span class="mini-num" aria-hidden="true">%d</span>' % (i + 1)
+        # El nombre es corto («Foto 3 de 5»): la descripción de cada foto ya la dice la foto grande, no se repite
+        botones.append('<li><button type="button" data-foto="%d" aria-controls="fotos"%s aria-label="Foto %d de %d">%s</button></li>'
+                       % (i, ' aria-current="true"' if i == 0 else '', i + 1, total, dentro))
+    nuevo = '<ul class="miniaturas pista" id="miniaturas" aria-label="Elegir una foto">%s</ul>' % (''.join(botones) if total > 1 else '')
+    html = html[:caja.start()] + nuevo + html[caja.end():]
+    # El contador, con el total de fotos de esta pieza (con una sola foto no se muestra)
+    html = re.sub(r'<p class="cuenta-foto" id="cuenta-foto"[^>]*>',
+                  '<p class="cuenta-foto" id="cuenta-foto"%s>' % ('' if total > 1 else ' hidden'), html, count=1)
+    html = re.sub(r'(<span id="cuenta-ver" aria-hidden="true">)[^<]*', r'\g<1>1 / %d' % total, html, count=1)
+    return re.sub(r'(<span class="oculto-visual" id="cuenta-leer" aria-live="polite">)[^<]*', r'\g<1>Foto 1 de %d' % total, html, count=1)
+
+
 def lamparas(html, archivo):
     """Lámparas: la primera foto sigue siendo la ilustración que prende y apaga la luz; las demás son fotos."""
     clave = fotos.clave_de_pagina(archivo)
@@ -166,7 +207,7 @@ def refrescar(html):
 
 # Páginas hechas a mano que no reciben la cabecera ni los estilos del sitio: se les pone el logo y la capa de alta fidelidad
 SUELTAS = ('pago.html', 'quiz-orientacion.html')
-LOGO = ('<a class="marca" href="inicio-estructura.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" '
+LOGO = ('<a class="marca" href="inicio.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" '
         'alt="Historias que Habitan, ir al inicio"></a>')
 
 
@@ -181,7 +222,7 @@ def _entre(html, ini, fin, nuevo, antes_de):
 
 def suelta(html):
     import sitio
-    html = html.replace('<a class="marca" href="inicio-estructura.html" translate="no">Historias que Habitan</a>', LOGO)
+    html = html.replace('<a class="marca" href="inicio.html" translate="no">Historias que Habitan</a>', LOGO)
     html = _entre(html, '<style>/* alta:ini */', '/* alta:fin */</style>\n', '<style>/* alta:ini */' + sitio.ALTA_CSS + '/* alta:fin */</style>\n', '</head>')
     html = _entre(html, '<script>/* alta-js:ini */', '/* alta-js:fin */</script>\n', '<script>/* alta-js:ini */' + sitio.ALTA_JS + '/* alta-js:fin */</script>\n', '</body>')
     if 'hqhCarrito' in html:   # el pago usa el carrito común: va en la cabeza, antes de su propio guion
@@ -189,7 +230,7 @@ def suelta(html):
     return html
 
 
-def rangos(html, ini='<ul class="arcos arcos-cat">', fin='</ul>'):
+def rangos(html, ini='<ul class="arcos arcos-cat', fin='</ul>'):   # sin cerrar la comilla: la lista lleva más clases (pista)
     """Tramos de la página donde van piezas recortadas (los arcos de «Elija por tipo de pieza»)."""
     fuera, i = [], html.find(ini)
     while i != -1:
@@ -224,12 +265,13 @@ def pasar(html, archivo):
         html = lamparas(html, archivo)
     if 'blog-foto' in html:
         html = blog_foto(html)
-    if archivo == 'inicio-estructura.html':
+    if archivo == 'inicio.html':
         html = inicio(html)
     recortes[:] = rangos(html)
     repisas[:] = rangos(html, '<ul class="rejilla', '</ul>')
     html = SVG_ARTE.sub(cambio, html)
     html = refrescar(html)
+    html = miniaturas(html)   # después de poner y refrescar las fotos, para que cada miniatura sea su foto
     # Las notas de foto por producir quedan para la vista con notas
     html = html.replace('<span class="pendiente">[FOTO', '<span class="pendiente pend-foto">[FOTO')
     html = html.replace('<p class="arcos-nota">', '<p class="arcos-nota nota-foto">')

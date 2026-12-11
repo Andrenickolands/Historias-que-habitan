@@ -95,7 +95,7 @@ def nueva(archivo, titulo, descripcion, cuerpo, guion=''):
     EXTRA.append(archivo)
 
 
-INI = ('Inicio', 'inicio-estructura.html')  # el inicio aprobado; inicio.html queda como el diseño anterior
+INI = ('Inicio', 'inicio.html')
 P = '<span class="pendiente">%s</span>'
 
 # ---------------------------------------------------------------- Colección

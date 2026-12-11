@@ -53,6 +53,7 @@ D = [
     ('2 · Categorías por tipo (arcos)', 'Decoraciones del hogar: línea', 'Lámparas y objetos para cada rincón', 'desear', '', 'cat'),
     ('2 · Categorías por tipo (arcos)', 'Decoraciones del hogar: CTA', 'Ver decoración', 'actuar', '', None),
     ('2 · Categorías por tipo (arcos)', 'Botón al pie (centrado, lleva a la tienda)', 'Ver todos los artículos', 'actuar', '', None),
+    ('2 · Categorías por tipo (arcos)', 'Flechas en celular y tableta (nombre y etiqueta)', 'Ver categorías anteriores · Ver categorías siguientes', 'actuar', '', None),
 
     ('3 · ¿Qué lo trae hoy? (arcos con foto)', 'H2', '¿Qué lo trae hoy?', 'actuar', '', None),
     ('3 · ¿Qué lo trae hoy? (arcos con foto)', 'Apoyo', 'Elija por dónde empezar.', 'actuar', '', 'apoyo'),
@@ -72,6 +73,7 @@ D = [
     ('3 · ¿Qué lo trae hoy? (arcos con foto)', 'Arco: título', 'Busco precios especiales', 'atrapar', '', None),
     ('3 · ¿Qué lo trae hoy? (arcos con foto)', 'Arco: línea', 'Piezas rebajadas, con el precio anterior a la vista', 'confiar', '', 'apoyo'),
     ('3 · ¿Qué lo trae hoy? (arcos con foto)', 'Arco: CTA', 'Ver precios especiales', 'actuar', '', None),
+    ('3 · ¿Qué lo trae hoy? (arcos con foto)', 'Flechas en celular y tableta (nombre y etiqueta)', 'Ver opciones anteriores · Ver opciones siguientes', 'actuar', '', None),
 
     ('4 · Lo nuevo', 'H2', 'Lo nuevo', 'desear', '', None),
     ('4 · Lo nuevo', 'Apoyo', 'Las piezas que acaban de llegar a la tienda. [POR CONFIRMAR: cada cuánto llegan piezas nuevas]', 'desear', '', 'apoyo'),
@@ -80,8 +82,7 @@ D = [
 
     ('5 · Testimonios', 'H2', 'Lo que dicen quienes ya compraron', 'confiar', '', None),
     ('5 · Testimonios', 'Apoyo', 'Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas. [POR CONFIRMAR: política de reseñas]', 'confiar', '', 'apoyo'),
-    ('5 · Testimonios', 'Botón', 'Pausar las reseñas', 'confiar', '', None),
-    ('5 · Testimonios', 'Botón en pausa', 'Reanudar las reseñas', 'confiar', '', None),
+    ('5 · Testimonios', 'Flechas (nombre y etiqueta)', 'Ver reseñas anteriores · Ver reseñas siguientes', 'confiar', '', None),
     ('5 · Testimonios', 'Aviso del prototipo', '[Reseñas de ejemplo para el diseño. Esta sección se publica solo con reseñas reales y con permiso de quien las escribe.]', 'confiar', '', None),
     ('5 · Testimonios', 'Reseña de ejemplo · 5 estrellas', 'Llegó entera y bien empacada. Pedí el jarrón con asas para Medellín. Venía en caja, con papel de seda, y es igual al de la foto.', 'confiar', '', None),
     ('5 · Testimonios', 'Reseña de ejemplo · 5 estrellas', 'La mesa quedó lista para la visita. Compré la vajilla blanca y las copas. Combinan entre sí y no tuve que buscar nada más.', 'desear', '', None),
@@ -98,6 +99,7 @@ D = [
     ('6 · Temporada', 'Apoyo', 'Porcelanas, cristalería y figuras para regalar, embaladas para viajar. Envíos a todo el país.', 'desear', '', 'apoyo'),
     ('6 · Temporada', 'Presupuestos', 'Hasta $100.000 · De $100.000 a $250.000 · Más de $250.000', 'actuar', '', None),
     ('6 · Temporada', 'CTA', 'Encontrar un regalo', 'actuar', '', None),
+    ('6 · Temporada', 'Fechas (bajo el botón)', 'Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar.', 'confiar', '', 'apoyo'),
 
     ('7 · Galería de colecciones', 'H2', 'Mire cada colección puesta en casa', 'desear', '', None),
     ('7 · Galería de colecciones', 'Apoyo', 'Toque una pieza de la foto para ver su precio y abrir su ficha.', 'actuar', '', 'apoyo'),
@@ -105,6 +107,7 @@ D = [
     ('7 · Galería de colecciones', 'Punto: nombre accesible', 'Ver [nombre de la pieza], [precio]', 'actuar', '', None),
     ('7 · Galería de colecciones', 'Tarjeta del punto: CTA', 'Ver la pieza', 'actuar', '', None),
     ('7 · Galería de colecciones', 'Lista bajo la foto (celular)', '[n] piezas en esta foto', 'confiar', '', None),
+    ('7 · Galería de colecciones', 'Flechas en celular y tableta (nombre y etiqueta)', 'Ver colecciones anteriores · Ver colecciones siguientes', 'actuar', '', None),
     ('7 · Galería de colecciones', 'La mesa que recibe', 'Vajillas, cristalería y centros de mesa que funcionan juntos, para cuando llega visita.', 'desear', '', 'apoyo'),
     ('7 · Galería de colecciones', 'CTA', 'Ver La mesa que recibe', 'actuar', '', None),
     ('7 · Galería de colecciones', 'Primer hogar', 'Pocas piezas que combinan, para empezar una casa sin comprarlo todo de una vez.', 'desear', '', 'apoyo'),
