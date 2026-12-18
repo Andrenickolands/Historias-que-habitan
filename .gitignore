@@ -10,3 +10,6 @@ Contexto/
 # Grafo local de graphify y copias de ajustes: no se suben (repositorio público)
 graphify-out/
 .claude/settings.local.json.bak-*
+
+# Tema de Shopify generado: se publica en las ramas develop y main, no en la rama de diseño
+/tema/

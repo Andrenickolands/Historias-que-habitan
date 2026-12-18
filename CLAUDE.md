@@ -4,6 +4,8 @@
 
 Prototipos de diseño en HTML de la tienda en línea **Historias que Habitan** (decoración para el hogar, Colombia, detal y por mayor). No es la tienda: la tienda real se construirá como tema a medida en **Shopify** (decidido el 23/11/2026). Todo lo que se diseñe debe poder quedar administrable desde el admin de Shopify sin código; dónde vive cada cosa está en `docs/shopify-modelo-de-contenido.md`.
 
+**Ramas (el negocio, 18/12/2026):** `diseno/fichas-cuenta-y-paginas` guarda el código fuente (generadores y prototipos); `develop` (pruebas) y `main` (producción) guardan solo el tema de Shopify ya convertido, en la raíz, para conectarlo desde GitHub. El tema sale de `herramientas/construir_tema.py`; se publica copiando `tema/` a esas ramas, nunca editándolo allí.
+
 Todo el proyecto (código, documentos, textos) está en español. Las respuestas al usuario van en español, tuteándolo; los textos de la tienda van en **usted**.
 
 ## Comandos
@@ -13,6 +15,9 @@ No hay dependencias que instalar, ni pruebas automáticas ni linter: Python 3 co
 ```bash
 # Reconstruir todos los prototipos (páginas, fichas, galería de colecciones, inicio y fotos)
 py -3 herramientas/construir_todo.py prototipos
+
+# Tema de Shopify en tema/ (salida; se publica en la raíz de las ramas develop y main, ver herramientas/LEEME.md)
+py -3 herramientas/construir_tema.py
 
 # Servidor local (configurado en .claude/launch.json como «prototipos»; usar preview_start).
 # Es http.server con «Cache-Control: no-cache», para que el navegador no muestre la versión anterior tras reconstruir

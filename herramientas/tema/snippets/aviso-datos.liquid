@@ -1,0 +1,8 @@
+{%- doc -%}
+  Aviso común de datos (Políticas HqH v0.8, módulo 04), antes de las casillas de autorización. Mismo texto de
+  herramientas/sitio.py · AVISO_COMUN; los datos salen de Ajustes del tema → Datos de la tienda.
+
+  @example
+  <p class="aviso-datos">{% render 'aviso-datos' %}</p>
+{%- enddoc -%}
+{{- shop.name | escape }}, NIT <span class="junto">{{ settings.nit | escape }}</span>, <span class="junto">{{ settings.direccion | escape }}</span>, {{ settings.ciudad | escape }}, <a href="mailto:{{ settings.correo }}">{{ settings.correo | escape }}</a>, {{ settings.telefono | escape }}, {{ 'avisos.datos_html' | t: politica: shop.privacy_policy.url, correo: settings.correo -}}

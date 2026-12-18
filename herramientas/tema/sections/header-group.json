@@ -1,0 +1,8 @@
+{
+  "type": "header",
+  "name": "Cabecera",
+  "sections": {
+    "cabecera": { "type": "header", "settings": { "menu": "main-menu" } }
+  },
+  "order": ["cabecera"]
+}

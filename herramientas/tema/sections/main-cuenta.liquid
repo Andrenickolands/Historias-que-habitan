@@ -1,0 +1,107 @@
+{%- comment -%}
+  Cuenta de cliente (cuentas clásicas de Shopify): ingresar, crear cuenta, recuperar clave, activar, pedidos y direcciones.
+  Con las cuentas nuevas de Shopify (Configuración → Cuentas de cliente) estas pantallas las pone Shopify y esta sección no se usa.
+{%- endcomment -%}
+<div class="ancho cuenta-tienda">
+  {%- case template.name -%}
+    {%- when 'customers/login' -%}
+      <h1>{{ 'cuenta.ingresar' | t }}</h1>
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="campo"><label for="c-correo">{{ 'boletin.correo' | t }}</label><input type="email" name="customer[email]" id="c-correo" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+        <div class="campo"><label for="c-clave">{{ 'cuenta.clave' | t }}</label><input type="password" name="customer[password]" id="c-clave" autocomplete="current-password"></div>
+        <button class="boton secundario" type="submit">{{ 'cuenta.entrar' | t }}</button>
+        <p style="margin-top:var(--s4)"><a class="enlace" href="#recuperar">{{ 'cuenta.olvide' | t }}</a> · <a class="enlace" href="{{ routes.account_register_url }}">{{ 'cuenta.crear' | t }}</a></p>
+      {%- endform -%}
+      <div id="recuperar" style="margin-top:var(--s6)">
+        <h2>{{ 'cuenta.recuperar' | t }}</h2>
+        {%- form 'recover_customer_password' -%}
+          {%- if form.posted_successfully? -%}<p role="status">{{ 'cuenta.recuperar_ok' | t }}</p>{%- endif -%}
+          {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <div class="campo"><label for="r-correo">{{ 'boletin.correo' | t }}</label><input type="email" name="email" id="r-correo" autocomplete="email"></div>
+          <button class="boton secundario" type="submit">{{ 'cuenta.enviar' | t }}</button>
+        {%- endform -%}
+      </div>
+      {%- if shop.checkout.guest_login -%}
+        <h2 style="margin-top:var(--s6)">{{ 'cuenta.invitado' | t }}</h2>
+        {%- form 'guest_login' -%}<button class="boton secundario" type="submit">{{ 'cuenta.seguir_invitado' | t }}</button>{%- endform -%}
+      {%- endif -%}
+    {%- when 'customers/register' -%}
+      <h1>{{ 'cuenta.crear' | t }}</h1>
+      {%- form 'create_customer', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="campo"><label for="n-nombre">{{ 'cuenta.nombre' | t }}</label><input type="text" name="customer[first_name]" id="n-nombre" autocomplete="given-name"></div>
+        <div class="campo"><label for="n-apellido">{{ 'cuenta.apellido' | t }}</label><input type="text" name="customer[last_name]" id="n-apellido" autocomplete="family-name"></div>
+        <div class="campo"><label for="n-correo">{{ 'boletin.correo' | t }}</label><input type="email" name="customer[email]" id="n-correo" autocomplete="email"></div>
+        <div class="campo"><label for="n-clave">{{ 'cuenta.clave' | t }}</label><input type="password" name="customer[password]" id="n-clave" autocomplete="new-password"></div>
+        <p class="aviso-datos">{% render 'aviso-datos' %}</p>
+        <button class="boton secundario" type="submit">{{ 'cuenta.crear' | t }}</button>
+      {%- endform -%}
+    {%- when 'customers/reset_password' or 'customers/activate_account' -%}
+      <h1>{% if template.name == 'customers/activate_account' %}{{ 'cuenta.activar' | t }}{% else %}{{ 'cuenta.nueva_clave' | t }}{% endif %}</h1>
+      {%- if template.name == 'customers/activate_account' -%}
+      {%- form 'activate_customer_password' -%}
+        {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="campo"><label for="p1">{{ 'cuenta.clave' | t }}</label><input type="password" name="customer[password]" id="p1" autocomplete="new-password"></div>
+        <div class="campo"><label for="p2">{{ 'cuenta.repetir_clave' | t }}</label><input type="password" name="customer[password_confirmation]" id="p2" autocomplete="new-password"></div>
+        <button class="boton secundario" type="submit">{{ 'cuenta.guardar' | t }}</button>
+      {%- endform -%}
+      {%- else -%}
+      {%- form 'reset_customer_password' -%}
+        {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="campo"><label for="p1">{{ 'cuenta.clave' | t }}</label><input type="password" name="customer[password]" id="p1" autocomplete="new-password"></div>
+        <div class="campo"><label for="p2">{{ 'cuenta.repetir_clave' | t }}</label><input type="password" name="customer[password_confirmation]" id="p2" autocomplete="new-password"></div>
+        <button class="boton secundario" type="submit">{{ 'cuenta.guardar' | t }}</button>
+      {%- endform -%}
+      {%- endif -%}
+    {%- when 'customers/order' -%}
+      <p><a class="enlace" href="{{ routes.account_url }}">{{ 'cuenta.volver' | t }}</a></p>
+      <h1>{{ 'cuenta.pedido' | t: numero: order.name }}</h1>
+      <p>{{ order.created_at | date: '%d/%m/%Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+      <table class="tabla-pedidos">
+        <thead><tr><th>{{ 'cuenta.pieza' | t }}</th><th>{{ 'ficha.cantidad' | t }}</th><th>{{ 'cuenta.total' | t }}</th></tr></thead>
+        <tbody>{%- for item in order.line_items -%}<tr><td>{{ item.title | escape }}{% if item.fulfillment %}<br><small>{% if item.fulfillment.tracking_url %}<a href="{{ item.fulfillment.tracking_url }}" rel="noopener">{{ 'cuenta.seguir_envio' | t }}</a>{% endif %}</small>{% endif %}</td><td>{{ item.quantity }}</td><td>{{ item.final_line_price | money }}</td></tr>{%- endfor -%}</tbody>
+        <tfoot>
+          <tr><th colspan="2">{{ 'carrito.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+          {%- for envio in order.shipping_methods -%}<tr><th colspan="2">{{ envio.title | escape }}</th><td>{{ envio.price | money }}</td></tr>{%- endfor -%}
+          <tr><th colspan="2">{{ 'cuenta.total' | t }}</th><td>{{ order.total_price | money }}</td></tr>
+        </tfoot>
+      </table>
+      {%- if order.shipping_address -%}<h2>{{ 'cuenta.direccion_envio' | t }}</h2><p>{{ order.shipping_address | format_address }}</p>{%- endif -%}
+    {%- when 'customers/addresses' -%}
+      <p><a class="enlace" href="{{ routes.account_url }}">{{ 'cuenta.volver' | t }}</a></p>
+      <h1>{{ 'cuenta.direcciones' | t }}</h1>
+      {%- for address in customer.addresses -%}
+        <div style="margin:var(--s4) 0;padding:var(--s4);border:1px solid var(--perla)">
+          <p>{{ address | format_address }}</p>{% if address == customer.default_address %}<p><b>{{ 'cuenta.principal' | t }}</b></p>{% endif %}
+          {%- form 'customer_address', address -%}
+            <details><summary class="enlace">{{ 'cuenta.editar' | t }}</summary>{% render 'campos-direccion', form: form, address: address %}<button class="boton secundario" type="submit">{{ 'cuenta.guardar' | t }}</button></details>
+          {%- endform -%}
+        </div>
+      {%- endfor -%}
+      <h2>{{ 'cuenta.nueva_direccion' | t }}</h2>
+      {%- form 'customer_address', customer.new_address -%}
+        {% render 'campos-direccion', form: form, address: customer.new_address %}
+        <button class="boton secundario" type="submit">{{ 'cuenta.guardar' | t }}</button>
+      {%- endform -%}
+    {%- else -%}
+      <h1>{{ 'cabecera.mi_cuenta' | t }}</h1>
+      <p>{{ 'cabecera.hola' | t: nombre: customer.first_name | escape }} · <a class="enlace" href="{{ routes.account_logout_url }}">{{ 'cuenta.salir' | t }}</a></p>
+      <h2 style="margin-top:var(--s6)">{{ 'cuenta.mis_pedidos' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="tabla-pedidos"><thead><tr><th>{{ 'cuenta.numero' | t }}</th><th>{{ 'cuenta.fecha' | t }}</th><th>{{ 'cuenta.estado' | t }}</th><th>{{ 'cuenta.total' | t }}</th></tr></thead><tbody>
+            {%- for order in customer.orders -%}<tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>{%- endfor -%}
+          </tbody></table>
+          {% render 'paginacion', paginate: paginate %}
+        {%- else -%}<p>{{ 'cuenta.sin_pedidos' | t }}</p>{%- endif -%}
+      {%- endpaginate -%}
+      <h2 style="margin-top:var(--s6)">{{ 'cuenta.direcciones' | t }}</h2>
+      {%- if customer.default_address -%}<p>{{ customer.default_address | format_address }}</p>{%- endif -%}
+      <p><a class="enlace" href="{{ routes.account_addresses_url }}">{{ 'cuenta.ver_direcciones' | t: n: customer.addresses_count }}</a></p>
+      <p style="margin-top:var(--s6)"><a class="enlace" href="/pages/favoritos">{{ 'cuenta.mis_favoritos' | t }}</a></p>
+  {%- endcase -%}
+</div>
+{% schema %}
+{ "name": "Cuenta de cliente", "settings": [] }
+{% endschema %}

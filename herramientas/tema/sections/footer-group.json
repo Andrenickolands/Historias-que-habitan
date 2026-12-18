@@ -1,0 +1,9 @@
+{
+  "type": "footer",
+  "name": "Pie",
+  "sections": {
+    "pie": { "type": "footer", "settings": {} },
+    "bienvenida": { "type": "bienvenida", "settings": {} }
+  },
+  "order": ["pie", "bienvenida"]
+}

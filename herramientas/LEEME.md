@@ -19,6 +19,7 @@ Se editan a mano: `herramientas/plantillas/ficha-producto.html` (plantilla de la
 | `fotos.py` | Las fotos de cada pieza y escena: la foto del negocio si existe, si no una de banco (Pexels) marcada como referencia |
 | `alta_fidelidad.py` | Pone las fotos en las páginas ya construidas, el logo y la capa de alta fidelidad en `pago.html` y `quiz-orientacion.html`. En cada ficha rehace las miniaturas de la galería y el contador «1 / N» a partir de la lista `#fotos` (`miniaturas()`), después de poner las fotos |
 | `construir_todo.py` | Corre todo en orden: páginas y fichas, galería de colecciones, inicio y fotos |
+| `construir_tema.py` | El tema de Shopify en `tema/` (salida, no se edita): convierte los prototipos ya construidos y copia las piezas escritas a mano de `herramientas/tema/` |
 | `capturas.mjs` | Capturas de página completa de las cinco pantallas, en escritorio y celular (para el lienzo de Claude Design) |
 
 Para regenerar todo, desde la carpeta del proyecto:
@@ -85,3 +86,22 @@ La página «Mis favoritos» la arma `favoritos_pagina.py`. En el navegador, el 
     python herramientas/construir_paginas.py prototipos
     python herramientas/galeria_colecciones.py prototipos
     python herramientas/inicio_secciones.py prototipos
+
+## Tema de Shopify (construir_tema.py)
+
+```bash
+py -3 herramientas/construir_todo.py prototipos   # primero los prototipos
+py -3 herramientas/construir_tema.py               # después el tema, en tema/
+```
+
+`tema/` es un tema Online Store 2.0 completo (layout, secciones, snippets, plantillas JSON, ajustes, textos en `locales/es.default.json` y recursos planos en `assets/`). No se edita a mano ni se sube en esta rama (está en `.gitignore`): se publica en la raíz de las ramas `develop` (pruebas) y `main` (producción), que son las que Shopify conecta desde GitHub.
+
+Qué se convierte solo y qué se escribe a mano:
+
+- **Automático** (desde `prototipos/`): el CSS de cada tipo de página (`hqh-base.css`, `hqh-paginas.css`, `hqh-categoria.css`, `hqh-inicio.css`, `hqh-ficha.css`, `hqh-quiz.css`); las secciones del inicio (`inicio-01` a `inicio-15`), el modal de bienvenida y las páginas de información (`pagina-*`). Cada texto visible pasa a ser un ajuste de texto con el texto del prototipo como valor inicial, y cada imagen un selector de imagen que, vacío, muestra la foto del prototipo. Las listas de piezas del inicio se vuelven colecciones elegibles. Las notas, `[POR CONFIRMAR]` visibles y lo marcado `.proto` / `.solo-proto` se quitan. Los enlaces entre páginas se traducen a direcciones de Shopify en `ruta()`.
+- **A mano** (`herramientas/tema/`): cabecera, pie, tarjeta de pieza, ficha (`main-product`), colección, carrito, búsqueda, cuenta de cliente, favoritos, blog, página de texto, 404, clave de la tienda, tarjeta de regalo, ajustes generales y textos. Llevan marcadores que se llenan desde `sitio.py`: `__ENVIO_GRATIS__`, `__NOMBRE_LEGAL__`, `__NIT__`, `__DIRECCION__`, `__FLECHAS_JS__`.
+
+Lo que hay que crear en el admin para que los enlaces lleguen: las colecciones (`jarrones-y-recipientes`, `porcelanas-y-figuras`, `vajillas`, `cristaleria`, `accesorios-de-mesa`, `esculturas-pequenas`, `decoraciones-del-hogar`, `lamparas`, `precios-especiales`, `la-mesa-que-recibe`, `primer-hogar`, `protagonistas`, `regalos`, `lo-nuevo`, `seleccion-del-inicio`), las páginas con su plantilla (`nosotros`, `envios`, `cambios-y-garantia`, `pieza-rota`, `preguntas`, `por-mayor`, `seguimiento`, `quiz-orientacion`, `politica-de-cookies`, `favoritos`), el blog `historias`, los menús y los metacampos de `docs/shopify-modelo-de-contenido.md`.
+
+Sin la CLI de Shopify no se corre `shopify theme check`; la revisión que se hace es estática (JSON válido, etiquetas Liquid cerradas, nombres de sección de 25 caracteres o menos, textos y recursos que existen).
+

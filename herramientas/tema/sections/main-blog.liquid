@@ -1,0 +1,20 @@
+{%- comment -%} Historias: el blog de Shopify (docs/shopify-modelo-de-contenido.md, sección 6). {%- endcomment -%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><span aria-current="page">{{ blog.title | escape }}</span></li></ol></nav>
+  <header class="intro"><h1>{{ blog.title | escape }}</h1>{% if section.settings.texto != blank %}<p>{{ section.settings.texto | escape }}</p>{% endif %}</header>
+  {%- paginate blog.articles by 12 -%}
+    <ul class="rejilla historias-lista">
+      {%- for article in blog.articles -%}
+        <li class="tarjeta"><a href="{{ article.url }}">
+          <div class="foto">{%- if article.image -%}{{ article.image | image_url: width: 1000 | image_tag: class: 'foto-img', widths: '400, 700, 1000', sizes: '(min-width: 960px) 33vw, 100vw', loading: 'lazy', alt: '' }}{%- endif -%}</div>
+          <h3>{{ article.title | escape }}</h3>
+          <p class="meta">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+        </a></li>
+      {%- endfor -%}
+    </ul>
+    {% render 'paginacion', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Historias", "settings": [ { "type": "textarea", "id": "texto", "label": "Texto bajo el título", "default": "Ideas para poner cada pieza en su casa y las historias detrás de ellas." } ] }
+{% endschema %}

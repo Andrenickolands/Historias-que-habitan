@@ -1,0 +1,15 @@
+<div class="ancho" style="padding:var(--s8) var(--s4)">
+  <h1>{{ section.settings.titulo | escape }}</h1>
+  <p style="margin:var(--s4) 0">{{ section.settings.texto | escape }}</p>
+  <a class="boton secundario" href="{{ routes.all_products_collection_url }}">{{ 'cabecera.ver_todos' | t }}</a>
+  <a class="enlace" href="{{ routes.root_url }}">{{ 'general.ir_inicio' | t }}</a>
+</div>
+{% schema %}
+{
+  "name": "Página no encontrada",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "No encontramos esta página" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Puede que la pieza ya no esté o que la dirección haya cambiado. Busque en la tienda o vuelva al inicio." }
+  ]
+}
+{% endschema %}

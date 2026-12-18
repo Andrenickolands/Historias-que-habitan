@@ -1,0 +1,123 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Historias que Habitan",
+    "theme_version": "0.1.0",
+    "theme_author": "Historias que Habitan",
+    "theme_documentation_url": "https://github.com/Andrenickolands/Historias-que-habitan",
+    "theme_support_url": "https://github.com/Andrenickolands/Historias-que-habitan"
+  },
+  {
+    "name": "Datos de la tienda",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Los datos de quien vende salen en el pie y en el aviso de datos de los formularios. Deben coincidir con el RUT y con Configuración → Información de la tienda."
+      },
+      {
+        "type": "text",
+        "id": "nombre_legal",
+        "label": "Nombre o razón social",
+        "default": "__NOMBRE_LEGAL__"
+      },
+      {
+        "type": "text",
+        "id": "nit",
+        "label": "NIT",
+        "default": "__NIT__"
+      },
+      {
+        "type": "text",
+        "id": "direccion",
+        "label": "Dirección",
+        "default": "__DIRECCION__"
+      },
+      {
+        "type": "text",
+        "id": "ciudad",
+        "label": "Ciudad",
+        "default": "Bogotá"
+      },
+      {
+        "type": "text",
+        "id": "correo",
+        "label": "Correo de contacto",
+        "default": "contactanos@historiasquehabitan.com"
+      },
+      {
+        "type": "text",
+        "id": "telefono",
+        "label": "Teléfono que se muestra",
+        "default": "+57 301 527 8569"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp",
+        "label": "WhatsApp (solo números, con 57)",
+        "default": "573015278569"
+      }
+    ]
+  },
+  {
+    "name": "Envíos y piezas",
+    "settings": [
+      {
+        "type": "number",
+        "id": "envio_gratis",
+        "label": "Envío gratis desde (pesos)",
+        "default": __ENVIO_GRATIS__,
+        "info": "Solo el texto. El envío gratis real se configura en Configuración → Envío y entrega; los dos deben coincidir."
+      },
+      {
+        "type": "text",
+        "id": "entrega_texto",
+        "label": "Tiempo de entrega que se muestra en la ficha",
+        "default": "Le llega de 2 a 5 días hábiles, según su ciudad."
+      },
+      {
+        "type": "range",
+        "id": "quedan_pocas",
+        "label": "«Quedan pocas» desde (unidades)",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 3
+      }
+    ]
+  },
+  {
+    "name": "Redes sociales",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest"
+      }
+    ]
+  },
+  {
+    "name": "Ícono de la pestaña",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Ícono (32 × 32 px)"
+      }
+    ]
+  }
+]

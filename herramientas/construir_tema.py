@@ -1,0 +1,438 @@
+"""Tema de Shopify de Historias que Habitan, armado a partir de los prototipos (18/12/2026).
+
+Uso:  py -3 herramientas/construir_tema.py [carpeta de salida, por defecto «tema»]
+Antes: py -3 herramientas/construir_todo.py prototipos (el tema lee las páginas ya construidas).
+
+Qué hace:
+1. Copia las fuentes del tema escritas a mano (herramientas/tema/: layout, secciones de la tienda, fragmentos, plantillas, ajustes,
+   textos y guiones).
+2. Saca los estilos de los prototipos a assets/ (los mismos de las páginas: base y sitio, páginas, categoría, inicio y ficha).
+3. Copia las fotos, el logo y los videos a assets/ con un prefijo por carpeta (assets/ de Shopify no admite subcarpetas).
+4. Convierte cada sección del inicio y el contenido de las páginas de información en secciones de Shopify. Cada texto visible
+   queda como un ajuste con el texto del prototipo de valor inicial, y cada foto como un selector de imagen que, vacío, muestra la
+   foto del prototipo. Así todo se cambia desde Tienda online → Personalizar, sin tocar código (CLAUDE.md).
+   Las listas de piezas del inicio (Lo nuevo y la estantería) salen de una colección elegida en la sección.
+5. Quita las notas del prototipo (.nota, .pendiente, .proto): no son para el cliente.
+
+La salida (tema/) es generada: no se edita a mano. Se cambia aquí, en herramientas/tema/ o en los prototipos, y se reconstruye.
+"""
+import html
+import io
+import json
+import os
+import re
+import shutil
+import sys
+from html.parser import HTMLParser
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+PROTO = os.path.join(RAIZ, 'prototipos')
+FUENTE = os.path.join(AQUI, 'tema')
+sys.path.insert(0, AQUI)
+import sitio  # noqa: E402
+
+AVISO = '{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/@@. No se edita a mano. {%- endcomment -%}\n'
+
+
+def leer(ruta):
+    return io.open(ruta, encoding='utf-8').read()
+
+
+def escribir(ruta, texto):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    io.open(ruta, 'w', encoding='utf-8', newline='\n').write(texto)
+
+
+# ---------------------------------------------------------------- Enlaces del prototipo → direcciones de Shopify
+# Las colecciones y páginas deben crearse con estos identificadores (handle). Fuente: docs/shopify-modelo-de-contenido.md.
+COLECCIONES = {
+    'tienda': 'all', 'categoria': 'jarrones-y-recipientes', 'porcelanas': 'porcelanas-y-figuras', 'flores-artificiales': 'flores-artificiales',
+    'mesa': 'mesa', 'mesa-vajillas': 'vajillas', 'mesa-cristaleria': 'cristaleria', 'mesa-accesorios': 'accesorios-de-mesa',
+    'centros-de-mesa': 'centros-de-mesa', 'esculturas': 'esculturas-pequenas', 'decoracion': 'decoraciones-del-hogar',
+    'lamparas': 'lamparas', 'lo-nuevo': 'lo-nuevo', 'descuentos': 'precios-especiales', 'coleccion': 'la-mesa-que-recibe',
+    'coleccion-primer-hogar': 'primer-hogar', 'coleccion-protagonistas': 'protagonistas', 'coleccion-regalos': 'regalos',
+    'lampara-2': 'lamparas', 'lampara-3': 'lamparas', 'lampara-4': 'lamparas', 'lampara-5': 'lamparas', 'lampara-6': 'lamparas',
+}
+PAGINAS = ['nosotros', 'envios', 'cambios-y-garantia', 'pieza-rota', 'preguntas', 'por-mayor', 'seguimiento', 'quiz-orientacion',
+           'politica-de-cookies']
+FIJAS = {
+    'inicio': '/', 'carrito': '/cart', 'pago': '/checkout', 'buscar': '/search', 'cuenta': '/account', 'favoritos': '/pages/favoritos',
+    'colecciones': '/collections', 'galeria-colecciones': '/collections', 'historias': '/blogs/historias',
+    'terminos': '/policies/terms-of-service', 'politica-de-datos': '/policies/privacy-policy',
+    'ficha-producto': '/products/jarron-de-ceramica-blanca-con-asas', 'ficha-lampara': '/products/lampara-de-mesa-con-base-de-ceramica',
+    'historia': '/blogs/historias', '404': '/',
+}
+
+
+def ruta(href):
+    """Dirección de Shopify para un enlace del prototipo. Lo que no es una página del prototipo queda igual."""
+    if not href or href.startswith(('#', 'http', 'mailto:', 'tel:', '/', '{')):
+        return href
+    m = re.match(r'([\w-]+)\.html(.*)$', href)
+    if not m:
+        return href
+    nombre, resto = m.groups()
+    if nombre in FIJAS:
+        destino = FIJAS[nombre]
+    elif nombre in COLECCIONES:
+        destino = '/collections/' + COLECCIONES[nombre]
+    elif nombre in PAGINAS:
+        destino = '/pages/' + nombre
+    elif nombre.startswith('pieza-'):
+        destino = '/products/' + nombre[6:]
+    elif nombre.startswith('historia-'):
+        destino = '/blogs/historias/' + nombre[9:]
+    else:
+        destino = '/'
+    if resto.startswith('?'):
+        resto = resto.split('#', 1)[1] if '#' in resto else ''
+        resto = '#' + resto if resto else ''
+    return destino + resto
+
+
+# ---------------------------------------------------------------- Fotos, logo y videos → assets/
+CARPETAS = (('fotos/escenas', 'escena-'), ('fotos/recortes', 'recorte-'), ('fotos/piezas', 'pieza-'), ('marca', 'marca-'), ('videos', 'video-'))
+
+
+def nombre_asset(src):
+    for carpeta, prefijo in CARPETAS:
+        if src.startswith(carpeta + '/'):
+            return prefijo + src[len(carpeta) + 1:]
+    return None
+
+
+def copiar_recursos(salida):
+    n = 0
+    for carpeta, prefijo in CARPETAS:
+        origen = os.path.join(PROTO, carpeta)
+        if not os.path.isdir(origen):
+            continue
+        for f in sorted(os.listdir(origen)):
+            p = os.path.join(origen, f)
+            if os.path.isfile(p):
+                shutil.copyfile(p, os.path.join(salida, 'assets', prefijo + f))
+                n += 1
+    return n
+
+
+# ---------------------------------------------------------------- Estilos y guiones de los prototipos
+def bloques(pagina, que='style'):
+    s = leer(os.path.join(PROTO, pagina))
+    if que == 'style':
+        return re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)
+    return re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S)
+
+
+def sin_marcas_proto(css):
+    """Las reglas del prototipo que no aplican en la tienda (notas, avisos de prototipo) se dejan: no estorban y no se ven."""
+    return css
+
+
+def estilos(salida):
+    a = os.path.join(salida, 'assets')
+    base = bloques('tienda.html')[0]                                   # base.css + sitio.py (cabecera, menú, pie, galerías)
+    escribir(os.path.join(a, 'hqh-base.css'), '/* Generado desde prototipos/tienda.html: base.css y SITIO_CSS */\n' + base + TEMA_CSS)
+    escribir(os.path.join(a, 'hqh-categoria.css'), '/* Generado desde prototipos/tienda.html */\n' + bloques('tienda.html')[1])
+    escribir(os.path.join(a, 'hqh-paginas.css'), '/* Generado desde prototipos/nosotros.html (estilos de páginas, carrito y cuenta) */\n'
+             + bloques('nosotros.html')[1])
+    escribir(os.path.join(a, 'hqh-inicio.css'), '/* Generado desde prototipos/inicio.html */\n' + '\n'.join(bloques('inicio.html')) + TEMA_CSS)
+    escribir(os.path.join(a, 'hqh-ficha.css'), '/* Generado desde prototipos/ficha-producto.html */\n' + bloques('ficha-producto.html')[0] + TEMA_CSS)
+    # El quiz trae sus propios estilos además de los comunes
+    q = bloques('quiz-orientacion.html')
+    if len(q) > 1:
+        escribir(os.path.join(a, 'hqh-quiz.css'), '/* Generado desde prototipos/quiz-orientacion.html */\n' + '\n'.join(q[1:]))
+
+
+# Lo que la tienda necesita además de los estilos del prototipo: notas ocultas siempre, formularios de Shopify y paginación
+TEMA_CSS = r'''
+/* ===== Tema de Shopify (herramientas/construir_tema.py) ===== */
+.nota,.pendiente,.proto,.solo-proto{display:none!important}
+.paginacion{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center;margin:var(--s6) 0;list-style:none;padding:0}
+.paginacion a,.paginacion span{display:inline-grid;place-content:center;min-width:44px;min-height:44px;padding:0 var(--s3);border:1px solid var(--perla);border-radius:2px;text-decoration:none}
+.paginacion [aria-current]{background:var(--tinta);color:var(--hueso);border-color:var(--tinta)}
+.errores-form{background:var(--error-fondo);color:var(--error);padding:var(--s3) var(--s4);border-radius:2px;margin:0 0 var(--s4)}
+.errores-form ul{margin:var(--s2) 0 0;padding-left:var(--s5)}
+.texto-shopify{max-width:72ch;line-height:1.65}
+.texto-shopify h2,.texto-shopify h3{margin:var(--s6) 0 var(--s3)}
+.texto-shopify p,.texto-shopify ul,.texto-shopify ol,.texto-shopify table{margin:0 0 var(--s4)}
+.texto-shopify table{border-collapse:collapse;width:100%}
+.texto-shopify th,.texto-shopify td{border-bottom:1px solid var(--perla);padding:var(--s2);text-align:left;vertical-align:top}
+.cuenta-tienda{max-width:560px;margin:var(--s6) auto}
+.cuenta-tienda .campo{display:grid;gap:var(--s1);margin:0 0 var(--s4)}
+.cuenta-tienda input,.cuenta-tienda select{font:inherit;min-height:48px;padding:0 var(--s3);border:1px solid var(--piedra);border-radius:2px;background:#fff;color:var(--tinta)}
+.tabla-pedidos{width:100%;border-collapse:collapse;margin:var(--s4) 0}
+.tabla-pedidos th,.tabla-pedidos td{padding:var(--s3) var(--s2);border-bottom:1px solid var(--perla);text-align:left}
+'''
+
+
+# ---------------------------------------------------------------- Conversión de HTML a sección de Shopify
+VACIOS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
+FIJO = {'script', 'style', 'svg', 'title', 'option', 'textarea', 'template', 'noscript', 'code'}
+QUITAR = {'nota', 'pendiente', 'proto', 'solo-proto'}
+LETRA = re.compile(r'[A-Za-zÁÉÍÓÚÑáéíóúñü0-9]')
+
+
+def atributos(attrs):
+    fuera = []
+    for k, v in attrs:
+        if v is None:
+            fuera.append(' ' + k)
+        elif '{{' in v or '{%' in v:
+            fuera.append(' %s="%s"' % (k, v))
+        else:
+            fuera.append(' %s="%s"' % (k, html.escape(v, quote=True)))
+    return ''.join(fuera)
+
+
+class Conversor(HTMLParser):
+    """Recorre un trozo de HTML del prototipo y lo devuelve como Liquid con ajustes para cada texto y cada foto."""
+
+    def __init__(self, prefijo=''):
+        super().__init__(convert_charrefs=True)
+        self.fuera, self.ajustes, self.pila = [], [], []
+        self.quitar = 0          # profundidad dentro de un elemento que se quita
+        self.fijo = 0            # dentro de script, style o svg
+        self.n_txt = self.n_img = 0
+        self.prefijo = prefijo
+        self.titulo = None
+
+    # -- ajustes
+    def texto(self, t):
+        self.n_txt += 1
+        id_ = 't%d' % self.n_txt
+        limpio = re.sub(r'\s+', ' ', t).strip()
+        if re.fullmatch(r'\[[^\]]*[a-záéíóú][^\]]*\]', limpio):
+            limpio = limpio[1:-1]          # nombres de ejemplo entre corchetes: el cliente los lee sin ellos (ALTA_JS del prototipo)
+        etiqueta = 'Texto %d: %s' % (self.n_txt, limpio[:34] + ('…' if len(limpio) > 34 else ''))
+        self.ajustes.append({'type': 'textarea' if len(limpio) > 90 else 'text', 'id': id_, 'label': etiqueta, 'default': limpio})
+        if self.titulo is None and self.pila and self.pila[-1][0] in ('h1', 'h2'):
+            self.titulo = limpio
+        return '{{ section.settings.%s | escape }}' % id_
+
+    def foto(self, src, alt):
+        self.n_img += 1
+        id_ = 'foto%d' % self.n_img
+        self.ajustes.append({'type': 'image_picker', 'id': id_, 'label': 'Foto %d' % self.n_img,
+                             'info': 'Vacía, se ve la foto del prototipo (%s).' % src.split('/')[-1][:40]})
+        local = nombre_asset(src)
+        respaldo = "{{ '%s' | asset_url }}" % local if local else html.escape(src, quote=True)
+        return (('{%%- if section.settings.%s -%%}{{ section.settings.%s | image_url: width: 1800 }}{%%- else -%%}%s{%%- endif -%%}' % (id_, id_, respaldo)),
+                ('{%%- if section.settings.%s.alt != blank -%%}{{ section.settings.%s.alt | escape }}{%%- else -%%}%s{%%- endif -%%}'
+                 % (id_, id_, html.escape(alt or '', quote=True))))
+
+    # -- recorrido
+    def handle_starttag(self, tag, attrs, vacio=False):
+        clases = set((dict(attrs).get('class') or '').split())
+        if self.quitar or (clases & QUITAR):
+            if tag not in VACIOS and not vacio:
+                self.quitar += 1
+            return
+        if tag in FIJO:
+            self.fijo += tag not in VACIOS and not vacio
+        a = dict(attrs)
+        nuevos = []
+        for k, v in attrs:
+            if k == 'href' and v:
+                v = ruta(v)
+            elif k in ('src', 'poster') and v and tag in ('img', 'source', 'video') and not v.startswith('{'):
+                if tag == 'img' and not self.fijo:
+                    src, alt = self.foto(v, a.get('alt'))
+                    nuevos.append(('src', src))
+                    nuevos.append(('alt', alt))
+                    continue
+                local = nombre_asset(v)
+                if local:
+                    v = "{{ '%s' | asset_url }}" % local
+            elif k == 'alt' and tag == 'img' and not self.fijo:
+                continue            # lo pone foto()
+            elif k in ('srcset', 'data-ref', 'data-clave'):
+                continue
+            elif k == 'action' and v:
+                v = ruta(v)
+            nuevos.append((k, v))
+        self.fuera.append('<%s%s%s>' % (tag, atributos(nuevos), ' /' if vacio and self.fijo else ''))
+        if tag not in VACIOS and not vacio:
+            self.pila.append((tag, clases))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs, vacio=True)
+
+    def handle_endtag(self, tag):
+        if self.quitar:
+            if tag not in VACIOS:
+                self.quitar -= 1
+            return
+        if tag in VACIOS:
+            return
+        while self.pila:
+            t, _ = self.pila.pop()
+            if t == tag:
+                break
+        if tag in FIJO and self.fijo:
+            self.fijo -= 1
+        self.fuera.append('</%s>' % tag)
+
+    def handle_data(self, data):
+        if self.quitar:
+            return
+        if self.fijo or not LETRA.search(data):
+            self.fuera.append(data if self.fijo else html.escape(data, quote=False))
+            return
+        izq = data[:len(data) - len(data.lstrip())]
+        der = data[len(data.rstrip()):]
+        self.fuera.append(izq + self.texto(data) + der)
+
+    def handle_comment(self, data):
+        pass
+
+    def resultado(self):
+        return ''.join(self.fuera)
+
+
+# ---------------------------------------------------------------- Listas de piezas → productos de una colección
+LISTA_PIEZAS = re.compile(r'(<ul class="[^"]*\b(?P<cl>nuevo-lista|estanteria)\b[^"]*"[^>]*>)(?P<cuerpo>.*?)(</ul>)', re.S)
+
+
+def listas_de_piezas(trozo):
+    """Cambia la lista de piezas de ejemplo por un marcador; después se pone el bucle de la colección elegida."""
+    encontradas = []
+
+    def cambiar(m):
+        estilo = 'nueva' if m.group('cl') == 'nuevo-lista' else 'estante'
+        n = len(re.findall(r'<li class="(?:nueva|tarjeta)', m.group('cuerpo')))
+        encontradas.append((estilo, n))
+        return m.group(1) + '@@PIEZAS%d@@' % (len(encontradas) - 1) + m.group(4)
+    return LISTA_PIEZAS.sub(cambiar, trozo), encontradas
+
+
+def bucle_piezas(i, estilo, n):
+    return ('{%%- assign col = section.settings.coleccion%d -%%}{%%- if col == blank -%%}{%%- assign col = collections[\'%s\'] -%%}{%%- endif -%%}'
+            '{%%- for product in col.products limit: section.settings.cuantas%d -%%}'
+            '{%%- render \'tarjeta\', product: product, estilo: \'%s\', posicion: forloop.index -%%}'
+            '{%%- else -%%}<li class="vacia-coleccion">Elija una colección con piezas en Personalizar.</li>{%%- endfor -%%}'
+            % (i, 'lo-nuevo' if estilo == 'nueva' else 'seleccion-del-inicio', i, estilo)), [
+        {'type': 'collection', 'id': 'coleccion%d' % i, 'label': 'Colección de las piezas',
+         'info': 'Vacía, se usa la colección «%s».' % ('lo-nuevo' if estilo == 'nueva' else 'seleccion-del-inicio')},
+        {'type': 'range', 'id': 'cuantas%d' % i, 'label': 'Cuántas piezas', 'min': 2, 'max': 24, 'step': 1, 'default': max(4, min(24, n))}]
+
+
+def a_seccion(trozo, nombre, origen, envoltura=None, extra_css=None, guion=''):
+    """Una sección de Shopify a partir de un trozo de HTML del prototipo."""
+    trozo, listas = listas_de_piezas(trozo)
+    c = Conversor()
+    c.feed(trozo)
+    c.close()
+    cuerpo = c.resultado()
+    ajustes = list(c.ajustes)
+    for i, (estilo, n) in enumerate(listas):
+        liquid, aj = bucle_piezas(i, estilo, n)
+        cuerpo = cuerpo.replace('@@PIEZAS%d@@' % i, liquid)
+        ajustes = aj + ajustes
+    if envoltura:
+        cuerpo = envoltura[0] + cuerpo + envoltura[1]
+    titulo = (c.titulo or nombre).replace('¿', '').replace('?', '')
+    esquema = {'name': (titulo[:25]).strip(), 'settings': ajustes}
+    if nombre.startswith('inicio-'):
+        esquema['presets'] = [{'name': (titulo[:25]).strip()}]
+        esquema['enabled_on'] = {'templates': ['index']}
+    if len(json.dumps(esquema, ensure_ascii=False)) > 120000:
+        raise SystemExit('La sección %s quedó demasiado grande para Shopify' % nombre)
+    return (AVISO.replace('@@', origen) + cuerpo.strip() + '\n' + guion
+            + '\n{% schema %}\n' + json.dumps(esquema, ensure_ascii=False, indent=2) + '\n{% endschema %}\n'), len(ajustes)
+
+
+# ---------------------------------------------------------------- Inicio
+def inicio(salida):
+    s = leer(os.path.join(PROTO, 'inicio.html'))
+    main = re.search(r'<main[^>]*>(.*?)</main>', s, re.S).group(1)
+    partes = re.findall(r'(<section class="sec.*?</section>)', main, re.S)
+    orden, resumen = {}, []
+    for k, trozo in enumerate(partes, 1):
+        ident = re.search(r'aria-labelledby="([^"]+)"', trozo).group(1)
+        nombre = 'inicio-%02d' % k
+        liquid, n = a_seccion(trozo, nombre, 'inicio.html (sección %s)' % ident)
+        escribir(os.path.join(salida, 'sections', nombre + '.liquid'), liquid)
+        orden[nombre] = {'type': nombre, 'settings': {}}
+        resumen.append((nombre, n))
+    plantilla = {'sections': orden, 'order': list(orden)}
+    escribir(os.path.join(salida, 'templates', 'index.json'), json.dumps(plantilla, ensure_ascii=False, indent=2) + '\n')
+    # Guiones propios del inicio (sin el carrito y el sitio comunes, que ya carga el tema)
+    propios = [g for g in bloques('inicio.html', 'script') if 'carrito-comun' not in g and not re.search(r'window\.hqhCarrito\s*=', g)
+               and 'Sitio: cuenta, carrito, favoritos' not in g and 'const WHATSAPP' not in g]
+    js = '\n;\n'.join(g.strip() for g in propios)
+    # El modal de bienvenida guarda la suscripción en Shopify (hqh-carrito.js · hqhSuscribir); el botón de prueba del prototipo no existe
+    marca = "d.dataset.suscrito = '1'; guardar({ suscrito: true, fecha: Date.now() });"
+    assert marca in js, 'cambió el guion del modal de bienvenida'
+    js = js.replace(marca, marca + " if (window.hqhSuscribir) hqhSuscribir({ correo, conCorreo: cC, celular: cel, wa: cW, lugar: 'bienvenida' });")
+    js = js.replace("document.getElementById('bv-proto').addEventListener", "document.getElementById('bv-proto')?.addEventListener")
+    escribir(os.path.join(salida, 'assets', 'hqh-inicio.js'), '/* Generado desde prototipos/inicio.html: guiones propios del inicio */\n' + js + '\n')
+    # El modal de bienvenida va en el tema (sección del grupo del pie), desde el mismo marcado
+    m = re.search(r'(<dialog class="bv".*?</dialog>)', s, re.S)
+    if m:
+        liquid, n = a_seccion(m.group(1), 'bienvenida', 'inicio.html (modal de bienvenida)',
+                              envoltura=('{%- if template.name == \'index\' and section.settings.activo -%}\n', '\n{%- endif -%}'))
+        liquid = liquid.replace('"settings": [', '"settings": [\n    {"type": "checkbox", "id": "activo", "label": "Mostrar el modal de bienvenida", "default": true},', 1)
+        escribir(os.path.join(salida, 'sections', 'bienvenida.liquid'), liquid)
+        resumen.append(('bienvenida', n))
+    return resumen
+
+
+# ---------------------------------------------------------------- Páginas de información
+def paginas(salida):
+    resumen = []
+    for nombre in PAGINAS:
+        archivo = os.path.join(PROTO, nombre + '.html')
+        if not os.path.exists(archivo):
+            continue
+        s = leer(archivo)
+        main = re.search(r'<main([^>]*)>(.*?)</main>', s, re.S)
+        clase = re.search(r'class="([^"]*)"', main.group(1))
+        envoltura = ('<div class="%s">\n' % (clase.group(1) if clase else 'ancho'), '\n</div>')
+        # Guiones propios de la página (los comunes ya van en el tema)
+        propios = [g for g in bloques(nombre + '.html', 'script') if 'carrito-comun' not in g and not re.search(r'window\.hqhCarrito\s*=', g)
+                   and 'Sitio: cuenta, carrito, favoritos' not in g and 'const WHATSAPP' not in g and 'Alta fidelidad' not in g]
+        guion = ''.join('<script>\n%s\n</script>\n' % g.strip() for g in propios)
+        liquid, n = a_seccion(main.group(2), 'pagina-' + nombre, nombre + '.html', envoltura=envoltura, guion=guion)
+        escribir(os.path.join(salida, 'sections', 'pagina-%s.liquid' % nombre), liquid)
+        plantilla = {'sections': {'principal': {'type': 'pagina-' + nombre, 'settings': {}}}, 'order': ['principal']}
+        escribir(os.path.join(salida, 'templates', 'page.%s.json' % nombre), json.dumps(plantilla, ensure_ascii=False, indent=2) + '\n')
+        resumen.append(('pagina-' + nombre, n))
+    return resumen
+
+
+# ---------------------------------------------------------------- Fuentes escritas a mano
+def copiar_fuente(salida):
+    for base, _, archivos in os.walk(FUENTE):
+        for f in archivos:
+            origen = os.path.join(base, f)
+            destino = os.path.join(salida, os.path.relpath(origen, FUENTE))
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            texto = leer(origen)
+            # Valores que tienen su única fuente en sitio.py
+            texto = (texto.replace('__FLECHAS_JS__', sitio.FLECHAS_JS)
+                          .replace('__ENVIO_GRATIS__', str(sitio.ENVIO_GRATIS))
+                          .replace('__NOMBRE_LEGAL__', sitio.NOMBRE_LEGAL)
+                          .replace('__NIT__', sitio.NIT)
+                          .replace('__DIRECCION__', sitio.DIRECCION))
+            escribir(destino, texto)
+
+
+def main():
+    salida = os.path.join(RAIZ, sys.argv[1] if len(sys.argv) > 1 else 'tema')
+    for d in ('assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'):
+        p = os.path.join(salida, d)
+        if os.path.isdir(p):
+            shutil.rmtree(p)
+        os.makedirs(p)
+    copiar_fuente(salida)
+    n = copiar_recursos(salida)
+    estilos(salida)
+    r = inicio(salida) + paginas(salida)
+    for nombre, k in r:
+        print('  %-28s %3d ajustes' % (nombre, k))
+    print('listo: tema en %s (%d fotos, logos y videos)' % (os.path.relpath(salida, RAIZ), n))
+
+
+if __name__ == '__main__':
+    main()

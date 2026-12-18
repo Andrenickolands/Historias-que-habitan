@@ -1,0 +1,31 @@
+{%- comment -%} Búsqueda: piezas, páginas e historias que coinciden. {%- endcomment -%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><span aria-current="page">{{ 'busqueda.titulo' | t }}</span></li></ol></nav>
+  <header class="intro"><h1>{% if search.performed %}{{ 'busqueda.resultados_para' | t: terminos: search.terms | escape }}{% else %}{{ 'busqueda.titulo' | t }}{% endif %}</h1></header>
+  <form class="buscar" role="search" action="{{ routes.search_url }}" method="get" style="max-width:640px;margin:var(--s4) 0">
+    <label class="oculto-visual" for="q-pagina">{{ 'cabecera.buscar_tienda' | t }}</label>
+    <input id="q-pagina" name="q" type="search" value="{{ search.terms | escape }}" placeholder="{{ 'cabecera.buscar_ejemplo' | t }}" enterkeyhint="search">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="boton secundario" type="submit">{{ 'cabecera.buscar' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p id="cuenta" role="status">{{ 'busqueda.n_resultados' | t: count: search.results_count }}</p>
+      <ul class="rejilla estanteria" id="lista">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'tarjeta', product: item, estilo: 'tarjeta' %}
+          {%- else -%}
+            <li class="tarjeta"><a href="{{ item.url }}"><h3>{{ item.title | escape }}</h3><p class="meta">{{ item.content | strip_html | truncatewords: 18 }}</p></a></li>
+          {%- endif -%}
+        {%- else -%}
+          <li class="vacio"><p>{{ 'busqueda.sin_resultados' | t }}</p><a class="enlace" href="{{ routes.all_products_collection_url }}">{{ 'cabecera.ver_todos' | t }}</a></li>
+        {%- endfor -%}
+      </ul>
+      {% render 'paginacion', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Búsqueda", "settings": [] }
+{% endschema %}

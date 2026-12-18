@@ -1,0 +1,229 @@
+{%- comment -%}
+  Ficha de la pieza: el marcado de herramientas/plantillas/ficha-producto.html con los datos del producto de Shopify.
+  Datos: fotos y video del producto; metacampos custom.* (docs/shopify-modelo-de-contenido.md, sección 2); precio de comparación
+  para el precio especial; inventario para «quedan pocas» y «agotada». Garantías y tiempos de entrega: bloques de esta sección.
+{%- endcomment -%}
+{%- liquid
+  assign variante = product.selected_or_first_available_variant
+  assign m = product.metafields.custom
+  assign material = ''
+  if m.material.value != blank
+    assign material = m.material.value | map: 'nombre' | join: ' · '
+  endif
+  if material == blank
+    assign material = product.type
+  endif
+  assign categoria = product.collections | first
+-%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}">
+    <ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li>{% if categoria %}<li><a href="{{ categoria.url }}">{{ categoria.title | escape }}</a></li>{% endif %}</ol>
+  </nav>
+
+  <div class="producto" id="producto" data-producto>
+    <section class="galeria" aria-label="{{ 'ficha.fotos' | t }}">
+      <div class="carrusel carrusel-fotos">
+        <ul class="fotos pista" id="fotos" tabindex="0" aria-label="{{ 'ficha.fotos_pasar' | t }}">
+          {%- for media in product.media -%}
+            <li class="con-foto" data-media="{{ media.id }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- capture alt -%}{% if media.alt != blank %}{{ media.alt }}{% else %}{{ product.title }}{% endif %}{%- endcapture -%}
+                  {%- if forloop.first -%}
+                    {{ media | image_url: width: 1600 | image_tag: class: 'foto-img', widths: '600, 900, 1200, 1600', sizes: '(min-width: 960px) 55vw, 100vw', alt: alt, fetchpriority: 'high', loading: 'eager' }}
+                  {%- else -%}
+                    {{ media | image_url: width: 1600 | image_tag: class: 'foto-img', widths: '600, 900, 1200, 1600', sizes: '(min-width: 960px) 55vw, 100vw', alt: alt, loading: 'lazy' }}
+                  {%- endif -%}
+                {%- when 'model' -%}
+                  {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true }}
+                {%- else -%}
+                  {{ media | media_tag: image_size: '1200x' }}
+              {%- endcase -%}
+            </li>
+          {%- else -%}
+            <li class="con-foto">{{ 'product-1' | placeholder_svg_tag: 'foto-img' }}</li>
+          {%- endfor -%}
+        </ul>
+        {%- if product.media.size > 1 -%}
+          <div class="flechas flechas-fotos"><button type="button" class="flecha" data-dir="-1" id="foto-antes" aria-controls="fotos" aria-label="{{ 'ficha.foto_anterior' | t }}" aria-disabled="true">{% render 'icono', nombre: 'antes', clase: '' %}<span class="flecha-tip" aria-hidden="true">{{ 'ficha.foto_anterior' | t }}</span></button><button type="button" class="flecha" data-dir="1" id="foto-despues" aria-controls="fotos" aria-label="{{ 'ficha.foto_siguiente' | t }}">{% render 'icono', nombre: 'despues', clase: '' %}<span class="flecha-tip" aria-hidden="true">{{ 'ficha.foto_siguiente' | t }}</span></button></div>
+          <p class="cuenta-foto" id="cuenta-foto"><span id="cuenta-ver" aria-hidden="true">1 / {{ product.media.size }}</span><span class="oculto-visual" id="cuenta-leer" aria-live="polite">{{ 'ficha.foto_n_de' | t: n: 1, total: product.media.size }}</span></p>
+        {%- endif -%}
+        <button type="button" class="fav-foto" data-fav="{{ product.url }}" data-nombre="{{ product.title | escape }}" aria-pressed="false" aria-label="{{ 'piezas.guardar_fav' | t: nombre: product.title | escape }}">{% render 'icono', nombre: 'corazon', clase: '' %}</button>
+      </div>
+      {%- if product.media.size > 1 -%}
+        <ul class="miniaturas pista" id="miniaturas" aria-label="{{ 'ficha.elegir_foto' | t }}">
+          {%- for media in product.media -%}
+            <li><button type="button" data-foto="{{ forloop.index0 }}" aria-controls="fotos"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ 'ficha.foto_n_de' | t: n: forloop.index, total: product.media.size }}">{{ media.preview_image | image_url: width: 160 | image_tag: class: 'mini-img', alt: '', loading: 'lazy' }}</button></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </section>
+
+    <div class="compra">
+      {%- if m.exclusivo.value -%}
+        <details class="destacada">
+          <summary><span class="sello">{{ 'piezas.exclusivo' | t }}</span><u>{{ 'ficha.que_significa' | t }}</u></summary>
+          <p>{{ section.settings.exclusivo_texto | escape }}</p>
+        </details>
+      {%- endif -%}
+      <h1>{{ product.title | escape }}</h1>
+      <p class="bajada">{{ material | escape }}{% unless product.has_only_default_variant %} · <span id="bajada-color">{{ variante.title | escape }}</span>{% endunless %}</p>
+      {%- if product.metafields.reviews.rating.value != blank -%}
+        {%- assign nota = product.metafields.reviews.rating.value.rating | round: 1 -%}
+        <p class="calificacion" id="calificacion"><a href="#resenas"><span class="estrellas-valor" style="--valor:{{ nota }}" aria-hidden="true"></span><b>{{ nota }}</b> <span>({{ product.metafields.reviews.rating_count }})</span></a></p>
+      {%- endif -%}
+      <p class="precio" data-precio-bloque>
+        {%- if variante.compare_at_price > variante.price -%}
+          {%- assign pct = variante.compare_at_price | minus: variante.price | times: 100 | divided_by: variante.compare_at_price | round -%}
+          <span id="oferta-antes"><span class="oculto-visual">{{ 'piezas.antes' | t }} </span><s id="precio-antes">{{ variante.compare_at_price | money }}</s><span class="oculto-visual">. </span></span><span class="oculto-visual" id="pre-ahora">{{ 'piezas.ahora' | t }} </span><strong id="precio">{{ variante.price | money }}</strong><span class="sello-oferta" id="oferta-pct"><span class="oculto-visual">. {{ 'piezas.precio_especial_pct' | t: pct: pct }} </span><span aria-hidden="true">−{{ pct }} %</span></span>
+        {%- else -%}
+          <strong id="precio">{{ variante.price | money }}</strong>
+        {%- endif -%}
+      </p>
+
+      {%- form 'product', product, id: 'form-compra', novalidate: 'novalidate', data-form-compra: '' -%}
+        <input type="hidden" name="id" value="{{ variante.id }}" data-variante-id>
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <fieldset>
+              <legend>{{ option.name | escape }}: <span data-elegido="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></legend>
+              <div class="variantes">
+                {%- for valor in option.values -%}
+                  <label class="variante{% if option.name == 'Color' %} color{% endif %}">
+                    <input type="radio" name="opcion-{{ forloop.parentloop.index0 }}" value="{{ valor | escape }}" data-opcion="{{ forloop.parentloop.index0 }}"{% if valor == option.selected_value %} checked{% endif %}>
+                    <span>{% if valor.swatch.color %}<i class="muestra" style="--muestra:{{ valor.swatch.color }}" aria-hidden="true"></i>{% endif %}<b>{{ valor | escape }}{% unless valor.available %}<small>{{ 'piezas.agotada' | t }}</small>{% endunless %}</b></span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        {%- if m.razones.value != blank -%}
+          <ul class="razones" id="razones">
+            {%- for razon in m.razones.value limit: 3 -%}
+              <li>{% render 'icono', nombre: 'flecha' %}<span>{{ razon.texto | escape }}</span></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <div class="fila-compra" id="zona-compra"{% unless product.available %} hidden{% endunless %}>
+          <div class="cantidad">
+            <button type="button" id="menos" aria-label="{{ 'ficha.quitar_unidad' | t }}">{% render 'icono', nombre: 'menos', clase: '' %}</button>
+            <label class="oculto-visual" for="cantidad">{{ 'ficha.cantidad' | t }}</label>
+            <input id="cantidad" name="quantity" type="number" inputmode="numeric" min="1" max="20" value="1" autocomplete="off">
+            <button type="button" id="mas" aria-label="{{ 'ficha.agregar_unidad' | t }}">{% render 'icono', nombre: 'mas', clase: '' %}</button>
+          </div>
+          <button class="boton principal comprar" type="submit" id="agregar" data-variante="{{ variante.id }}">{{ 'piezas.agregar' | t }}</button>
+          <button class="boton secundario ahora" type="button" id="comprar-ahora">{{ 'ficha.comprar_ahora' | t }}</button>
+        </div>
+        {%- if product.available -%}
+          <p class="entrega" id="entrega">{% render 'icono', nombre: 'bolsa' %}<span>{{ settings.entrega_texto | escape }}</span></p>
+        {%- else -%}
+          <p class="estado" id="estado">{{ 'ficha.agotada_texto' | t }}</p>
+        {%- endif -%}
+        <p class="confirmacion" id="confirmacion" role="status"></p>
+      {%- endform -%}
+
+      {%- unless product.available -%}
+        <section class="parecidas" id="parecidas" aria-labelledby="t-parecidas">
+          <h2 id="t-parecidas">{{ 'ficha.parecidas' | t }}</h2>
+          <ul class="parecidas-lista rejilla">
+            {%- if m.parecidas.value != blank -%}
+              {%- for p in m.parecidas.value limit: 3 -%}{%- if p.available -%}{% render 'tarjeta', product: p, estilo: 'tarjeta' %}{%- endif -%}{%- endfor -%}
+            {%- elsif categoria -%}
+              {%- for p in categoria.products limit: 4 -%}{%- if p.available and p.id != product.id -%}{% render 'tarjeta', product: p, estilo: 'tarjeta' %}{%- endif -%}{%- endfor -%}
+            {%- endif -%}
+          </ul>
+          <p class="aviso-wa">{{ 'ficha.pregunta' | t }} <a href="#" data-wa>{{ 'ficha.escribanos_wa' | t }}</a></p>
+        </section>
+      {%- endunless -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="garantias">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.whatsapp -%}<a href="#" data-wa>{%- elsif block.settings.enlace != blank -%}<a href="{{ block.settings.enlace }}">{%- else -%}<div>{%- endif -%}
+              {% render 'icono', nombre: 'flecha' %}<span><b>{{ block.settings.titulo | escape }}</b><small>{{ block.settings.texto | escape }}</small></span>
+              {%- if block.settings.whatsapp or block.settings.enlace != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="secciones">
+    {%- if product.description != blank -%}
+      <details class="seccion" id="descripcion" open>
+        <summary><h2>{{ 'ficha.descripcion' | t }}</h2>{% render 'icono', nombre: 'despues', clase: '' %}</summary>
+        <div class="respuesta texto-shopify">{{ product.description }}</div>
+      </details>
+    {%- endif -%}
+    {%- if m.hecho != blank or m.diseno != blank or m.historia != blank -%}
+      <details class="seccion" open>
+        <summary><h2>{{ 'ficha.hecho_diseno_historia' | t }}</h2>{% render 'icono', nombre: 'despues', clase: '' %}</summary>
+        <div><dl class="tecnica">
+          {%- if m.hecho != blank -%}<dt>{{ 'ficha.hecho' | t }}</dt><dd>{{ m.hecho | metafield_tag }}</dd>{%- endif -%}
+          {%- if m.diseno != blank -%}<dt>{{ 'ficha.diseno' | t }}</dt><dd>{{ m.diseno | metafield_tag }}</dd>{%- endif -%}
+          {%- if m.historia != blank -%}<dt>{{ 'ficha.historia' | t }}</dt><dd>{{ m.historia | metafield_tag }}</dd>{%- endif -%}
+        </dl></div>
+      </details>
+    {%- endif -%}
+    <details class="seccion" open>
+      <summary><h2>{{ 'ficha.ficha_tecnica' | t }}</h2>{% render 'icono', nombre: 'despues', clase: '' %}</summary>
+      <div>
+        <dl class="tecnica">
+          {%- capture medidas -%}
+            {%- if m.alto != blank -%}{{ m.alto.value.value | round: 1 }} {{ m.alto.value.unit | downcase }} {{ 'ficha.de_alto' | t }}{%- endif -%}
+            {%- if m.ancho != blank -%}{% if m.alto != blank %} × {% endif %}{{ m.ancho.value.value | round: 1 }} {{ m.ancho.value.unit | downcase }} {{ 'ficha.de_ancho' | t }}{%- endif -%}
+            {%- if m.diametro != blank -%}{% if m.alto != blank or m.ancho != blank %} · {% endif %}{{ m.diametro.value.value | round: 1 }} {{ m.diametro.value.unit | downcase }} {{ 'ficha.de_diametro' | t }}{%- endif -%}
+          {%- endcapture -%}
+          {%- if medidas != blank -%}<dt>{{ 'ficha.medidas' | t }}</dt><dd>{{ medidas }}</dd>{%- endif -%}
+          {%- if variante.weight > 0 -%}<dt>{{ 'ficha.peso' | t }}</dt><dd>{{ variante.weight | weight_with_unit: variante.weight_unit }}</dd>{%- endif -%}
+          {%- if material != blank -%}<dt>{{ 'ficha.material' | t }}</dt><dd>{{ material | escape }}</dd>{%- endif -%}
+          {%- if m.cuidados != blank -%}<dt>{{ 'ficha.cuidados' | t }}</dt><dd>{{ m.cuidados | metafield_tag }}</dd>{%- endif -%}
+          {%- if m.origen != blank -%}<dt>{{ 'ficha.origen' | t }}</dt><dd>{{ m.origen | escape }}</dd>{%- endif -%}
+          {%- if m.bombillo != blank -%}<dt>{{ 'ficha.bombillo' | t }}</dt><dd>{{ m.bombillo | escape }}</dd>{%- endif -%}
+          {%- if m.potencia != blank -%}<dt>{{ 'ficha.potencia' | t }}</dt><dd>{{ m.potencia | escape }}</dd>{%- endif -%}
+          {%- if m.voltaje != blank -%}<dt>{{ 'ficha.voltaje' | t }}</dt><dd>{{ m.voltaje | escape }}</dd>{%- endif -%}
+          {%- if variante.sku != blank -%}<dt>{{ 'ficha.referencia' | t }}</dt><dd>{{ variante.sku | escape }}</dd>{%- endif -%}
+        </dl>
+      </div>
+    </details>
+  </div>
+
+  {%- if m.combina_con.value != blank -%}
+    <section class="bloque" aria-labelledby="t-combina">
+      <h2 id="t-combina">{{ 'ficha.combinela' | t }}</h2>
+      <ul class="rejilla">
+        {%- for p in m.combina_con.value limit: 8 -%}{% render 'tarjeta', product: p, estilo: 'tarjeta' %}{%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+</div>
+
+<script type="application/json" id="datos-producto">{{ product | json }}</script>
+<script src="{{ 'hqh-ficha.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Ficha de la pieza",
+  "class": "seccion-ficha",
+  "settings": [
+    { "type": "textarea", "id": "exclusivo_texto", "label": "Qué significa «Exclusivo»", "default": "Así destacamos algunas piezas de nuestra selección. No quiere decir que la pieza sea irrepetible ni que queden pocas unidades." }
+  ],
+  "blocks": [
+    {
+      "type": "garantia",
+      "name": "Garantía",
+      "settings": [
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Envíos a todo Colombia" },
+        { "type": "text", "id": "texto", "label": "Texto", "default": "Vea cómo llega embalada" },
+        { "type": "url", "id": "enlace", "label": "Enlace" },
+        { "type": "checkbox", "id": "whatsapp", "label": "Abre WhatsApp", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}
