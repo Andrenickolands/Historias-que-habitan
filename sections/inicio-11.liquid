@@ -1,0 +1,147 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s-mat). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-mat" aria-labelledby="s-mat">
+    
+    <div class="mat">
+      <div class="mat-txt">
+        <h2 class="t" id="s-mat">{{ section.settings.t1 | escape }}</h2>
+        <p class="apoyo">{{ section.settings.t2 | escape }}</p>
+        <p class="mat-nota">{{ section.settings.t3 | escape }} </p>
+      </div>
+      <a class="mat-t grande" href="/collections/porcelanas-y-figuras"><span class="mat-img"><img src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-porcelana.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena></span><span class="mat-cap"><span class="mat-n">{{ section.settings.t4 | escape }}</span><span class="mat-d">{{ section.settings.t5 | escape }}</span><span class="mat-cta">{{ section.settings.t6 | escape }}</span></span></a>
+      <a class="mat-t" href="/collections/jarrones-y-recipientes"><span class="mat-img"><img src="{%- if section.settings.foto2 -%}{{ section.settings.foto2 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-ceramica.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto2.alt != blank -%}{{ section.settings.foto2.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena></span><span class="mat-cap"><span class="mat-n">{{ section.settings.t7 | escape }}</span><span class="mat-d">{{ section.settings.t8 | escape }}</span><span class="mat-cta">{{ section.settings.t9 | escape }}</span></span></a>
+      <a class="mat-t" href="/collections/decoraciones-del-hogar"><span class="mat-img"><img src="{%- if section.settings.foto3 -%}{{ section.settings.foto3 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-vidrio.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto3.alt != blank -%}{{ section.settings.foto3.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena></span><span class="mat-cap"><span class="mat-n">{{ section.settings.t10 | escape }}</span><span class="mat-d">{{ section.settings.t11 | escape }}</span><span class="mat-cta">{{ section.settings.t12 | escape }}</span></span></a>
+      <a class="mat-t" href="/collections/cristaleria"><span class="mat-img"><img src="{%- if section.settings.foto4 -%}{{ section.settings.foto4 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-cristal.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto4.alt != blank -%}{{ section.settings.foto4.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena></span><span class="mat-cap"><span class="mat-n">{{ section.settings.t13 | escape }}</span><span class="mat-d">{{ section.settings.t14 | escape }}</span><span class="mat-cta">{{ section.settings.t15 | escape }}</span></span></a>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Calidad que se ve de cerc",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Calidad que se ve de cerca",
+      "default": "Calidad que se ve de cerca"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Mire de cerca el esmalte, el vidri…",
+      "default": "Mire de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: El material exacto de cada pieza e…",
+      "default": "El material exacto de cada pieza está en su ficha."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (mat-porcelana.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Porcelana",
+      "default": "Porcelana"
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Esmalte liso, de brillo suave.",
+      "default": "Esmalte liso, de brillo suave."
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Ver piezas de porcelana",
+      "default": "Ver piezas de porcelana"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto2",
+      "label": "Foto 2",
+      "info": "Vacía, se ve la foto del prototipo (mat-ceramica.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Más gruesa, con una textura que se…",
+      "default": "Más gruesa, con una textura que se siente al tacto."
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Ver piezas de cerámica",
+      "default": "Ver piezas de cerámica"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto3",
+      "label": "Foto 3",
+      "info": "Vacía, se ve la foto del prototipo (mat-vidrio.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Vidrio",
+      "default": "Vidrio"
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: Soplado y liso, transparente o en …",
+      "default": "Soplado y liso, transparente o en ámbar, como los jarrones."
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Ver piezas de vidrio",
+      "default": "Ver piezas de vidrio"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto4",
+      "label": "Foto 4",
+      "info": "Vacía, se ve la foto del prototipo (mat-cristal.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Cristal",
+      "default": "Cristal"
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Tallado en facetas que reparten la…",
+      "default": "Tallado en facetas que reparten la luz, como las copas."
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Ver cristalería",
+      "default": "Ver cristalería"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Calidad que se ve de cerc"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

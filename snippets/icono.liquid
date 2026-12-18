@@ -1,0 +1,39 @@
+{%- doc -%}
+  Íconos de una tinta del sitio (los mismos de herramientas/sitio.py).
+
+  @param {string} nombre - menu, buscar, cuenta, corazon, bolsa, cerrar, antes, despues, mas, menos, whatsapp, flecha
+  @param {string} [clase] - clase del svg; por defecto «icono»
+
+  @example
+  {% render 'icono', nombre: 'bolsa' %}
+{%- enddoc -%}
+{%- liquid
+  assign c = clase | default: 'icono'
+  case nombre
+    when 'menu'
+      assign t = '<path d="M4 7h16M4 12h16M4 17h16"/>'
+    when 'buscar'
+      assign t = '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'
+    when 'cuenta'
+      assign t = '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20.2c1.2-3.5 3.9-5.4 7.2-5.4s6 1.9 7.2 5.4"/>'
+    when 'corazon'
+      assign t = '<path d="M12 20.3 4.8 13.4a4.7 4.7 0 0 1 0-6.6 4.6 4.6 0 0 1 6.5 0l.7.7.7-.7a4.6 4.6 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/>'
+    when 'bolsa'
+      assign t = '<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
+    when 'cerrar'
+      assign t = '<path d="m6 6 12 12M18 6 6 18"/>'
+    when 'antes'
+      assign t = '<path d="m14.5 6-6 6 6 6"/>'
+    when 'despues'
+      assign t = '<path d="m9.5 6 6 6-6 6"/>'
+    when 'mas'
+      assign t = '<path d="M7 12h10M12 7v10"/>'
+    when 'menos'
+      assign t = '<path d="M7 12h10"/>'
+    when 'flecha'
+      assign t = '<path d="M5 12h14m-5-5 5 5-5 5"/>'
+    when 'whatsapp'
+      assign t = '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.85L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.2 8.6c-.3 2.9 2.3 5.8 5.3 6.2l1-1.3-1.7-1-.7.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.7-1-1.7z"/>'
+  endcase
+-%}
+<svg class="{{ c }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ t }}</svg>

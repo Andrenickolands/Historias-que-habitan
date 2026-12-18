@@ -1,0 +1,248 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/por-mayor.html. No se edita a mano. {%- endcomment -%}
+<div class="ancho">
+
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">{{ section.settings.t1 | escape }}</a></li><li><span aria-current="page">{{ section.settings.t2 | escape }}</span></li></ol></nav>
+  <header class="portada-doc">
+    <div>
+      <h1 class="capitulo">{{ section.settings.t3 | escape }}</h1>
+      <p class="bajada">{{ section.settings.t4 | escape }}</p>
+      <a class="boton" href="/pages/quiz-orientacion">{{ section.settings.t5 | escape }}</a>
+      <p class="firma">{{ section.settings.t6 | escape }}</p>
+    </div>
+    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-por-mayor.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Mesa larga servida para muchos invitados, con vajilla de porcelana de borde dorado, copas de cristal y centros de flores{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="eager" decoding="async" data-escena fetchpriority="high"></span>
+  </header>
+  <section class="seccion-doc ancha" aria-labelledby="t-para">
+    <h2 class="titulo-sec" id="t-para">{{ section.settings.t7 | escape }}</h2>
+    <ul class="mayor-para">
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4h13L20 9.5" /><path d="M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5" /><path d="M5.5 12v8h13v-8" /><path d="M10 20v-4.5h4V20" /></svg><span>{{ section.settings.t8 | escape }}</span></li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-8" /><path d="M7 4.5c0 4 2 7 5 8.5 3-1.5 5-4.5 5-8.5l-2.5 2L12 3.5 9.5 6.5Z" /><path d="M12 17.5c-2.6 0-4.4-1.3-5-3.5 2.6 0 4.4 1.3 5 3.5Z" /></svg><span>{{ section.settings.t9 | escape }}</span></li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8l-.6 5.2a3.4 3.4 0 0 1-6.8 0Z" /><path d="M12 11.4V20M8.5 20.5h7" /></svg><span>{{ section.settings.t10 | escape }}</span></li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" /><circle cx="7" cy="11.5" r="2" /></svg><span>{{ section.settings.t11 | escape }}</span></li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13.5" cy="12" r="5" /><path d="M4 4v5a1.5 1.5 0 0 0 1.5 1.5V20M7 4v5" /><path d="M21 4c-1.3 1-1.8 3-1.8 5.5H21V20" /></svg><span>{{ section.settings.t12 | escape }}</span></li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="9" width="16" height="11" rx="1" /><path d="M3 9h18M12 9v11" /><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5C6.5 9 12 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5C17.5 9 12 9 12 9Z" /></svg><span>{{ section.settings.t13 | escape }}</span></li>
+    </ul>
+  </section>
+  <section class="seccion-doc" aria-labelledby="t-como">
+    <h2 class="titulo-sec" id="t-como">{{ section.settings.t14 | escape }}</h2>
+    <ol class="pasos-lista">
+      <li><span><strong>{{ section.settings.t15 | escape }}</strong>{{ section.settings.t16 | escape }}</span></li>
+      <li><span><strong>{{ section.settings.t17 | escape }}</strong>{{ section.settings.t18 | escape }} </span></li>
+      <li><span><strong>{{ section.settings.t19 | escape }}</strong></span></li>
+    </ol>
+  </section>
+  <section class="banda-suave" aria-labelledby="t-cond">
+    <h2 class="titulo-sec" id="t-cond">{{ section.settings.t20 | escape }}</h2>
+    <p>{{ section.settings.t21 | escape }} </p>
+  </section>
+  <section class="seccion-doc" aria-labelledby="t-preg">
+    <h2 class="titulo-sec" id="t-preg">{{ section.settings.t22 | escape }}</h2>
+    <details class="faq"><summary>{{ section.settings.t23 | escape }}</summary><p>{{ section.settings.t24 | escape }}</p></details>
+    <details class="faq"><summary>{{ section.settings.t25 | escape }}</summary><p>{{ section.settings.t26 | escape }}</p></details>
+    <details class="faq"><summary>{{ section.settings.t27 | escape }}</summary><p>{{ section.settings.t28 | escape }}</p></details>
+  </section>
+  <section class="cierre-doc" aria-labelledby="t-cotizar">
+    <h2 class="titulo-sec" id="t-cotizar">{{ section.settings.t29 | escape }}</h2>
+    <div class="botones-doc"><a class="boton" href="/pages/quiz-orientacion">{{ section.settings.t30 | escape }}</a><a class="boton secundario" href="#" data-wa>{{ section.settings.t31 | escape }}</a></div>
+  </section>
+
+</div>
+
+{% schema %}
+{
+  "name": "Compras por mayor",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Inicio",
+      "default": "Inicio"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Por mayor",
+      "default": "Por mayor"
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Compras por mayor",
+      "default": "Compras por mayor"
+    },
+    {
+      "type": "textarea",
+      "id": "t4",
+      "label": "Texto 4: Cotizamos por volumen para negocio…",
+      "default": "Cotizamos por volumen para negocios, eventos y regalos corporativos. Le responde una persona por WhatsApp."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Solicitar cotización",
+      "default": "Solicitar cotización"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Son tres preguntas y sus datos de …",
+      "default": "Son tres preguntas y sus datos de contacto. No necesita crear cuenta."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (por-mayor.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Para quién cotizamos",
+      "default": "Para quién cotizamos"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Tiendas de decoración y regalos",
+      "default": "Tiendas de decoración y regalos"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Floristerías",
+      "default": "Floristerías"
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Eventos",
+      "default": "Eventos"
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: Hoteles",
+      "default": "Hoteles"
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Restaurantes",
+      "default": "Restaurantes"
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Regalos corporativos",
+      "default": "Regalos corporativos"
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Cómo funciona",
+      "default": "Cómo funciona"
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Nos cuenta qué busca",
+      "default": "Nos cuenta qué busca"
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: Tipo de negocio, categorías que le…",
+      "default": "Tipo de negocio, categorías que le interesan y cada cuánto compra."
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: Le enviamos la cotización por What…",
+      "default": "Le enviamos la cotización por WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Con precios por volumen y condicio…",
+      "default": "Con precios por volumen y condiciones."
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Confirmamos el pedido y el despach…",
+      "default": "Confirmamos el pedido y el despacho"
+    },
+    {
+      "type": "text",
+      "id": "t20",
+      "label": "Texto 20: Condiciones",
+      "default": "Condiciones"
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: Van en su cotización: compra mínim…",
+      "default": "Van en su cotización: compra mínima, precios por volumen y plazos."
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Preguntas frecuentes",
+      "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "text",
+      "id": "t23",
+      "label": "Texto 23: ¿Necesito NIT para comprar por may…",
+      "default": "¿Necesito NIT para comprar por mayor?"
+    },
+    {
+      "type": "text",
+      "id": "t24",
+      "label": "Texto 24: No. Puede comprar por mayor sin NI…",
+      "default": "No. Puede comprar por mayor sin NIT."
+    },
+    {
+      "type": "text",
+      "id": "t25",
+      "label": "Texto 25: ¿Hacen envíos por mayor a otras ci…",
+      "default": "¿Hacen envíos por mayor a otras ciudades?"
+    },
+    {
+      "type": "textarea",
+      "id": "t26",
+      "label": "Texto 26: Sí, enviamos a todo el país. El co…",
+      "default": "Sí, enviamos a todo el país. El costo depende del volumen y del destino, y queda en su cotización."
+    },
+    {
+      "type": "text",
+      "id": "t27",
+      "label": "Texto 27: ¿Puedo ver las piezas antes de com…",
+      "default": "¿Puedo ver las piezas antes de comprar?"
+    },
+    {
+      "type": "text",
+      "id": "t28",
+      "label": "Texto 28: No tenemos local. Le enviamos foto…",
+      "default": "No tenemos local. Le enviamos fotos y medidas de cada pieza por WhatsApp."
+    },
+    {
+      "type": "text",
+      "id": "t29",
+      "label": "Texto 29: Solicite su cotización",
+      "default": "Solicite su cotización"
+    },
+    {
+      "type": "text",
+      "id": "t30",
+      "label": "Texto 30: Solicitar cotización",
+      "default": "Solicitar cotización"
+    },
+    {
+      "type": "text",
+      "id": "t31",
+      "label": "Texto 31: Escribirnos por WhatsApp",
+      "default": "Escribirnos por WhatsApp"
+    }
+  ]
+}
+{% endschema %}

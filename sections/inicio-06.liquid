@@ -1,0 +1,248 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s-testi). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-testi" aria-labelledby="s-testi">
+    
+    <div class="testi-cab">
+      <div><h2 class="t" id="s-testi">{{ section.settings.t1 | escape }}</h2>
+      <p class="apoyo">{{ section.settings.t2 | escape }} </p></div>
+    </div>
+    
+    <div class="testi carrusel">
+      <ul class="testi-pista pista" id="pista-resenas" data-bucle data-pasa-solo>
+        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★<span class="vacias"></span></span><h3 class="testi-titulo">{{ section.settings.t3 | escape }}</h3><p class="testi-texto">{{ section.settings.t4 | escape }}</p><p class="testi-tags"><a href="/products/jarron-de-ceramica-blanca-con-asas">{{ section.settings.t5 | escape }}</a><span>{{ section.settings.t6 | escape }}</span></p><p class="testi-nombre">{{ section.settings.t7 | escape }} </p></li>
+        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★<span class="vacias"></span></span><h3 class="testi-titulo">{{ section.settings.t8 | escape }}</h3><p class="testi-texto">{{ section.settings.t9 | escape }}</p><p class="testi-tags"><a href="/products/vajilla-de-16-piezas-blanca">{{ section.settings.t10 | escape }}</a><span>{{ section.settings.t11 | escape }}</span></p><p class="testi-nombre">{{ section.settings.t12 | escape }} </p></li>
+        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="3 de 5 estrellas">★★★<span class="vacias">★★</span></span><h3 class="testi-titulo">{{ section.settings.t13 | escape }}</h3><p class="testi-texto">{{ section.settings.t14 | escape }}</p><p class="testi-resp"><b>{{ section.settings.t15 | escape }}</b> </p><p class="testi-tags"><a href="/products/juego-de-6-copas-de-vino">{{ section.settings.t16 | escape }}</a><span>{{ section.settings.t17 | escape }}</span></p><p class="testi-nombre">{{ section.settings.t18 | escape }} </p></li>
+        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="4 de 5 estrellas">★★★★<span class="vacias">★</span></span><h3 class="testi-titulo">{{ section.settings.t19 | escape }}</h3><p class="testi-texto">{{ section.settings.t20 | escape }}</p><p class="testi-tags"><a href="/products/escultura-curva-blanca">{{ section.settings.t21 | escape }}</a><span>{{ section.settings.t22 | escape }}</span></p><p class="testi-nombre">{{ section.settings.t23 | escape }} </p></li>
+        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★<span class="vacias"></span></span><h3 class="testi-titulo">{{ section.settings.t24 | escape }}</h3><p class="testi-texto">{{ section.settings.t25 | escape }}</p><p class="testi-tags"><a href="/products/ave-de-porcelana-blanca">{{ section.settings.t26 | escape }}</a><span>{{ section.settings.t27 | escape }}</span></p><p class="testi-nombre">{{ section.settings.t28 | escape }} </p></li>
+        <li class="testi-t"><span class="testi-estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★<span class="vacias"></span></span><h3 class="testi-titulo">{{ section.settings.t29 | escape }}</h3><p class="testi-texto">{{ section.settings.t30 | escape }}</p><p class="testi-tags"><a href="/products/ramo-de-flores-rosa-y-champana">{{ section.settings.t31 | escape }}</a><span>{{ section.settings.t32 | escape }}</span></p><p class="testi-nombre">{{ section.settings.t33 | escape }} </p></li>
+      </ul>
+      <div class="flechas" data-pista="pista-resenas"><button type="button" class="flecha" data-dir="-1" aria-controls="pista-resenas" aria-label="Ver reseñas anteriores"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6" /></svg><span class="flecha-tip" aria-hidden="true">{{ section.settings.t34 | escape }}</span></button><button type="button" class="flecha" data-dir="1" aria-controls="pista-resenas" aria-label="Ver reseñas siguientes"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" /></svg><span class="flecha-tip" aria-hidden="true">{{ section.settings.t35 | escape }}</span></button></div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Lo que dicen quienes ya c",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Lo que dicen quienes ya compraron",
+      "default": "Lo que dicen quienes ya compraron"
+    },
+    {
+      "type": "textarea",
+      "id": "t2",
+      "label": "Texto 2: Una muestra de lo que dicen quiene…",
+      "default": "Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Llegó entera y bien empacada",
+      "default": "Llegó entera y bien empacada"
+    },
+    {
+      "type": "textarea",
+      "id": "t4",
+      "label": "Texto 4: Pedí el jarrón con asas para Medel…",
+      "default": "Pedí el jarrón con asas para Medellín. Venía en caja, con papel de seda, y es igual al de la foto."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Jarrón de cerámica blanca con asas",
+      "default": "Jarrón de cerámica blanca con asas"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Medellín",
+      "default": "Medellín"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Carolina R.",
+      "default": "Carolina R."
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: La mesa quedó lista para la visita",
+      "default": "La mesa quedó lista para la visita"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Compré la vajilla blanca y las cop…",
+      "default": "Compré la vajilla blanca y las copas. Combinan entre sí y no tuve que buscar nada más."
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Vajilla de 16 piezas blanca",
+      "default": "Vajilla de 16 piezas blanca"
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: Bogotá",
+      "default": "Bogotá"
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Andrés P.",
+      "default": "Andrés P."
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Una copa llegó despicada",
+      "default": "Una copa llegó despicada"
+    },
+    {
+      "type": "textarea",
+      "id": "t14",
+      "label": "Texto 14: La caja venía golpeada y una de la…",
+      "default": "La caja venía golpeada y una de las seis copas tenía el borde despicado. Me la cambiaron, pero tardó más de lo que esperaba."
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Respuesta de la tienda:",
+      "default": "Respuesta de la tienda:"
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: Juego de 6 copas de vino",
+      "default": "Juego de 6 copas de vino"
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: Barranquilla",
+      "default": "Barranquilla"
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Felipe S.",
+      "default": "Felipe S."
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Bonita, más pequeña de lo que imag…",
+      "default": "Bonita, más pequeña de lo que imaginé"
+    },
+    {
+      "type": "textarea",
+      "id": "t20",
+      "label": "Texto 20: La escultura es preciosa, pero la …",
+      "default": "La escultura es preciosa, pero la imaginaba más grande. Las medidas estaban en la ficha; debí mirarlas mejor."
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: Escultura curva blanca",
+      "default": "Escultura curva blanca"
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Cali",
+      "default": "Cali"
+    },
+    {
+      "type": "text",
+      "id": "t23",
+      "label": "Texto 23: Mariana G.",
+      "default": "Mariana G."
+    },
+    {
+      "type": "text",
+      "id": "t24",
+      "label": "Texto 24: Llegó bien hasta Pereira",
+      "default": "Llegó bien hasta Pereira"
+    },
+    {
+      "type": "text",
+      "id": "t25",
+      "label": "Texto 25: La mandé directo a la casa de mi m…",
+      "default": "La mandé directo a la casa de mi mamá como regalo de Navidad y le llegó bien embalada."
+    },
+    {
+      "type": "text",
+      "id": "t26",
+      "label": "Texto 26: Ave de porcelana blanca",
+      "default": "Ave de porcelana blanca"
+    },
+    {
+      "type": "text",
+      "id": "t27",
+      "label": "Texto 27: Pereira",
+      "default": "Pereira"
+    },
+    {
+      "type": "text",
+      "id": "t28",
+      "label": "Texto 28: Juliana T.",
+      "default": "Juliana T."
+    },
+    {
+      "type": "text",
+      "id": "t29",
+      "label": "Texto 29: Nadie cree que sean de tela",
+      "default": "Nadie cree que sean de tela"
+    },
+    {
+      "type": "text",
+      "id": "t30",
+      "label": "Texto 30: Llevo meses con el ramo en la entr…",
+      "default": "Llevo meses con el ramo en la entrada y sigue igual. Todos preguntan si son naturales."
+    },
+    {
+      "type": "text",
+      "id": "t31",
+      "label": "Texto 31: Ramo de flores rosa y champaña",
+      "default": "Ramo de flores rosa y champaña"
+    },
+    {
+      "type": "text",
+      "id": "t32",
+      "label": "Texto 32: Bucaramanga",
+      "default": "Bucaramanga"
+    },
+    {
+      "type": "text",
+      "id": "t33",
+      "label": "Texto 33: Diana C.",
+      "default": "Diana C."
+    },
+    {
+      "type": "text",
+      "id": "t34",
+      "label": "Texto 34: Ver reseñas anteriores",
+      "default": "Ver reseñas anteriores"
+    },
+    {
+      "type": "text",
+      "id": "t35",
+      "label": "Texto 35: Ver reseñas siguientes",
+      "default": "Ver reseñas siguientes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lo que dicen quienes ya c"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

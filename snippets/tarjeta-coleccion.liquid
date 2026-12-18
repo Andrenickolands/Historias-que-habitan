@@ -1,0 +1,19 @@
+{%- doc -%}
+  Tarjeta de una colección: foto (la de la colección o la de su primera pieza), nombre y línea (metacampo custom.linea).
+
+  @param {object} coleccion - la colección
+  @param {object} [bloque] - el bloque de la sección, para el editor
+
+  @example
+  {% render 'tarjeta-coleccion', coleccion: c %}
+{%- enddoc -%}
+<li class="tarjeta"{% if bloque %} {{ bloque.shopify_attributes }}{% endif %}>
+  <a href="{{ coleccion.url }}">
+    <div class="foto">
+      {%- assign img = coleccion.image | default: coleccion.featured_image -%}
+      {%- if img -%}{{ img | image_url: width: 1000 | image_tag: class: 'foto-img', widths: '400, 700, 1000', sizes: '(min-width: 960px) 33vw, 50vw', loading: 'lazy', alt: '' }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'foto-img' }}{%- endif -%}
+    </div>
+    <h3>{{ coleccion.title | escape }}</h3>
+    {%- if coleccion.metafields.custom.linea != blank -%}<p class="meta">{{ coleccion.metafields.custom.linea | escape }}</p>{%- endif -%}
+  </a>
+</li>

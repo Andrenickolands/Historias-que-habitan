@@ -1,0 +1,18 @@
+{%- comment -%} Una historia. Piezas de la historia: metacampo custom.piezas (lista de productos). {%- endcomment -%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li><li><span aria-current="page">{{ article.title | escape }}</span></li></ol></nav>
+  <article>
+    <header class="intro"><h1>{{ article.title | escape }}</h1><p class="meta">{{ article.published_at | date: '%d/%m/%Y' }}</p></header>
+    {%- if article.image -%}<div class="foto con-foto">{{ article.image | image_url: width: 1800 | image_tag: class: 'foto-img', widths: '800, 1200, 1800', sizes: '100vw', alt: article.image.alt }}</div>{%- endif -%}
+    <div class="texto-shopify">{{ article.content }}</div>
+  </article>
+  {%- if article.metafields.custom.piezas.value != blank -%}
+    <section class="bloque" aria-labelledby="t-piezas"><h2 id="t-piezas">{{ 'historias.piezas' | t }}</h2>
+      <ul class="rejilla">{%- for p in article.metafields.custom.piezas.value limit: 8 -%}{% render 'tarjeta', product: p, estilo: 'tarjeta' %}{%- endfor -%}</ul>
+    </section>
+  {%- endif -%}
+  <p style="margin:var(--s6) 0"><a class="enlace" href="{{ blog.url }}">{{ 'historias.volver' | t }}</a></p>
+</div>
+{% schema %}
+{ "name": "Historia", "settings": [] }
+{% endschema %}

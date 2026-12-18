@@ -1,0 +1,69 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s2b). No se edita a mano. {%- endcomment -%}
+<section class="sec bod-sec" aria-labelledby="s2b">
+    
+    <div class="bodegon" data-bodegon>
+      <div class="bod-pin">
+        <div class="bod-escena">
+          <picture><source media="(max-width:959px)" width="900" height="900"><img class="bod-foto" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-sala-visita.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Tres señoras toman tinto en pocillos con borde de flores, en una sala con luz de tarde: dos ríen en el sofá, la tercera las escucha desde la poltrona y al fondo hay un ánfora con flores crema y durazno{%- endif -%}" width="1536" height="1024" loading="lazy" decoding="async"></picture>
+          <div class="bod-capas" aria-hidden="true" data-capas="ancha sala-visita|cerca sala-cerca|sombra sala-sombra|mano sala-mano"></div>
+        </div>
+        <div class="bod-texto">
+          <h2 id="s2b" class="bod-titulo">{{ section.settings.t1 | escape }}</h2>
+          <div class="bod-frases">
+            <p class="bod-frase">{{ section.settings.t2 | escape }}</p>
+            <p class="bod-frase">{{ section.settings.t3 | escape }}</p>
+            <p class="bod-frase">{{ section.settings.t4 | escape }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="bod-recorrido" aria-hidden="true"></div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Descubra esas cosas que a",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (sala-visita.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Descubra esas cosas que acompañan …",
+      "default": "Descubra esas cosas que acompañan los domingos en familia"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: La vajilla bonita se alista para c…",
+      "default": "La vajilla bonita se alista para consentir a los que más quieres."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: El tinto se prepara con calma y se…",
+      "default": "El tinto se prepara con calma y se sirve con cariño."
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: E Historias junto con usted crean …",
+      "default": "E Historias junto con usted crean el ambiente para su hogar."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Descubra esas cosas que a"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s-cierre). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-capitulo" aria-labelledby="s-cierre">
+    
+    <div class="cierre2">
+      <div class="cierre2-img"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cierre.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" sizes="100vw" loading="lazy" decoding="async" data-escena></div>
+      <div class="cierre2-txt">
+        <p class="cierre2-firma">{{ section.settings.t1 | escape }}</p>
+        <h2 id="s-cierre">{{ section.settings.t2 | escape }}</h2>
+        <p class="cierre2-sub">{{ section.settings.t3 | escape }}</p>
+        <a class="boton grande" href="/collections/all">{{ section.settings.t4 | escape }}</a>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Recorra la tienda, pieza",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (cierre.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Hay objetos que no solo decoran. C…",
+      "default": "Hay objetos que no solo decoran. Cuentan historias."
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Recorra la tienda, pieza por pieza",
+      "default": "Recorra la tienda, pieza por pieza"
+    },
+    {
+      "type": "textarea",
+      "id": "t3",
+      "label": "Texto 3: Porcelanas, jarrones, vajillas, fl…",
+      "default": "Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia."
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Ver todos los artículos",
+      "default": "Ver todos los artículos"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recorra la tienda, pieza"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

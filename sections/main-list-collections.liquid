@@ -1,0 +1,24 @@
+{%- comment -%} Página «Colecciones» (/collections): una tarjeta por colección, en el orden de los bloques. Sin bloques, todas. {%- endcomment -%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><span aria-current="page">{{ section.settings.titulo | escape }}</span></li></ol></nav>
+  <header class="intro"><h1>{{ section.settings.titulo | escape }}</h1>{% if section.settings.texto != blank %}<p>{{ section.settings.texto | escape }}</p>{% endif %}</header>
+  <ul class="rejilla colecciones-lista">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}{%- assign c = block.settings.coleccion -%}{%- if c -%}{% render 'tarjeta-coleccion', coleccion: c, bloque: block %}{%- endif -%}{%- endfor -%}
+    {%- else -%}
+      {%- for c in collections -%}{%- unless c.handle == 'all' or c.handle == 'frontpage' -%}{% render 'tarjeta-coleccion', coleccion: c %}{%- endunless -%}{%- endfor -%}
+    {%- endif -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "Colecciones",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Colecciones" },
+    { "type": "textarea", "id": "texto", "label": "Texto" }
+  ],
+  "blocks": [
+    { "type": "coleccion", "name": "Colección", "settings": [ { "type": "collection", "id": "coleccion", "label": "Colección" } ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s7). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-estante" aria-labelledby="s7">
+    
+    <div class="cab-estante">
+      <div><h2 class="t" id="s7">{{ section.settings.t1 | escape }}</h2>
+      <p class="apoyo">{{ section.settings.t2 | escape }}</p></div>
+      <a class="enlace" href="/collections/jarrones-y-recipientes">{{ section.settings.t3 | escape }}</a>
+    </div>
+    <ul class="rejilla estanteria">{{ section.settings.t4 | escape }}</ul>
+    <div class="aviso-carrito" hidden><span></span><a href="/cart">{{ section.settings.t5 | escape }}</a></div>
+    <p class="sr" role="status" id="estado-estante"></p>
+    <p class="envio-meta">{{ section.settings.t6 | escape }} </p>
+  </section>
+
+{% schema %}
+{
+  "name": "Piezas de la selección",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "coleccion0",
+      "label": "Colección de las piezas",
+      "info": "Vacía, se usa la colección «seleccion-del-inicio»."
+    },
+    {
+      "type": "range",
+      "id": "cuantas0",
+      "label": "Cuántas piezas",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Piezas de la selección",
+      "default": "Piezas de la selección"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Mírela de cerca, póngala en su car…",
+      "default": "Mírela de cerca, póngala en su carrito y recíbala en su ciudad."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Ver toda la selección",
+      "default": "Ver toda la selección"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: @@PIEZAS0@@",
+      "default": "@@PIEZAS0@@"
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Ver el carrito",
+      "default": "Ver el carrito"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Envío gratis desde $150.000",
+      "default": "Envío gratis desde $150.000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Piezas de la selección"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,105 @@
+{%- doc -%}
+  Tarjeta de una pieza, con sus estados: precio especial (precio de comparación), quedan pocas (inventario real, umbral en
+  Ajustes del tema) y agotada. Mismo marcado que la tarjeta del prototipo (herramientas/construir_paginas.py · tarjeta()).
+
+  @param {object} product - el producto
+  @param {string} [estilo] - «tarjeta» (categorías y búsqueda), «estante» (estantería del inicio, con «Agregar al carrito») o «nueva» (Lo nuevo)
+  @param {number} [posicion] - lugar en la lista; en «nueva», desde la quinta pieza solo se ven en escritorio
+
+  @example
+  {% render 'tarjeta', product: product, estilo: 'tarjeta' %}
+{%- enddoc -%}
+{%- liquid
+  assign estilo = estilo | default: 'tarjeta'
+  assign variante = product.selected_or_first_available_variant
+  assign en_oferta = false
+  if product.compare_at_price > product.price
+    assign en_oferta = true
+    assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round
+  endif
+  assign agotada = false
+  unless product.available
+    assign agotada = true
+  endunless
+  assign pocas = false
+  assign unidades = 0
+  if agotada == false and variante.inventory_management == 'shopify' and variante.inventory_policy == 'deny'
+    assign unidades = variante.inventory_quantity
+    if unidades > 0 and unidades <= settings.quedan_pocas
+      assign pocas = true
+    endif
+  endif
+  assign material = ''
+  if product.metafields.custom.material.value != blank
+    assign material = product.metafields.custom.material.value | map: 'nombre' | join: ' · '
+  endif
+  if material == blank
+    assign material = product.type
+  endif
+  assign exclusivo = product.metafields.custom.exclusivo.value
+  assign clase = ''
+  if agotada
+    assign clase = ' agotada'
+  elsif en_oferta
+    assign clase = ' en-oferta'
+  endif
+  if estilo == 'nueva'
+    assign clase = 'nueva'
+    if posicion > 4
+      assign clase = 'nueva nueva-mas'
+    endif
+  else
+    assign clase = 'tarjeta' | append: clase
+  endif
+  assign foto = 'foto'
+  if estilo == 'nueva'
+    assign foto = 'nuevo-foto'
+  endif
+  assign envoltura = 'span'
+  if estilo == 'tarjeta'
+    assign envoltura = 'div'
+  endif
+-%}
+<li class="{{ clase }}"{% if estilo != 'nueva' %} data-precio="{{ product.price | divided_by: 100 }}"{% endif %}>
+  <a href="{{ product.url }}">
+    <{{ envoltura }} class="{{ foto }}">
+      {%- if exclusivo -%}<span class="sello">{{ 'piezas.exclusivo' | t }}</span>{%- endif -%}
+      {%- if en_oferta or pocas or agotada -%}
+        <span class="chips">
+          {%- if en_oferta and agotada == false -%}<span class="chip-estado chip-oferta" aria-hidden="true">{{ 'piezas.precio_especial' | t }}</span>{%- endif -%}
+          {%- if pocas -%}<span class="chip-estado chip-pocas" aria-hidden="true">{{ 'piezas.quedan_pocas' | t }}</span>{%- endif -%}
+          {%- if agotada -%}<span class="chip-estado chip-agotada">{{ 'piezas.agotada' | t }}</span>{%- endif -%}
+        </span>
+      {%- endif -%}
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 1200 | image_tag: class: 'foto-img', widths: '400, 800, 1200', sizes: '(min-width: 960px) 25vw, 50vw', loading: 'lazy', alt: '' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'foto-img' }}
+      {%- endif -%}
+      {%- if product.metafields.custom.recorte.value != blank -%}
+        <span class="sin-fondo">{{ product.metafields.custom.recorte.value | image_url: width: 600 | image_tag: class: 'arte', loading: 'lazy', alt: '' }}</span>
+      {%- endif -%}
+    </{{ envoltura }}>
+    <h3>{{ product.title | escape }}</h3>
+    {%- if estilo == 'tarjeta' -%}<p class="meta">{{ material | escape }}</p>{%- elsif estilo == 'estante' -%}<span class="meta">{{ material | escape }}</span>{%- endif -%}
+    {%- capture precio -%}
+      {%- if en_oferta -%}
+        <span class="oculto-visual">{{ 'piezas.ahora' | t }} </span><strong>{{ product.price | money }}</strong><span class="oculto-visual">. {{ 'piezas.antes' | t }} </span><s>{{ product.compare_at_price | money }}</s><span class="oferta"><span class="oculto-visual">. {{ 'piezas.precio_especial_pct' | t: pct: pct }} </span><span aria-hidden="true">−{{ pct }} %</span></span>
+      {%- else -%}
+        <strong>{% if product.price_varies %}{{ 'piezas.desde' | t }} {% endif %}{{ product.price | money }}</strong>
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if estilo == 'tarjeta' -%}<p class="precio">{{ precio }}</p>{%- elsif estilo == 'nueva' -%}<span class="nuevo-precio">{{ precio }}</span>{%- else -%}<span class="precio">{{ precio }}</span>{%- endif -%}
+    {%- if agotada -%}
+      <p class="agotado-txt">{{ 'piezas.agotada_aviso_html' | t }}</p>
+    {%- elsif pocas -%}
+      <span class="pocas-txt">{% if unidades == 1 %}{{ 'piezas.queda_una' | t }}{% else %}{{ 'piezas.quedan_n' | t: n: unidades }}{% endif %}</span>
+    {%- endif -%}
+  </a>
+  <button type="button" class="fav" data-fav="{{ product.url }}" data-nombre="{{ product.title | escape }}" aria-pressed="false" aria-label="{{ 'piezas.guardar_fav' | t: nombre: product.title | escape }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3 4.8 13.4a4.7 4.7 0 0 1 0-6.6 4.6 4.6 0 0 1 6.5 0l.7.7.7-.7a4.6 4.6 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/></svg>
+  </button>
+  {%- if estilo == 'estante' and agotada == false -%}
+    <button type="button" class="agregar" data-variante="{{ variante.id }}" data-nombre="{{ product.title | escape }}" data-precio="{{ variante.price | divided_by: 100 }}"{% if pocas %} data-unidades="{{ unidades }}"{% endif %}>{{ 'piezas.agregar' | t }}</button>
+  {%- endif -%}
+</li>

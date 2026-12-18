@@ -1,0 +1,19 @@
+{%- doc -%}
+  Campos de una dirección en la cuenta de cliente.
+
+  @param {object} form - el formulario customer_address
+  @param {object} address - la dirección (o customer.new_address)
+
+  @example
+  {% render 'campos-direccion', form: form, address: address %}
+{%- enddoc -%}
+{%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<div class="campo"><label for="d-nombre-{{ form.id }}">{{ 'cuenta.nombre' | t }}</label><input id="d-nombre-{{ form.id }}" name="address[first_name]" value="{{ form.first_name | escape }}" autocomplete="given-name"></div>
+<div class="campo"><label for="d-apellido-{{ form.id }}">{{ 'cuenta.apellido' | t }}</label><input id="d-apellido-{{ form.id }}" name="address[last_name]" value="{{ form.last_name | escape }}" autocomplete="family-name"></div>
+<div class="campo"><label for="d-dir-{{ form.id }}">{{ 'cuenta.direccion' | t }}</label><input id="d-dir-{{ form.id }}" name="address[address1]" value="{{ form.address1 | escape }}" autocomplete="address-line1"></div>
+<div class="campo"><label for="d-dir2-{{ form.id }}">{{ 'cuenta.direccion2' | t }}</label><input id="d-dir2-{{ form.id }}" name="address[address2]" value="{{ form.address2 | escape }}" autocomplete="address-line2"></div>
+<div class="campo"><label for="d-ciudad-{{ form.id }}">{{ 'cuenta.ciudad' | t }}</label><input id="d-ciudad-{{ form.id }}" name="address[city]" value="{{ form.city | escape }}" autocomplete="address-level2"></div>
+<div class="campo"><label for="d-pais-{{ form.id }}">{{ 'cuenta.pais' | t }}</label><select id="d-pais-{{ form.id }}" name="address[country]" data-default="{{ form.country | default: 'Colombia' }}">{{ all_country_option_tags }}</select></div>
+<div class="campo"><label for="d-depto-{{ form.id }}">{{ 'cuenta.departamento' | t }}</label><input id="d-depto-{{ form.id }}" name="address[province]" value="{{ form.province | escape }}" autocomplete="address-level1"></div>
+<div class="campo"><label for="d-tel-{{ form.id }}">{{ 'boletin.celular' | t }}</label><input id="d-tel-{{ form.id }}" name="address[phone]" value="{{ form.phone | escape }}" type="tel" autocomplete="tel"></div>
+<label class="casilla"><input type="checkbox" name="address[default]" value="1"{% if address == customer.default_address %} checked{% endif %}><span>{{ 'cuenta.usar_principal' | t }}</span></label>

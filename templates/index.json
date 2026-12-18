@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "inicio-01": {
+      "type": "inicio-01",
+      "settings": {}
+    },
+    "inicio-02": {
+      "type": "inicio-02",
+      "settings": {}
+    },
+    "inicio-03": {
+      "type": "inicio-03",
+      "settings": {}
+    },
+    "inicio-04": {
+      "type": "inicio-04",
+      "settings": {}
+    },
+    "inicio-05": {
+      "type": "inicio-05",
+      "settings": {}
+    },
+    "inicio-06": {
+      "type": "inicio-06",
+      "settings": {}
+    },
+    "inicio-07": {
+      "type": "inicio-07",
+      "settings": {}
+    },
+    "inicio-08": {
+      "type": "inicio-08",
+      "settings": {}
+    },
+    "inicio-09": {
+      "type": "inicio-09",
+      "settings": {}
+    },
+    "inicio-10": {
+      "type": "inicio-10",
+      "settings": {}
+    },
+    "inicio-11": {
+      "type": "inicio-11",
+      "settings": {}
+    },
+    "inicio-12": {
+      "type": "inicio-12",
+      "settings": {}
+    },
+    "inicio-13": {
+      "type": "inicio-13",
+      "settings": {}
+    },
+    "inicio-14": {
+      "type": "inicio-14",
+      "settings": {}
+    },
+    "inicio-15": {
+      "type": "inicio-15",
+      "settings": {}
+    }
+  },
+  "order": [
+    "inicio-01",
+    "inicio-02",
+    "inicio-03",
+    "inicio-04",
+    "inicio-05",
+    "inicio-06",
+    "inicio-07",
+    "inicio-08",
+    "inicio-09",
+    "inicio-10",
+    "inicio-11",
+    "inicio-12",
+    "inicio-13",
+    "inicio-14",
+    "inicio-15"
+  ]
+}

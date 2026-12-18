@@ -1,0 +1,237 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s6). No se edita a mano. {%- endcomment -%}
+<section class="sec" aria-labelledby="s6">
+    
+    <div class="cab-vitrina">
+      <div><h2 class="t" id="s6">{{ section.settings.t1 | escape }}</h2>
+      <p class="apoyo">{{ section.settings.t2 | escape }}</p></div>
+    </div>
+    <div class="carrusel">
+    <ul class="arcos arcos-cat pista" id="pista-categorias">
+      <li style="--tono:#E8DCC6;--i:0"><a href="/collections/porcelanas-y-figuras"><span class="arco"><span class="arco-t">{{ section.settings.t3 | escape }}</span><span class="arco-d">{{ section.settings.t4 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-porcelanas.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t5 | escape }}</span></a></li>
+      <li style="--tono:#E4D7CC;--i:1"><a href="/collections/jarrones-y-recipientes"><span class="arco"><span class="arco-t">{{ section.settings.t6 | escape }}</span><span class="arco-d">{{ section.settings.t7 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto2 -%}{{ section.settings.foto2 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-jarrones.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto2.alt != blank -%}{{ section.settings.foto2.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t8 | escape }}</span></a></li>
+      <li style="--tono:#E9E3DC;--i:2"><a href="/collections/flores-artificiales"><span class="arco"><span class="arco-t">{{ section.settings.t9 | escape }}</span><span class="arco-d">{{ section.settings.t10 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto3 -%}{{ section.settings.foto3 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-flores.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto3.alt != blank -%}{{ section.settings.foto3.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t11 | escape }}</span></a></li>
+      <li style="--tono:#F1E4C9;--i:3"><a href="/collections/mesa"><span class="arco"><span class="arco-t">{{ section.settings.t12 | escape }}</span><span class="arco-d">{{ section.settings.t13 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto4 -%}{{ section.settings.foto4 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-mesa.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto4.alt != blank -%}{{ section.settings.foto4.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t14 | escape }}</span></a></li>
+      <li style="--tono:#DDD5CA;--i:4"><a href="/collections/centros-de-mesa"><span class="arco"><span class="arco-t">{{ section.settings.t15 | escape }}</span><span class="arco-d">{{ section.settings.t16 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto5 -%}{{ section.settings.foto5 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-centros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto5.alt != blank -%}{{ section.settings.foto5.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t17 | escape }}</span></a></li>
+      <li style="--tono:#EAD9CF;--i:5"><a href="/collections/esculturas-pequenas"><span class="arco"><span class="arco-t">{{ section.settings.t18 | escape }}</span><span class="arco-d">{{ section.settings.t19 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto6 -%}{{ section.settings.foto6 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-esculturas.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto6.alt != blank -%}{{ section.settings.foto6.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t20 | escape }}</span></a></li>
+      <li style="--tono:#E6E0D4;--i:6"><a href="/collections/decoraciones-del-hogar"><span class="arco"><span class="arco-t">{{ section.settings.t21 | escape }}</span><span class="arco-d">{{ section.settings.t22 | escape }}</span><span class="arco-img"><img class="recorte-img" src="{%- if section.settings.foto7 -%}{{ section.settings.foto7 | image_url: width: 1800 }}{%- else -%}{{ 'recorte-cat-decoracion.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto7.alt != blank -%}{{ section.settings.foto7.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-recorte></span></span><span class="arco-cta">{{ section.settings.t23 | escape }}</span></a></li>
+    </ul>
+    <div class="flechas hasta-960" data-pista="pista-categorias"><button type="button" class="flecha" data-dir="-1" aria-controls="pista-categorias" aria-label="Ver categorías anteriores"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6" /></svg><span class="flecha-tip" aria-hidden="true">{{ section.settings.t24 | escape }}</span></button><button type="button" class="flecha" data-dir="1" aria-controls="pista-categorias" aria-label="Ver categorías siguientes"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" /></svg><span class="flecha-tip" aria-hidden="true">{{ section.settings.t25 | escape }}</span></button></div>
+    </div>
+    <p class="ver-todo"><a href="/collections/all">{{ section.settings.t26 | escape }}</a></p>
+  </section>
+
+{% schema %}
+{
+  "name": "Elija por tipo de pieza",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Elija por tipo de pieza",
+      "default": "Elija por tipo de pieza"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: En cada una puede buscar por mater…",
+      "default": "En cada una puede buscar por material, color y tamaño."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Porcelanas y figuras",
+      "default": "Porcelanas y figuras"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Figuras y piezas para la repisa",
+      "default": "Figuras y piezas para la repisa"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (cat-porcelanas.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Ver porcelanas",
+      "default": "Ver porcelanas"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Jarrones y recipientes",
+      "default": "Jarrones y recipientes"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Para flores, ramas o solos",
+      "default": "Para flores, ramas o solos"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto2",
+      "label": "Foto 2",
+      "info": "Vacía, se ve la foto del prototipo (cat-jarrones.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Ver jarrones",
+      "default": "Ver jarrones"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Flores artificiales",
+      "default": "Flores artificiales"
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Ramos que no se marchitan",
+      "default": "Ramos que no se marchitan"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto3",
+      "label": "Foto 3",
+      "info": "Vacía, se ve la foto del prototipo (cat-flores.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: Ver flores",
+      "default": "Ver flores"
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Mesa",
+      "default": "Mesa"
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Vajillas, copas y accesorios para …",
+      "default": "Vajillas, copas y accesorios para servir"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto4",
+      "label": "Foto 4",
+      "info": "Vacía, se ve la foto del prototipo (cat-mesa.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Ver la mesa",
+      "default": "Ver la mesa"
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Centros de mesa",
+      "default": "Centros de mesa"
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: Para el centro del comedor",
+      "default": "Para el centro del comedor"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto5",
+      "label": "Foto 5",
+      "info": "Vacía, se ve la foto del prototipo (cat-centros.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: Ver centros de mesa",
+      "default": "Ver centros de mesa"
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Esculturas pequeñas",
+      "default": "Esculturas pequeñas"
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Formas para la mesa de centro",
+      "default": "Formas para la mesa de centro"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto6",
+      "label": "Foto 6",
+      "info": "Vacía, se ve la foto del prototipo (cat-esculturas.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t20",
+      "label": "Texto 20: Ver esculturas",
+      "default": "Ver esculturas"
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: Decoraciones del hogar",
+      "default": "Decoraciones del hogar"
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Lámparas y objetos para cada rincó…",
+      "default": "Lámparas y objetos para cada rincón"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto7",
+      "label": "Foto 7",
+      "info": "Vacía, se ve la foto del prototipo (cat-decoracion.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t23",
+      "label": "Texto 23: Ver decoración",
+      "default": "Ver decoración"
+    },
+    {
+      "type": "text",
+      "id": "t24",
+      "label": "Texto 24: Ver categorías anteriores",
+      "default": "Ver categorías anteriores"
+    },
+    {
+      "type": "text",
+      "id": "t25",
+      "label": "Texto 25: Ver categorías siguientes",
+      "default": "Ver categorías siguientes"
+    },
+    {
+      "type": "text",
+      "id": "t26",
+      "label": "Texto 26: Ver todos los artículos",
+      "default": "Ver todos los artículos"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elija por tipo de pieza"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

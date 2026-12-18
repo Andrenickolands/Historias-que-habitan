@@ -1,0 +1,22 @@
+{% layout none %}
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'tarjeta_regalo.titulo' | t }} · {{ shop.name }}</title>
+  {{ 'hqh-base.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+</head>
+<body>
+  <main class="ancho" style="padding:var(--s7) var(--s4);max-width:560px">
+    <img src="{{ 'marca-logo-tinta.svg' | asset_url }}" width="160" height="117" alt="{{ shop.name | escape }}">
+    <h1 style="margin:var(--s5) 0 var(--s3)">{{ 'tarjeta_regalo.titulo' | t }}</h1>
+    <p style="font-size:2rem">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.expired or gift_card.enabled == false -%}<p>{{ 'tarjeta_regalo.vencida' | t }}</p>{%- endif -%}
+    <p>{{ 'tarjeta_regalo.codigo' | t }} <b>{{ gift_card.code | format_code }}</b></p>
+    <div id="qr" data-identifier="{{ gift_card.qr_identifier }}" style="margin:var(--s4) 0"></div>
+    <a class="boton secundario" href="{{ shop.url }}">{{ 'tarjeta_regalo.ir_tienda' | t }}</a>
+  </main>
+  <script>addEventListener('load', () => { if (window.QRCode) new QRCode(document.getElementById('qr'), { text: document.getElementById('qr').dataset.identifier, width: 120, height: 120 }); });</script>
+</body>
+</html>

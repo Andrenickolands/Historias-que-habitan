@@ -1,0 +1,168 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/seguimiento.html. No se edita a mano. {%- endcomment -%}
+<div class="ancho">
+
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">{{ section.settings.t1 | escape }}</a></li><li><span aria-current="page">{{ section.settings.t2 | escape }}</span></li></ol></nav>
+  <article class="doc">
+    <header class="intro"><h1>{{ section.settings.t3 | escape }}</h1><p>{{ section.settings.t4 | escape }}</p></header>
+    <form id="form-seg" novalidate style="margin-top:var(--s5)">
+      <div class="campo"><label for="pedido">{{ section.settings.t5 | escape }}</label><span class="ayuda-campo" id="a-pedido">{{ section.settings.t6 | escape }}</span>
+        <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
+      <div class="campo"><label for="correo">{{ section.settings.t7 | escape }}</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" spellcheck="false" aria-describedby="e-correo"><p class="error" id="e-correo" role="alert"></p></div>
+      <button class="boton" type="submit">{{ section.settings.t8 | escape }}</button>
+    </form>
+    <section id="resultado" hidden tabindex="-1" aria-labelledby="t-res">
+      <h2 id="t-res">{{ section.settings.t9 | escape }} <span id="res-num"></span></h2>
+      <p></p>
+      <ol class="ruta">
+        <li class="hecho"><span><strong>{{ section.settings.t10 | escape }}</strong><span>{{ section.settings.t11 | escape }}</span></span></li>
+        <li class="hecho"><span><strong>{{ section.settings.t12 | escape }}</strong><span>{{ section.settings.t13 | escape }}</span></span></li>
+        <li class="hecho"><span><strong>{{ section.settings.t14 | escape }}</strong><span>{{ section.settings.t15 | escape }}</span></span></li>
+        <li><span><strong>{{ section.settings.t16 | escape }}</strong><span>{{ section.settings.t17 | escape }}</span></span></li>
+        <li><span><strong>{{ section.settings.t18 | escape }}</strong><span>{{ section.settings.t19 | escape }}</span></span></li>
+      </ol>
+      <p><a class="enlace" href="/pages/pieza-rota">{{ section.settings.t20 | escape }}</a></p>
+    </section>
+  </article>
+
+</div>
+<script>
+document.getElementById('form-seg').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.elements;
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido. Está en el correo de confirmación.',
+    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escriba un correo como nombre@ejemplo.com.' };
+  let primero = null;
+  for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
+  if (primero) return primero.focus();
+  document.getElementById('res-num').textContent = f.pedido.value.trim().toUpperCase();
+  const r = document.getElementById('resultado'); r.hidden = false; r.focus(); anunciar('Estado del pedido cargado'); track('seguir_pedido');
+});
+</script>
+
+{% schema %}
+{
+  "name": "Seguir mi pedido",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Inicio",
+      "default": "Inicio"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Seguir mi pedido",
+      "default": "Seguir mi pedido"
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Seguir mi pedido",
+      "default": "Seguir mi pedido"
+    },
+    {
+      "type": "textarea",
+      "id": "t4",
+      "label": "Texto 4: No necesita cuenta. Escriba el núm…",
+      "default": "No necesita cuenta. Escriba el número del pedido, que está en el correo de confirmación, y su correo."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Número de pedido",
+      "default": "Número de pedido"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Ejemplo: HQH-0001",
+      "default": "Ejemplo: HQH-0001"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Correo electrónico",
+      "default": "Correo electrónico"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Consultar mi pedido",
+      "default": "Consultar mi pedido"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Pedido",
+      "default": "Pedido"
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Pedido recibido",
+      "default": "Pedido recibido"
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: fecha y hora",
+      "default": "fecha y hora"
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Embalado",
+      "default": "Embalado"
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Con protección para piezas frágile…",
+      "default": "Con protección para piezas frágiles."
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Despachado",
+      "default": "Despachado"
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Guía [N.º de guía] con [operador].",
+      "default": "Guía [N.º de guía] con [operador]."
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: En camino",
+      "default": "En camino"
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: Entrega estimada: [fecha].",
+      "default": "Entrega estimada: [fecha]."
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Entregado",
+      "default": "Entregado"
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Pendiente.",
+      "default": "Pendiente."
+    },
+    {
+      "type": "text",
+      "id": "t20",
+      "label": "Texto 20: ¿Llegó una pieza rota? Repórtela a…",
+      "default": "¿Llegó una pieza rota? Repórtela aquí"
+    }
+  ]
+}
+{% endschema %}

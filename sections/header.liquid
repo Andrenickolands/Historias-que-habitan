@@ -1,0 +1,151 @@
+{%- comment -%}
+  Cabecera, atajos de celular y menú lateral: el mismo marcado de herramientas/sitio.py · cabecera().
+  Los enlaces salen de Tienda online → Navegación (menús «Principal», «Atajos de celular» y «Tienda»). Si un menú no existe
+  todavía, se ven los enlaces del prototipo. Lo nuevo y Precios especiales llevan su estilo destacado solos (por su dirección).
+{%- endcomment -%}
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign atajos = linklists[section.settings.menu_atajos]
+  assign tienda = linklists[section.settings.menu_tienda]
+  assign ayuda = linklists[section.settings.menu_ayuda]
+-%}
+<a class="salto" href="#contenido">{{ 'general.saltar' | t }}</a>
+<header class="cabecera">
+  <div class="ancho">
+    <button class="util solo-movil" type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu" aria-label="{{ 'cabecera.abrir_menu' | t }}">{% render 'icono', nombre: 'menu' %}<span class="u-txt" aria-hidden="true">{{ 'cabecera.menu' | t }}</span></button>
+    <a class="marca" href="{{ routes.root_url }}" translate="no">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 320 | image_tag: width: 156, height: 34, alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'marca-logotipo-tinta.svg' | asset_url }}" width="156" height="34" alt="{{ shop.name | escape }}, {{ 'cabecera.ir_inicio' | t }}">
+      {%- endif -%}
+    </a>
+    <nav class="nav-escritorio" aria-label="{{ 'cabecera.principal' | t }}">
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign extra = ''
+            if link.url contains 'lo-nuevo'
+              assign extra = ' class="nav-nuevo"'
+            elsif link.url contains 'precios-especiales'
+              assign extra = ' class="nav-desc"'
+            elsif forloop.index > 5
+              assign extra = ' class="nav-opcional"'
+            endif
+          -%}
+          <a href="{{ link.url }}"{{ extra }}{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}">Tienda</a>
+        <a class="nav-nuevo" href="{{ routes.collections_url }}/lo-nuevo">Lo nuevo</a>
+        <a class="nav-desc" href="{{ routes.collections_url }}/precios-especiales">Precios especiales</a>
+        <a href="{{ routes.collections_url }}">Colecciones</a>
+        <a class="nav-opcional" href="/blogs/historias">Historias</a>
+      {%- endif -%}
+    </nav>
+    <div class="utiles">
+      <button class="util solo-escritorio" type="button" data-abrir-menu data-buscar aria-label="{{ 'cabecera.buscar_tienda' | t }}">{% render 'icono', nombre: 'buscar' %}<span class="u-txt" aria-hidden="true">{{ 'cabecera.buscar' | t }}</span></button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="util{% if customer %} con-sesion{% endif %}" href="{{ routes.account_url }}" data-cuenta>{% render 'icono', nombre: 'cuenta' %}<span class="u-txt">
+          {%- if customer -%}
+            <span class="u-corto">{{ 'cabecera.mi_cuenta' | t }}</span><span class="u-largo">{% if customer.first_name != blank %}{{ 'cabecera.hola' | t: nombre: customer.first_name | escape }}{% else %}{{ 'cabecera.mi_cuenta' | t }}{% endif %}</span>
+          {%- else -%}
+            <span class="u-corto">{{ 'cabecera.ingresar' | t }}</span><span class="u-largo">{{ 'cabecera.ingresar' | t }}</span>
+          {%- endif -%}
+        </span></a>
+      {%- endif -%}
+      <a class="util" href="/pages/favoritos" data-favoritos aria-label="{{ 'cabecera.favoritos' | t }}">{% render 'icono', nombre: 'corazon' %}<span class="u-txt" aria-hidden="true">{{ 'cabecera.favoritos' | t }}</span></a>
+      <a class="util" href="{{ routes.cart_url }}" id="carrito" data-contador data-carrito aria-label="{{ 'cabecera.carrito_n' | t: n: cart.item_count }}">{% render 'icono', nombre: 'bolsa' %}<span class="u-txt" aria-hidden="true">{{ 'cabecera.carrito' | t }}</span><span class="contador" id="contador" aria-hidden="true"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+<nav class="atajos" aria-label="{{ 'cabecera.atajos' | t }}">
+  <div class="ancho">
+    <button type="button" class="atajo" data-abrir-menu data-buscar>{% render 'icono', nombre: 'buscar', clase: 'icono chico' %}{{ 'cabecera.buscar' | t }}</button>
+    {%- if atajos.links.size > 0 -%}
+      {%- for link in atajos.links -%}
+        {%- liquid
+          assign extra = ''
+          if link.url contains 'lo-nuevo'
+            assign extra = ' atajo-nuevo'
+          elsif link.url contains 'precios-especiales'
+            assign extra = ' atajo-desc'
+          endif
+        -%}
+        <a class="atajo{{ extra }}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a class="atajo atajo-nuevo" href="{{ routes.collections_url }}/lo-nuevo">Lo nuevo</a>
+      <a class="atajo atajo-desc" href="{{ routes.collections_url }}/precios-especiales">Precios especiales</a>
+      <a class="atajo" href="{{ routes.all_products_collection_url }}">Ver todos los artículos</a>
+    {%- endif -%}
+  </div>
+</nav>
+
+<dialog class="panel" id="menu" aria-labelledby="t-menu">
+  <div class="panel-cab"><h2 id="t-menu" tabindex="-1">{{ 'cabecera.menu' | t }}</h2><button class="boton-icono" type="button" data-cerrar aria-label="{{ 'cabecera.cerrar_menu' | t }}">{% render 'icono', nombre: 'cerrar' %}</button></div>
+  <div class="panel-cuerpo">
+    <form class="buscar" role="search" action="{{ routes.search_url }}" method="get">
+      <label class="oculto-visual" for="q">{{ 'cabecera.buscar_tienda' | t }}</label>
+      <input id="q" name="q" type="search" placeholder="{{ 'cabecera.buscar_ejemplo' | t }}" autocomplete="off" enterkeyhint="search" value="{{ search.terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="boton secundario" type="submit">{{ 'cabecera.buscar' | t }}</button>
+    </form>
+    <nav aria-label="{{ 'cabecera.menu_tienda' | t }}">
+      <ul class="menu-lista menu-primero">
+        <li><a href="{{ routes.collections_url }}/lo-nuevo">Lo nuevo</a></li>
+        <li><a class="menu-desc" href="{{ routes.collections_url }}/precios-especiales">Precios especiales</a></li>
+      </ul>
+      <p class="menu-titulo" id="m-tienda">{{ 'cabecera.tienda' | t }}</p>
+      <ul class="menu-lista" aria-labelledby="m-tienda">
+        {%- if tienda.links.size > 0 -%}
+          {%- for link in tienda.links -%}
+            <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.collections_url }}/porcelanas-y-figuras">Porcelanas y figuras</a></li>
+          <li><a href="{{ routes.collections_url }}/jarrones-y-recipientes">Jarrones y recipientes</a></li>
+          <li><a href="{{ routes.collections_url }}/flores-artificiales">Flores artificiales</a></li>
+          <li><a href="{{ routes.collections_url }}/mesa">Mesa</a></li>
+          <li><a href="{{ routes.collections_url }}/centros-de-mesa">Centros de mesa</a></li>
+          <li><a href="{{ routes.collections_url }}/esculturas-pequenas">Esculturas pequeñas</a></li>
+          <li><a href="{{ routes.collections_url }}/decoraciones-del-hogar">Decoraciones del hogar</a></li>
+          <li><a href="{{ routes.collections_url }}/lamparas">Lámparas</a></li>
+        {%- endif -%}
+        <li><a class="menu-todo" href="{{ routes.all_products_collection_url }}">{{ 'cabecera.ver_todos' | t }}</a></li>
+      </ul>
+      <ul class="menu-lista menu-primero">
+        <li><a href="{{ routes.collections_url }}">Colecciones</a></li>
+        <li><a href="/blogs/historias">Historias</a></li>
+      </ul>
+      <ul class="menu-pie" aria-label="{{ 'cabecera.cuenta_ayuda' | t }}">
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a href="{{ routes.account_url }}" data-cuenta-menu>{% if customer %}{{ 'cabecera.mi_cuenta' | t }}{% if customer.first_name != blank %} ({{ customer.first_name | escape }}){% endif %}{% else %}{{ 'cabecera.ingresar_cuenta' | t }}{% endif %}</a></li>
+        {%- endif -%}
+        {%- if ayuda.links.size > 0 -%}
+          {%- for link in ayuda.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        {%- else -%}
+          <li><a href="/pages/favoritos">Mis favoritos</a></li>
+          <li><a href="/pages/seguimiento">Seguir mi pedido</a></li>
+          <li><a href="/pages/por-mayor">Por mayor</a></li>
+          <li><a href="/pages/quiz-orientacion">Ayuda para elegir</a></li>
+        {%- endif -%}
+        <li><a href="#" data-wa>{{ 'general.ayuda_whatsapp' | t }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Cabecera",
+  "class": "seccion-cabecera",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Vacío, se ve el logotipo de la marca." },
+    { "type": "link_list", "id": "menu", "label": "Menú principal (escritorio)", "default": "main-menu" },
+    { "type": "link_list", "id": "menu_atajos", "label": "Atajos de celular" },
+    { "type": "link_list", "id": "menu_tienda", "label": "Menú lateral: categorías" },
+    { "type": "link_list", "id": "menu_ayuda", "label": "Menú lateral: cuenta y ayuda" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,182 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/envios.html. No se edita a mano. {%- endcomment -%}
+<div class="ancho">
+
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">{{ section.settings.t1 | escape }}</a></li><li><span aria-current="page">{{ section.settings.t2 | escape }}</span></li></ol></nav>
+  <header class="portada-doc">
+    <div>
+      <h1 class="capitulo">{{ section.settings.t3 | escape }}</h1>
+      <p class="bajada">{{ section.settings.t4 | escape }}</p>
+    </div>
+    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-envios.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Tres cajas de cartón atadas con cabuya, listas para enviar, sobre un aparador junto a la ventana{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="eager" decoding="async" data-escena fetchpriority="high"></span>
+  </header>
+  <div class="tarjetas-doc">
+    <section class="tarjeta-doc" aria-labelledby="t-costos"><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3z" /><path d="M14 9.5h3.5l3 3v3H14" /><circle cx="7" cy="17.8" r="1.8" /><circle cx="17" cy="17.8" r="1.8" /></svg><h2 id="t-costos">{{ section.settings.t5 | escape }}</h2><p>{{ section.settings.t6 | escape }} </p></section>
+    <section class="tarjeta-doc" aria-labelledby="t-gratis"><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="9" width="16" height="11" rx="1" /><path d="M3 9h18M12 9v11" /><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5C6.5 9 12 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5C17.5 9 12 9 12 9Z" /></svg><h2 id="t-gratis">{{ section.settings.t7 | escape }}</h2><p>{{ section.settings.t8 | escape }} </p></section>
+    <section class="tarjeta-doc" aria-labelledby="t-seg"><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4a8 8 0 0 0-6.9 12.05L4 20l4.05-1.07A8 8 0 1 0 12 4Z" /></svg><h2 id="t-seg">{{ section.settings.t9 | escape }}</h2><p>{{ section.settings.t10 | escape }}</p><a class="enlace" href="/pages/seguimiento">{{ section.settings.t11 | escape }}</a></section>
+  </div>
+  <section class="seccion-doc ancha" aria-labelledby="t-empaque">
+    <h2 class="titulo-sec" id="t-empaque">{{ section.settings.t12 | escape }}</h2>
+    <p>{{ section.settings.t13 | escape }} </p>
+    <ol class="empaque">
+      <li><span class="dibujo"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 14c6-4 12 4 18 0s12 4 18 0v36c-6 4-12-4-18 0s-12-4-18 0Z" /><path d="m22 22 6 8-4 10M40 20l-3 10 6 8" /></svg></span><strong>{{ section.settings.t14 | escape }}</strong></li>
+      <li><span class="dibujo"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="16" width="44" height="32" rx="4" /><circle cx="21" cy="26" r="3.5" /><circle cx="32" cy="26" r="3.5" /><circle cx="43" cy="26" r="3.5" /><circle cx="21" cy="38" r="3.5" /><circle cx="32" cy="38" r="3.5" /><circle cx="43" cy="38" r="3.5" /></svg></span><strong>{{ section.settings.t15 | escape }}</strong></li>
+      <li><span class="dibujo"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 22 32 12l22 10v24L32 56 10 46Z" /><path d="m10 22 22 10 22-10M32 32v24" /><path d="m21 17 22 10v8" /><path d="m15 33 9 4v6l-9-4Z" /></svg></span><strong>{{ section.settings.t16 | escape }}</strong></li>
+    </ol>
+  </section>
+  <section class="rota-bloque" aria-labelledby="t-rota">
+    <div class="rota-dibujos" aria-hidden="true"><span><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M24 10h16" /><path d="M27 10v7c-7 3-11 9-11 17 0 8 2 14 6 20h20c4-6 6-12 6-20 0-8-4-14-11-17v-7" /><path d="m34 21-4 7 5 5-4 8 3 5" /><path d="M8 54h10M46 54h10" /><path d="m48.5 50.5 4.5-2.5 2.5 3.8-4.2 2.2Z" /></svg>{{ section.settings.t17 | escape }}</span><span><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 22 32 12l22 10v24L32 56 10 46Z" /><path d="m10 22 22 10 22-10M32 32v24" /><path d="m21 17 22 10v8" /><path d="m15 33 9 4v6l-9-4Z" /></svg>{{ section.settings.t18 | escape }}</span></div>
+    <div>
+      <h2 id="t-rota">{{ section.settings.t19 | escape }}</h2>
+      <p>{{ section.settings.t20 | escape }} </p>
+      <a class="boton secundario" href="/pages/pieza-rota">{{ section.settings.t21 | escape }}</a>
+    </div>
+  </section>
+  <p class="firma">{{ section.settings.t22 | escape }}</p>
+
+</div>
+
+{% schema %}
+{
+  "name": "Envíos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Inicio",
+      "default": "Inicio"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Envíos",
+      "default": "Envíos"
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Envíos",
+      "default": "Envíos"
+    },
+    {
+      "type": "textarea",
+      "id": "t4",
+      "label": "Texto 4: Enviamos a todo el país. El costo …",
+      "default": "Enviamos a todo el país. El costo del envío depende del destino y, junto con el plazo de entrega, se muestra antes de pagar."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (envios.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Costos y tiempos",
+      "default": "Costos y tiempos"
+    },
+    {
+      "type": "textarea",
+      "id": "t6",
+      "label": "Texto 6: Dependen del destino. Trabajamos c…",
+      "default": "Dependen del destino. Trabajamos con socios transportistas; en la guía verá la empresa que lleva su pedido."
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Envío gratis",
+      "default": "Envío gratis"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: En pedidos desde $150.000.",
+      "default": "En pedidos desde $150.000."
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Seguimiento",
+      "default": "Seguimiento"
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Cuando su pedido sale, le enviamos…",
+      "default": "Cuando su pedido sale, le enviamos el número de guía por correo y WhatsApp."
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: Seguir mi pedido",
+      "default": "Seguir mi pedido"
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Cómo embalamos las piezas frágiles",
+      "default": "Cómo embalamos las piezas frágiles"
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Cada pieza viaja en caja, envuelta…",
+      "default": "Cada pieza viaja en caja, envuelta en papel de seda y con protección para el camino."
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Envuelta en papel de seda",
+      "default": "Envuelta en papel de seda"
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Con protección para el camino",
+      "default": "Con protección para el camino"
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: En su caja",
+      "default": "En su caja"
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: La pieza",
+      "default": "La pieza"
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: La caja",
+      "default": "La caja"
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Si una pieza llega rota",
+      "default": "Si una pieza llega rota"
+    },
+    {
+      "type": "textarea",
+      "id": "t20",
+      "label": "Texto 20: Repórtela con una foto de la pieza…",
+      "default": "Repórtela con una foto de la pieza y otra de la caja, y le reponemos la pieza o se la cambiamos por otra."
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: Reportar una pieza rota",
+      "default": "Reportar una pieza rota"
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Actualizado el 15 de diciembre de …",
+      "default": "Actualizado el 15 de diciembre de 2026."
+    }
+  ]
+}
+{% endschema %}

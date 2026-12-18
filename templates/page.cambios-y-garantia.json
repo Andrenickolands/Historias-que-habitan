@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "principal": {
+      "type": "pagina-cambios-y-garantia",
+      "settings": {}
+    }
+  },
+  "order": [
+    "principal"
+  ]
+}

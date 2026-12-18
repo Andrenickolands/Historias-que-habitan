@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "principal": {
+      "type": "pagina-quiz-orientacion",
+      "settings": {}
+    }
+  },
+  "order": [
+    "principal"
+  ]
+}

@@ -1,0 +1,152 @@
+{%- comment -%}
+  Pie con el boletín: el mismo marcado de herramientas/sitio.py · FOOTER.
+  Columnas: cuatro menús de Tienda online → Navegación (si un menú no existe, se ven los enlaces del prototipo).
+  Datos legales: Ajustes del tema → Datos de la tienda. Redes: Ajustes del tema → Redes sociales (una red sin enlace no se muestra).
+  Boletín: formulario de clientes de Shopify (queda en Clientes, con la etiqueta «boletin»; el correo lo envía Shopify Messaging).
+{%- endcomment -%}
+{%- liquid
+  assign m1 = linklists[section.settings.menu_1]
+  assign m2 = linklists[section.settings.menu_2]
+  assign m3 = linklists[section.settings.menu_3]
+  assign m4 = linklists[section.settings.menu_4]
+-%}
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-cols">
+      <div class="pie-invita">
+        <h2 class="pie-invita-t">{{ section.settings.boletin_titulo | escape }}</h2>
+        <p>{{ section.settings.boletin_texto | escape }}</p>
+        <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">{{ section.settings.boletin_boton | escape }}</button>
+      </div>
+      {%- for i in (1..4) -%}
+        {%- liquid
+          case i
+            when 1
+              assign menu = m1
+              assign titulo = section.settings.titulo_1
+            when 2
+              assign menu = m2
+              assign titulo = section.settings.titulo_2
+            when 3
+              assign menu = m3
+              assign titulo = section.settings.titulo_3
+            else
+              assign menu = m4
+              assign titulo = section.settings.titulo_4
+          endcase
+        -%}
+        <div><h2 class="pie-h">{% if menu.title != blank and titulo == blank %}{{ menu.title | escape }}{% else %}{{ titulo | escape }}{% endif %}</h2><ul>
+          {%- if menu.links.size > 0 -%}
+            {%- for link in menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+          {%- else -%}
+            {%- case i -%}
+              {%- when 1 -%}
+                <li><a href="{{ routes.all_products_collection_url }}">Ver todos los artículos</a></li><li><a href="{{ routes.collections_url }}/lo-nuevo">Lo nuevo</a></li><li><a href="{{ routes.collections_url }}/precios-especiales">Precios especiales</a></li><li><a href="{{ routes.collections_url }}">Colecciones</a></li><li><a href="/pages/por-mayor">Por mayor</a></li>
+              {%- when 2 -%}
+                <li><a href="/pages/envios">Envíos</a></li><li><a href="/pages/cambios-y-garantia">Cambios y garantía</a></li><li><a href="/pages/pieza-rota">Reportar una pieza rota</a></li><li><a href="/pages/seguimiento">Seguir mi pedido</a></li><li><a href="/pages/preguntas">Preguntas frecuentes</a></li>
+              {%- when 3 -%}
+                <li><a href="{{ routes.account_url }}">Mi cuenta</a></li><li><a href="/pages/favoritos">Mis favoritos</a></li><li><a href="/pages/favoritos#avisos">Avisos de llegada</a></li>
+              {%- else -%}
+                <li><a href="/pages/nosotros">Nosotros</a></li><li><a href="/blogs/historias">Historias</a></li><li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Términos y condiciones</a></li><li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Tratamiento de datos</a></li><li><a href="/pages/politica-de-cookies">Política de cookies</a></li>
+            {%- endcase -%}
+          {%- endif -%}
+          {%- if i == 2 -%}<li><a href="#" data-wa>{{ 'general.ayuda_whatsapp' | t }}</a></li>{%- endif -%}
+        </ul></div>
+      {%- endfor -%}
+    </div>
+    <div class="pie-legal">
+      <a class="pie-logo" href="{{ routes.root_url }}">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 262 | image_tag: width: 131, height: 96, loading: 'lazy', alt: shop.name }}
+        {%- else -%}
+          <img src="{{ 'marca-logo-recortado-tinta.svg' | asset_url }}" width="131" height="96" alt="{{ shop.name | escape }}, {{ 'cabecera.ir_inicio' | t }}" loading="lazy">
+        {%- endif -%}
+      </a>
+      <p class="pie-lema">{{ section.settings.lema | escape }}</p>
+      {%- liquid
+        assign redes = ''
+        if settings.social_instagram_link != blank
+          assign redes = redes | append: 'instagram,'
+        endif
+        if settings.social_tiktok_link != blank
+          assign redes = redes | append: 'tiktok,'
+        endif
+        if settings.social_facebook_link != blank
+          assign redes = redes | append: 'facebook,'
+        endif
+        if settings.social_pinterest_link != blank
+          assign redes = redes | append: 'pinterest,'
+        endif
+        assign redes = redes | split: ','
+      -%}
+      {%- if redes.size > 0 -%}
+        <div class="pie-redes">
+          <p class="pie-redes-t" id="pie-redes-t">{{ 'pie.siganos' | t }}</p>
+          <ul aria-labelledby="pie-redes-t">
+            {%- for red in redes -%}
+              {%- case red -%}
+                {%- when 'instagram' -%}<li><a href="{{ settings.social_instagram_link }}" rel="noopener" aria-label="{{ shop.name | escape }} en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg></a></li>
+                {%- when 'tiktok' -%}<li><a href="{{ settings.social_tiktok_link }}" rel="noopener" aria-label="{{ shop.name | escape }} en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.790-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.030-.01-8.050.02-12.07z"/></svg></a></li>
+                {%- when 'facebook' -%}<li><a href="{{ settings.social_facebook_link }}" rel="noopener" aria-label="{{ shop.name | escape }} en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.350 9.101 11.647Z"/></svg></a></li>
+                {%- when 'pinterest' -%}<li><a href="{{ settings.social_pinterest_link }}" rel="noopener" aria-label="{{ shop.name | escape }} en Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.920-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.970 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a></li>
+              {%- endcase -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      <p>{{ section.settings.descripcion | escape }}</p>
+      <p>{{ settings.nombre_legal | escape }} · <span class="junto">NIT {{ settings.nit | escape }}</span> · <a href="mailto:{{ settings.correo }}">{{ settings.correo | escape }}</a></p>
+      <p>{{ 'pie.sic' | t }} <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a></p>
+    </div>
+  </div>
+  <dialog class="suscribir" id="suscribirse" aria-labelledby="sus-t">
+    <div class="sus-cab">
+      <h2 id="sus-t">{{ section.settings.boletin_titulo | escape }}</h2>
+      <button class="boton-icono" type="button" data-cerrar-suscribir aria-label="{{ 'general.cerrar' | t }}">{% render 'icono', nombre: 'cerrar' %}</button>
+    </div>
+    {%- form 'customer', class: 'pie-form', novalidate: 'novalidate', data-boletin: '' -%}
+      {%- if form.posted_successfully? -%}<p class="oculto-visual" data-boletin-ok></p>{%- endif -%}
+      {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <input type="hidden" name="contact[tags]" value="boletin" data-etiquetas>
+      <div class="pf-campo"><label for="pf-correo">{{ 'boletin.correo' | t }}</label>
+        <input id="pf-correo" name="contact[email]" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
+      <div class="pf-campo"><label for="pf-celular">{{ 'boletin.celular' | t }}</label>
+        <input id="pf-celular" name="contact[phone]" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div>
+      <p class="aviso-datos">{% render 'aviso-datos' %}</p>
+      <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="contact[accepts_marketing]" value="true" aria-describedby="pf-e-datos"><span>{{ 'boletin.casilla_correo' | t: tienda: shop.name }}</span></label>
+      <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" aria-describedby="pf-e-datos"><span>{{ 'boletin.casilla_wa' | t: tienda: shop.name }}</span></label>
+      <div id="pf-e-datos" role="alert"></div>
+      <button type="submit" class="pf-boton">{{ section.settings.boletin_boton | escape }}</button>
+      <p class="pf-chica">{{ 'boletin.baja' | t }}</p>
+    {%- endform -%}
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">{{ 'boletin.listo' | t }}</p><p class="pf-ok-d"></p></div>
+  </dialog>
+</footer>
+<a class="wa-flotante" href="#" data-wa aria-label="{{ 'general.ayuda_whatsapp' | t }}">{% render 'icono', nombre: 'whatsapp' %}</a>
+<p class="oculto-visual" id="anuncio" aria-live="polite"></p>
+
+{% schema %}
+{
+  "name": "Pie",
+  "class": "seccion-pie",
+  "settings": [
+    { "type": "header", "content": "Boletín" },
+    { "type": "text", "id": "boletin_titulo", "label": "Título", "default": "Precios especiales solo para suscriptores" },
+    { "type": "text", "id": "boletin_texto", "label": "Texto", "default": "Y le avisamos cuando lleguen piezas nuevas." },
+    { "type": "text", "id": "boletin_boton", "label": "Botón", "default": "Quiero los precios especiales" },
+    { "type": "header", "content": "Columnas" },
+    { "type": "link_list", "id": "menu_1", "label": "Menú de la columna 1" },
+    { "type": "text", "id": "titulo_1", "label": "Título de la columna 1", "default": "Tienda" },
+    { "type": "link_list", "id": "menu_2", "label": "Menú de la columna 2" },
+    { "type": "text", "id": "titulo_2", "label": "Título de la columna 2", "default": "Ayuda" },
+    { "type": "link_list", "id": "menu_3", "label": "Menú de la columna 3" },
+    { "type": "text", "id": "titulo_3", "label": "Título de la columna 3", "default": "Su cuenta" },
+    { "type": "link_list", "id": "menu_4", "label": "Menú de la columna 4" },
+    { "type": "text", "id": "titulo_4", "label": "Título de la columna 4", "default": "La marca" },
+    { "type": "header", "content": "Marca" },
+    { "type": "image_picker", "id": "logo", "label": "Logo del pie", "info": "Vacío, se ve el logo recortado de la marca." },
+    { "type": "text", "id": "lema", "label": "Lema", "default": "Objetos que se vuelven herencia." },
+    { "type": "text", "id": "descripcion", "label": "Descripción", "default": "Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia" }
+  ]
+}
+{% endschema %}

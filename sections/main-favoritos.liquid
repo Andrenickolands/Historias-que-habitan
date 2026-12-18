@@ -1,0 +1,38 @@
+{%- comment -%}
+  Mis favoritos: las piezas guardadas con el corazón en este navegador (localStorage «hqh-favoritos»), leídas de Shopify.
+  [POR CONFIRMAR: app de favoritos para guardarlas en la cuenta del cliente]
+{%- endcomment -%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><span aria-current="page">{{ section.settings.titulo | escape }}</span></li></ol></nav>
+  <header class="intro"><h1>{{ section.settings.titulo | escape }}</h1><p>{{ section.settings.texto | escape }}</p></header>
+  <ul class="rejilla estanteria" id="lista-favoritos"></ul>
+  <div class="vacio" id="sin-favoritos" hidden><h2>{{ section.settings.vacio_titulo | escape }}</h2><p>{{ section.settings.vacio_texto | escape }}</p><a class="boton secundario" href="{{ routes.all_products_collection_url }}">{{ 'cabecera.ver_todos' | t }}</a></div>
+</div>
+<script>
+(() => {
+  const lista = document.getElementById('lista-favoritos'), vacio = document.getElementById('sin-favoritos');
+  const RAIZ = (window.hqhAjustes || {}).raiz || '/';
+  async function pintar() {
+    const favs = window.hqhSitio ? hqhSitio.favs() : [];
+    if (!favs.length) { lista.replaceChildren(); vacio.hidden = false; return; }
+    vacio.hidden = true;
+    // Cada pieza se pinta con la tarjeta del tema (la vista de producto «tarjeta» devuelve solo ese marcado)
+    const partes = await Promise.all(favs.map(f => fetch(f.url.split('?')[0] + '?view=tarjeta').then(r => r.ok ? r.text() : '').catch(() => '')));
+    lista.innerHTML = partes.join('');
+    window.hqhSitio && hqhSitio.pintarFavoritos();
+  }
+  document.addEventListener('hqh:favoritos', () => { clearTimeout(pintar.t); pintar.t = setTimeout(pintar, 50); });
+  pintar();
+})();
+</script>
+{% schema %}
+{
+  "name": "Mis favoritos",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Mis favoritos" },
+    { "type": "text", "id": "texto", "label": "Texto", "default": "Las piezas que guardó con el corazón." },
+    { "type": "text", "id": "vacio_titulo", "label": "Sin favoritos: título", "default": "Todavía no ha guardado piezas" },
+    { "type": "text", "id": "vacio_texto", "label": "Sin favoritos: texto", "default": "Toque el corazón de una pieza para guardarla aquí." }
+  ]
+}
+{% endschema %}

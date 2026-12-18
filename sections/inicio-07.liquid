@@ -1,0 +1,81 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s3). No se edita a mano. {%- endcomment -%}
+<section class="sec" aria-labelledby="s3">
+    
+    <div class="temporada">
+      <div>
+        <h2 class="t" id="s3">{{ section.settings.t1 | escape }}</h2>
+        <p class="apoyo">{{ section.settings.t2 | escape }}</p>
+        <ul class="chips" aria-label="Regalos por presupuesto"><li><a href="/collections/regalos">{{ section.settings.t3 | escape }}</a></li><li><a href="/collections/regalos">{{ section.settings.t4 | escape }}</a></li><li><a href="/collections/regalos">{{ section.settings.t5 | escape }}</a></li></ul>
+        <a class="boton" href="/collections/regalos">{{ section.settings.t6 | escape }}</a>
+        <p class="apoyo" style="margin-top:var(--s2);font-size:.9375rem">{{ section.settings.t7 | escape }}</p>
+      </div>
+      <div class="foto con-foto"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-temporada.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Mesa puesta para una celebración, con velas y vajilla{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena></div>
+    </div>
+    
+  </section>
+
+{% schema %}
+{
+  "name": "Regalos que se guardan, p",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Regalos que se guardan, para esta …",
+      "default": "Regalos que se guardan, para esta Navidad"
+    },
+    {
+      "type": "textarea",
+      "id": "t2",
+      "label": "Texto 2: Porcelanas, cristalería y figuras …",
+      "default": "Porcelanas, cristalería y figuras para regalar, embaladas para viajar. Envíos a todo el país."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Hasta $100.000",
+      "default": "Hasta $100.000"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: De $100.000 a $250.000",
+      "default": "De $100.000 a $250.000"
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Más de $250.000",
+      "default": "Más de $250.000"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Encontrar un regalo",
+      "default": "Encontrar un regalo"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Puede pedir cualquier día. El tiem…",
+      "default": "Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (temporada.webp)."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Regalos que se guardan, p"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

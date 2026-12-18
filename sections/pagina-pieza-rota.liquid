@@ -1,0 +1,315 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/pieza-rota.html. No se edita a mano. {%- endcomment -%}
+<div class="ancho">
+
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">{{ section.settings.t1 | escape }}</a></li><li><span aria-current="page">{{ section.settings.t2 | escape }}</span></li></ol></nav>
+  <article class="doc">
+    <header class="intro"><h1>{{ section.settings.t3 | escape }}</h1>
+      <p>{{ section.settings.t4 | escape }} </p></header>
+    <form id="form-rota" novalidate style="margin-top:var(--s5)">
+      <div class="campo"><label for="pedido">{{ section.settings.t5 | escape }}</label><span class="ayuda-campo" id="a-pedido">{{ section.settings.t6 | escape }}</span>
+        <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
+      <div class="campo"><label for="correo">{{ section.settings.t7 | escape }}</label>
+        <input id="correo" name="correo" type="text" autocomplete="email" aria-describedby="e-correo"><p class="error" id="e-correo" role="alert"></p></div>
+      <div class="campo"><label for="que">{{ section.settings.t8 | escape }}</label>
+        <textarea id="que" name="que" aria-describedby="e-que"></textarea><p class="error" id="e-que" role="alert"></p></div>
+      <fieldset class="grupo fotos-caso" aria-describedby="a-fotos">
+        <legend>{{ section.settings.t9 | escape }}</legend>
+        <p class="ayuda-campo" id="a-fotos">{{ section.settings.t10 | escape }}</p>
+        <div class="tomas">
+        <label class="toma" data-nombre="de la pieza"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M24 10h16" /><path d="M27 10v7c-7 3-11 9-11 17 0 8 2 14 6 20h20c4-6 6-12 6-20 0-8-4-14-11-17v-7" /><path d="m34 21-4 7 5 5-4 8 3 5" /><path d="M8 54h10M46 54h10" /><path d="m48.5 50.5 4.5-2.5 2.5 3.8-4.2 2.2Z" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t11 | escape }}</strong><span>{{ section.settings.t12 | escape }}</span><span class="toma-accion">{{ section.settings.t13 | escape }}</span></span><input class="oculto-visual" id="foto-pieza" name="foto_pieza" type="file" accept="image/*"></label>
+        <label class="toma" data-nombre="de la caja"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 22 32 12l22 10v24L32 56 10 46Z" /><path d="m10 22 22 10 22-10M32 32v24" /><path d="m21 17 22 10v8" /><path d="m15 33 9 4v6l-9-4Z" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t14 | escape }}</strong><span>{{ section.settings.t15 | escape }}</span><span class="toma-accion">{{ section.settings.t16 | escape }}</span></span><input class="oculto-visual" id="foto-caja" name="foto_caja" type="file" accept="image/*"></label>
+        <label class="toma otra" data-nombre="adicional"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="9" y="20" width="46" height="31" rx="3" /><path d="m24 20 3-5h10l3 5" /><circle cx="32" cy="35.5" r="8.5" /><path d="M47 27h2" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t17 | escape }}</strong><span>{{ section.settings.t18 | escape }}</span><span class="toma-accion">{{ section.settings.t19 | escape }}</span></span><input class="oculto-visual" id="foto-otra" name="foto_otra" type="file" accept="image/*"></label>
+        </div>
+        <p class="error" id="e-fotos" role="alert"></p>
+        <p class="oculto-visual" id="estado-fotos" role="status"></p>
+      </fieldset>
+      <fieldset class="grupo"><legend>{{ section.settings.t20 | escape }}</legend>
+        <label class="casilla"><input type="radio" name="solucion" value="Reposición de la pieza" checked><span>{{ section.settings.t21 | escape }}</span></label>
+        <label class="casilla"><input type="radio" name="solucion" value="Devolución del dinero"><span>{{ section.settings.t22 | escape }}</span></label>
+        <p class="ayuda-campo"></p></fieldset>
+      <p class="aviso-datos">{{ section.settings.t23 | escape }} <span class="junto">{{ section.settings.t24 | escape }}</span>, <span class="junto">{{ section.settings.t25 | escape }}</span>{{ section.settings.t26 | escape }} <a href="mailto:contactanos@historiasquehabitan.com">{{ section.settings.t27 | escape }}</a>{{ section.settings.t28 | escape }} <a href="/policies/privacy-policy">{{ section.settings.t29 | escape }}</a> {{ section.settings.t30 | escape }}</p>
+      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>{{ section.settings.t31 | escape }}</span></label>
+      <p class="error" id="e-autoriza" role="alert"></p>
+      <button class="boton" type="submit">{{ section.settings.t32 | escape }}</button>
+    </form>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>{{ section.settings.t33 | escape }}</strong></p><p>{{ section.settings.t34 | escape }} <span id="listo-contacto"></span>{{ section.settings.t35 | escape }} </p>
+      <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>{{ section.settings.t36 | escape }}</a></p></div>
+    <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>{{ section.settings.t37 | escape }}</a></p>
+  </article>
+
+</div>
+<script>
+// Fotos: al elegir una se ve en su recuadro; también se puede soltar encima (escritorio). Solo imágenes.
+const errFotos = document.getElementById('e-fotos'), estadoFotos = document.getElementById('estado-fotos');
+document.querySelectorAll('.toma').forEach(toma => {
+  const inp = toma.querySelector('input'), ver = toma.querySelector('.toma-ver'), accion = toma.querySelector('.toma-accion');
+  const poner = () => {
+    const a = inp.files[0], vieja = ver.querySelector('img');
+    if (vieja) { URL.revokeObjectURL(vieja.src); vieja.remove(); }
+    if (!a) { if (toma.classList.contains('lista')) estadoFotos.textContent = 'Foto ' + toma.dataset.nombre + ' quitada.'; toma.classList.remove('lista'); accion.textContent = 'Agregar foto'; return; }
+    if (!a.type.startsWith('image/')) { inp.value = ''; poner(); errFotos.textContent = 'Ese archivo no es una foto. Elija una imagen.'; return; }
+    errFotos.textContent = '';
+    const img = document.createElement('img'); img.alt = '';
+    img.onerror = () => { URL.revokeObjectURL(img.src); img.remove(); };   // una foto que el navegador no sabe mostrar (HEIC): queda adjunta, sin vista previa
+    img.src = URL.createObjectURL(a); ver.append(img); toma.classList.add('lista');
+    accion.textContent = 'Foto lista · Cambiarla'; estadoFotos.textContent = 'Foto ' + toma.dataset.nombre + ' agregada.';
+  };
+  inp.addEventListener('change', poner);
+  toma.addEventListener('dragover', e => { e.preventDefault(); toma.classList.add('encima'); });
+  toma.addEventListener('dragleave', () => toma.classList.remove('encima'));
+  toma.addEventListener('drop', e => {
+    e.preventDefault(); toma.classList.remove('encima');
+    const a = e.dataTransfer.files[0]; if (!a) return;
+    const d = new DataTransfer(); d.items.add(a); inp.files = d.files; poner();
+  });
+});
+document.getElementById('form-rota').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.elements;
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escriba un correo o un celular para responderle.',
+    que: f.que.value.trim().length > 9 ? '' : 'Cuéntenos qué pieza llegó rota y qué le pasó.',
+    autoriza: f.autoriza.checked ? '' : 'Para gestionar su reporte, marque la autorización. También puede escribirnos por WhatsApp.' };
+  let primero = null;
+  for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
+  if (primero) return primero.focus();
+  document.getElementById('listo-contacto').textContent = f.correo.value.trim();
+  const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
+  if (sinPieza || sinCaja) {
+    document.getElementById('listo-faltan').textContent = sinPieza && sinCaja
+      ? 'Si tiene fotos de la pieza o de la caja, puede enviarlas por WhatsApp con el número de su pedido. Ayudan, pero no son obligatorias.'
+      : 'Si tiene una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puede enviarla por WhatsApp con el número de su pedido. Ayuda, pero no es obligatoria.';
+    document.getElementById('listo-fotos').hidden = false;
+  }
+  e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
+  track('reportar_pieza_rota', { solucion: f.solucion.value, fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Reportar una pieza rota",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Inicio",
+      "default": "Inicio"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Reportar una pieza rota",
+      "default": "Reportar una pieza rota"
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Reportar una pieza rota",
+      "default": "Reportar una pieza rota"
+    },
+    {
+      "type": "textarea",
+      "id": "t4",
+      "label": "Texto 4: Lamentamos que haya pasado. Cuénte…",
+      "default": "Lamentamos que haya pasado. Cuéntenos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puede reportar sin ellas. Evite manipular los fragmentos."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Número de pedido",
+      "default": "Número de pedido"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Está en el correo de confirmación.…",
+      "default": "Está en el correo de confirmación. Ejemplo: HQH-0001"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Correo o celular para responderle",
+      "default": "Correo o celular para responderle"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: ¿Qué pieza llegó rota y qué le pas…",
+      "default": "¿Qué pieza llegó rota y qué le pasó?"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Fotos de la pieza y de la caja (op…",
+      "default": "Fotos de la pieza y de la caja (opcionales)"
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Ayudan a resolver más rápido. Evit…",
+      "default": "Ayudan a resolver más rápido. Evite que salgan personas, etiquetas de envío o documentos."
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: 1. La pieza rota",
+      "default": "1. La pieza rota"
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: De cerca, que se vea el daño",
+      "default": "De cerca, que se vea el daño"
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: Agregar foto",
+      "default": "Agregar foto"
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: 2. La caja",
+      "default": "2. La caja"
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Por fuera, como llegó",
+      "default": "Por fuera, como llegó"
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: Agregar foto",
+      "default": "Agregar foto"
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: 3. Otra foto",
+      "default": "3. Otra foto"
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Opcional: otro ángulo o el empaque",
+      "default": "Opcional: otro ángulo o el empaque"
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Agregar foto",
+      "default": "Agregar foto"
+    },
+    {
+      "type": "text",
+      "id": "t20",
+      "label": "Texto 20: ¿Qué prefiere?",
+      "default": "¿Qué prefiere?"
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: Que me envíen la pieza de nuevo",
+      "default": "Que me envíen la pieza de nuevo"
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Que me devuelvan el dinero",
+      "default": "Que me devuelvan el dinero"
+    },
+    {
+      "type": "text",
+      "id": "t23",
+      "label": "Texto 23: Historias que Habitan, NIT",
+      "default": "Historias que Habitan, NIT"
+    },
+    {
+      "type": "text",
+      "id": "t24",
+      "label": "Texto 24: 1019080941-8",
+      "default": "1019080941-8"
+    },
+    {
+      "type": "text",
+      "id": "t25",
+      "label": "Texto 25: Calle 152 B # 73-26",
+      "default": "Calle 152 B # 73-26"
+    },
+    {
+      "type": "text",
+      "id": "t26",
+      "label": "Texto 26: , Bogotá,",
+      "default": ", Bogotá,"
+    },
+    {
+      "type": "text",
+      "id": "t27",
+      "label": "Texto 27: contactanos@historiasquehabitan.co…",
+      "default": "contactanos@historiasquehabitan.com"
+    },
+    {
+      "type": "textarea",
+      "id": "t28",
+      "label": "Texto 28: , +57 301 527 8569, tratará sus da…",
+      "default": ", +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la"
+    },
+    {
+      "type": "text",
+      "id": "t29",
+      "label": "Texto 29: Política de tratamiento de datos p…",
+      "default": "Política de tratamiento de datos personales"
+    },
+    {
+      "type": "text",
+      "id": "t30",
+      "label": "Texto 30: y ejerza sus derechos en contactan…",
+      "default": "y ejerza sus derechos en contactanos@historiasquehabitan.com."
+    },
+    {
+      "type": "textarea",
+      "id": "t31",
+      "label": "Texto 31: Autorizo usar el contacto, el rela…",
+      "default": "Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evite incluir personas, etiquetas de envío y documentos."
+    },
+    {
+      "type": "text",
+      "id": "t32",
+      "label": "Texto 32: Enviar el reporte",
+      "default": "Enviar el reporte"
+    },
+    {
+      "type": "text",
+      "id": "t33",
+      "label": "Texto 33: Recibimos su reporte.",
+      "default": "Recibimos su reporte."
+    },
+    {
+      "type": "text",
+      "id": "t34",
+      "label": "Texto 34: Le respondemos a",
+      "default": "Le respondemos a"
+    },
+    {
+      "type": "text",
+      "id": "t35",
+      "label": "Texto 35: . No tiene que devolver la pieza p…",
+      "default": ". No tiene que devolver la pieza para que revisemos el caso."
+    },
+    {
+      "type": "text",
+      "id": "t36",
+      "label": "Texto 36: Enviar por WhatsApp",
+      "default": "Enviar por WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "t37",
+      "label": "Texto 37: Prefiero escribir por WhatsApp",
+      "default": "Prefiero escribir por WhatsApp"
+    }
+  ]
+}
+{% endschema %}

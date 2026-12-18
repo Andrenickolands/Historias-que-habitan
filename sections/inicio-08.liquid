@@ -1,0 +1,1110 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s5). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-capitulo" aria-labelledby="s5">
+    
+    <header class="galeria-cab">
+      <h2 class="t" id="s5">{{ section.settings.t1 | escape }}</h2>
+      <p class="apoyo">{{ section.settings.t2 | escape }}</p>
+    </header>
+    
+<style>
+/* Sección: así va en el inicio */
+.colecciones{padding:var(--s7) 0 var(--s8)}
+.galeria-cab{text-align:center;max-width:48rem;margin-inline:auto}
+.galeria-cab h2{font-size:clamp(2rem,4vw,2.75rem);line-height:1.1}
+.galeria-cab p{margin:var(--s2) auto 0;color:var(--cafe-humo);max-width:56ch}
+.galeria{list-style:none;margin:var(--s5) calc(var(--s4) * -1) 0;padding:0 var(--s4) var(--s3);display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
+.panel{flex:0 0 90%;scroll-snap-align:start;min-width:0;display:flex;flex-direction:column}
+.escena-col{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--perla);border-radius:8px}
+.dibujo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.foto-col{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.abrir{display:none}
+.info{order:2;padding-top:var(--s3)}
+.info h3{font-size:1.5rem;line-height:1.2}
+.info>p{margin-top:var(--s1);color:var(--cafe-humo);font-size:.9375rem}
+.info .cuenta{margin-top:var(--s3);font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cafe-humo)}
+.en-foto{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:var(--s1)}
+.en-foto a{display:grid;grid-template-columns:44px 1fr;gap:var(--s3);align-items:center;min-height:52px;text-decoration:none;padding:var(--s1) 0;border-bottom:1px solid var(--perla)}
+.en-foto .mini{display:block;width:44px;height:44px;background:var(--suave)}
+.en-foto .mini svg,.tarjeta-punto .mini svg{width:100%;height:100%;display:block}
+.en-foto .n{display:block;font-size:.9375rem;line-height:1.3}
+.en-foto .p{display:block;font-size:.8125rem;color:var(--cafe-humo)}
+.en-foto a:hover .n{text-decoration:underline}
+.galeria .boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:var(--s4);padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;border-radius:2px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
+.galeria .boton:hover{background:#3E322B}
+
+/* Puntos «compre el look» */
+.puntos{position:absolute;inset:0}
+.galeria [hidden]{display:none!important}  /* también dentro de otras páginas que no traen esta regla */
+.punto{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-content:center;z-index:2}
+.punto::before{content:"";width:28px;height:28px;border-radius:50%;background:rgba(49,38,32,.28);border:2px solid var(--hueso);box-shadow:0 0 0 1px rgba(49,38,32,.45),0 2px 8px rgba(49,38,32,.3)}
+.punto::after{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border-radius:50%;background:var(--hueso)}
+.punto:hover::before,.punto[aria-expanded=true]::before{background:rgba(49,38,32,.5)}
+.punto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 5px var(--hueso);border-radius:50%}
+.tarjeta-punto{position:absolute;z-index:3;left:var(--tx);top:var(--ty);width:min(260px,calc(100% - 16px));display:grid;grid-template-columns:64px 1fr;gap:var(--s3);padding:var(--s3);background:var(--hueso);color:var(--tinta);border-radius:2px;box-shadow:0 12px 32px rgba(20,14,10,.3)}
+.tarjeta-punto .mini{background:var(--suave);aspect-ratio:1/1}
+.tarjeta-punto h4{font:600 1.0625rem/1.2 var(--titulo)}
+.tarjeta-punto p{font-size:.8125rem;color:var(--cafe-humo);margin-top:2px}
+.tarjeta-punto .precio-punto{display:block;margin-top:var(--s1)}
+.tarjeta-punto .precio-punto strong{font-weight:500}
+.tarjeta-punto .precio-punto s{font-size:.8125rem;color:var(--cafe-humo)}
+.tarjeta-punto .chip-estado{display:inline-block;margin-top:var(--s1)}
+.chips-no{position:absolute;right:var(--s2);top:var(--s2);z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.chip-estado{font:500 .75rem/1.3 var(--texto);padding:3px 8px;border-radius:2px;white-space:nowrap}
+.chip-oferta{background:var(--borgona);color:var(--hueso)}
+.chip-pocas{background:#F7EAD6;color:#8A4F0E;border:1px solid #E2C9A6}
+.chip-agotada{background:#E6E3DF;color:#5F5953;border:1px solid #BBB2A8}
+.pocas-txt{display:block;font-size:.8125rem;color:#7A5A1E;margin-top:2px}
+.agotado-txt{display:block;font-size:.8125rem;color:#8E2B33;margin-top:2px}
+
+.tarjeta-punto a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:500}
+@media (prefers-reduced-motion:no-preference){.tarjeta-punto:not([hidden]){animation:asomar 200ms var(--curva)}@keyframes asomar{from{opacity:0;translate:0 -4px}}}
+
+/* Escritorio: diseño de image-gallery. La colección se abre al pasar el cursor, al llegar con el teclado o al tocarla.
+   Las cerradas se ven como franjas de la foto con su nombre; la abierta muestra su texto y sus puntos. */
+@media (min-width:960px){
+  /* Fotos más grandes (pedido del negocio, 13/12/2026): todo el ancho del contenido y casi una pantalla de alto */
+  .galeria{margin:var(--s6) auto 0;padding:0;overflow:visible;max-width:none;height:clamp(520px,76vh,760px);gap:var(--s2)}
+  .panel{flex:1 1 0;position:relative;transition:flex-grow 500ms var(--curva)}
+  /* Cerrado, el panel mide poco: lo que no cabe (el botón oculto de la colección) no puede ensanchar la página */
+  .galeria .panel{overflow:clip;overflow-clip-margin:4px}
+  .panel.activa{flex-grow:7}
+  .escena-col{position:absolute;inset:0;aspect-ratio:auto}
+  .abrir{display:flex;position:absolute;inset:0;z-index:4;width:100%;border:0;padding:var(--s4);cursor:pointer;align-items:flex-end;justify-content:flex-start;border-radius:8px;
+    background:linear-gradient(0deg,rgba(31,24,20,.86),rgba(31,24,20,.56) 36%,rgba(31,24,20,0) 70%);color:var(--hueso);font:600 1.25rem/1.15 var(--titulo);text-align:left}
+  .abrir:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+  /* En la abierta, el botón queda solo para el teclado: no tapa los puntos ni se ve */
+  .panel.activa .abrir{pointer-events:none;background:none}
+  .panel.activa .abrir span{opacity:0}
+  .puntos,.info{opacity:0;visibility:hidden}
+  .panel.activa .puntos,.panel.activa .info{opacity:1;visibility:visible;transition:opacity 250ms ease 350ms,visibility 0s 350ms}
+  .info{position:absolute;z-index:3;left:var(--s4);top:var(--s4);width:min(340px,calc(100% - 32px));padding:var(--s4);background:var(--hueso);border-radius:6px;box-shadow:0 8px 24px rgba(20,14,10,.18)}
+  .info .cuenta,.en-foto{display:none}
+  .info .galeria .boton{margin-top:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){.panel,.panel.activa .puntos,.panel.activa .info{transition:none}}
+</style>
+    <div class="carrusel">
+    <ul class="galeria pista" id="pista-colecciones" data-centro=".escena-col" data-centro-en=".3">
+      <li class="panel activa" data-panel><div class="info" id="info0"><h3>{{ section.settings.t3 | escape }}</h3><p>{{ section.settings.t4 | escape }}</p><p class="cuenta">{{ section.settings.t5 | escape }}</p><ul class="en-foto" aria-label="Piezas de esta foto"><li><a href="/products/recipiente-con-tapa-de-ceramica"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t6 | escape }}</span><span class="p">{{ section.settings.t7 | escape }}</span></span></a></li><li><a href="/products/florero-de-vidrio-transparente"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto2 -%}{{ section.settings.foto2 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/8976495/pexels-photo-8976495.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto2.alt != blank -%}{{ section.settings.foto2.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t8 | escape }}</span><span class="p">{{ section.settings.t9 | escape }}</span></span></a></li><li><a href="/products/vajilla-de-16-piezas-blanca"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto3 -%}{{ section.settings.foto3 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/18977894/pexels-photo-18977894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto3.alt != blank -%}{{ section.settings.foto3.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t10 | escape }}</span><span class="p">{{ section.settings.t11 | escape }}</span></span></a></li><li><a href="/products/juego-de-6-copas-de-vino"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto4 -%}{{ section.settings.foto4 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto4.alt != blank -%}{{ section.settings.foto4.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t12 | escape }}</span><span class="p">{{ section.settings.t13 | escape }}</span></span></a></li></ul><a class="boton" href="/collections/la-mesa-que-recibe">{{ section.settings.t14 | escape }}</a></div><div class="escena-col"><img class="foto-col" src="{%- if section.settings.foto5 -%}{{ section.settings.foto5 | image_url: width: 1800 }}{%- else -%}{{ 'escena-col-mesa.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto5.alt != blank -%}{{ section.settings.foto5.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena><svg class="dibujo" viewbox="0 0 800 600" preserveaspectratio="xMidYMid slice" aria-hidden="true" focusable="false"></svg><div class="puntos"><button type="button" class="punto" data-x="261" data-y="329" aria-expanded="false" aria-controls="t0-0" aria-label="Ver Recipiente con tapa de cerámica, $99.900"></button><button type="button" class="punto" data-x="332" data-y="339" aria-expanded="false" aria-controls="t0-1" aria-label="Ver Florero de vidrio transparente, $69.900"></button><button type="button" class="punto" data-x="425" data-y="356" aria-expanded="false" aria-controls="t0-2" aria-label="Ver Vajilla de 16 piezas blanca, $389.900"></button><button type="button" class="punto" data-x="504" data-y="307" aria-expanded="false" aria-controls="t0-3" aria-label="Ver Juego de 6 copas de vino, $149.900"></button><div class="tarjeta-punto" id="t0-0" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto6 -%}{{ section.settings.foto6 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/6801449/pexels-photo-6801449.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto6.alt != blank -%}{{ section.settings.foto6.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t15 | escape }}</h4><p>{{ section.settings.t16 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t17 | escape }}</strong></span><a href="/products/recipiente-con-tapa-de-ceramica">{{ section.settings.t18 | escape }}</a></div></div><div class="tarjeta-punto" id="t0-1" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto7 -%}{{ section.settings.foto7 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/8976495/pexels-photo-8976495.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto7.alt != blank -%}{{ section.settings.foto7.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t19 | escape }}</h4><p>{{ section.settings.t20 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t21 | escape }}</strong></span><a href="/products/florero-de-vidrio-transparente">{{ section.settings.t22 | escape }}</a></div></div><div class="tarjeta-punto" id="t0-2" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto8 -%}{{ section.settings.foto8 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/18977894/pexels-photo-18977894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto8.alt != blank -%}{{ section.settings.foto8.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t23 | escape }}</h4><p>{{ section.settings.t24 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t25 | escape }}</strong></span><a href="/products/vajilla-de-16-piezas-blanca">{{ section.settings.t26 | escape }}</a></div></div><div class="tarjeta-punto" id="t0-3" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto9 -%}{{ section.settings.foto9 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto9.alt != blank -%}{{ section.settings.foto9.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t27 | escape }}</h4><p>{{ section.settings.t28 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t29 | escape }}</strong></span><span class="chip-estado chip-pocas">{{ section.settings.t30 | escape }}</span><a href="/products/juego-de-6-copas-de-vino">{{ section.settings.t31 | escape }}</a></div></div></div><button type="button" class="abrir" aria-expanded="true" aria-controls="info0"><span>{{ section.settings.t32 | escape }}</span></button></div></li>
+      <li class="panel" data-panel><div class="info" id="info1"><h3>{{ section.settings.t33 | escape }}</h3><p>{{ section.settings.t34 | escape }}</p><p class="cuenta">{{ section.settings.t35 | escape }}</p><ul class="en-foto" aria-label="Piezas de esta foto"><li><a href="/products/jarron-de-vidrio-ambar"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto10 -%}{{ section.settings.foto10 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/5978582/pexels-photo-5978582.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto10.alt != blank -%}{{ section.settings.foto10.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t36 | escape }}</span><span class="p">{{ section.settings.t37 | escape }}</span></span></a></li><li><a href="/products/ramo-de-flores-rosa-y-champana"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto11 -%}{{ section.settings.foto11 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/11281652/pexels-photo-11281652.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto11.alt != blank -%}{{ section.settings.foto11.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t38 | escape }}</span><span class="p">{{ section.settings.t39 | escape }}</span></span></a></li><li><a href="/products/juego-de-6-platos-arena"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto12 -%}{{ section.settings.foto12 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/8251778/pexels-photo-8251778.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto12.alt != blank -%}{{ section.settings.foto12.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t40 | escape }}</span><span class="p">{{ section.settings.t41 | escape }}</span></span></a></li><li><a href="/products/escultura-curva-blanca"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto13 -%}{{ section.settings.foto13 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/36025193/pexels-photo-36025193.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto13.alt != blank -%}{{ section.settings.foto13.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t42 | escape }}</span><span class="p">{{ section.settings.t43 | escape }}</span></span></a></li></ul><a class="boton" href="/collections/primer-hogar">{{ section.settings.t44 | escape }}</a></div><div class="escena-col"><img class="foto-col" src="{%- if section.settings.foto14 -%}{{ section.settings.foto14 | image_url: width: 1800 }}{%- else -%}{{ 'escena-col-primer-hogar.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto14.alt != blank -%}{{ section.settings.foto14.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena><svg class="dibujo" viewbox="0 0 800 600" preserveaspectratio="xMidYMid slice" aria-hidden="true" focusable="false"></svg><div class="puntos"><button type="button" class="punto" data-x="254" data-y="325" aria-expanded="false" aria-controls="t1-0" aria-label="Ver Jarrón de vidrio ámbar, $129.900"></button><button type="button" class="punto" data-x="350" data-y="263" aria-expanded="false" aria-controls="t1-1" aria-label="Ver Ramo de flores rosa y champaña, $49.900"></button><button type="button" class="punto" data-x="448" data-y="344" aria-expanded="false" aria-controls="t1-2" aria-label="Ver Juego de 6 platos arena, $179.900"></button><button type="button" class="punto" data-x="553" data-y="325" aria-expanded="false" aria-controls="t1-3" aria-label="Ver Escultura curva blanca, $179.900"></button><div class="tarjeta-punto" id="t1-0" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto15 -%}{{ section.settings.foto15 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/5978582/pexels-photo-5978582.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto15.alt != blank -%}{{ section.settings.foto15.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t45 | escape }}</h4><p>{{ section.settings.t46 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t47 | escape }}</strong></span><span class="chip-estado chip-pocas">{{ section.settings.t48 | escape }}</span><a href="/products/jarron-de-vidrio-ambar">{{ section.settings.t49 | escape }}</a></div></div><div class="tarjeta-punto" id="t1-1" hidden><div class="mini"><svg class="arte" viewbox="0 0 200 300" aria-hidden="true" focusable="false"><defs><lineargradient id="pz11-c" x1="0" x2="1"><stop offset="0" stop-color="rgba(110,115,116,0.62)" /><stop offset="0.08" stop-color="rgba(177,184,186,0.62)" /><stop offset="0.18" stop-color="rgba(234,240,241,0.62)" /><stop offset="0.34" stop-color="rgba(221,230,232,0.62)" /><stop offset="0.6" stop-color="rgba(199,207,209,0.62)" /><stop offset="0.82" stop-color="rgba(150,156,158,0.62)" /><stop offset="0.94" stop-color="rgba(194,200,202,0.62)" /><stop offset="1" stop-color="rgba(115,120,121,0.62)" /></lineargradient><lineargradient id="pz11-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset=".2" stop-color="#fff" stop-opacity="0" /><stop offset=".84" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></lineargradient><radialgradient id="pz11-s"><stop offset="0" stop-color="#000" stop-opacity=".3" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialgradient><clippath id="pz11-k"><path d="M80 212 H120 Q124 212 123 218 L118 280 Q118 286 112 286 H88 Q82 286 82 280 L77 218 Q76 212 80 212 Z" /></clippath></defs><ellipse cx="100" cy="287" rx="24.0" ry="6" fill="url(#pz11-s)" /><ellipse cx="100" cy="286.4" rx="14.4" ry="1.3" fill="#000" opacity=".3" /><path d="M100 222 Q96 182 78 90" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 V72" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 Q106 182 124 84" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 Q90 202 66 118" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 Q112 198 136 112" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M94 192 q-16 -6 -20 -18 q14 0 20 18z" fill="#7C8C74" /><path d="M106 182 q16 -6 20 -18 q-14 0 -20 18z" fill="#7C8C74" /><circle cx="78" cy="90" r="13" fill="#E7C3BB" /><circle cx="74" cy="86" r="4" fill="#fff" opacity=".35" /><circle cx="100" cy="72" r="15" fill="#F4D9A0" /><circle cx="95" cy="67" r="5" fill="#fff" opacity=".35" /><circle cx="124" cy="84" r="13" fill="#E7C3BB" /><circle cx="120" cy="80" r="4" fill="#fff" opacity=".35" /><circle cx="66" cy="118" r="10" fill="#F1EEE8" /><circle cx="63" cy="115" r="3" fill="#fff" opacity=".35" /><circle cx="136" cy="112" r="11" fill="#F4D9A0" /><circle cx="133" cy="109" r="3" fill="#fff" opacity=".35" /><path d="M80 212 H120 Q124 212 123 218 L118 280 Q118 286 112 286 H88 Q82 286 82 280 L77 218 Q76 212 80 212 Z" fill="url(#pz11-c)" /><g clip-path="url(#pz11-k)"><rect x="76" y="272" width="48" height="14" fill="rgba(122,127,128,0.50)" /><path d="M84 273 H116" stroke="#fff" stroke-opacity=".55" /><rect x="76" y="212" width="48" height="74" fill="url(#pz11-v)" /><rect x="82.7" y="212" width="6.2" height="74" fill="#fff" opacity=".26" /><rect x="86.1" y="222" width="1.7" height="50" rx="1.5" fill="#fff" opacity=".7" /><rect x="117.3" y="222" width="1.3" height="50" rx="1" fill="#fff" opacity=".24" /></g><path d="M80 212 H120 Q124 212 123 218 L118 280 Q118 286 112 286 H88 Q82 286 82 280 L77 218 Q76 212 80 212 Z" fill="none" stroke="rgba(110,115,116,0.40)" stroke-width=".7" /></svg></div><div><h4>{{ section.settings.t50 | escape }}</h4><p>{{ section.settings.t51 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t52 | escape }}</strong></span><a href="/products/ramo-de-flores-rosa-y-champana">{{ section.settings.t53 | escape }}</a></div></div><div class="tarjeta-punto" id="t1-2" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto16 -%}{{ section.settings.foto16 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/8251778/pexels-photo-8251778.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto16.alt != blank -%}{{ section.settings.foto16.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t54 | escape }}</h4><p>{{ section.settings.t55 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t56 | escape }}</strong></span><a href="/products/juego-de-6-platos-arena">{{ section.settings.t57 | escape }}</a></div></div><div class="tarjeta-punto" id="t1-3" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto17 -%}{{ section.settings.foto17 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/36025193/pexels-photo-36025193.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto17.alt != blank -%}{{ section.settings.foto17.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t58 | escape }}</h4><p>{{ section.settings.t59 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t60 | escape }}</strong></span><a href="/products/escultura-curva-blanca">{{ section.settings.t61 | escape }}</a></div></div></div><button type="button" class="abrir" aria-expanded="false" aria-controls="info1"><span>{{ section.settings.t62 | escape }}</span></button></div></li>
+      <li class="panel" data-panel><div class="info" id="info2"><h3>{{ section.settings.t63 | escape }}</h3><p>{{ section.settings.t64 | escape }}</p><p class="cuenta">{{ section.settings.t65 | escape }}</p><ul class="en-foto" aria-label="Piezas de esta foto"><li><a href="/products/ave-de-porcelana-blanca"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto18 -%}{{ section.settings.foto18 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/6474158/pexels-photo-6474158.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto18.alt != blank -%}{{ section.settings.foto18.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t66 | escape }}</span><span class="p">{{ section.settings.t67 | escape }}</span></span></a></li><li><a href="/products/juego-de-6-copas-de-vino"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto19 -%}{{ section.settings.foto19 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto19.alt != blank -%}{{ section.settings.foto19.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t68 | escape }}</span><span class="p">{{ section.settings.t69 | escape }}</span></span></a></li><li><a href="/products/centro-de-mesa-con-flores"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto20 -%}{{ section.settings.foto20 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/34615486/pexels-photo-34615486.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto20.alt != blank -%}{{ section.settings.foto20.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t70 | escape }}</span><span class="p">{{ section.settings.t71 | escape }}</span></span></a></li><li><a href="/products/jarron-de-ceramica-blanca-con-asas"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto21 -%}{{ section.settings.foto21 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/11507900/pexels-photo-11507900.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto21.alt != blank -%}{{ section.settings.foto21.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t72 | escape }}</span><span class="p">{{ section.settings.t73 | escape }}</span></span></a></li></ul><a class="boton" href="/collections/regalos">{{ section.settings.t74 | escape }}</a></div><div class="escena-col"><img class="foto-col" src="{%- if section.settings.foto22 -%}{{ section.settings.foto22 | image_url: width: 1800 }}{%- else -%}{{ 'escena-col-regalos.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto22.alt != blank -%}{{ section.settings.foto22.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena><svg class="dibujo" viewbox="0 0 800 600" preserveaspectratio="xMidYMid slice" aria-hidden="true" focusable="false"></svg><div class="puntos"><button type="button" class="punto" data-x="278" data-y="370" aria-expanded="false" aria-controls="t2-0" aria-label="Ver Ave de porcelana blanca, $89.900"></button><button type="button" class="punto" data-x="344" data-y="325" aria-expanded="false" aria-controls="t2-1" aria-label="Ver Juego de 6 copas de vino, $149.900"></button><button type="button" class="punto" data-x="428" data-y="364" aria-expanded="false" aria-controls="t2-2" aria-label="Ver Centro de mesa con flores, $129.900"></button><button type="button" class="punto" data-x="527" data-y="353" aria-expanded="false" aria-controls="t2-3" aria-label="Ver Jarrón de cerámica blanca con asas, $189.900"></button><div class="tarjeta-punto" id="t2-0" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto23 -%}{{ section.settings.foto23 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/6474158/pexels-photo-6474158.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto23.alt != blank -%}{{ section.settings.foto23.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t75 | escape }}</h4><p>{{ section.settings.t76 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t77 | escape }}</strong></span><a href="/products/ave-de-porcelana-blanca">{{ section.settings.t78 | escape }}</a></div></div><div class="tarjeta-punto" id="t2-1" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto24 -%}{{ section.settings.foto24 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/696217/pexels-photo-696217.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto24.alt != blank -%}{{ section.settings.foto24.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t79 | escape }}</h4><p>{{ section.settings.t80 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t81 | escape }}</strong></span><span class="chip-estado chip-pocas">{{ section.settings.t82 | escape }}</span><a href="/products/juego-de-6-copas-de-vino">{{ section.settings.t83 | escape }}</a></div></div><div class="tarjeta-punto" id="t2-2" hidden><div class="mini"><svg class="arte" viewbox="0 0 200 300" aria-hidden="true" focusable="false"><defs><lineargradient id="pz21-c" x1="0" x2="1"><stop offset="0" stop-color="rgba(108,100,87,1.00)" /><stop offset="0.08" stop-color="rgba(174,159,139,1.00)" /><stop offset="0.18" stop-color="rgba(231,220,205,1.00)" /><stop offset="0.34" stop-color="rgba(217,199,174,1.00)" /><stop offset="0.6" stop-color="rgba(195,179,157,1.00)" /><stop offset="0.82" stop-color="rgba(148,135,118,1.00)" /><stop offset="0.94" stop-color="rgba(191,177,158,1.00)" /><stop offset="1" stop-color="rgba(113,103,90,1.00)" /></lineargradient><lineargradient id="pz21-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset=".2" stop-color="#fff" stop-opacity="0" /><stop offset=".84" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></lineargradient><radialgradient id="pz21-s"><stop offset="0" stop-color="#000" stop-opacity=".3" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialgradient><clippath id="pz21-k"><path d="M50 236 H150 Q154 236 153 242 Q148 274 122 284 Q119 286 114 286 H86 Q81 286 78 284 Q52 274 47 242 Q46 236 50 236 Z" /></clippath></defs><ellipse cx="100" cy="287" rx="54.0" ry="6" fill="url(#pz21-s)" /><ellipse cx="100" cy="286.4" rx="32.4" ry="1.3" fill="#000" opacity=".3" /><path d="M100 246 Q96 206 78 168" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 246 V150" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 246 Q106 206 124 162" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 246 Q90 226 66 196" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 246 Q112 222 136 190" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M94 216 q-16 -6 -20 -18 q14 0 20 18z" fill="#7C8C74" /><path d="M106 206 q16 -6 20 -18 q-14 0 -20 18z" fill="#7C8C74" /><circle cx="78" cy="168" r="13" fill="#E7C3BB" /><circle cx="74" cy="164" r="4" fill="#fff" opacity=".35" /><circle cx="100" cy="150" r="15" fill="#F4D9A0" /><circle cx="95" cy="145" r="5" fill="#fff" opacity=".35" /><circle cx="124" cy="162" r="13" fill="#E7C3BB" /><circle cx="120" cy="158" r="4" fill="#fff" opacity=".35" /><circle cx="66" cy="196" r="10" fill="#F1EEE8" /><circle cx="63" cy="193" r="3" fill="#fff" opacity=".35" /><circle cx="136" cy="190" r="11" fill="#F4D9A0" /><circle cx="133" cy="187" r="3" fill="#fff" opacity=".35" /><path d="M50 236 H150 Q154 236 153 242 Q148 274 122 284 Q119 286 114 286 H86 Q81 286 78 284 Q52 274 47 242 Q46 236 50 236 Z" fill="url(#pz21-c)" /><g clip-path="url(#pz21-k)"><rect x="46" y="236" width="108" height="50" fill="url(#pz21-v)" /><rect x="61.1" y="236" width="14.0" height="50" fill="#fff" opacity=".26" /><rect x="68.7" y="246" width="3.8" height="26" rx="1.5" fill="#fff" opacity=".7" /><rect x="138.9" y="246" width="3.0" height="26" rx="1" fill="#fff" opacity=".24" /></g><path d="M50 236 H150 Q154 236 153 242 Q148 274 122 284 Q119 286 114 286 H86 Q81 286 78 284 Q52 274 47 242 Q46 236 50 236 Z" fill="none" stroke="rgba(108,100,87,0.40)" stroke-width=".7" /></svg></div><div><h4>{{ section.settings.t84 | escape }}</h4><p>{{ section.settings.t85 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t86 | escape }}</strong></span><a href="/products/centro-de-mesa-con-flores">{{ section.settings.t87 | escape }}</a></div></div><div class="tarjeta-punto" id="t2-3" hidden><div class="mini"><svg class="arte" viewbox="0 0 200 300" aria-hidden="true" focusable="false"><defs><lineargradient id="pz23-c" x1="0" x2="1"><stop offset="0" stop-color="rgba(120,119,116,1.00)" /><stop offset="0.08" stop-color="rgba(193,190,186,1.00)" /><stop offset="0.18" stop-color="rgba(246,244,241,1.00)" /><stop offset="0.34" stop-color="rgba(241,238,232,1.00)" /><stop offset="0.6" stop-color="rgba(217,214,209,1.00)" /><stop offset="0.82" stop-color="rgba(164,162,158,1.00)" /><stop offset="0.94" stop-color="rgba(209,206,202,1.00)" /><stop offset="1" stop-color="rgba(125,124,121,1.00)" /></lineargradient><lineargradient id="pz23-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset=".2" stop-color="#fff" stop-opacity="0" /><stop offset=".84" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></lineargradient><radialgradient id="pz23-s"><stop offset="0" stop-color="#000" stop-opacity=".3" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialgradient><clippath id="pz23-k"><path d="M84 60 H116 Q120 60 119 66 L116 92 Q150 112 152 170 Q154 236 124 282 Q122 286 116 286 H84 Q78 286 76 282 Q46 236 48 170 Q50 112 84 92 L81 66 Q80 60 84 60 Z" /></clippath></defs><ellipse cx="100" cy="287" rx="52.0" ry="6" fill="url(#pz23-s)" /><ellipse cx="100" cy="286.4" rx="31.2" ry="1.3" fill="#000" opacity=".3" /><path d="M86 84 Q52 82 58 126" fill="none" stroke="rgba(193,190,186,1.00)" stroke-width="7" stroke-linecap="round" /><path d="M114 84 Q148 82 142 126" fill="none" stroke="rgba(149,148,144,1.00)" stroke-width="7" stroke-linecap="round" /><path d="M84 82 Q56 82 59 118" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" /><path d="M84 60 H116 Q120 60 119 66 L116 92 Q150 112 152 170 Q154 236 124 282 Q122 286 116 286 H84 Q78 286 76 282 Q46 236 48 170 Q50 112 84 92 L81 66 Q80 60 84 60 Z" fill="url(#pz23-c)" /><g clip-path="url(#pz23-k)"><rect x="48" y="60" width="104" height="226" fill="url(#pz23-v)" /><rect x="62.6" y="60" width="13.5" height="226" fill="#fff" opacity=".26" /><rect x="69.8" y="70" width="3.6" height="202" rx="1.5" fill="#fff" opacity=".7" /><rect x="137.4" y="70" width="2.9" height="202" rx="1" fill="#fff" opacity=".24" /></g><path d="M84 60 H116 Q120 60 119 66 L116 92 Q150 112 152 170 Q154 236 124 282 Q122 286 116 286 H84 Q78 286 76 282 Q46 236 48 170 Q50 112 84 92 L81 66 Q80 60 84 60 Z" fill="none" stroke="rgba(120,119,116,0.40)" stroke-width=".7" /></svg></div><div><h4>{{ section.settings.t88 | escape }}</h4><p>{{ section.settings.t89 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t90 | escape }}</strong></span><a href="/products/jarron-de-ceramica-blanca-con-asas">{{ section.settings.t91 | escape }}</a></div></div></div><button type="button" class="abrir" aria-expanded="false" aria-controls="info2"><span>{{ section.settings.t92 | escape }}</span></button></div></li>
+      <li class="panel" data-panel><div class="info" id="info3"><h3>{{ section.settings.t93 | escape }}</h3><p>{{ section.settings.t94 | escape }}</p><p class="cuenta">{{ section.settings.t95 | escape }}</p><ul class="en-foto" aria-label="Piezas de esta foto"><li><a href="/products/jarron-alto-de-porcelana"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto25 -%}{{ section.settings.foto25 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/10013403/pexels-photo-10013403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto25.alt != blank -%}{{ section.settings.foto25.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t96 | escape }}</span><span class="p">{{ section.settings.t97 | escape }}</span></span></a></li><li><a href="/products/anfora-decorativa-de-ceramica#aviso-llegada"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto26 -%}{{ section.settings.foto26 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/16810074/pexels-photo-16810074.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto26.alt != blank -%}{{ section.settings.foto26.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t98 | escape }}</span><span class="p">{{ section.settings.t99 | escape }}</span></span></a></li><li><a href="/products/escultura-curva-cafe"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto27 -%}{{ section.settings.foto27 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto27.alt != blank -%}{{ section.settings.foto27.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t100 | escape }}</span><span class="p">{{ section.settings.t101 | escape }}</span></span></a></li><li><a href="/products/ramo-alto-con-florero"><span class="mini"><img class="foto-img" src="{%- if section.settings.foto28 -%}{{ section.settings.foto28 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/4270151/pexels-photo-4270151.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto28.alt != blank -%}{{ section.settings.foto28.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></span><span><span class="n">{{ section.settings.t102 | escape }}</span><span class="p">{{ section.settings.t103 | escape }}</span></span></a></li></ul><a class="boton" href="/collections/protagonistas">{{ section.settings.t104 | escape }}</a></div><div class="escena-col"><img class="foto-col" src="{%- if section.settings.foto29 -%}{{ section.settings.foto29 | image_url: width: 1800 }}{%- else -%}{{ 'escena-col-protagonistas.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto29.alt != blank -%}{{ section.settings.foto29.alt | escape }}{%- else -%}{%- endif -%}" loading="lazy" decoding="async" data-escena><svg class="dibujo" viewbox="0 0 800 600" preserveaspectratio="xMidYMid slice" aria-hidden="true" focusable="false"></svg><div class="puntos"><button type="button" class="punto" data-x="286" data-y="356" aria-expanded="false" aria-controls="t3-0" aria-label="Ver Jarrón alto de porcelana, $319.900"></button><button type="button" class="punto" data-x="351" data-y="370" aria-expanded="false" aria-controls="t3-1" aria-label="Ver Ánfora decorativa de cerámica, $259.900"></button><button type="button" class="punto" data-x="420" data-y="367" aria-expanded="false" aria-controls="t3-2" aria-label="Ver Escultura curva café, $179.900"></button><button type="button" class="punto" data-x="495" data-y="300" aria-expanded="false" aria-controls="t3-3" aria-label="Ver Ramo alto con florero, $119.900"></button><div class="tarjeta-punto" id="t3-0" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto30 -%}{{ section.settings.foto30 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/10013403/pexels-photo-10013403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto30.alt != blank -%}{{ section.settings.foto30.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t105 | escape }}</h4><p>{{ section.settings.t106 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t107 | escape }}</strong></span><a href="/products/jarron-alto-de-porcelana">{{ section.settings.t108 | escape }}</a></div></div><div class="tarjeta-punto" id="t3-1" hidden><div class="mini"><svg class="arte" viewbox="0 0 200 300" aria-hidden="true" focusable="false"><defs><lineargradient id="pz27-c" x1="0" x2="1"><stop offset="0" stop-color="rgba(108,100,87,1.00)" /><stop offset="0.08" stop-color="rgba(174,159,139,1.00)" /><stop offset="0.18" stop-color="rgba(231,220,205,1.00)" /><stop offset="0.34" stop-color="rgba(217,199,174,1.00)" /><stop offset="0.6" stop-color="rgba(195,179,157,1.00)" /><stop offset="0.82" stop-color="rgba(148,135,118,1.00)" /><stop offset="0.94" stop-color="rgba(191,177,158,1.00)" /><stop offset="1" stop-color="rgba(113,103,90,1.00)" /></lineargradient><lineargradient id="pz27-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset=".2" stop-color="#fff" stop-opacity="0" /><stop offset=".84" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></lineargradient><radialgradient id="pz27-s"><stop offset="0" stop-color="#000" stop-opacity=".3" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialgradient><clippath id="pz27-k"><path d="M84 60 H116 Q120 60 119 66 L116 92 Q150 112 152 170 Q154 236 124 282 Q122 286 116 286 H84 Q78 286 76 282 Q46 236 48 170 Q50 112 84 92 L81 66 Q80 60 84 60 Z" /></clippath></defs><ellipse cx="100" cy="287" rx="52.0" ry="6" fill="url(#pz27-s)" /><ellipse cx="100" cy="286.4" rx="31.2" ry="1.3" fill="#000" opacity=".3" /><path d="M86 84 Q52 82 58 126" fill="none" stroke="rgba(174,159,139,1.00)" stroke-width="7" stroke-linecap="round" /><path d="M114 84 Q148 82 142 126" fill="none" stroke="rgba(135,123,108,1.00)" stroke-width="7" stroke-linecap="round" /><path d="M84 82 Q56 82 59 118" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" /><path d="M84 60 H116 Q120 60 119 66 L116 92 Q150 112 152 170 Q154 236 124 282 Q122 286 116 286 H84 Q78 286 76 282 Q46 236 48 170 Q50 112 84 92 L81 66 Q80 60 84 60 Z" fill="url(#pz27-c)" /><g clip-path="url(#pz27-k)"><rect x="48" y="60" width="104" height="226" fill="url(#pz27-v)" /><rect x="62.6" y="60" width="13.5" height="226" fill="#fff" opacity=".26" /><rect x="69.8" y="70" width="3.6" height="202" rx="1.5" fill="#fff" opacity=".7" /><rect x="137.4" y="70" width="2.9" height="202" rx="1" fill="#fff" opacity=".24" /></g><path d="M84 60 H116 Q120 60 119 66 L116 92 Q150 112 152 170 Q154 236 124 282 Q122 286 116 286 H84 Q78 286 76 282 Q46 236 48 170 Q50 112 84 92 L81 66 Q80 60 84 60 Z" fill="none" stroke="rgba(108,100,87,0.40)" stroke-width=".7" /></svg></div><div><h4>{{ section.settings.t109 | escape }}</h4><p>{{ section.settings.t110 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t111 | escape }}</strong></span><span class="chip-estado chip-agotada">{{ section.settings.t112 | escape }}</span><a href="/products/anfora-decorativa-de-ceramica#aviso-llegada">{{ section.settings.t113 | escape }}</a></div></div><div class="tarjeta-punto" id="t3-2" hidden><div class="mini"><img class="foto-img" src="{%- if section.settings.foto31 -%}{{ section.settings.foto31 | image_url: width: 1800 }}{%- else -%}https://images.pexels.com/photos/28486147/pexels-photo-28486147.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800{%- endif -%}" alt="{%- if section.settings.foto31.alt != blank -%}{{ section.settings.foto31.alt | escape }}{%- else -%}{%- endif -%}" sizes="(min-width: 960px) 25vw, 50vw" loading="lazy" decoding="async"></div><div><h4>{{ section.settings.t114 | escape }}</h4><p>{{ section.settings.t115 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t116 | escape }}</strong></span><span class="chip-estado chip-pocas">{{ section.settings.t117 | escape }}</span><a href="/products/escultura-curva-cafe">{{ section.settings.t118 | escape }}</a></div></div><div class="tarjeta-punto" id="t3-3" hidden><div class="mini"><svg class="arte" viewbox="0 0 200 300" aria-hidden="true" focusable="false"><defs><lineargradient id="pz31-c" x1="0" x2="1"><stop offset="0" stop-color="rgba(116,113,108,0.62)" /><stop offset="0.08" stop-color="rgba(186,181,173,0.62)" /><stop offset="0.18" stop-color="rgba(241,237,231,0.62)" /><stop offset="0.34" stop-color="rgba(232,226,216,0.62)" /><stop offset="0.6" stop-color="rgba(209,203,194,0.62)" /><stop offset="0.82" stop-color="rgba(158,154,147,0.62)" /><stop offset="0.94" stop-color="rgba(202,197,190,0.62)" /><stop offset="1" stop-color="rgba(121,118,112,0.62)" /></lineargradient><lineargradient id="pz31-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset=".2" stop-color="#fff" stop-opacity="0" /><stop offset=".84" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></lineargradient><radialgradient id="pz31-s"><stop offset="0" stop-color="#000" stop-opacity=".3" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialgradient><clippath id="pz31-k"><path d="M80 212 H120 Q124 212 123 218 L118 280 Q118 286 112 286 H88 Q82 286 82 280 L77 218 Q76 212 80 212 Z" /></clippath></defs><ellipse cx="100" cy="287" rx="24.0" ry="6" fill="url(#pz31-s)" /><ellipse cx="100" cy="286.4" rx="14.4" ry="1.3" fill="#000" opacity=".3" /><path d="M100 222 Q96 182 78 90" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 V72" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 Q106 182 124 84" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 Q90 202 66 118" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M100 222 Q112 198 136 112" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round" /><path d="M94 192 q-16 -6 -20 -18 q14 0 20 18z" fill="#7C8C74" /><path d="M106 182 q16 -6 20 -18 q-14 0 -20 18z" fill="#7C8C74" /><circle cx="78" cy="90" r="13" fill="#E7C3BB" /><circle cx="74" cy="86" r="4" fill="#fff" opacity=".35" /><circle cx="100" cy="72" r="15" fill="#F4D9A0" /><circle cx="95" cy="67" r="5" fill="#fff" opacity=".35" /><circle cx="124" cy="84" r="13" fill="#E7C3BB" /><circle cx="120" cy="80" r="4" fill="#fff" opacity=".35" /><circle cx="66" cy="118" r="10" fill="#F1EEE8" /><circle cx="63" cy="115" r="3" fill="#fff" opacity=".35" /><circle cx="136" cy="112" r="11" fill="#F4D9A0" /><circle cx="133" cy="109" r="3" fill="#fff" opacity=".35" /><path d="M80 212 H120 Q124 212 123 218 L118 280 Q118 286 112 286 H88 Q82 286 82 280 L77 218 Q76 212 80 212 Z" fill="url(#pz31-c)" /><g clip-path="url(#pz31-k)"><rect x="76" y="272" width="48" height="14" fill="rgba(128,124,119,0.50)" /><path d="M84 273 H116" stroke="#fff" stroke-opacity=".55" /><rect x="76" y="212" width="48" height="74" fill="url(#pz31-v)" /><rect x="82.7" y="212" width="6.2" height="74" fill="#fff" opacity=".26" /><rect x="86.1" y="222" width="1.7" height="50" rx="1.5" fill="#fff" opacity=".7" /><rect x="117.3" y="222" width="1.3" height="50" rx="1" fill="#fff" opacity=".24" /></g><path d="M80 212 H120 Q124 212 123 218 L118 280 Q118 286 112 286 H88 Q82 286 82 280 L77 218 Q76 212 80 212 Z" fill="none" stroke="rgba(116,113,108,0.40)" stroke-width=".7" /></svg></div><div><h4>{{ section.settings.t119 | escape }}</h4><p>{{ section.settings.t120 | escape }}</p><span class="precio-punto"><strong>{{ section.settings.t121 | escape }}</strong></span><a href="/products/ramo-alto-con-florero">{{ section.settings.t122 | escape }}</a></div></div></div><button type="button" class="abrir" aria-expanded="false" aria-controls="info3"><span>{{ section.settings.t123 | escape }}</span></button></div></li>
+    </ul>
+    <div class="flechas hasta-960" data-pista="pista-colecciones"><button type="button" class="flecha" data-dir="-1" aria-controls="pista-colecciones" aria-label="Ver colecciones anteriores"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6" /></svg><span class="flecha-tip" aria-hidden="true">{{ section.settings.t124 | escape }}</span></button><button type="button" class="flecha" data-dir="1" aria-controls="pista-colecciones" aria-label="Ver colecciones siguientes"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" /></svg><span class="flecha-tip" aria-hidden="true">{{ section.settings.t125 | escape }}</span></button></div>
+    </div>
+<script>
+// Cada punto se coloca sobre su pieza según cómo se recorte la foto en cada pantalla
+function colocar(panel) {
+  const svg = panel.querySelector('.dibujo'), m = svg.getScreenCTM(), caja = panel.querySelector('.escena-col').getBoundingClientRect();
+  if (!m || !caja.width) return;
+  panel.querySelectorAll('.punto').forEach(b => {
+    const p = new DOMPoint(+b.dataset.x, +b.dataset.y).matrixTransform(m);
+    const x = p.x - caja.left, y = p.y - caja.top;
+    b.style.setProperty('--x', x + 'px'); b.style.setProperty('--y', y + 'px');
+    b.hidden = x < 22 || y < 22 || x > caja.width - 22 || y > caja.height - 22;  // pieza recortada: sin punto
+    const t = document.getElementById(b.getAttribute('aria-controls'));
+    if (!t.hidden) ubicar(t, x, y, caja);
+  });
+}
+// La tarjeta se abre al lado del punto que tenga espacio, sin salirse de la foto
+function ubicar(t, x, y, caja) {
+  const w = t.offsetWidth, h = t.offsetHeight;
+  const tx = Math.min(Math.max(x > caja.width / 2 ? x - w + 22 : x - 22, 8), caja.width - w - 8);
+  const ty = y + 30 + h < caja.height - 8 ? y + 30 : Math.max(y - 30 - h, 8);
+  t.style.setProperty('--tx', tx + 'px'); t.style.setProperty('--ty', ty + 'px');
+}
+function activar(panel) {
+  if (panel.classList.contains('activa')) return;
+  cerrarTodas();
+  document.querySelectorAll('[data-panel]').forEach(p => {
+    const si = p === panel; p.classList.toggle('activa', si);
+    p.querySelector('.abrir').setAttribute('aria-expanded', si);
+  });
+}
+function cerrarTodas(salvo) {
+  document.querySelectorAll('.punto[aria-expanded=true]').forEach(b => { if (b !== salvo) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; } });
+}
+document.querySelectorAll('[data-panel]').forEach(panel => {
+  new ResizeObserver(() => colocar(panel)).observe(panel);
+  panel.querySelectorAll('.punto').forEach(b => {
+    const t = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', () => {
+      const abrir = t.hidden; cerrarTodas(b);
+      t.hidden = !abrir; b.setAttribute('aria-expanded', abrir);
+      if (abrir) colocar(panel);
+    });
+    const esc = e => { if (e.key === 'Escape' && !t.hidden) { t.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } };
+    b.addEventListener('keydown', esc); t.addEventListener('keydown', esc);
+  });
+  // Abrir otra colección (escritorio): al pasar el cursor, al llegar con el teclado o al tocarla
+  const abrir = panel.querySelector('.abrir');
+  panel.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse' || !matchMedia('(min-width: 960px)').matches) return;
+    if (document.querySelector('.punto[aria-expanded=true]')) return;  // con una tarjeta abierta, no se mueve nada
+    activar(panel);
+  });
+  abrir.addEventListener('focus', () => activar(panel));
+  abrir.addEventListener('click', () => {
+    activar(panel);
+    // Al elegirla, el foco pasa al título de la colección para seguir con el teclado
+    const h = panel.querySelector('.info h3'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  });
+});
+document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjeta-punto')) cerrarTodas(); });
+</script>
+    
+  </section>
+
+{% schema %}
+{
+  "name": "Mire cada colección puest",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Mire cada colección puesta en casa",
+      "default": "Mire cada colección puesta en casa"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Toque una pieza de la foto para ve…",
+      "default": "Toque una pieza de la foto para ver su precio y abrir su ficha."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: La mesa que recibe",
+      "default": "La mesa que recibe"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Vajillas, cristalería y centros de…",
+      "default": "Vajillas, cristalería y centros de mesa que funcionan juntos, para cuando llega visita."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: 4 piezas en esta foto",
+      "default": "4 piezas en esta foto"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-6801449.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Recipiente con tapa de cerámica",
+      "default": "Recipiente con tapa de cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: $99.900",
+      "default": "$99.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto2",
+      "label": "Foto 2",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-8976495.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Florero de vidrio transparente",
+      "default": "Florero de vidrio transparente"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: $69.900",
+      "default": "$69.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto3",
+      "label": "Foto 3",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-18977894.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Vajilla de 16 piezas blanca",
+      "default": "Vajilla de 16 piezas blanca"
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: $389.900",
+      "default": "$389.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto4",
+      "label": "Foto 4",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-696217.jpeg?auto=compress&c)."
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: Juego de 6 copas de vino",
+      "default": "Juego de 6 copas de vino"
+    },
+    {
+      "type": "text",
+      "id": "t13",
+      "label": "Texto 13: $149.900 · Quedan 2",
+      "default": "$149.900 · Quedan 2"
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Ver La mesa que recibe",
+      "default": "Ver La mesa que recibe"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto5",
+      "label": "Foto 5",
+      "info": "Vacía, se ve la foto del prototipo (col-mesa.webp)."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto6",
+      "label": "Foto 6",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-6801449.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Recipiente con tapa de cerámica",
+      "default": "Recipiente con tapa de cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: $99.900",
+      "default": "$99.900"
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto7",
+      "label": "Foto 7",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-8976495.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Florero de vidrio transparente",
+      "default": "Florero de vidrio transparente"
+    },
+    {
+      "type": "text",
+      "id": "t20",
+      "label": "Texto 20: Vidrio",
+      "default": "Vidrio"
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: $69.900",
+      "default": "$69.900"
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto8",
+      "label": "Foto 8",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-18977894.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t23",
+      "label": "Texto 23: Vajilla de 16 piezas blanca",
+      "default": "Vajilla de 16 piezas blanca"
+    },
+    {
+      "type": "text",
+      "id": "t24",
+      "label": "Texto 24: Porcelana",
+      "default": "Porcelana"
+    },
+    {
+      "type": "text",
+      "id": "t25",
+      "label": "Texto 25: $389.900",
+      "default": "$389.900"
+    },
+    {
+      "type": "text",
+      "id": "t26",
+      "label": "Texto 26: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto9",
+      "label": "Foto 9",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-696217.jpeg?auto=compress&c)."
+    },
+    {
+      "type": "text",
+      "id": "t27",
+      "label": "Texto 27: Juego de 6 copas de vino",
+      "default": "Juego de 6 copas de vino"
+    },
+    {
+      "type": "text",
+      "id": "t28",
+      "label": "Texto 28: Vidrio",
+      "default": "Vidrio"
+    },
+    {
+      "type": "text",
+      "id": "t29",
+      "label": "Texto 29: $149.900",
+      "default": "$149.900"
+    },
+    {
+      "type": "text",
+      "id": "t30",
+      "label": "Texto 30: Quedan 2 unidades",
+      "default": "Quedan 2 unidades"
+    },
+    {
+      "type": "text",
+      "id": "t31",
+      "label": "Texto 31: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t32",
+      "label": "Texto 32: La mesa que recibe",
+      "default": "La mesa que recibe"
+    },
+    {
+      "type": "text",
+      "id": "t33",
+      "label": "Texto 33: Primer hogar",
+      "default": "Primer hogar"
+    },
+    {
+      "type": "text",
+      "id": "t34",
+      "label": "Texto 34: Pocas piezas que combinan, para em…",
+      "default": "Pocas piezas que combinan, para empezar una casa sin comprarlo todo de una vez."
+    },
+    {
+      "type": "text",
+      "id": "t35",
+      "label": "Texto 35: 4 piezas en esta foto",
+      "default": "4 piezas en esta foto"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto10",
+      "label": "Foto 10",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-5978582.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t36",
+      "label": "Texto 36: Jarrón de vidrio ámbar",
+      "default": "Jarrón de vidrio ámbar"
+    },
+    {
+      "type": "text",
+      "id": "t37",
+      "label": "Texto 37: $129.900 · Quedan 2",
+      "default": "$129.900 · Quedan 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto11",
+      "label": "Foto 11",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-11281652.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t38",
+      "label": "Texto 38: Ramo de flores rosa y champaña",
+      "default": "Ramo de flores rosa y champaña"
+    },
+    {
+      "type": "text",
+      "id": "t39",
+      "label": "Texto 39: $49.900",
+      "default": "$49.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto12",
+      "label": "Foto 12",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-8251778.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t40",
+      "label": "Texto 40: Juego de 6 platos arena",
+      "default": "Juego de 6 platos arena"
+    },
+    {
+      "type": "text",
+      "id": "t41",
+      "label": "Texto 41: $179.900",
+      "default": "$179.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto13",
+      "label": "Foto 13",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-36025193.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t42",
+      "label": "Texto 42: Escultura curva blanca",
+      "default": "Escultura curva blanca"
+    },
+    {
+      "type": "text",
+      "id": "t43",
+      "label": "Texto 43: $179.900",
+      "default": "$179.900"
+    },
+    {
+      "type": "text",
+      "id": "t44",
+      "label": "Texto 44: Ver Primer hogar",
+      "default": "Ver Primer hogar"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto14",
+      "label": "Foto 14",
+      "info": "Vacía, se ve la foto del prototipo (col-primer-hogar.webp)."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto15",
+      "label": "Foto 15",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-5978582.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t45",
+      "label": "Texto 45: Jarrón de vidrio ámbar",
+      "default": "Jarrón de vidrio ámbar"
+    },
+    {
+      "type": "text",
+      "id": "t46",
+      "label": "Texto 46: Vidrio",
+      "default": "Vidrio"
+    },
+    {
+      "type": "text",
+      "id": "t47",
+      "label": "Texto 47: $129.900",
+      "default": "$129.900"
+    },
+    {
+      "type": "text",
+      "id": "t48",
+      "label": "Texto 48: Quedan 2 unidades",
+      "default": "Quedan 2 unidades"
+    },
+    {
+      "type": "text",
+      "id": "t49",
+      "label": "Texto 49: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t50",
+      "label": "Texto 50: Ramo de flores rosa y champaña",
+      "default": "Ramo de flores rosa y champaña"
+    },
+    {
+      "type": "text",
+      "id": "t51",
+      "label": "Texto 51: Tela",
+      "default": "Tela"
+    },
+    {
+      "type": "text",
+      "id": "t52",
+      "label": "Texto 52: $49.900",
+      "default": "$49.900"
+    },
+    {
+      "type": "text",
+      "id": "t53",
+      "label": "Texto 53: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto16",
+      "label": "Foto 16",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-8251778.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t54",
+      "label": "Texto 54: Juego de 6 platos arena",
+      "default": "Juego de 6 platos arena"
+    },
+    {
+      "type": "text",
+      "id": "t55",
+      "label": "Texto 55: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t56",
+      "label": "Texto 56: $179.900",
+      "default": "$179.900"
+    },
+    {
+      "type": "text",
+      "id": "t57",
+      "label": "Texto 57: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto17",
+      "label": "Foto 17",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-36025193.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t58",
+      "label": "Texto 58: Escultura curva blanca",
+      "default": "Escultura curva blanca"
+    },
+    {
+      "type": "text",
+      "id": "t59",
+      "label": "Texto 59: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t60",
+      "label": "Texto 60: $179.900",
+      "default": "$179.900"
+    },
+    {
+      "type": "text",
+      "id": "t61",
+      "label": "Texto 61: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t62",
+      "label": "Texto 62: Primer hogar",
+      "default": "Primer hogar"
+    },
+    {
+      "type": "text",
+      "id": "t63",
+      "label": "Texto 63: Regalos que se guardan",
+      "default": "Regalos que se guardan"
+    },
+    {
+      "type": "text",
+      "id": "t64",
+      "label": "Texto 64: Para bodas, inauguraciones y fecha…",
+      "default": "Para bodas, inauguraciones y fechas especiales, con medidas y material a la vista."
+    },
+    {
+      "type": "text",
+      "id": "t65",
+      "label": "Texto 65: 4 piezas en esta foto",
+      "default": "4 piezas en esta foto"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto18",
+      "label": "Foto 18",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-6474158.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t66",
+      "label": "Texto 66: Ave de porcelana blanca",
+      "default": "Ave de porcelana blanca"
+    },
+    {
+      "type": "text",
+      "id": "t67",
+      "label": "Texto 67: $89.900",
+      "default": "$89.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto19",
+      "label": "Foto 19",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-696217.jpeg?auto=compress&c)."
+    },
+    {
+      "type": "text",
+      "id": "t68",
+      "label": "Texto 68: Juego de 6 copas de vino",
+      "default": "Juego de 6 copas de vino"
+    },
+    {
+      "type": "text",
+      "id": "t69",
+      "label": "Texto 69: $149.900 · Quedan 2",
+      "default": "$149.900 · Quedan 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto20",
+      "label": "Foto 20",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-34615486.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t70",
+      "label": "Texto 70: Centro de mesa con flores",
+      "default": "Centro de mesa con flores"
+    },
+    {
+      "type": "text",
+      "id": "t71",
+      "label": "Texto 71: $129.900",
+      "default": "$129.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto21",
+      "label": "Foto 21",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-11507900.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t72",
+      "label": "Texto 72: Jarrón de cerámica blanca con asas",
+      "default": "Jarrón de cerámica blanca con asas"
+    },
+    {
+      "type": "text",
+      "id": "t73",
+      "label": "Texto 73: $189.900",
+      "default": "$189.900"
+    },
+    {
+      "type": "text",
+      "id": "t74",
+      "label": "Texto 74: Ver regalos",
+      "default": "Ver regalos"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto22",
+      "label": "Foto 22",
+      "info": "Vacía, se ve la foto del prototipo (col-regalos.webp)."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto23",
+      "label": "Foto 23",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-6474158.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t75",
+      "label": "Texto 75: Ave de porcelana blanca",
+      "default": "Ave de porcelana blanca"
+    },
+    {
+      "type": "text",
+      "id": "t76",
+      "label": "Texto 76: Porcelana",
+      "default": "Porcelana"
+    },
+    {
+      "type": "text",
+      "id": "t77",
+      "label": "Texto 77: $89.900",
+      "default": "$89.900"
+    },
+    {
+      "type": "text",
+      "id": "t78",
+      "label": "Texto 78: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto24",
+      "label": "Foto 24",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-696217.jpeg?auto=compress&c)."
+    },
+    {
+      "type": "text",
+      "id": "t79",
+      "label": "Texto 79: Juego de 6 copas de vino",
+      "default": "Juego de 6 copas de vino"
+    },
+    {
+      "type": "text",
+      "id": "t80",
+      "label": "Texto 80: Vidrio",
+      "default": "Vidrio"
+    },
+    {
+      "type": "text",
+      "id": "t81",
+      "label": "Texto 81: $149.900",
+      "default": "$149.900"
+    },
+    {
+      "type": "text",
+      "id": "t82",
+      "label": "Texto 82: Quedan 2 unidades",
+      "default": "Quedan 2 unidades"
+    },
+    {
+      "type": "text",
+      "id": "t83",
+      "label": "Texto 83: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t84",
+      "label": "Texto 84: Centro de mesa con flores",
+      "default": "Centro de mesa con flores"
+    },
+    {
+      "type": "text",
+      "id": "t85",
+      "label": "Texto 85: Tela y cerámica",
+      "default": "Tela y cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t86",
+      "label": "Texto 86: $129.900",
+      "default": "$129.900"
+    },
+    {
+      "type": "text",
+      "id": "t87",
+      "label": "Texto 87: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t88",
+      "label": "Texto 88: Jarrón de cerámica blanca con asas",
+      "default": "Jarrón de cerámica blanca con asas"
+    },
+    {
+      "type": "text",
+      "id": "t89",
+      "label": "Texto 89: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t90",
+      "label": "Texto 90: $189.900",
+      "default": "$189.900"
+    },
+    {
+      "type": "text",
+      "id": "t91",
+      "label": "Texto 91: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t92",
+      "label": "Texto 92: Regalos que se guardan",
+      "default": "Regalos que se guardan"
+    },
+    {
+      "type": "text",
+      "id": "t93",
+      "label": "Texto 93: Piezas protagonistas",
+      "default": "Piezas protagonistas"
+    },
+    {
+      "type": "text",
+      "id": "t94",
+      "label": "Texto 94: Las piezas de mayor presencia, las…",
+      "default": "Las piezas de mayor presencia, las que se ven al entrar a una sala."
+    },
+    {
+      "type": "text",
+      "id": "t95",
+      "label": "Texto 95: 4 piezas en esta foto",
+      "default": "4 piezas en esta foto"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto25",
+      "label": "Foto 25",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-10013403.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t96",
+      "label": "Texto 96: Jarrón alto de porcelana",
+      "default": "Jarrón alto de porcelana"
+    },
+    {
+      "type": "text",
+      "id": "t97",
+      "label": "Texto 97: $319.900",
+      "default": "$319.900"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto26",
+      "label": "Foto 26",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-16810074.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t98",
+      "label": "Texto 98: Ánfora decorativa de cerámica",
+      "default": "Ánfora decorativa de cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t99",
+      "label": "Texto 99: $259.900 · Agotada",
+      "default": "$259.900 · Agotada"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto27",
+      "label": "Foto 27",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-28486147.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t100",
+      "label": "Texto 100: Escultura curva café",
+      "default": "Escultura curva café"
+    },
+    {
+      "type": "text",
+      "id": "t101",
+      "label": "Texto 101: $179.900 · Queda 1",
+      "default": "$179.900 · Queda 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto28",
+      "label": "Foto 28",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-4270151.jpeg?auto=compress&)."
+    },
+    {
+      "type": "text",
+      "id": "t102",
+      "label": "Texto 102: Ramo alto con florero",
+      "default": "Ramo alto con florero"
+    },
+    {
+      "type": "text",
+      "id": "t103",
+      "label": "Texto 103: $119.900",
+      "default": "$119.900"
+    },
+    {
+      "type": "text",
+      "id": "t104",
+      "label": "Texto 104: Ver las protagonistas",
+      "default": "Ver las protagonistas"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto29",
+      "label": "Foto 29",
+      "info": "Vacía, se ve la foto del prototipo (col-protagonistas.webp)."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto30",
+      "label": "Foto 30",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-10013403.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t105",
+      "label": "Texto 105: Jarrón alto de porcelana",
+      "default": "Jarrón alto de porcelana"
+    },
+    {
+      "type": "text",
+      "id": "t106",
+      "label": "Texto 106: Porcelana",
+      "default": "Porcelana"
+    },
+    {
+      "type": "text",
+      "id": "t107",
+      "label": "Texto 107: $319.900",
+      "default": "$319.900"
+    },
+    {
+      "type": "text",
+      "id": "t108",
+      "label": "Texto 108: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t109",
+      "label": "Texto 109: Ánfora decorativa de cerámica",
+      "default": "Ánfora decorativa de cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t110",
+      "label": "Texto 110: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t111",
+      "label": "Texto 111: $259.900",
+      "default": "$259.900"
+    },
+    {
+      "type": "text",
+      "id": "t112",
+      "label": "Texto 112: Agotada",
+      "default": "Agotada"
+    },
+    {
+      "type": "text",
+      "id": "t113",
+      "label": "Texto 113: Avisarme cuando llegue",
+      "default": "Avisarme cuando llegue"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto31",
+      "label": "Foto 31",
+      "info": "Vacía, se ve la foto del prototipo (pexels-photo-28486147.jpeg?auto=compress)."
+    },
+    {
+      "type": "text",
+      "id": "t114",
+      "label": "Texto 114: Escultura curva café",
+      "default": "Escultura curva café"
+    },
+    {
+      "type": "text",
+      "id": "t115",
+      "label": "Texto 115: Cerámica",
+      "default": "Cerámica"
+    },
+    {
+      "type": "text",
+      "id": "t116",
+      "label": "Texto 116: $179.900",
+      "default": "$179.900"
+    },
+    {
+      "type": "text",
+      "id": "t117",
+      "label": "Texto 117: Queda 1 unidad",
+      "default": "Queda 1 unidad"
+    },
+    {
+      "type": "text",
+      "id": "t118",
+      "label": "Texto 118: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t119",
+      "label": "Texto 119: Ramo alto con florero",
+      "default": "Ramo alto con florero"
+    },
+    {
+      "type": "text",
+      "id": "t120",
+      "label": "Texto 120: Tela y vidrio",
+      "default": "Tela y vidrio"
+    },
+    {
+      "type": "text",
+      "id": "t121",
+      "label": "Texto 121: $119.900",
+      "default": "$119.900"
+    },
+    {
+      "type": "text",
+      "id": "t122",
+      "label": "Texto 122: Ver la pieza",
+      "default": "Ver la pieza"
+    },
+    {
+      "type": "text",
+      "id": "t123",
+      "label": "Texto 123: Piezas protagonistas",
+      "default": "Piezas protagonistas"
+    },
+    {
+      "type": "text",
+      "id": "t124",
+      "label": "Texto 124: Ver colecciones anteriores",
+      "default": "Ver colecciones anteriores"
+    },
+    {
+      "type": "text",
+      "id": "t125",
+      "label": "Texto 125: Ver colecciones siguientes",
+      "default": "Ver colecciones siguientes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mire cada colección puest"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s-nuevo). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-nuevo" aria-labelledby="s-nuevo">
+    
+    <div class="cab-nuevo">
+      <h2 class="t" id="s-nuevo">{{ section.settings.t1 | escape }}</h2>
+      <p class="apoyo">{{ section.settings.t2 | escape }} </p>
+    </div>
+    <div class="nuevo">
+      <div class="nuevo-escena">
+        <img class="foto-img escena-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-lo-nuevo.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Piezas nuevas puestas en una sala{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena>
+        <a class="nuevo-cta" href="/collections/lo-nuevo" aria-label="Lo quiero todo: ver todo lo nuevo">{{ section.settings.t3 | escape }}</a>
+      </div>
+      <ul class="nuevo-lista">{{ section.settings.t4 | escape }}</ul>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Lo nuevo",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "coleccion0",
+      "label": "Colección de las piezas",
+      "info": "Vacía, se usa la colección «lo-nuevo»."
+    },
+    {
+      "type": "range",
+      "id": "cuantas0",
+      "label": "Cuántas piezas",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Lo nuevo",
+      "default": "Lo nuevo"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Las piezas que acaban de llegar a …",
+      "default": "Las piezas que acaban de llegar a la tienda."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (lo-nuevo.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Lo quiero todo",
+      "default": "Lo quiero todo"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: @@PIEZAS0@@",
+      "default": "@@PIEZAS0@@"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lo nuevo"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

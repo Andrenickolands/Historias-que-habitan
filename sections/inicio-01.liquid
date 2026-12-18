@@ -1,0 +1,57 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s1). No se edita a mano. {%- endcomment -%}
+<section class="sec pv-sec" aria-labelledby="s1">
+    
+    <div class="pv" data-video data-escritorio="videos/portada.mp4" data-celular="videos/portada-m.mp4">
+      <div class="pv-medio">
+        <picture><source media="(max-width:959px)" width="720" height="900"><img class="pv-poster" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-portada-mesa.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos{%- endif -%}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture>
+        <video class="pv-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <div class="pv-texto">
+        <h1 id="s1">{{ section.settings.t1 | escape }}</h1>
+        <p class="sub">{{ section.settings.t2 | escape }}</p>
+        <div class="ctas"><a class="boton" href="/collections/all">{{ section.settings.t3 | escape }}</a></div>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Decoración y regalos para",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (portada-mesa.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Decoración y regalos para el hogar",
+      "default": "Decoración y regalos para el hogar"
+    },
+    {
+      "type": "textarea",
+      "id": "t2",
+      "label": "Texto 2: Descubra vajillas, juegos de té, c…",
+      "default": "Descubra vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a su hogar."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Quiero ver cosas para el hogar",
+      "default": "Quiero ver cosas para el hogar"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Decoración y regalos para"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

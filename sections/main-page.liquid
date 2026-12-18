@@ -1,0 +1,9 @@
+{%- comment -%} Página con su texto del admin (Tienda online → Páginas). Las páginas con diseño propio usan su plantilla page.*.json. {%- endcomment -%}
+<div class="ancho">
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><span aria-current="page">{{ page.title | escape }}</span></li></ol></nav>
+  <header class="intro"><h1>{{ page.title | escape }}</h1></header>
+  <div class="texto-shopify">{{ page.content }}</div>
+</div>
+{% schema %}
+{ "name": "Texto de la página", "settings": [] }
+{% endschema %}

@@ -1,0 +1,21 @@
+{%- doc -%}
+  Números de página de una lista larga.
+
+  @param {object} paginate - el objeto paginate de Shopify
+
+  @example
+  {% render 'paginacion', paginate: paginate %}
+{%- enddoc -%}
+{%- if paginate.pages > 1 -%}
+  <nav aria-label="{{ 'general.paginas' | t }}">
+    <ul class="paginacion">
+      {%- if paginate.previous -%}<li><a href="{{ paginate.previous.url }}" aria-label="{{ 'general.anterior' | t }}">‹</a></li>{%- endif -%}
+      {%- for parte in paginate.parts -%}
+        {%- if parte.is_link -%}<li><a href="{{ parte.url }}">{{ parte.title }}</a></li>
+        {%- elsif parte.title == paginate.current_page -%}<li><span aria-current="page">{{ parte.title }}</span></li>
+        {%- else -%}<li><span>{{ parte.title }}</span></li>{%- endif -%}
+      {%- endfor -%}
+      {%- if paginate.next -%}<li><a href="{{ paginate.next.url }}" aria-label="{{ 'general.siguiente' | t }}">›</a></li>{%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

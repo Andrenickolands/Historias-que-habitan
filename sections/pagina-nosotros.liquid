@@ -1,0 +1,232 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/nosotros.html. No se edita a mano. {%- endcomment -%}
+<div class="ancho">
+
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">{{ section.settings.t1 | escape }}</a></li><li><span aria-current="page">{{ section.settings.t2 | escape }}</span></li></ol></nav>
+  <header class="nos-portada">
+    <div>
+      <h1 class="capitulo">{{ section.settings.t3 | escape }}</h1>
+      <p class="nos-frase">{{ section.settings.t4 | escape }}</p>
+      <p class="bajada">{{ section.settings.t5 | escape }}</p>
+    </div>
+    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-nosotros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Jarrón blanco en su caja, entre papel de seda, junto a una etiqueta de regalo{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="eager" decoding="async" data-escena fetchpriority="high"></span>
+  </header>
+  <section class="nos-h" aria-labelledby="t-h">
+    <div>
+      <h2 class="titulo-sec" id="t-h">{{ section.settings.t6 | escape }}</h2>
+      <p>{{ section.settings.t7 | escape }}</p>
+      <p></p>
+    </div>
+    <span class="marco arco-ventana"><img class="foto-img" src="{%- if section.settings.foto2 -%}{{ section.settings.foto2 | image_url: width: 1800 }}{%- else -%}{{ 'escena-arco-ideas.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto2.alt != blank -%}{{ section.settings.foto2.alt | escape }}{%- else -%}Sala con un sillón, una mesa de centro y un jarrón con flores{%- endif -%}" sizes="(min-width: 960px) 360px, 80vw" loading="lazy" decoding="async" data-escena></span>
+  </section>
+  <section class="nos-elegir" aria-labelledby="t-elegir">
+    <div>
+      <h2 class="titulo-sec" id="t-elegir">{{ section.settings.t8 | escape }}</h2>
+      <ul class="nos-lista"><li>{{ section.settings.t9 | escape }}</li><li>{{ section.settings.t10 | escape }}</li><li>{{ section.settings.t11 | escape }}</li></ul>
+      <h3>{{ section.settings.t12 | escape }}</h3>
+      <p>{{ section.settings.t13 | escape }}</p>
+    </div>
+    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto3 -%}{{ section.settings.foto3 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-porcelana.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto3.alt != blank -%}{{ section.settings.foto3.alt | escape }}{%- else -%}Borde dorado de un cuenco de porcelana, visto de cerca{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="lazy" decoding="async" data-escena></span>
+  </section>
+  <section class="nos-niveles" aria-labelledby="t-niveles">
+    <h2 class="titulo-sec" id="t-niveles">{{ section.settings.t14 | escape }}</h2>
+    <p>{{ section.settings.t15 | escape }}</p>
+    <ol>
+      <li><b>{{ section.settings.t16 | escape }}</b><p>{{ section.settings.t17 | escape }}</p></li>
+      <li><b>{{ section.settings.t18 | escape }}</b><p>{{ section.settings.t19 | escape }}</p></li>
+      <li><b>{{ section.settings.t20 | escape }}</b><p>{{ section.settings.t21 | escape }}</p></li>
+    </ol>
+  </section>
+  <section class="nos-donde" aria-labelledby="t-donde">
+    <h2 class="titulo-sec" id="t-donde">{{ section.settings.t22 | escape }}</h2>
+    <ul class="datos">
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 17.5h2" /></svg>{{ section.settings.t23 | escape }}</li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4a8 8 0 0 0-6.9 12.05L4 20l4.05-1.07A8 8 0 1 0 12 4Z" /></svg>{{ section.settings.t24 | escape }}</li>
+      <li><svg class="icono" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3z" /><path d="M14 9.5h3.5l3 3v3H14" /><circle cx="7" cy="17.8" r="1.8" /><circle cx="17" cy="17.8" r="1.8" /></svg>{{ section.settings.t25 | escape }}</li>
+    </ul>
+    <a class="boton secundario" href="#" data-wa>{{ section.settings.t26 | escape }}</a>
+    <p class="firma"></p>
+  </section>
+
+</div>
+
+{% schema %}
+{
+  "name": "Nosotros",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Inicio",
+      "default": "Inicio"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Nosotros",
+      "default": "Nosotros"
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Nosotros",
+      "default": "Nosotros"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Hay objetos que no solo decoran. C…",
+      "default": "Hay objetos que no solo decoran. Cuentan historias."
+    },
+    {
+      "type": "textarea",
+      "id": "t5",
+      "label": "Texto 5: Historias que Habitan es una tiend…",
+      "default": "Historias que Habitan es una tienda en línea de decoración y objetos para el hogar. Vendemos al detal y al por mayor porcelanas, jarrones, flores artificiales, vajillas, cristalería y objetos decorativos, y de cada pieza contamos lo que se sabe y lo que puede llegar a significar en una casa."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (nosotros.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: La H",
+      "default": "La H"
+    },
+    {
+      "type": "textarea",
+      "id": "t7",
+      "label": "Texto 7: La H de nuestro nombre es la de Hi…",
+      "default": "La H de nuestro nombre es la de Historias, la de Habitan y la de Heredia, el apellido de quien impulsa la marca. También recuerda una puerta, una ventana o un marco: detrás de cada una puede haber una historia."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto2",
+      "label": "Foto 2",
+      "info": "Vacía, se ve la foto del prototipo (arco-ideas.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Cómo elegimos",
+      "default": "Cómo elegimos"
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Miramos los acabados y los detalle…",
+      "default": "Miramos los acabados y los detalles de fabricación."
+    },
+    {
+      "type": "text",
+      "id": "t10",
+      "label": "Texto 10: Buscamos piezas que combinen entre…",
+      "default": "Buscamos piezas que combinen entre sí y que sigan gustando después de una temporada."
+    },
+    {
+      "type": "text",
+      "id": "t11",
+      "label": "Texto 11: No prometemos que una pieza sea ir…",
+      "default": "No prometemos que una pieza sea irrepetible ni antigua."
+    },
+    {
+      "type": "text",
+      "id": "t12",
+      "label": "Texto 12: De dónde vienen las piezas",
+      "default": "De dónde vienen las piezas"
+    },
+    {
+      "type": "textarea",
+      "id": "t13",
+      "label": "Texto 13: El origen de cada pieza está en su…",
+      "default": "El origen de cada pieza está en su ficha técnica, junto al material y las medidas. No lo escondemos ni lo reemplazamos por un relato."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto3",
+      "label": "Foto 3",
+      "info": "Vacía, se ve la foto del prototipo (mat-porcelana.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t14",
+      "label": "Texto 14: Cómo contamos cada pieza",
+      "default": "Cómo contamos cada pieza"
+    },
+    {
+      "type": "text",
+      "id": "t15",
+      "label": "Texto 15: Separamos tres cosas y no presenta…",
+      "default": "Separamos tres cosas y no presentamos una interpretación como un hecho."
+    },
+    {
+      "type": "text",
+      "id": "t16",
+      "label": "Texto 16: Hecho",
+      "default": "Hecho"
+    },
+    {
+      "type": "text",
+      "id": "t17",
+      "label": "Texto 17: Lo que se puede comprobar: materia…",
+      "default": "Lo que se puede comprobar: material, medidas y origen."
+    },
+    {
+      "type": "text",
+      "id": "t18",
+      "label": "Texto 18: Diseño",
+      "default": "Diseño"
+    },
+    {
+      "type": "text",
+      "id": "t19",
+      "label": "Texto 19: Nuestra lectura de su forma y su e…",
+      "default": "Nuestra lectura de su forma y su estilo."
+    },
+    {
+      "type": "text",
+      "id": "t20",
+      "label": "Texto 20: Historia",
+      "default": "Historia"
+    },
+    {
+      "type": "text",
+      "id": "t21",
+      "label": "Texto 21: Una propuesta sobre el lugar que l…",
+      "default": "Una propuesta sobre el lugar que la pieza puede tener en su casa."
+    },
+    {
+      "type": "text",
+      "id": "t22",
+      "label": "Texto 22: Dónde estamos",
+      "default": "Dónde estamos"
+    },
+    {
+      "type": "text",
+      "id": "t23",
+      "label": "Texto 23: Somos una tienda 100 % en línea, s…",
+      "default": "Somos una tienda 100 % en línea, sin local."
+    },
+    {
+      "type": "text",
+      "id": "t24",
+      "label": "Texto 24: Atendemos por WhatsApp.",
+      "default": "Atendemos por WhatsApp."
+    },
+    {
+      "type": "text",
+      "id": "t25",
+      "label": "Texto 25: Enviamos a todo el país.",
+      "default": "Enviamos a todo el país."
+    },
+    {
+      "type": "text",
+      "id": "t26",
+      "label": "Texto 26: Escribirnos por WhatsApp",
+      "default": "Escribirnos por WhatsApp"
+    }
+  ]
+}
+{% endschema %}

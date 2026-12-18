@@ -1,0 +1,56 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s11). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-util" aria-labelledby="s11">
+    
+    <div class="mayor">
+      <div>
+        <h2 class="t" id="s11">{{ section.settings.t1 | escape }}</h2>
+        <p class="apoyo">{{ section.settings.t2 | escape }}</p>
+      </div>
+      <div class="mayor-ctas">
+        <a class="boton" href="/pages/quiz-orientacion">{{ section.settings.t3 | escape }}</a>
+        <a class="boton sec2" href="#" data-wa>{{ section.settings.t4 | escape }}</a>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Compra para un negocio",
+  "settings": [
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: ¿Compra para un negocio?",
+      "default": "¿Compra para un negocio?"
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Texto 2: Cotizamos por volumen y le respond…",
+      "default": "Cotizamos por volumen y le respondemos por WhatsApp."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Solicitar cotización por mayor",
+      "default": "Solicitar cotización por mayor"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Escribirnos por WhatsApp",
+      "default": "Escribirnos por WhatsApp"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compra para un negocio"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

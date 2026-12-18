@@ -1,0 +1,72 @@
+/* Generado desde prototipos/quiz-orientacion.html */
+/* alta:ini */
+/* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
+/* Botones: al presionar ceden un poco (0,97 en 160 ms, salida fuerte), como un botón de verdad; los secundarios con un trazo que se ve */
+@media (prefers-reduced-motion:no-preference){
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out,ease-out,ease-out,cubic-bezier(0.23, 1, 0.32, 1)}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button):active{scale:.97}
+}
+:is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
+/* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
+:focus-visible{outline-color:#C8792C}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+::selection{background:var(--champagne);color:var(--tinta)}
+.precio,.nuevo-precio,.contador,.p{font-variant-numeric:tabular-nums}
+/* Logo: el logotipo del logo aprobado, sin la H, para que se lea en la cabecera (la H va en el pie y en las piezas impresas) */
+.marca{display:inline-flex;align-items:center;min-height:48px;max-width:none}
+.marca img{display:block;width:auto;height:26px}
+/* Cierre del pie: el logo completo firma la página, centrado, con el eslogan del manual; debajo, lo legal en voz baja */
+.pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
+.pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
+.pie-logo img{display:block;width:auto;height:96px}
+.pie .pie-lema{margin:var(--s3) 0 var(--s5);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+/* Redes sociales: cuatro íconos de una tinta en círculos de 48 px, bajo el lema (14/12/2026) */
+.junto{white-space:nowrap}
+.pie-redes{display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin:0 0 var(--s6)}
+.pie .pie-legal .pie-redes-t{margin:0;font:500 .8125rem/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta)}
+.pie .pie-redes ul{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin:0;padding:0;list-style:none}
+.pie .pie-redes a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--perla);border-radius:50%;color:var(--tinta);transition:color var(--dur) var(--curva),border-color var(--dur) var(--curva)}
+.pie-redes svg{width:22px;height:22px;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.pie .pie-redes a:hover{color:var(--borgona);border-color:currentColor}}
+.pie .pie-legal p:not(.pie-lema,.pie-redes-t){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:960px){
+  .marca img{height:34px}
+  .pie-logo img{height:112px}
+}
+/* Fotos: llenan su recuadro; un filo negro muy suave las separa del fondo claro */
+.foto:has(> .foto-img),.con-foto,.mini:has(> .foto-img){position:relative;overflow:hidden}
+.foto-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--suave);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px}
+.foto-detalle{scale:1.9;object-position:50% 45%}
+.tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
+@media (prefers-reduced-motion:no-preference){
+  .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.tarjeta,.nueva) a:hover .foto-img,.guias a:hover .foto-img,.arcos-foto a:hover .foto-img{scale:1.045}
+}
+/* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
+/* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
+.arco-img .recorte-img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+/* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
+   (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
+.sin-fondo{display:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none;min-height:0}
+.estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
+.estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
+/* Lo nuevo y el cierre: la escena es una foto */
+.nuevo-escena:has(> .escena-img){background:var(--mocha)}
+.nuevo-escena .escena-img{outline:0}
+.cierre2-img .foto-img{outline:0}
+.con-foto{background:var(--suave)!important;animation:none!important}
+/* Carrito y pago: la miniatura de cada pieza */
+.mini .foto-img{outline-offset:-1px}
+
+/* ===== Vista para el cliente: sin las notas de estructura. ?notas las muestra y ?notas=0 las oculta ===== */
+html:not(.ver-notas) :is(.nota,.proto,.pend-foto,.nota-foto,.cierre2-nota,.bv-proto,.escenario3d .etq){display:none!important}
+html:not(.ver-notas) .pendiente{display:none!important}
+html:not(.ver-notas) dd:has(> .pendiente)::after{content:"Por confirmar";color:var(--cafe-humo);font-style:italic}
+html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!important}
+/* alta:fin */

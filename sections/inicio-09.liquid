@@ -1,0 +1,91 @@
+{%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s8). No se edita a mano. {%- endcomment -%}
+<section class="sec sec-capitulo" aria-labelledby="s8">
+    
+    <div class="nosotros">
+      <div class="foto con-foto"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-nosotros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Repisa con piezas de decoración en una sala{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena></div>
+      <div>
+        <h2 class="t" id="s8">{{ section.settings.t1 | escape }}</h2>
+        <p class="apoyo">{{ section.settings.t2 | escape }}</p>
+        <ul class="niveles"><li><b>{{ section.settings.t3 | escape }}</b>{{ section.settings.t4 | escape }}</li><li><b>{{ section.settings.t5 | escape }}</b>{{ section.settings.t6 | escape }}</li><li><b>{{ section.settings.t7 | escape }}</b>{{ section.settings.t8 | escape }}</li></ul>
+        <a class="boton" style="margin-top:var(--s6)" href="/pages/nosotros">{{ section.settings.t9 | escape }}</a>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Cómo contamos cada pieza",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (nosotros.webp)."
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Texto 1: Cómo contamos cada pieza",
+      "default": "Cómo contamos cada pieza"
+    },
+    {
+      "type": "textarea",
+      "id": "t2",
+      "label": "Texto 2: Separamos lo que se puede comproba…",
+      "default": "Separamos lo que se puede comprobar, nuestra lectura del diseño y un lugar posible en su casa."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Texto 3: Hecho",
+      "default": "Hecho"
+    },
+    {
+      "type": "text",
+      "id": "t4",
+      "label": "Texto 4: Material, medidas y origen.",
+      "default": "Material, medidas y origen."
+    },
+    {
+      "type": "text",
+      "id": "t5",
+      "label": "Texto 5: Diseño",
+      "default": "Diseño"
+    },
+    {
+      "type": "text",
+      "id": "t6",
+      "label": "Texto 6: Nuestra lectura de su forma y su e…",
+      "default": "Nuestra lectura de su forma y su estilo."
+    },
+    {
+      "type": "text",
+      "id": "t7",
+      "label": "Texto 7: Historia",
+      "default": "Historia"
+    },
+    {
+      "type": "text",
+      "id": "t8",
+      "label": "Texto 8: Un lugar posible para ella en su c…",
+      "default": "Un lugar posible para ella en su casa."
+    },
+    {
+      "type": "text",
+      "id": "t9",
+      "label": "Texto 9: Conocer la marca",
+      "default": "Conocer la marca"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cómo contamos cada pieza"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}
