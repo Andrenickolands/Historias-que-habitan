@@ -91,8 +91,10 @@ def ruta(href):
     return destino + resto
 
 
-# ---------------------------------------------------------------- Fotos, logo y videos → assets/
-CARPETAS = (('fotos/escenas', 'escena-'), ('fotos/recortes', 'recorte-'), ('fotos/piezas', 'pieza-'), ('marca', 'marca-'), ('videos', 'video-'))
+# ---------------------------------------------------------------- Fotos y logo → assets/
+# Los videos no van en el tema (18/12/2026): se suben en Contenido > Archivos y se eligen en los ajustes de video
+# de la portada (VIDEO_AJUSTES). Shopify los sirve en varias calidades y no se sabe si acepta .mp4 dentro de assets/.
+CARPETAS = (('fotos/escenas', 'escena-'), ('fotos/recortes', 'recorte-'), ('fotos/piezas', 'pieza-'), ('marca', 'marca-'))
 
 
 def nombre_asset(src):
@@ -100,6 +102,73 @@ def nombre_asset(src):
         if src.startswith(carpeta + '/'):
             return prefijo + src[len(carpeta) + 1:]
     return None
+
+
+def capas_tema(valor):
+    """data-capas del bodegón: «ancha sala-visita|cerca sala-cerca» pasa a «ancha <foto> <foto de celular>|…» con las
+    direcciones de assets/. El guion del inicio usa esas direcciones cuando vienen (en el prototipo arma fotos/escenas/…)."""
+    fuera = []
+    for par in valor.split('|'):
+        if not par.strip():
+            continue
+        rol, nombre = par.split()
+        urls = []
+        for sufijo in ('', '-m'):
+            src = 'fotos/escenas/%s%s.webp' % (nombre, sufijo)
+            if not os.path.isfile(os.path.join(PROTO, src)):
+                raise SystemExit('Falta la capa del bodegón ' + src)
+            urls.append("{{ '%s' | asset_url }}" % nombre_asset(src))
+        fuera.append(' '.join([rol] + urls))
+    return '|'.join(fuera)
+
+
+# Video de la portada: dos ajustes de video (computador y celular). De cada video se toma la versión MP4 más ancha que no
+# pase de 1920 px (celular: 1080 px); si ninguna cumple, la primera MP4. Sin video no se escribe data-video y queda la foto.
+VIDEO_AJUSTES = [
+    {'type': 'header', 'content': 'Video de la portada'},
+    {'type': 'video', 'id': 'video', 'label': 'Video para computador',
+     'info': 'Horizontal 16:9 (1920 × 1080), sin sonido, de 8 a 15 segundos. Se sube en Contenido > Archivos. Sin video se ve la foto.'},
+    {'type': 'video', 'id': 'video_celular', 'label': 'Video para celular',
+     'info': 'Vertical 4:5 (720 × 900). Si queda vacío, el celular usa el de computador.'},
+]
+VIDEO_LIQUID = '''{%- liquid
+  assign video_cel = section.settings.video
+  if section.settings.video_celular
+    assign video_cel = section.settings.video_celular
+  endif
+  assign url_video = ''
+  assign ancho = 0
+  for f in section.settings.video.sources
+    if f.mime_type == 'video/mp4'
+      if url_video == blank
+        assign url_video = f.url
+      endif
+      if f.width <= 1920 and f.width > ancho
+        assign url_video = f.url
+        assign ancho = f.width
+      endif
+    endif
+  endfor
+  assign url_video_cel = ''
+  assign ancho = 0
+  for f in video_cel.sources
+    if f.mime_type == 'video/mp4'
+      if url_video_cel == blank
+        assign url_video_cel = f.url
+      endif
+      if f.width <= 1080 and f.width > ancho
+        assign url_video_cel = f.url
+        assign ancho = f.width
+      endif
+    endif
+  endfor
+  if url_video == blank
+    assign url_video = url_video_cel
+  endif
+-%}
+'''
+VIDEO_ATRIBUTOS = ('{%- if url_video != blank %} data-video data-escritorio="{{ url_video | escape }}"'
+                   ' data-celular="{{ url_video_cel | escape }}"{% endif -%}')
 
 
 def copiar_recursos(salida):
@@ -231,10 +300,18 @@ class Conversor(HTMLParser):
         if tag in FIJO:
             self.fijo += tag not in VACIOS and not vacio
         a = dict(attrs)
-        nuevos = []
+        nuevos, extra = [], ''
+        if 'data-video' in a:       # portada: el video sale de los ajustes de video, no de videos/ del prototipo
+            self.fuera.append(VIDEO_LIQUID)
+            self.ajustes.extend(VIDEO_AJUSTES)
+            extra = VIDEO_ATRIBUTOS
         for k, v in attrs:
+            if extra and k in ('data-video', 'data-escritorio', 'data-celular'):
+                continue
             if k == 'href' and v:
                 v = ruta(v)
+            elif k == 'data-capas' and v:
+                v = capas_tema(v)
             elif k in ('src', 'poster') and v and tag in ('img', 'source', 'video') and not v.startswith('{'):
                 if tag == 'img' and not self.fijo:
                     src, alt = self.foto(v, a.get('alt'))
@@ -251,7 +328,7 @@ class Conversor(HTMLParser):
             elif k == 'action' and v:
                 v = ruta(v)
             nuevos.append((k, v))
-        self.fuera.append('<%s%s%s>' % (tag, atributos(nuevos), ' /' if vacio and self.fijo else ''))
+        self.fuera.append('<%s%s%s%s>' % (tag, atributos(nuevos), extra, ' /' if vacio and self.fijo else ''))
         if tag not in VACIOS and not vacio:
             self.pila.append((tag, clases))
 
@@ -418,6 +495,20 @@ def copiar_fuente(salida):
             escribir(destino, texto)
 
 
+def sin_rutas_del_prototipo(salida):
+    """Una foto o video con la ruta del prototipo (fotos/…, videos/…, marca/…) no existe en Shopify: la tienda pediría
+    /fotos/… y recibiría un 404. Así pasó el 18/12/2026 con el video de la portada; desde entonces la construcción se detiene."""
+    malas = []
+    for carpeta in ('layout', 'sections', 'snippets', 'templates', 'assets'):
+        for f in sorted(os.listdir(os.path.join(salida, carpeta))):
+            if not f.endswith(('.liquid', '.json', '.css')):
+                continue
+            for m in re.finditer(r'''["'(=](?:\.\./)*(?:fotos|videos|marca)/[^"')\s]*''', leer(os.path.join(salida, carpeta, f))):
+                malas.append('%s/%s: %s' % (carpeta, f, m.group(0)[1:]))
+    if malas:
+        raise SystemExit('Rutas del prototipo que Shopify no encuentra:\n  ' + '\n  '.join(malas))
+
+
 def main():
     salida = os.path.join(RAIZ, sys.argv[1] if len(sys.argv) > 1 else 'tema')
     for d in ('assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'):
@@ -429,9 +520,10 @@ def main():
     n = copiar_recursos(salida)
     estilos(salida)
     r = inicio(salida) + paginas(salida)
+    sin_rutas_del_prototipo(salida)
     for nombre, k in r:
         print('  %-28s %3d ajustes' % (nombre, k))
-    print('listo: tema en %s (%d fotos, logos y videos)' % (os.path.relpath(salida, RAIZ), n))
+    print('listo: tema en %s (%d fotos y logos)' % (os.path.relpath(salida, RAIZ), n))
 
 
 if __name__ == '__main__':

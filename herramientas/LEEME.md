@@ -103,5 +103,11 @@ Qué se convierte solo y qué se escribe a mano:
 
 Lo que hay que crear en el admin para que los enlaces lleguen: las colecciones (`jarrones-y-recipientes`, `porcelanas-y-figuras`, `vajillas`, `cristaleria`, `accesorios-de-mesa`, `esculturas-pequenas`, `decoraciones-del-hogar`, `lamparas`, `precios-especiales`, `la-mesa-que-recibe`, `primer-hogar`, `protagonistas`, `regalos`, `lo-nuevo`, `seleccion-del-inicio`), las páginas con su plantilla (`nosotros`, `envios`, `cambios-y-garantia`, `pieza-rota`, `preguntas`, `por-mayor`, `seguimiento`, `quiz-orientacion`, `politica-de-cookies`, `favoritos`), el blog `historias`, los menús y los metacampos de `docs/shopify-modelo-de-contenido.md`.
 
+Fotos y videos (18/12/2026):
+
+- **Los videos no van en el tema.** La portada (`inicio-01`) tiene dos ajustes de video, «Video para computador» y «Video para celular». Los videos se suben en Contenido > Archivos y se eligen en el editor; los del prototipo están en `prototipos/videos/` (`portada.mp4` y `portada-m.mp4`). Sin video se ve la foto. Así Shopify los sirve en varias calidades, y no depende de que acepte `.mp4` dentro de `assets/`, cosa que no está confirmada.
+- **Las capas del bodegón** (`inicio-03`) usan las fotos `escena-sala-*.webp` de `assets/`: `capas_tema()` escribe en `data-capas` la dirección de cada capa para computador y celular, y el guion del inicio las usa cuando vienen. Todavía no se cambian desde el editor (la guía de contenido pide que sí).
+- **La construcción se detiene** si queda en el tema una ruta del prototipo (`fotos/…`, `videos/…`, `marca/…`), porque en Shopify daría 404. Así se encontró el error del video el 18/12/2026.
+
 Sin la CLI de Shopify no se corre `shopify theme check`; la revisión que se hace es estática (JSON válido, etiquetas Liquid cerradas, nombres de sección de 25 caracteres o menos, textos y recursos que existen).
 
