@@ -118,8 +118,15 @@ dialog.panel::backdrop{background:rgba(49,38,32,.45)}
 .contador{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--tinta);color:var(--hueso);font:500 .6875rem/18px var(--texto);text-align:center;font-variant-numeric:tabular-nums}
 .cookies{position:fixed;left:var(--s4);right:88px;bottom:calc(var(--s4) + env(safe-area-inset-bottom));z-index:25;max-width:460px;background:var(--hueso);border:1px solid var(--tinta);border-radius:6px;padding:var(--s4);font-size:.9375rem;box-shadow:0 12px 28px -14px rgba(49,38,32,.45)}
 .cookies p{margin-bottom:var(--s3)}
-.cookies div{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.cookies .boton{flex:1;min-height:44px;padding:0 var(--s3);white-space:nowrap}
+.cookies-botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:var(--s2)}
+.cookies .boton{min-height:44px;padding:0 var(--s3);white-space:nowrap}
+/* Panel «Configurar» (15/12/2026): medición y publicidad por separado, apagadas hasta que la persona elija */
+.cookies-panel{margin:var(--s4) 0 0;padding:var(--s4) 0 0;border:0;border-top:1px solid var(--perla);display:grid;gap:var(--s2)}
+.cookies-panel legend{float:left;width:100%;padding:0;margin-bottom:var(--s1);font-weight:500}
+.cookies-panel .casilla{display:flex;gap:var(--s2);align-items:flex-start;min-height:44px;padding:10px 0}
+.cookies-panel .casilla input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--tinta)}
+.cookies-panel .boton{justify-self:start;margin-top:var(--s2)}
+@media (max-width:519px){.cookies{right:var(--s4);bottom:calc(76px + env(safe-area-inset-bottom));max-height:calc(100dvh - 120px);overflow:auto}}
 
 /* Pie */
 .pie{margin-top:var(--s8);border-top:1px solid var(--perla);padding:var(--s6) 0 calc(var(--s8) + var(--s6));font-size:.875rem;color:var(--cafe-humo)}
@@ -132,7 +139,8 @@ dialog.panel::backdrop{background:rgba(49,38,32,.45)}
 
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
-  *{transition-duration:0ms!important;animation:none!important;scroll-behavior:auto!important}
+  /* Menos movimiento, no cero: se apaga lo que se desplaza o cambia de tamaño; los cambios de color y los fundidos se quedan */
+  *,*::before,*::after{transition-property:opacity,visibility,color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,box-shadow!important;animation:none!important;scroll-behavior:auto!important}
 }
 @media (min-width:640px){
   .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s4)}

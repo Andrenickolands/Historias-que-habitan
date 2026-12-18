@@ -75,7 +75,7 @@ def categoria_pag(archivo, nombre, intro, piezas, elegir, faqs, migas_medio=(), 
     EXTRA.append(archivo)
 
 
-ENVIOS = ('¿Hacen envíos fuera de Bogotá?', 'Sí. Hacemos envíos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.')
+ENVIOS = ('¿Hacen envíos fuera de Bogotá?', 'Sí. Hacemos envíos a todo el país. El costo del envío depende del destino y, junto con el plazo de entrega, se muestra antes de pagar.')
 EMBALAJE = ('¿Cómo llegan embaladas las piezas frágiles?', 'En caja, con papel de seda y protección. ' + P % '[POR CONFIRMAR]')
 CH, PA = 'Hecho en China', 'Hecho en Panamá'
 

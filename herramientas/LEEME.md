@@ -9,11 +9,13 @@ Se editan a mano: `herramientas/plantillas/ficha-producto.html` (plantilla de la
 |---|---|
 | `construir_paginas.py` | Inicio, Jarrones y recipientes, Lámparas; incrusta `base.css` y `base.js`; enlaza las páginas entre sí |
 | `paginas_extra.py` | Colecciones, Historias, Nosotros, Por mayor, seguimiento, pieza rota, ayuda, búsqueda, carrito y legales |
+| `paginas_legales.py` | Términos y condiciones, Tratamiento de datos, Política de cookies y Cambios, garantía y retracto, escritos desde las Políticas HqH del negocio en `docs/legal/politicas/*.md` (v0.8 del 15/12/2026; antes la v0.5). Para cambiar un texto legal se edita el .md y se reconstruye. `AJUSTES` lista los únicos cambios sobre el texto del negocio, con su motivo. Lo incluye `paginas_extra.py` con `exec()`. (Antes, borradores propios con constantes `RAZON`, `NIT`…; reemplazado el 15/12/2026) |
 | `paginas_cat.py` | Porcelanas, Flores, Mesa y sus tres subcategorías, Centros de mesa, Esculturas, Decoraciones, Primer hogar y Regalos |
 | `arte.py` | Las ilustraciones de ejemplo de las piezas |
 | `paginas_mas.py` | Piezas protagonistas, tres guías, Mi cuenta y la página de error |
 | `fichas.py` | Una ficha por cada pieza (`pieza-*.html`) y por cada lámpara (`ficha-lampara.html`, `lampara-*.html`), a partir de `plantillas/ficha-producto.html` |
 | `construir_ficha_lampara.py` | La plantilla de lámpara; la llama `fichas.py` |
+| `servidor.py` | Servidor local de `prototipos/` (puerto 4173): como `http.server`, pero pide al navegador revisar siempre si hay versión nueva, para no ver una copia vieja tras reconstruir |
 | `fotos.py` | Las fotos de cada pieza y escena: la foto del negocio si existe, si no una de banco (Pexels) marcada como referencia |
 | `alta_fidelidad.py` | Pone las fotos en las páginas ya construidas, el logo y la capa de alta fidelidad en `pago.html` y `quiz-orientacion.html`. En cada ficha rehace las miniaturas de la galería y el contador «1 / N» a partir de la lista `#fotos` (`miniaturas()`), después de poner las fotos |
 | `construir_todo.py` | Corre todo en orden: páginas y fichas, galería de colecciones, inicio y fotos |
@@ -46,7 +48,7 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 
 ## Galería de colecciones
 
-`galeria_colecciones.py` arma `prototipos/galeria-colecciones.html`: una escena por colección con un punto sobre cada pieza. Las piezas, posiciones y escalas están en `COLECCIONES`; los dibujos salen de `arte.py`.
+`galeria_colecciones.py` arma `prototipos/galeria-colecciones.html`: una escena por colección con un punto sobre cada pieza. Las piezas, posiciones y escalas están en `COLECCIONES`; los dibujos salen de `arte.py`. Con los mismos datos pone el índice de `prototipos/colecciones.html` (foto de cada colección, sus piezas y el botón) entre los marcadores `indice-colecciones` que deja `paginas_extra.py` (desde el 14/12/2026): por eso esa página se ve completa solo después de este paso.
 
     python herramientas/galeria_colecciones.py prototipos
 
@@ -75,6 +77,8 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 **Cómo se arma una galería con flechas.** La lista lleva la clase `pista` y va dentro de un contenedor `.carrusel`; justo después va `flechas('id-de-la-lista', 'categorías', hasta=960)` (`hasta` esconde las flechas desde ese ancho). Atributos opcionales en la lista: `data-centro=".clase-de-la-foto"` (centra las flechas a la altura de esa foto y no de toda la tarjeta), `data-bucle` (fila sin fin; las copias son inertes) y `data-pasa-solo` (avanza sola a 28 px/s; solo con `data-bucle`, hoy solo en las reseñas). Las flechas son círculos translúcidos sobre la galería; el color, el desenfoque y el halo del chevrón están en `FLECHAS_CSS`.
 
 El carrito también sale de `sitio.py`: `ENVIO_GRATIS` es el único lugar del monto del envío gratis, y `hqhCarrito` (el guion que va delante de la cabecera; en `pago.html` lo pone `alta_fidelidad.py`) lee, guarda y suma piezas en `hqh-carrito` y escribe el aviso de cuánto falta. Para cambiar el monto: se cambia ahí y se vuelve a correr `construir_todo.py` (y `copy_deck_home.py` para el copy deck).
+
+Las casillas de compra (Políticas HqH v0.8, 15/12/2026) van solo en `pago.html`, al final del paso «Pago» (decisión del negocio). El carrito y la hoja del carrito no llevan casillas.
 
 La página «Mis favoritos» la arma `favoritos_pagina.py`. En el navegador, el prototipo guarda `hqh-favoritos`, `hqh-avisos`, `hqh-sesion` y `hqh-bienvenida`. Después de cambiar `sitio.py` se vuelve a construir todo:
 

@@ -18,7 +18,7 @@ io.open = _abrir_con_reintento
 from catalogo import estado as estado_pieza, pct as pct_pieza, pesos as pesos_cat, texto_pocas, texto_unidades
 # Cabecera, menú, pie con boletín y favoritos: una sola fuente para todas las páginas
 from sitio import cabecera as cabecera_sitio, FOOTER as PIE_SITIO, EXTRAS as EXTRAS_SITIO, SITIO_CSS, SITIO_JS, sincronizar, CORAZON as CORAZON_SITIO, \
-    ENVIO_GRATIS as ENVIO_GRATIS_SITIO
+    ENVIO_GRATIS as ENVIO_GRATIS_SITIO, AVISO_COMUN
 dest = sys.argv[1]
 
 FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -112,7 +112,7 @@ PIE = '''<footer class="pie">
 </footer>
 
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies necesarias para que la tienda funcione y, si usted acepta, otras para medir las visitas. <a href="/politica-de-cookies" data-proto>Política de cookies</a> <span class="pendiente">[POR CONFIRMAR: texto legal]</span></p>
+  <p>Usamos cookies necesarias para que la tienda funcione y, si usted acepta, otras para medir las visitas y los anuncios. <a href="/politica-de-cookies" data-proto>Política de cookies</a> <span class="pendiente">[POR CONFIRMAR: texto legal]</span></p>
   <div><button class="boton secundario" type="button" data-cookies="necesarias">Solo las necesarias</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
 </div>
 <a class="wa-flotante" href="#" data-wa aria-label="Ayuda por WhatsApp">''' + WA_ICONO + '''</a>
@@ -197,7 +197,16 @@ def tarjeta(nombre, meta, precio, antes=None, sello=False, agotado=False, datos=
                arte(*dibujo) if dibujo else '<span class="recorte">[FOTO DEL PRODUCTO]</span>', nombre, linea_tarjeta(meta, marca), p, abajo, fav))
 
 
+def descripcion_meta(texto):
+    """Descripción para buscadores: sin las notas del prototipo ([TEXTO DE EJEMPLO], [POR CONFIRMAR]…) ni etiquetas HTML.
+    El mismo texto sirve de bajada visible con su nota; aquí se limpia (14/12/2026: siete páginas llevaban
+    <span class="pendiente"> dentro de la descripción, y un buscador lo habría mostrado)."""
+    texto = re.sub(r'<span class="pendiente[^"]*">.*?</span>', '', texto, flags=re.S)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', texto)).strip().replace('"', '&quot;')
+
+
 def pagina(titulo, descripcion, estilos, cuerpo, actual=None, guion=''):
+    descripcion = descripcion_meta(descripcion)
     return '''<!doctype html>
 <html lang="es-CO">
 <head>
@@ -224,7 +233,7 @@ CSS_CAT = r'''
 .migas{font-size:.875rem;padding:var(--s2) 0}
 .migas ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0}
 .migas li+li::before{content:"/";margin-right:var(--s2);color:var(--cafe-humo)}
-.migas a{display:inline-flex;align-items:center;min-height:44px}
+.migas a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;margin-inline:-6px}   /* 44 px de ancho también en «Inicio» */
 .migas [aria-current]{display:inline-flex;align-items:center;min-height:44px;color:var(--cafe-humo)}
 .intro h1{font-size:2.25rem;line-height:1.1}
 .intro p{margin-top:var(--s3);max-width:62ch}
@@ -333,9 +342,9 @@ CUERPO_CAT = '''<div class="proto" role="region" aria-label="Controles del proto
 ''' + tarjetas_cat + '''  </ul>
   <div class="vacio" id="vacio" hidden>
     <h2>Ninguna pieza coincide con esos filtros</h2>
-    <p>Quite algún filtro o déjenos orientarle con unas preguntas.</p>
+    <p>Quite algún filtro, o escríbanos por WhatsApp y le ayudamos a encontrar la pieza.</p>
     <button class="boton secundario" type="button" id="borrar-vacio">Borrar los filtros</button>
-    <a class="enlace" href="quiz-orientacion.html">Ayúdeme a elegir</a>
+    <a class="enlace" href="#" data-wa>Escribirnos por WhatsApp</a>
   </div>
   <div class="mas" id="mas"><a class="boton secundario" href="?pagina=2" data-proto>Ver más piezas</a></div>
 
@@ -456,7 +465,7 @@ CSS_LUZ = CSS_CAT + r"""
 .luces .tarjeta h3{font-size:1.25rem;line-height:1.2}
 .luz-nota.apagada{border-style:dashed;color:var(--cafe-humo)}
 .luz-nota{display:inline-block;margin-top:var(--s1);font-size:.8125rem;border:1px solid var(--cafe-humo);border-radius:999px;padding:1px var(--s2)}
-@media (prefers-reduced-motion:reduce){.escena::before,.escena .halo,.escena .pantalla{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.escena::before,.escena .halo,.escena .pantalla{transition-duration:200ms!important}}
 """
 
 MESA = '<rect class="mesa" x="0" y="232" width="200" height="18"/>'

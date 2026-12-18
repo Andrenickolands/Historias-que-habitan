@@ -6,3 +6,7 @@ __pycache__/
 
 # Manual de marca: material interno, no se sube al repositorio público
 Contexto/
+
+# Grafo local de graphify y copias de ajustes: no se suben (repositorio público)
+graphify-out/
+.claude/settings.local.json.bak-*

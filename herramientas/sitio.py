@@ -231,17 +231,29 @@ FLECHAS_JS = r'''
       marcar(antes, despues, !vuelta && p.scrollLeft < 2);
       marcar(despues, antes, !vuelta && p.scrollLeft > max - 2);
     };
+    // A dónde va la fila tras un clic: mientras se desliza, el siguiente clic cuenta desde ahí y no desde donde va pasando,
+    // así dos clics rápidos avanzan dos pasos. Se olvida al llegar, cuando la fila se queda quieta 150 ms, cuando la toman
+    // con el ratón o el dedo, o al segundo: las reseñas que pasan solas disparan «scroll» sin parar y no deben heredar una meta vieja.
+    let meta = null, metaHasta = 0, quietud = 0;
+    const olvidar = () => { meta = null; };
+    p.addEventListener('scroll', () => {
+      if (meta !== null && Math.abs(p.scrollLeft - meta) < 2) meta = null;
+      clearTimeout(quietud); quietud = setTimeout(olvidar, 150);
+    }, { passive: true });
+    p.addEventListener('pointerdown', olvidar, { passive: true });
     const ir = dir => {
       const d = paso();
-      if (vuelta) {   // en la fila sin fin, antes de llegar a una punta salta a la vuelta idéntica
+      let base = meta !== null && performance.now() < metaHasta ? meta : p.scrollLeft;
+      if (vuelta) {   // en la fila sin fin, antes de llegar a una punta salta a la vuelta idéntica (desde la meta pendiente, si la hay)
         const w = vuelta(), max = p.scrollWidth - p.clientWidth;
-        if (dir < 0 && p.scrollLeft < d + 1) p.scrollLeft += w;
-        else if (dir > 0 && p.scrollLeft + d > max - 1) p.scrollLeft -= w;
+        const salto = dir < 0 && base < d + 1 ? w : dir > 0 && base + d > max - 1 ? -w : 0;
+        if (salto) { p.scrollLeft += salto; base += salto; }   // se mueve desde donde está, no desde la meta: la vuelta es idéntica y el salto no se ve
       }
-      const lista = puestos(p), ahora = p.scrollLeft;
+      const lista = puestos(p), ahora = base;
       let destino = cercano(lista, ahora + dir * d);
       if (dir > 0 && destino <= ahora + 1) destino = lista.find(x => x > ahora + 1) ?? destino;
       if (dir < 0 && destino >= ahora - 1) destino = [...lista].reverse().find(x => x < ahora - 1) ?? destino;
+      meta = destino; metaHasta = performance.now() + 1000;
       p.scrollTo({ left: destino, behavior: modo() });
     };
     [[antes, -1], [despues, 1]].forEach(([b, dir]) => b.addEventListener('click', () => {
@@ -268,7 +280,7 @@ def _cur(si):
 # Lo usan la cabecera, la ficha, la estantería del inicio, la página del carrito y el pago. Viaja con la cabecera (antes que
 # cualquier otro guion de la página) y, en las páginas sueltas, con la capa de alta fidelidad.
 # En Shopify: el monto es un ajuste del tema (o el descuento automático de envío) y el carrito es el del tema.
-ENVIO_GRATIS = 300000   # [POR CONFIRMAR: monto real y cobertura]
+ENVIO_GRATIS = 150000   # confirmado por el negocio el 11/12/2026 y en las Políticas v0.5; [POR CONFIRMAR: probar en Shopify $149.999, $150.000 y $150.001 en destinos distintos]
 
 
 def pesos(n):
@@ -321,7 +333,7 @@ def cabecera(actual=None):
     <button class="util solo-movil" type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir el menú">''' + I_MENU + '''<span class="u-txt" aria-hidden="true">Menú</span></button>
     <a class="marca" href="inicio.html" translate="no"><img src="marca/logotipo-tinta.svg" width="156" height="34" alt="Historias que Habitan, ir al inicio"></a>
     <nav class="nav-escritorio" aria-label="Principal">
-      <button type="button" data-abrir-menu aria-haspopup="dialog" aria-controls="menu">Tienda</button>
+      <a href="tienda.html"''' + _cur(actual == 'Todos los artículos') + '''>Tienda</a>
       <a class="nav-nuevo" href="lo-nuevo.html"''' + _cur(actual == 'Lo nuevo') + '''>Lo nuevo</a>
       <a class="nav-desc" href="descuentos.html"''' + _cur(actual in ('Precios especiales', 'Descuentos')) + '''>Precios especiales</a>
       <a href="colecciones.html">Colecciones</a>
@@ -369,8 +381,8 @@ def cabecera(actual=None):
         <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
         <li><a href="favoritos.html">Mis favoritos</a></li>
         <li><a href="seguimiento.html">Seguir mi pedido</a></li>
-        <li><a href="quiz-orientacion.html">Ayuda para elegir</a></li>
         <li><a href="por-mayor.html">Por mayor</a></li>
+        <li><a href="quiz-orientacion.html">Ayuda para elegir</a></li>
         <li><a href="#" data-wa>Ayuda por WhatsApp</a></li>
       </ul>
     </nav>
@@ -379,55 +391,106 @@ def cabecera(actual=None):
 '''
 
 
+# ---------------------------------------------------------------- Redes sociales del pie (14/12/2026)
+# Pedido del negocio: TikTok, Instagram, Facebook y Pinterest en el pie. Los enlaces llevan a la página de cada red mientras no
+# estén las cuentas de la tienda [POR CONFIRMAR]; en Shopify salen de Configuración del tema → Redes sociales.
+# Íconos de una tinta con la forma oficial de cada marca (trazos de Simple Icons, CC0; el de Instagram, con rect y círculos).
+REDES = (
+    ('Instagram', 'https://www.instagram.com/',
+     '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>'
+     '<circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/>'),
+    ('TikTok', 'https://www.tiktok.com/',
+     '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>'),
+    ('Facebook', 'https://www.facebook.com/',
+     '<path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/>'),
+    ('Pinterest', 'https://www.pinterest.com/',
+     '<path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>'),
+)
+PIE_REDES = ('      <div class="pie-redes">\n        <p class="pie-redes-t" id="pie-redes-t">Síganos en redes</p>\n'
+             '        <ul aria-labelledby="pie-redes-t">'
+             + ''.join('<li><a href="%s" aria-label="Historias que Habitan en %s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">%s</svg></a></li>' % (u, n, svg)
+                       for n, u, svg in REDES)
+             + '</ul>\n        <span class="pendiente">[POR CONFIRMAR: enlace de la cuenta de la tienda en cada red]</span>\n      </div>\n')
+
+
 # ---------------------------------------------------------------- Pie con el boletín
 def _col(titulo, enlaces):
     return ('      <div><h2 class="pie-h">%s</h2><ul>%s</ul></div>\n'
             % (titulo, ''.join('<li><a href="%s"%s>%s</a></li>' % (u, ' data-wa' if u == '#wa' else '', t) for t, u in enlaces))).replace('href="#wa"', 'href="#"')
 
 
+# Identidad de quien vende y responde por los datos (los dio el negocio, 15/12/2026). Única fuente: de aquí salen el aviso común, el pie,
+# Términos y Tratamiento de datos. Copia que no la lee: prototipos/quiz-orientacion.html (si cambia, cambiarla también).
+# Se escriben tal como los dio el negocio; deben coincidir con el RUT. Antes: «[nombre completo o razón social]», «[NIT]» y «[dirección]».
+NOMBRE_LEGAL = 'Paula Andrea Heredia Diaz'
+NIT = '1019080941-8'
+DIRECCION = 'Calle 152 B # 73-26'
+
+
+def junto(dato):
+    """Un dato que no se parte al final del renglón (el NIT se cortaba en el guion)."""
+    return '<span class="junto">' + dato + '</span>'
+
+
+
+# Aviso común de datos (Políticas HqH v0.5, módulo 04 «Autorizaciones y avisos para formularios», 15/12/2026). Va completo
+# antes de las casillas de autorización. La plantilla de fichas lo recibe en sincronizar() y la bienvenida del inicio lo lee de aquí; la copia de
+# prototipos/quiz-orientacion.html se cambia a mano. prototipos/pago.html ya no lo usa: lleva el aviso compacto
+# «Privacidad de sus datos» en el paso 1 (el negocio, 15/12/2026; antes tenía una copia de este aviso).
+# Responsable: «Historias que Habitan» (el negocio, 15/12/2026: «en estos responsables pues es historias que habitan y miembros»).
+# Antes: «[Responsable]» y «[responsable]» (reemplazado el 15/12/2026).
+AVISO_COMUN = 'Historias que Habitan, NIT ' + junto(NIT) + ', ' + junto(DIRECCION) + ', Bogotá, <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a>, +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a> y ejerza sus derechos en contactanos@historiasquehabitan.com.'
+
+
+# Pie. El 15/12/2026 salió «Lámparas» de la columna Tienda («quita lamparas del footer»); sigue en el menú.
 FOOTER = '''<footer class="pie">
   <div class="ancho">
     <div class="pie-cols">
       <div class="pie-invita">
-        <h2 class="pie-invita-t">Suscríbase y entérese de todo</h2>
-        <p>Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
-        <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Sí, quiero suscribirme</button>
+        <h2 class="pie-invita-t">Precios especiales solo para suscriptores</h2>
+        <p>Y le avisamos cuando lleguen piezas nuevas.</p>
+        <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Quiero los precios especiales</button>
       </div>
-''' + _col('Tienda', [('Ver todos los artículos', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Lámparas', 'lamparas.html'), ('Por mayor', 'por-mayor.html')]) \
+''' + _col('Tienda', [('Ver todos los artículos', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Por mayor', 'por-mayor.html')]) \
   + _col('Ayuda', [('Envíos', 'envios.html'), ('Cambios y garantía', 'cambios-y-garantia.html'), ('Reportar una pieza rota', 'pieza-rota.html'), ('Seguir mi pedido', 'seguimiento.html'), ('Preguntas frecuentes', 'preguntas.html'), ('Ayuda por WhatsApp', '#wa')]) \
   + _col('Su cuenta', [('Mi cuenta', 'cuenta.html'), ('Mis favoritos', 'favoritos.html'), ('Avisos de llegada', 'favoritos.html#avisos')]) \
   + _col('La marca', [('Nosotros', 'nosotros.html'), ('Historias', 'historias.html'), ('Términos y condiciones', 'terminos.html'), ('Tratamiento de datos', 'politica-de-datos.html'), ('Política de cookies', 'politica-de-cookies.html')]) + '''    </div>
     <div class="pie-legal">
       <a class="pie-logo" href="inicio.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
       <p class="pie-lema">Objetos que se vuelven herencia.</p>
-      <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia<span class="pendiente"> · [POR CONFIRMAR: razón social, NIT y correo]</span></p>
+''' + PIE_REDES + '''      <p>Historias que Habitan · Decoración y objetos para el hogar · Bogotá, con envíos a todo Colombia</p>
+      <p>''' + NOMBRE_LEGAL + ' · ' + junto('NIT ' + NIT) + ''' · <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a></p>
       <p>Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a></p>
     </div>
   </div>
   <dialog class="suscribir" id="suscribirse" aria-labelledby="sus-t">
     <div class="sus-cab">
-      <h2 id="sus-t">Suscríbase al boletín</h2>
+      <h2 id="sus-t">Precios especiales solo para suscriptores</h2>
       <button class="boton-icono" type="button" data-cerrar-suscribir aria-label="Cerrar">''' + I_CERRAR + '''</button>
     </div>
     <form class="pie-form" novalidate data-boletin>
-      <div class="pf-dos">
-        <div class="pf-campo"><label for="pf-nombre">Nombre y apellido</label>
-          <input id="pf-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="pf-e-nombre"><div id="pf-e-nombre" role="alert"></div></div>
-        <div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
-          <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
-      </div>
-      <div class="pf-dos">
-        <div class="pf-campo"><label for="pf-celular">Celular</label>
-          <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-a-celular pf-e-celular"><span class="pf-ayuda" id="pf-a-celular">Diez dígitos. Por ahí le avisamos por WhatsApp.</span><div id="pf-e-celular" role="alert"></div></div>
-        <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
-          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
-      </div>
-      <label class="pf-casilla"><input type="checkbox" id="pf-datos" name="datos" aria-describedby="pf-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
+      <div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
+        <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
+      <div class="pf-campo"><label for="pf-celular">Celular para WhatsApp</label>
+        <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div>
+      <p class="aviso-datos">''' + AVISO_COMUN + '''</p>
+      <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="novedades-correo" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
+      <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" name="novedades-wa" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="pf-e-datos" role="alert"></div>
-      <button type="submit" class="pf-boton">Sí, quiero suscribirme</button>
-      <p class="pf-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
+      <button type="submit" class="pf-boton">Quiero los precios especiales</button>
+      <p class="pf-chica">Puede darse de baja cuando quiera.</p>
     </form>
-    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, le avisaremos</p><p class="pf-ok-d"></p></div>
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya le llegarán los precios especiales</p><p class="pf-ok-d"></p>
+      <form class="pie-mas" novalidate>
+        <p class="pie-mas-t">Si quiere, cuéntenos un poco más</p>
+        <div class="pf-campo"><label for="pf-nombre">Su nombre <small>(opcional)</small></label>
+          <input id="pf-nombre" name="nombre" type="text" autocomplete="given-name"></div>
+        <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
+          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+        <button type="submit" class="pf-boton">Guardar</button>
+        <button type="button" class="pf-boton sec" data-cerrar-suscribir>Seguir mirando</button>
+      </form>
+    </div>
   </dialog>
 </footer>
 '''
@@ -435,9 +498,19 @@ FOOTER = '''<footer class="pie">
 # Aviso de cookies, WhatsApp flotante y avisos para lectores de pantalla: van con el pie en todas las páginas
 I_WA = ('<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.85L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/>'
         '<path d="M9.2 8.6c-.3 2.9 2.3 5.8 5.3 6.2l1-1.3-1.7-1-.7.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.7-1-1.7z"/></svg>')
+# Aviso de cookies (15/12/2026): texto y botones de «Autorizaciones y avisos para formularios» (Políticas HqH v0.5, módulo 04):
+# «Solo necesarias» · «Configurar» · «Aceptar todas» con el mismo peso; el panel trae medición y publicidad apagadas y «Guardar
+# preferencias». Antes: dos botones, «Solo las necesarias» y «Aceptar todas» (reemplazado el 15/12/2026). La lógica está en base.js.
 EXTRAS = '''<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies necesarias para que la tienda funcione y, si usted acepta, otras para medir las visitas. <a href="politica-de-cookies.html">Política de cookies</a> <span class="pendiente">[POR CONFIRMAR: texto legal]</span></p>
-  <div><button class="boton secundario" type="button" data-cookies="necesarias">Solo las necesarias</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
+  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con su permiso, medimos visitas y resultados de anuncios. Puede decidir por separado y cambiar su elección cuando quiera. Consulte la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
+  <div class="cookies-botones"><button class="boton secundario" type="button" data-cookies="necesarias">Solo necesarias</button><button class="boton secundario" type="button" data-cookies-configurar aria-expanded="false" aria-controls="cookies-panel">Configurar</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
+  <fieldset class="cookies-panel" id="cookies-panel" hidden>
+    <legend>Elija qué permite</legend>
+    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y su elección. Siempre activas.</span></label>
+    <label class="casilla"><input type="checkbox" name="medicion"><span>Medición: visitas, páginas, búsquedas y compras.</span></label>
+    <label class="casilla"><input type="checkbox" name="publicidad"><span>Publicidad: qué anuncios traen visitas o compras.</span></label>
+    <button class="boton secundario" type="button" data-cookies-guardar>Guardar preferencias</button>
+  </fieldset>
 </div>
 <a class="wa-flotante" href="#" data-wa aria-label="Ayuda por WhatsApp">''' + I_WA + '''</a>
 <p id="aviso-proto" hidden style="position:fixed;left:16px;right:88px;bottom:16px;z-index:30;max-width:420px;background:var(--tinta);color:var(--hueso);padding:12px 16px;border-radius:6px;font-size:.9375rem">Prototipo: esta página todavía no existe.</p>
@@ -456,6 +529,7 @@ dialog.panel:not([open]){display:none!important}
 .util{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:54px;min-height:56px;padding:4px 2px;background:none;border:0;border-radius:2px;color:var(--tinta);font:500 .8125rem/1.15 var(--texto);text-decoration:none;cursor:pointer}
 .util:hover{background:var(--suave)}
 .util .icono{width:24px;height:24px}
+.util .u-txt{white-space:nowrap}   /* «Mi cuenta» (con sesión) no se parte en dos líneas: cabe en 360 px y aún sobran 36 px (11/12/2026) */
 .util .contador{top:2px;right:calc(50% - 24px)}
 /* Celular y tableta: Menú, Ingresar, Favoritos y Carrito llevan su palabra de 13 px bajo el ícono (decidido el 07/12/2026:
    un ícono solo no se reconoce). Áreas de 48 × 52 px con 4 px entre ellas. Para que las palabras no se toquen y la fila
@@ -468,7 +542,6 @@ dialog.panel:not([open]){display:none!important}
 }
 @media (max-width:419px){.cabecera .marca{padding:0}}
 @media (max-width:374px){.cabecera .marca img{height:23px}}
-.util.con-sesion .icono{color:var(--borgona)}
 .u-largo{display:none}
 .solo-escritorio{display:none!important}
 .icono.chico{width:18px;height:18px}
@@ -527,15 +600,13 @@ dialog.panel:not([open]){display:none!important}
 .pie-invita p{margin:0;max-width:34ch;color:var(--cafe-humo)}
 .pie-invita .boton{margin-top:var(--s2)}
 /* Ventana de suscripción: centrada en escritorio, hoja desde abajo en celular */
-.suscribir{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:var(--s5);border:0;border-radius:2px;background:var(--hueso);color:var(--tinta);box-shadow:0 16px 40px rgba(49,38,32,.18);overflow:auto;overscroll-behavior:contain}
+.suscribir{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:var(--s5);border:0;border-radius:2px;background:var(--hueso);color:var(--tinta);box-shadow:0 16px 40px rgba(49,38,32,.18);overflow:auto;overscroll-behavior:contain}
 .suscribir:not([open]){display:none}
 .suscribir::backdrop{background:rgba(49,38,32,.48)}
 .sus-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
 .sus-cab h2{margin:0;padding-top:6px;font:600 1.75rem/1.15 var(--titulo)}
 .suscribir .pf-ok{background:var(--suave)}
 @media (max-width:599px){.suscribir{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}}
-.pf-dos{display:grid;gap:0 var(--s3)}
-@media (min-width:480px){.pf-dos{grid-template-columns:1fr 1fr}}
 .pf-campo{margin-bottom:var(--s3)}
 .pf-campo label{display:block;margin-bottom:var(--s1);font-weight:500;color:var(--tinta)}
 .pf-campo label small{font-weight:400;font-size:.9375rem;color:var(--mocha)}
@@ -545,10 +616,18 @@ dialog.panel:not([open]){display:none!important}
 .pf-casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s1) 0;color:var(--tinta);cursor:pointer}
 .pf-casilla input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tinta)}
 .pf-casilla a,.pie .pf-casilla a{display:inline;min-height:0}
+.aviso-datos{font-size:.9375rem;line-height:1.5;color:var(--cafe-humo);margin:var(--s3) 0;max-width:68ch}
+.aviso-datos a,.pie .aviso-datos a{color:inherit;text-decoration:underline;display:inline;min-height:0}
 .pf-error{display:flex;gap:var(--s2);margin:var(--s1) 0 var(--s2);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--error);background:var(--error-fondo);border-radius:2px}
 .pf-error::before{content:"!";flex:none;width:18px;height:18px;display:grid;place-content:center;font-weight:500;font-size:.75rem;border:1.5px solid currentColor;border-radius:50%}
 .pf-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:var(--s3);padding:0 var(--s6);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;border:1px solid var(--tinta);border-radius:2px;background:var(--tinta);color:var(--hueso);cursor:pointer}
 .pf-boton:hover{background:#3E322B}
+/* Segundo botón: del mismo tamaño que el principal y con borde (el negocio quiere que se reconozca como botón) */
+.pf-boton.sec{background:transparent;color:var(--tinta);border-width:2px}
+.pf-boton.sec:hover{background:var(--suave)}
+/* Paso 2 (ya suscrito): nombre y empresa opcionales, bajo una línea; los botones se apilan a todo el ancho */
+.pie-mas{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--perla);text-align:left}
+.pie .pie-mas-t{margin:0 0 var(--s3);font-weight:500;color:var(--tinta)}
 .pie .pf-chica{margin-top:var(--s2);font-size:.9375rem;color:var(--mocha)}
 .pf-ok{padding:var(--s5);background:var(--hueso);border-radius:6px;color:var(--tinta)}
 .pf-ok:focus{outline:2px solid var(--tinta);outline-offset:3px}
@@ -563,10 +642,22 @@ dialog.panel:not([open]){display:none!important}
 .pie-legal p{margin:0 0 var(--s2)}
 .pie-legal a{display:inline;min-height:0}
 /* Botones de compra (ficha, barra, carrito, pago): champaña de la marca con canto ocre de 1,5 px.
-   Letra tinta (10,7:1), brillo fino arriba y sombra neutra; al pasar el cursor se entona y sube 1 px */
-.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(49,38,32,.32);transition:background-color 180ms ease-out,box-shadow 180ms ease-out,translate 180ms ease-out}
-.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22;translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 22px -10px rgba(49,38,32,.38)}
-.boton.comprar:active{translate:0 0;box-shadow:inset 0 1px 2px rgba(49,38,32,.2),0 4px 10px -6px rgba(49,38,32,.28)}
+   Letra tinta (10,7:1), plano: sin sombra ni brillo (11/12/2026); al pasar el cursor se entona */
+.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:500;transition:background-color 180ms ease-out,border-color 180ms ease-out,scale 160ms cubic-bezier(0.23, 1, 0.32, 1)}
+.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22}
+/* Todo lo que se toca responde al pasar el cursor (11/12/2026); también en el inicio, que no carga base.css entero */
+@media (hover:hover){
+  .boton:hover{background:#3E322B;border-color:#3E322B}
+  :is(.boton.sec2,.boton.secundario):hover{background:var(--oatmeal)}
+  :is(.hero,.temporada,.visor-inicio) .boton:hover,.boton.grande:hover{background:var(--oatmeal);border-color:var(--oatmeal)}
+  .hero .boton.sec2:hover{background:rgba(251,250,249,.14);border-color:var(--hueso)}
+  .chips a:hover{background:rgba(251,250,249,.14)}
+  .abrir:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  details>summary:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  :is(.enlace,.enlace-boton,.migas a,.pie-legal a,.faq a,.doc a,main p a:not([class])):hover{text-decoration-thickness:2px}
+  :is(.nueva,.combinan li) a:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .vistas button:not([aria-pressed="true"]):hover{background:var(--suave)}
+}
 /* Fotos de las tarjetas: el acercamiento al pasar el cursor queda dentro del marco */
 .rejilla:not(.estanteria) .tarjeta .foto,.combinan .foto,.blog-foto,.cierre-foto{overflow:hidden}
 @media (min-width:960px){
@@ -602,15 +693,19 @@ dialog.panel:not([open]){display:none!important}
   .util .contador{right:2px}
 }
 @media (max-width:359px){.util .u-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cabecera .util{min-width:44px;min-height:48px;padding:0}.utiles{gap:0}.cabecera .marca img{height:22px}}
+/* Con «reducir movimiento», el menú lateral abre sin deslizarse y el subrayado de la navegación aparece sin trazarse (en todas las páginas, el inicio incluido) */
+@media (prefers-reduced-motion:reduce){
+  #menu[open]{animation:none}
+  .nav-escritorio a::after,.nav-escritorio button::after{transition:none}
+}
 
 '''
 ALTA_CSS = r'''
 /* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
-/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+/* Botones: al presionar ceden un poco (0,97 en 160 ms, salida fuerte), como un botón de verdad; los secundarios con un trazo que se ve */
 @media (prefers-reduced-motion:no-preference){
-  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
-  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
-  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out,ease-out,ease-out,cubic-bezier(0.23, 1, 0.32, 1)}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button):active{scale:.97}
 }
 :is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
 /* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
@@ -627,8 +722,16 @@ p,li,dd{text-wrap:pretty}
 .pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
 .pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
 .pie-logo img{display:block;width:auto;height:96px}
-.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
-.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pie .pie-lema{margin:var(--s3) 0 var(--s5);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+/* Redes sociales: cuatro íconos de una tinta en círculos de 48 px, bajo el lema (14/12/2026) */
+.junto{white-space:nowrap}
+.pie-redes{display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin:0 0 var(--s6)}
+.pie .pie-legal .pie-redes-t{margin:0;font:500 .8125rem/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta)}
+.pie .pie-redes ul{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin:0;padding:0;list-style:none}
+.pie .pie-redes a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--perla);border-radius:50%;color:var(--tinta);transition:color var(--dur) var(--curva),border-color var(--dur) var(--curva)}
+.pie-redes svg{width:22px;height:22px;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.pie .pie-redes a:hover{color:var(--borgona);border-color:currentColor}}
+.pie .pie-legal p:not(.pie-lema,.pie-redes-t){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (min-width:960px){
   .marca img{height:34px}
   .pie-logo img{height:112px}
@@ -640,8 +743,9 @@ p,li,dd{text-wrap:pretty}
 .tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
 @media (prefers-reduced-motion:no-preference){
   .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
-  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
-  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.tarjeta,.nueva) a:hover .foto-img,.guias a:hover .foto-img,.arcos-foto a:hover .foto-img{scale:1.045}
 }
 /* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
 /* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
@@ -649,7 +753,7 @@ p,li,dd{text-wrap:pretty}
 /* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
    (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
 .sin-fondo{display:none}
-.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none;min-height:0}
 .estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
 .estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
 .sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
@@ -669,6 +773,14 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 '''
 SITIO_CSS += ALTA_CSS
 SITIO_CSS += FLECHAS_CSS
+
+# Curvas de movimiento (skill emil:animate, 12/12/2026). Amplían los tokens; --curva y --dur siguen igual.
+# --curva-sale: lo que entra o se asienta (salida fuerte). --curva-mueve: lo que se desplaza en pantalla (hoy sin
+# uso: el revelado de las fotos del inicio, que la usaba, se quitó el 13/12/2026). La pulsación de los botones ya está en ALTA_CSS.
+CURVAS_CSS = r'''/* ===== Curvas de movimiento (herramientas/sitio.py) ===== */
+:root{--curva-sale:cubic-bezier(.23,1,.32,1);--curva-mueve:cubic-bezier(.77,0,.175,1)}
+'''
+SITIO_CSS += CURVAS_CSS
 
 
 # ---------------------------------------------------------------- Comportamiento compartido
@@ -749,13 +861,14 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
   const ok = f.parentElement.querySelector('.pf-ok');
   if ((leer('hqh-bienvenida', null) || {}).suscrito) {
     f.hidden = true; ok.hidden = false; ok.querySelector('.pf-ok-t').textContent = 'Ya está suscrito';
+    ok.querySelector('.pie-mas').hidden = true;
     ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
   }
   const $ = id => document.getElementById(id);
   /* La invitación del pie abre el formulario en su ventana; se cierra con la X, con Esc o tocando fuera de ella */
   const ventana = $('suscribirse');
   if (ventana) document.addEventListener('click', e => {
-    if (e.target.closest('[data-abrir-suscribir]')) { ventana.showModal(); (f.hidden ? ok : $('pf-nombre')).focus(); return; }
+    if (e.target.closest('[data-abrir-suscribir]')) { ventana.showModal(); (f.hidden ? ok : $('pf-correo')).focus(); return; }
     if (e.target.closest('[data-cerrar-suscribir]')) return ventana.close();
     if (e.target === ventana) {
       const r = ventana.getBoundingClientRect();
@@ -766,26 +879,34 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
     const caja = $('pf-e-' + id), campo = $('pf-' + id);
     caja.replaceChildren();
     if (m) { const p = document.createElement('p'); p.className = 'pf-error'; p.textContent = m; caja.append(p); }
-    if (campo.type !== 'checkbox') campo.setAttribute('aria-invalid', m ? 'true' : 'false');
+    if (campo && campo.type !== 'checkbox') campo.setAttribute('aria-invalid', m ? 'true' : 'false');
   }
-  f.addEventListener('change', e => { if (e.target.id === 'pf-datos' && e.target.checked) marcar('datos', ''); });
+  f.addEventListener('change', e => { if (/^pf-novedades-/.test(e.target.id)) { marcar('datos', ''); marcar(e.target.id.endsWith('correo') ? 'correo' : 'celular', ''); } });
   f.addEventListener('submit', e => {
     e.preventDefault();
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
+    const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['nombre', el.nombre.value.trim().includes(' ') ? '' : 'Escriba su nombre y su apellido.'],
-      ['correo', !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', el.datos.checked ? '' : 'Para avisarle, autorice el tratamiento de sus datos.'],
+      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
-    if (primera) return $('pf-' + primera[0]).focus();
+    if (primera) return $('pf-' + (primera[0] === 'datos' ? 'novedades-correo' : primera[0])).focus();
     guardar('hqh-bienvenida', { suscrito: true, fecha: Date.now() });   // [PROTOTIPO] en producción lo guarda la plataforma; el modal ya no aparece
-    evento('suscripcion_boletin', { lugar: 'pie', negocio: !!el.empresa.value.trim() });
+    evento('suscripcion_boletin', { lugar: 'pie' });
     f.hidden = true; ok.hidden = false;
-    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos a ${correo} y por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')} cuando lleguen piezas nuevas o haya precios especiales.`;
+    const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`].filter(Boolean);
+    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos ${donde.join(' y ')}.`;
     ok.focus();
+  });
+  // Paso 2: nombre y empresa opcionales; solo se cuenta si los dejó, nunca el texto
+  const mas = ok.querySelector('.pie-mas');
+  mas.addEventListener('submit', e => {
+    e.preventDefault();
+    evento('suscripcion_datos', { lugar: 'pie', nombre: !!mas.elements.nombre.value.trim(), negocio: !!mas.elements.empresa.value.trim() });
+    ventana.close();
   });
 })();
 
@@ -832,28 +953,21 @@ ALTA_JS = r'''
     .observe(document.body || raiz, { childList: true, subtree: true });
 })();
 
-/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
-   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
-   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+/* El contador del carrito da un saltito al agregar: animación nativa del navegador, sin librerías.
+   Si ya está saltando no vuelve a empezar, y con «reducir movimiento» no salta. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
-    document.documentElement.classList.add('con-motion');
-    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
-      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
-      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('hqh:carrito', () => {
+    if (quieto.matches) return;
+    document.querySelectorAll('.contador:not([hidden])').forEach(c => {
+      if (!c.animate || c.getAnimations().some(a => a.playState === 'running')) return;
+      c.animate([
+        { scale: '1', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        { scale: '1.2', easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+        { scale: '1' }
+      ], { duration: 300 });
     });
-    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
-      const img = el.querySelector('img'); if (!img) return;
-      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
-      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
-    });
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-fav]'); if (!b) return;
-      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
-    });
-    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
-  }).catch(() => {});
+  });
 })();
 '''.replace('__FOTOS__', _fotos.mapa_js())
 SITIO_JS += ALTA_JS
@@ -899,6 +1013,8 @@ def sincronizar(html, actual=None):
         i = comun   # el guion común que va pegado a la cabecera se reemplaza con ella
     _, j = _entre(html, '<dialog class="panel" id="menu"', '</dialog>')
     html = html[:i] + cabecera(actual).rstrip('\n') + html[j:]
+    # Aviso común de datos (hoja del carrito y formularios de la ficha)
+    html = re.sub(r'(<p class="aviso-datos">)Historias que Habitan, NIT .*?(</p>)', lambda m: m.group(1) + AVISO_COMUN + m.group(2), html, flags=re.S)
     # Pie
     i, j = _entre(html, '<footer class="pie">', '</footer>')
     html = html[:i] + FOOTER.rstrip('\n') + html[j:]

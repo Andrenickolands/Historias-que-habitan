@@ -208,7 +208,7 @@ p{margin:0;text-wrap:pretty}
         <button type="button" data-pieza="Jarrón de cerámica"><div class="foto">[FOTO]</div><h3>Jarrón de cerámica</h3><p class="precio">$189.900</p></button>
         <button type="button" data-pieza="Juego de 6 copas"><div class="foto">[FOTO]</div><h3>Juego de 6 copas</h3><p class="precio">$129.900</p></button>
       </div>
-      <div id="t-detalle" hidden><div class="foto">[FOTO]</div><h3 id="t-nombre" tabindex="-1"></h3><p class="precio">Precio con IVA incluido</p><div class="barra-demo"><button class="boton secundario" type="button" id="t-volver">Volver a la lista</button></div></div>
+      <div id="t-detalle" hidden><div class="foto">[FOTO]</div><h3 id="t-nombre" tabindex="-1"></h3><p class="precio" id="t-precio"></p><div class="barra-demo"><button class="boton secundario" type="button" id="t-volver">Volver a la lista</button></div></div>
     </div></div>
   </section>
 
@@ -310,7 +310,7 @@ $('t-lista').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   b.querySelector('.foto').style.viewTransitionName = 'foto';
   cambiar(() => { b.querySelector('.foto').style.viewTransitionName = ''; $('t-detalle').querySelector('.foto').style.viewTransitionName = 'foto';
-    $('t-nombre').textContent = b.dataset.pieza; $('t-lista').hidden = true; $('t-detalle').hidden = false; $('t-detalle').dataset.de = b.dataset.pieza; $('t-nombre').focus(); });
+    $('t-nombre').textContent = b.dataset.pieza; $('t-precio').textContent = b.querySelector('.precio').textContent; $('t-lista').hidden = true; $('t-detalle').hidden = false; $('t-detalle').dataset.de = b.dataset.pieza; $('t-nombre').focus(); });
 });
 $('t-volver').onclick = () => {
   const b = $('t-lista').querySelector(`[data-pieza="${$('t-detalle').dataset.de}"]`);

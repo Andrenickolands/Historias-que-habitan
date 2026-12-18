@@ -1,5 +1,7 @@
 """Secciones 1, 4 y 6 del inicio (prototipos/inicio.html).
-1: hero con la lámpara que se arma por capas al bajar y se enciende (como el video de referencia), sin JavaScript.
+1: portada (foto o video de una mesa puesta, sin efecto de scroll). 2b: «Domingos en familia», la sala con el florero al fondo;
+al bajar, la cámara se acerca a la mesa y, en un plano cercano, una mano apoya un pocillo con tinto (14/12/2026; antes, la
+firma de la marca sobre un bodegón por capas). Va entre «Elija por tipo de pieza» y «¿Qué lo trae hoy?».
 4: «¿Qué lo trae hoy?» con tarjetas en arco y la pieza saliendo del arco (diseño de team-showcase, adaptado).
 6: categorías por tipo en tarjetas con flechas, como en el video.
 Uso: python herramientas/inicio_secciones.py prototipos
@@ -11,162 +13,357 @@ import arte as _arte
 from arte import arte
 from catalogo import estado as estado_pieza, texto_pocas, texto_unidades
 import sitio as _sitio   # cabecera, menú, pie con boletín y favoritos
+import fotos             # fotos de ejemplo del inicio (fotos/escenas): hero por capas y materiales
 _arte._n[0] = 1000  # ids propios: la galería de colecciones, en la misma página, usa pz1, pz2…
 
 ARCHIVO = os.path.join(sys.argv[1], 'inicio.html')
 
-# ---------- 1 · Hero: la escultura se arma por capas, se posa en su pedestal y gira ----------
-ESC = 'M86 286 H114 V272 Q144 252 136 204 Q130 164 100 140 Q74 164 66 202 Q58 248 86 272 Z'
-# Degradados y recorte compartidos por todas las capas (un solo SVG oculto; no display:none para que funcionen en todos los navegadores)
-DEFS = ('<svg class="defs-3d" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
-        '<linearGradient id="esc-c" x1="0" x2="1"><stop offset="0" stop-color="#B9B2A8"/><stop offset=".22" stop-color="#E9E5DF"/>'
-        '<stop offset=".42" stop-color="#FBFAF8"/><stop offset=".7" stop-color="#E6E1DA"/><stop offset="1" stop-color="#A79F95"/></linearGradient>'
-        '<linearGradient id="esc-h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-        '<clipPath id="esc-k"><path d="%s"/></clipPath></defs></svg>' % ESC)
-CUERPO = '<path d="%s" fill="url(#esc-c)" stroke="#9E968C" stroke-width=".6"/>' % ESC
+# ---------- 1 · Portada y 2b · escena con scroll (13/12/2026) ----------
+# Lo que se aprendió de la competencia (docs/competencia-hero.md): las marcas de porcelana y cristal abren con su pieza real en
+# escena (foto o video), un título corto y una sola acción; ninguna tienda colombiana de las revisadas se mueve con el scroll.
+# Por eso la portada no se mueve con el scroll y el efecto pasa a la escena 2b, entre «Elija por tipo de pieza» y
+# «¿Qué lo trae hoy?» (pedido del negocio, 13/12/2026).
+#
+# 1 · Portada: video de 12 s en bucle, sin sonido (13/12/2026, aprobado por el negocio). Sigue como plantilla el video de banco que le
+# gustó al negocio (Pexels 6949594, «una persona poniendo la mesa», de Mikhail Nilov): una mujer con delantal de lino pone la servilleta
+# con su servilletero dorado en el plato de porcelana con filo dorado, deja la copa de cristal tallado y acomoda tulipanes blancos
+# naturales en el florero de cristal; al final la escena pasa a la sala de la misma casa, donde deja la última taza del juego de té.
+# Hecho con Higgsfield (Seedance 2.0, 1080p, 144 créditos) con el video de Pexels como referencia de movimiento, el primer y el último
+# cuadro hechos con Codex (Contexto/ia-inicio/p/plantilla-mesa.txt y plantilla-sala.txt) y las fotos de las piezas como referencia
+# (prompt Contexto/ia-inicio/p/portada-video-2.txt). El final se funde con el comienzo para que el bucle no salte. En celular va un
+# recorte 4:5 del mismo clip (no es un video vertical propio). La foto de la portada es el primer cuadro del video, para que entre sin
+# salto. La versión anterior (mesa al atardecer que pasa a la sala) quedó en Contexto/ia-inicio/video-portada/v1/.
+# Corre en bucle sin sonido, no arranca con «reducir movimiento» ni con ahorro de datos y se pausa fuera de la pantalla. Sin botón de
+# pausa: decisión del negocio (13/12/2026), aunque WCAG 2.2.2 lo pide para lo que se mueve más de 5 s. En Shopify: sección «Portada».
+PORTADA_FOTO = 'fotos/escenas/portada-mesa%s.webp'
+PORTADA_VIDEO = 'videos/portada.mp4'       # escritorio, 16:9, 1920 × 1080
+PORTADA_VIDEO_M = 'videos/portada-m.mp4'   # celular, 4:5, 720 × 900 (recorte del mismo clip que sigue a cada plano)
+
+# 2b · «Domingos en familia». El 14/12/2026 reemplazó el bodegón por capas (Contexto/ia-inicio/capas/) y ese mismo día se rehízo
+# dos veces. Primera versión: repetía el juego de té, la copa y el florero del video de la portada. Segunda: piezas reales del
+# inventario en un comedor, con cambio de foco al ánfora del frente (capas jar-*, guardadas en Contexto/ia-inicio/capas/jardin-anterior/).
+# Tercera (pedido del negocio: «mantengamos los pocillos, en una sala con la visita; el jarrón al fondo en alguna esquina; el
+# efecto de scroll hazlo con otra cosa»): la sala de la visita con el cambio de luz de tarde a atardecer. No se llegó a publicar.
+# Cuarta, la vigente (pedido del negocio, 14/12/2026: «debe ser en una sala, con el florero al fondo, y cuando se hace scroll hay
+# una transición con una mano colocando un pocillo con tinto en una mesa, para mostrarlo en un plano cercano»; «fotos con codex
+# con efecto scroll»): la sala con los pocillos Jardín de Casa (PJH-403) en la mesa de centro y, al fondo en una esquina, el
+# ánfora con borde dorado (PJH-51) con el ramo crema y durazno (PJH-300-2). Al bajar, la cámara se acerca a la mesa y pasa a un
+# plano cercano donde una mano baja un pocillo con tinto y lo apoya en su plato. Fotos del Drive del negocio en
+# Contexto/drive-banner-2b-2026-12-14/; escenas hechas con Codex (sin créditos), prompts p/sala-escena.txt, p/sala-mano.txt,
+# p/sala-cerca.txt (la misma mesa sin la mano) y p/sala-mano-verde.txt (la mano sobre verde, para recortarla); las capas las
+# arma Contexto/ia-inicio/capas-sala.py. 1536 × 1024; en celular, recortes cuadrados -m (900 × 900).
+HERO_FOTO = 'fotos/escenas/sala-visita%s.webp'   # la visita: es la foto quieta y la última capa (14/12/2026; antes, la sala vacía)
+# Orden de apilado: la sala, que se acerca a la mesa; encima, el plano cercano (la mesa sin la mano), la sombra del pocillo y
+# la mano con el pocillo. Las tres últimas se mueven juntas (el guion las pone en .bod-plano)
+HERO_CAPAS = (('ancha', 'sala-visita'), ('cerca', 'sala-cerca'), ('sombra', 'sala-sombra'), ('mano', 'sala-mano'))
+# (14/12/2026, a pedido del negocio: «La primer imagen sola sin la gente quítala, ahí va la gente sentada y luego el pocillo en
+# primer plano». La toma ancha es la visita: tres señoras tomando tinto en la sala; la cámara entra a la mesa y pasa al plano
+# cercano, donde una mano apoya un pocillo con tinto. Reemplazado el mismo día: la escena empezaba en la sala vacía
+# (sala-escena) y terminaba saliendo de la mesa a la visita.)
+# Una sola tabla de tiempos para el movimiento de la 2b (14/12/2026): capa, movimiento (MOV en el guion), curva y el tramo del
+# recorrido fijo en que ocurre, en % del rango «contain» de la sección. Sirve igual en escritorio y celular, con o sin
+# animation-timeline (sin él, el guion mueve las mismas animaciones con el scroll). La cámara entra con --curva-mueve; lo que
+# entra en cuadro frena al final (--curva-sale)
+CURVA_MUEVE, CURVA_SALE = 'cubic-bezier(.77,0,.175,1)', 'cubic-bezier(.33,1,.68,1)'
+TRAMOS = (('.bod-frase:nth-child(1)', 'frase', 'linear', 0, 10),    # la visita: la vajilla bonita
+          ('.bod-ancha', 'acerca', CURVA_MUEVE, 10, 44),               # la cámara entra a la mesa de centro
+          ('.bod-plano', 'funde', 'linear', 34, 46),                   # se funde con el plano cercano
+          ('.bod-plano', 'sigue', 'linear', 34, 100),                  # y sigue entrando, despacio
+          ('.bod-mano', 'mano', CURVA_SALE, 46, 76),                   # la mano baja con el pocillo y se posa
+          ('.bod-sombra', 'funde', 'linear', 66, 75),                  # el plato toca la madera
+          ('.bod-frase:nth-child(2)', 'frase', 'linear', 56, 70),      # mientras la mano sirve: el tinto
+          ('.bod-frase:nth-child(3)', 'frase', 'linear', 82, 94))      # el pocillo ya en la mesa: el cierre; queda quieto hasta soltarse
+RECORRIDO = '120svh'   # el recorrido de la escena fija (escritorio y celular): unas dos pantallas de sección a 1440 × 900
+# Frases que tocan la emoción: hoy son tres, una con cada momento (ver FRASES abajo). (Reemplazado el 15/12/2026: «Dos frases
+# que tocan la emoción, una con cada plano».) Sin enlaces (14/12/2026: el negocio pidió quitar los enlaces y la línea de
+# mayoristas, que «no hacían nada ahí»). Las categorías siguen en «Elija por tipo de pieza» (2) y la venta por mayor en
+# «¿Compra para un negocio?»: no se pierde nada. (Reemplazado el 14/12/2026: la segunda frase era «Y cuando la visita se va,
+# las flores se quedan.», que iba con el foco en el ánfora; la de los pocillos era la primera y ahora va con la mano.)
+HERO_ALT = ('Tres señoras toman tinto en pocillos con borde de flores, en una sala con luz de tarde: dos ríen en el sofá, la tercera las escucha desde la poltrona y al fondo hay un ánfora con flores crema y durazno')
+# (Reemplazado el 14/12/2026: «Sala con luz de tarde: pocillos con tinto sobre una mesa de centro de nogal, un sofá de lino con
+# un cojín vino y, al fondo, en la esquina, un ánfora con flores crema y durazno», cuando la foto quieta era la sala vacía.)
+# Tres frases, una con cada momento: la visita, la mano que sirve y el cierre. Son las palabras del negocio (15/12/2026);
+# la primera va en «tú» («quieres») porque así lo pidió el negocio, aunque el resto de la tienda va en «usted».
+# La tercera empieza con «E» porque sigue a la segunda (el negocio la escribió así el 15/12/2026; antes «Historias junto con
+# usted crean el ambiente para su hogar.»).
+# (Reemplazadas el 15/12/2026: «La vajilla bonita sale de la vitrina para consentir a los que más quiere.», «El tinto se prepara con calma y se sirve en los pocillos buenos.» y «Historias y usted crean el ambiente de su hogar.», que había propuesto Claude el 14/12/2026 a partir de las ideas del negocio;
+# y antes «La sala se arregla antes de que suene el timbre.» y «Los pocillos buenos salen cuando llega la visita.», que según el
+# negocio no tenían mucha emoción ni coherencia con la imagen.)
+FRASES = ('La vajilla bonita se alista para consentir a los que más quieres.',
+          'El tinto se prepara con calma y se sirve con cariño.',
+          'E Historias junto con usted crean el ambiente para su hogar.')
+PESO_SALA = '≈ 138 KB en escritorio y ≈ 87 KB en celular'   # la foto quieta (la visita), que también es la toma ancha, la primera capa (antes decía «la última capa»; corregido el 15/12/2026)
+PESO_PLANO = '≈ 106 KB en escritorio y ≈ 82 KB en celular'   # el plano cercano, la sombra y la mano (la visita ya está)
 
 
-def capa(clase, i, dx, dy, dz, rx, rz, cuerpo):
-    return ('<div class="capa %s" style="--i:%d;--dx:%s;--dy:%s;--dz:%s;--rx:%s;--rz:%s"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false">%s</svg></div>'
-            % (clase, i, dx, dy, dz, rx, rz, cuerpo))
+def hero_capas():
+    """La lista de capas (clase y archivo). No van como <img>: el guion las crea solo si hay movimiento y las muestra
+    cuando todas están listas; así la página quieta no lleva imágenes sin src."""
+    return '|'.join('%s %s' % (c, k) for c, k in HERO_CAPAS if fotos._local('escenas', k))
 
 
-CAPAS = ''.join([
-    capa('anillo b1', 4, '-15%', '-20%', '60px', '36deg', '8deg', CUERPO),
-    capa('anillo b2', 3, '13%', '-11%', '40px', '30deg', '-7deg', CUERPO),
-    capa('anillo b3', 2, '-11%', '-3%', '20px', '24deg', '5deg', CUERPO),
-    capa('anillo b4', 1, '9%', '5%', '0px', '18deg', '-4deg', CUERPO),
-    capa('anillo b5', 0, '-6%', '12%', '-20px', '12deg', '3deg', CUERPO),
-])
-# Encima de las capas ya armadas: el brillo que recorre la superficie y el surco que da la vuelta al girar
-SOBRE = ('<div class="sobre"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false"><g clip-path="url(#esc-k)">'
-         '<rect class="haz" x="62" y="130" width="30" height="170" fill="url(#esc-h)"/>'
-         '<path class="surco" d="M101 146 Q 86 196 98 236 Q 104 258 100 272" fill="none" stroke="#B5ADA2" stroke-width="2.4" stroke-linecap="round"/>'
-         '</g></svg></div>')
+def medida_webp(ruta):
+    """Ancho y alto de un .webp (VP8, VP8L o VP8X), para poner width y height sin depender de otra biblioteca."""
+    with open(os.path.join(sys.argv[1], ruta), 'rb') as f:
+        b = f.read(30)
+    t = b[12:16]
+    if t == b'VP8X':
+        return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
+    if t == b'VP8 ':
+        return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+    v = int.from_bytes(b[21:25], 'little')
+    return (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
 
-AMBIENTE = ('<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'
-            '<defs><linearGradient id="h3d-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B382B"/><stop offset="1" stop-color="#34251C"/></linearGradient>'
-            '<linearGradient id="h3d-v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D9A0" stop-opacity=".3"/><stop offset="1" stop-color="#F4D9A0" stop-opacity="0"/></linearGradient></defs>'
-            '<rect width="600" height="600" fill="url(#h3d-p)"/><path d="M36 40 H196 V440 H36 Z" fill="url(#h3d-v)"/>'
-            '<path d="M116 40 V440 M36 240 H196" stroke="#FBFAF9" stroke-opacity=".08" stroke-width="3"/>'
-            '<rect x="420" y="96" width="112" height="144" fill="#4F3C2F" stroke="#6E5642" stroke-width="6"/>'
-            '<path d="M438 214 Q476 148 514 214" fill="none" stroke="#8A7360" stroke-width="2"/></svg>')
 
-HERO_HTML = """  <section class="sec hero-sec" style="border-top:0" aria-labelledby="s1">
-    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Ver todos los artículos (tienda)</span><span>Movimiento fuerte, en tres tiempos: se arma por capas, se posa en su pedestal y gira</span><span>0 KB de JavaScript · capas ≈ 6 × 30 KB · giro: 24 fotos ≈ 15 KB c/u, después de cargar</span></p>
-    <div class="hero3d">
-      <div class="pin">
-        <div class="hero">
-          <div class="texto">
-            <h1 id="s1">Piezas que se miran desde todos sus lados</h1>
-            <p class="sub">Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen.</p>
-            <div class="ctas"><a class="boton" href="tienda.html">Ver todos los artículos</a><a class="boton sec2" href="quiz-orientacion.html">Ayúdeme a elegir</a></div>
-            <p class="firma-hero">Hay objetos que no solo decoran. Cuentan historias.</p>
-          </div>
-          <div class="escenario3d" role="img" aria-label="Escultura curva blanca sobre un pedestal, en una sala con luz de tarde">
-            %(defs)s
-            <div class="amb">%(ambiente)s</div>
-            <div class="halo3d"></div>
-            <div class="pedestal"></div>
-            <div class="figura3d">
-              <div class="sombra"></div>
-              <div class="giro">%(capas)s%(sobre)s</div>
-            </div>
-            <a class="pieza-hero" href="pieza-escultura-curva-blanca.html">Escultura curva blanca · $179.900</a>
-            <p class="pista-baje" aria-hidden="true">Baje para verla armarse y girar</p>
-            <p class="etq">[En producción: recortes de la escultura real por capas y 24 fotos de ella girando, o un render de su modelo 3D]</p>
-          </div>
-        </div>
+HERO_HTML = """  <section class="sec pv-sec" aria-labelledby="s1">
+    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Quiero ver cosas para el hogar (tienda)</span><span>Movimiento: la foto se asienta una vez al cargar; no se mueve con el scroll (el efecto de scroll está en 2b, después de «Elija por tipo de pieza»). Con video: bucle sin sonido, sin botón de pausa (decisión del negocio); con «reducir movimiento» o ahorro de datos queda la foto</span><span>Peso: foto ≈ 126 KB en escritorio y ≈ 40 KB en celular, primera en cargar; el video (≈ 2,7 MB en escritorio, ≈ 0,9 MB en celular) se pide después de cargar la página</span><span class="pendiente">[EJEMPLO: video hecho con IA (Higgsfield) a partir de fotos de piezas del catálogo: una mujer pone la mesa con piezas como las del catálogo y la escena pasa a la sala, donde deja el juego de té. Se cambia por un video propio cuando lo haya]</span></p>
+    <div class="pv"%(datos)s>
+      <div class="pv-medio">
+        <picture><source media="(max-width:959px)" srcset="%(fm)s" width="720" height="900"><img class="pv-poster" src="%(fd)s" width="1920" height="1080" alt="Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos" fetchpriority="high" decoding="async"></picture>%(video)s
+      </div>
+      <div class="pv-texto">
+        <h1 id="s1">Decoración y regalos para el hogar</h1>
+        <p class="sub">Descubra vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a su hogar.</p>
+        <div class="ctas"><a class="boton" href="tienda.html">Quiero ver cosas para el hogar</a></div>
       </div>
     </div>
   </section>
-""" % {'defs': DEFS, 'ambiente': AMBIENTE, 'capas': CAPAS, 'sobre': SOBRE}
+""" % {'fd': PORTADA_FOTO % '', 'fm': PORTADA_FOTO % '-m',
+       'datos': (' data-video data-escritorio="%s" data-celular="%s"' % (PORTADA_VIDEO, PORTADA_VIDEO_M or PORTADA_VIDEO)) if PORTADA_VIDEO else '',
+       'video': '\n        <video class="pv-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' if PORTADA_VIDEO else ''}
 
-HERO_CSS = """/* 1 · Hero en tres tiempos, como el video de referencia:
-   1) la escultura aparece separada en capas inclinadas y se arma; 2) se posa en su pedestal y aparece la sala;
-   3) gira sobre sí misma mientras la luz recorre su superficie.
-   Solo transform y opacity. Escritorio: ligado al scroll con la sección fija. Celular: ligado a la entrada de la escena.
-   Sin soporte: se arma y da una vuelta sola al cargar, y se detiene. Movimiento reducido: armada, de frente y quieta. */
-.hero{background:var(--espresso);color:var(--hueso);display:grid;margin:0 calc(var(--s4) * -1)}
-.hero .texto{padding:var(--s6) var(--s4);position:relative;z-index:1}
-/* La frase de la marca firma la portada, en la cursiva de los títulos y bajo los botones (no como etiqueta sobre el título) */
-.hero .firma-hero{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid rgba(244,217,160,.32);max-width:26ch;font:italic 500 1.375rem/1.3 var(--titulo);color:var(--champagne)}
-.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.02;max-width:12ch}
-@media (max-width:599px){.hero .ctas .boton{flex:1 1 100%}}
-.hero .sub{margin-top:var(--s3);color:var(--oatmeal);max-width:42ch}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
-.hero .boton{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
-.hero .boton.sec2{background:transparent;color:var(--hueso)}
-.hero :focus-visible{outline-color:var(--champagne)}
-.defs-3d{position:absolute;width:0;height:0;overflow:hidden}
-.escenario3d{position:relative;overflow:hidden;aspect-ratio:4/5;background:#2C1F18}
-.escenario3d .amb,.escenario3d .amb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.halo3d{position:absolute;left:56%;top:30%;width:110%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(244,217,160,.42) 0,rgba(244,194,122,.18) 26%,transparent 62%)}
-.pedestal{position:absolute;left:56%;bottom:0;width:46%;height:13%;translate:-50% 0;background:linear-gradient(90deg,#4E3B2D,#6E5642 45%,#5B4632 80%,#46352A)}
-.pedestal::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:#8A7360}
-.figura3d{position:absolute;left:56%;bottom:10%;height:66%;aspect-ratio:2/3;translate:-50% 0}
-.giro{position:absolute;inset:0;perspective:900px}
-.sombra{position:absolute;left:22%;right:22%;bottom:1%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,14,10,.55),transparent)}
-.capa,.sobre{position:absolute;inset:0}
-.capa svg,.sobre svg{width:100%;height:100%;display:block;overflow:visible}
-.b1{clip-path:inset(46.5% 0 43% 0)} .b2{clip-path:inset(56.5% 0 33% 0)} .b3{clip-path:inset(66.5% 0 23% 0)}
-.b4{clip-path:inset(76.5% 0 13.8% 0)} .b5{clip-path:inset(85.8% 0 0 0)}
-.pista-baje{display:none;position:absolute;left:0;right:0;bottom:var(--s4);z-index:2;text-align:center;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--oatmeal)}
-.escenario3d .etq{position:absolute;left:var(--s3);right:var(--s3);top:var(--s3);font-size:.75rem;color:var(--piedra)}
-/* La pieza de la escena, con su precio: un acceso directo a su ficha que no compite con el botón principal */
-.pieza-hero{position:absolute;right:var(--s4);bottom:var(--s4);z-index:3;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s4);border-radius:999px;background:rgba(31,24,20,.78);border:1px solid rgba(251,250,249,.4);color:var(--hueso);font-size:.8125rem;text-decoration:none}
-.pieza-hero:hover{background:rgba(31,24,20,.75)}
-@media (min-width:960px){.pista-baje{right:auto;left:var(--s4);text-align:left}}
-@keyframes armar{from{transform:translate3d(var(--dx),var(--dy),var(--dz)) rotateX(var(--rx)) rotateZ(var(--rz))}}
-@keyframes aparecer{from{opacity:.12}}
-@keyframes mostrar{from{opacity:0}}
-@keyframes subir{from{opacity:0;transform:translateY(40%)}}
-@keyframes girar{25%{transform:scaleX(.62)}50%{transform:scaleX(1)}75%{transform:scaleX(.62)}}
-@keyframes barrer{from{transform:translateX(-46px)}49.9%{transform:translateX(112px)}50%{transform:translateX(-46px)}to{transform:translateX(112px)}}
-@keyframes rodear{22%{transform:translateX(24px);opacity:.25}25%{opacity:0}75%{transform:translateX(-24px);opacity:0}78%{opacity:.25}}
-@keyframes pista{to{opacity:0}}
-.haz,.surco{transform-box:view-box}
-/* Sin soporte de animaciones ligadas al scroll: se arma, se posa y da una vuelta al cargar; después queda quieta */
-.capa{animation:armar 1.2s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--i) * .12s) both}
-.pedestal{animation:subir .8s cubic-bezier(.2,.7,.2,1) .15s both}
-.escenario3d .amb,.halo3d{animation:aparecer 1s ease 1.4s both}
-.sobre{animation:mostrar .3s ease 2s both}
-.giro,.sombra{animation:girar 3.2s ease-in-out 2.1s both}
-.haz{animation:barrer 3.2s ease-in-out 2.1s both}
-.surco{animation:rodear 3.2s ease-in-out 2.1s both}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    /* Celular: avanza mientras la escena entra en pantalla, sin fijar la sección */
-    .escenario3d{view-timeline:--e3d block}
-    .capa{animation:armar linear both;animation-timeline:--e3d;animation-range:cover calc(6% + var(--i) * 3%) cover calc(30% + var(--i) * 3%)}
-    .pedestal{animation:subir linear both;animation-timeline:--e3d;animation-range:cover 4% cover 24%}
-    .escenario3d .amb,.halo3d{animation:aparecer linear both;animation-timeline:--e3d;animation-range:cover 34% cover 46%}
-    .sobre{animation:mostrar linear both;animation-timeline:--e3d;animation-range:cover 42% cover 46%}
-    .giro,.sombra{animation:girar linear both;animation-timeline:--e3d;animation-range:cover 46% cover 78%}
-    .haz{animation:barrer linear both;animation-timeline:--e3d;animation-range:cover 46% cover 78%}
-    .surco{animation:rodear linear both;animation-timeline:--e3d;animation-range:cover 46% cover 78%}
-  }
-  @media (min-width:960px) and (prefers-reduced-motion:no-preference){
-    /* Escritorio: la sección queda fija mientras se baja 1,4 pantallas; quien baja controla la velocidad y puede devolverse */
-    .hero3d{height:240vh;view-timeline:--h3d block}
-    .pin{position:sticky;top:0}
-    .capa{animation-timeline:--h3d;animation-range:contain calc(var(--i) * 4%) contain calc(24% + var(--i) * 4%)}
-    .pedestal{animation-timeline:--h3d;animation-range:contain 0% contain 20%}
-    .escenario3d .amb,.halo3d{animation-timeline:--h3d;animation-range:contain 30% contain 50%}
-    .sobre{animation-timeline:--h3d;animation-range:contain 44% contain 50%}
-    .giro,.sombra,.haz,.surco{animation-timeline:--h3d;animation-range:contain 50% contain 95%}
-    .pista-baje{display:block;animation:pista linear both;animation-timeline:--h3d;animation-range:contain 0% contain 8%}
-  }
+# 2b · Escena con scroll: va entre «Elija por tipo de pieza» (2) y «¿Qué lo trae hoy?» (3). Texto del negocio (14/12/2026).
+# La firma del manual («Hay objetos que no solo decoran. Cuentan historias.») pasó al cierre (14) para no perderla.
+ESCENA_HTML = """  <section class="sec bod-sec" aria-labelledby="s2b">
+    <p class="nota"><b>2b</b><span>Deseo: la visita de un domingo en familia, con piezas reales del inventario</span><span>CTA: ninguna, a pedido del negocio (14/12/2026): la sección emociona. Las categorías están en 2 y la venta por mayor en «¿Compra para un negocio?»</span><span>Movimiento: la visita y el pocillo. La escena queda fija bajo la cabecera (escritorio y celular): con la primera frase, tres señoras toman tinto en la sala, con el florero al fondo; al bajar, la cámara se acerca a la mesa de centro y pasa a un plano cercano, donde una mano baja un pocillo con tinto (segunda frase) y lo apoya en su plato, en primer plano; con el pocillo en la mesa, la tercera frase. Con «reducir movimiento» o sin el guion: la foto de la visita, quieta, con las tres frases</span><span>Peso: la foto de la visita %(peso_sala)s, diferida; el plano cercano, la mano y la sombra %(peso_plano)s, solo si hay movimiento y cuando la sección está cerca</span><span>Piezas: pocillos Jardín de Casa (PJH-403) en la mesa de centro, en la mano y en las manos de las señoras; al fondo, en la esquina, ánfora con borde dorado (PJH-51) con el ramo de flores abiertas crema con matices durazno (PJH-300-2)</span><span class="pendiente">[EJEMPLO: fotos hechas con IA (Codex) a partir de las fotos de esas piezas en el Drive del negocio. Se reemplazan por fotos propias: la sala con la visita y, desde un mismo trípode, el plano cercano de la mesa, una vez sin la mano y otra con la mano poniendo el pocillo]</span></p>
+    <div class="bodegon" data-bodegon>
+      <div class="bod-pin">
+        <div class="bod-escena">
+          <picture><source media="(max-width:959px)" srcset="%(m)s" width="900" height="900"><img class="bod-foto" src="%(d)s" width="1536" height="1024" alt="%(alt)s" loading="lazy" decoding="async"></picture>
+          <div class="bod-capas" aria-hidden="true" data-capas="%(capas)s"></div>
+        </div>
+        <div class="bod-texto">
+          <h2 id="s2b" class="bod-titulo">Descubra esas cosas que acompañan los domingos en familia</h2>
+          <div class="bod-frases">
+%(frases)s
+          </div>
+        </div>
+      </div>
+      <div class="bod-recorrido" aria-hidden="true"></div>
+    </div>
+  </section>
+""" % {'d': HERO_FOTO % '', 'm': HERO_FOTO % '-m', 'capas': hero_capas(), 'alt': HERO_ALT,
+       'peso_sala': PESO_SALA, 'peso_plano': PESO_PLANO,
+       'frases': '\n'.join('            <p class="bod-frase">%s</p>' % f for f in FRASES)}
+
+HERO_CSS = """/* 1 · Portada (13/12/2026). Foto de una mesa puesta (y, cuando se apruebe, su video en bucle sin sonido). No se mueve con
+   el scroll. Celular: la foto en 4:5 a todo el ancho y el texto debajo, sobre el fondo claro. Escritorio: la foto llena la
+   pantalla menos la cabecera (73 px) y el texto va a la izquierda sobre un velo claro solo donde está el texto. */
+/* A todo el ancho: 100vw incluye la barra de desplazamiento; el guion la mide (--barra) y se resta. Mientras tanto, body
+   recorta lo que sobra para que no aparezca un scroll lateral. */
+body{overflow-x:clip}
+.pv-sec,.bod-sec{padding:0;margin-inline:calc(50% - 50vw + var(--barra,0px) / 2)}
+.pv{position:relative}
+.pv-medio{position:relative;overflow:hidden;aspect-ratio:4/5;background:#E9E2D8}
+.pv-medio picture,.pv-poster,.pv-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.pv-video{opacity:0;transition:opacity 600ms var(--curva)}
+.pv-en-marcha .pv-video{opacity:1}
+.pv-texto{padding:var(--s5) var(--s4) var(--s7);max-width:40rem}
+.pv-texto h1{font-size:clamp(2.25rem,8.6vw,3rem);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.pv-texto .sub{margin-top:var(--s3);color:var(--cafe-humo);max-width:46ch;font-size:1.0625rem}
+.pv-texto .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+@media (max-width:599px){.pv-texto .ctas .boton{flex:1 1 100%}}
+/* Una sola vez, al cargar: la foto se asienta (de 1,05 a 1). Con «reducir movimiento», quieta */
+@media (prefers-reduced-motion:no-preference){
+  .pv-poster,.pv-video{animation:pv-asienta 2400ms cubic-bezier(.23,1,.32,1) both}   /* los dos a la vez: el video entra sin saltar */
+  @keyframes pv-asienta{from{transform:scale(1.05)}}
 }
-@media (prefers-reduced-motion:reduce){.capa,.pedestal,.escenario3d .amb,.halo3d,.sobre,.giro,.sombra,.haz,.surco{animation:none}.surco{opacity:1}}
 @media (min-width:960px){
-  .hero{grid-template-columns:1fr 1.05fr;height:100vh;min-height:560px;margin:0}
-  .hero .texto{padding:var(--s8) var(--s7);align-self:center}
-  .escenario3d{aspect-ratio:auto;height:100%}
+  .pv{--pv-h:max(560px,min(calc(100svh - 73px),62vw))}
+  .pv-medio{aspect-ratio:auto;height:var(--pv-h)}
+  .pv-medio::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(251,250,249,.92) 0,rgba(251,250,249,.78) 30%,rgba(251,250,249,0) 58%)}
+  .pv-texto{position:absolute;z-index:2;top:50%;translate:0 -50%;left:max(var(--s4),calc(50vw - 600px + var(--s4)));padding:0;max-width:min(31rem,40vw)}
+  .pv-texto h1{font-size:clamp(3rem,4.9vw,4.5rem)}
+  .pv-texto .sub{color:var(--tinta);font-size:1.125rem}
 }
+@media (prefers-reduced-motion:reduce){.pv-video{transition:none}}
 
+/* 2b · Escena con scroll «domingos en familia», a todo el ancho (14/12/2026; con la visita desde el 14/12/2026).
+   Movimiento de autor: la visita y el pocillo. Tres señoras toman tinto en la sala, con el florero al fondo; al bajar, la
+   cámara se acerca a la mesa de centro y, ya cerca, la toma ancha se funde con el plano cercano de la mesa (fundido de
+   opacidad: solo aparece la capa de encima, así no hay un paso por transparente). En el plano cercano, una mano baja un
+   pocillo con tinto y lo apoya en su plato, en primer plano; la sombra aparece cuando el plato toca la madera. Las frases van
+   con la visita, con la mano que sirve y con el pocillo ya en la mesa. La escena queda fija bajo la cabecera, en escritorio y en celular. Solo transform, translate y opacity. Los
+   tiempos están en TRAMOS (Python) y los mueve el guion. Sin el guion (JavaScript apagado, ?captura), si falla una capa o con
+   «reducir movimiento»: la foto de la visita, quieta y sin fijar, con las tres frases.
+   --bod-mesa es el centro de la mesa en la foto de la visita (hacia ahí entra la cámara) y --bod-taza el del pocillo en el
+   plano cercano; salen del recorte de cada foto (escritorio: object-position 62% 62%; celular: recortes -m, el de la visita
+   desde x = 636). --mano-desde deja la mano y el pocillo fuera del cuadro, arriba, mientras dura el fundido; de ahí bajan
+   con el brazo, como quien sirve de pie: en escritorio casi en vertical, para que la mano entre al cuadro con el pocillo y el
+   pocillo no flote solo (antes 40% -93%, en diagonal); en celular también casi en vertical, porque la mano queda en el borde
+   derecho del recorte y en diagonal (72% -90%, reemplazado el 15/12/2026) el pocillo entraba solo y la mano después.
+   (Reemplazado el 14/12/2026, a pedido del negocio: la escena empezaba en la sala vacía con «La sala se arregla antes de que
+   suene el timbre.» y, por unas horas, terminaba saliendo de la mesa a la visita; en celular no se fijaba. Reemplazado el
+   14/12/2026: antes el movimiento era la luz, de tarde a atardecer, sobre la misma sala, y antes un cambio de foco de la mesa
+   al ánfora del frente; ver docs/estructura-inicio.md §4b.) */
+.bod-escena{position:relative;overflow:hidden;aspect-ratio:1;background:#D9CDBF;--bod-mesa:32% 71%;--bod-taza:32% 70%;--mano-desde:10% -95%}
+.bod-escena picture,.bod-foto,.bod-capas,.bod-capa,.bod-plano{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bod-foto,.bod-capa{object-fit:cover;object-position:50% 50%}
+.bod-capas{opacity:0;transition:opacity 400ms var(--curva)}
+.con-capas .bod-capas{opacity:1}
+.bod-plano{opacity:0}   /* el plano cercano espera sobre la sala, invisible, hasta que la cámara llega a la mesa */
+.bod-texto{padding:var(--s5) var(--s4) var(--s7);max-width:40rem}
+.bod-texto h2.bod-titulo{font-size:clamp(2rem,8vw,2.75rem);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.bod-frases{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--perla)}
+.bod-frase{margin:0;font:500 1.375rem/1.3 var(--titulo);color:var(--tinta);max-width:24ch;text-wrap:pretty}
+.bod-frase+.bod-frase{margin-top:var(--s3)}
+/* Celular (15/12/2026): escena y frases van fijas juntas bajo la cabecera; con el texto más compacto caben enteras a 390 × 844
+   (antes medían 859 px y la parte de arriba de la escena quedaba bajo la cabecera). En pantallas más bajas el guion achica la
+   escena lo justo (ajustar). Las frases conservan su tamaño de letra: solo se quita aire y se deja la línea más larga. */
+@media (max-width:959px){
+  .bod-texto{padding:var(--s4) var(--s4) var(--s5)}
+  .bod-frases{margin-top:var(--s4);padding-top:var(--s3)}
+  .bod-frase{max-width:none}
+  .bod-frase+.bod-frase{margin-top:var(--s2)}
+}
+.bod-sec{position:relative;z-index:2;overflow-x:clip}   /* clip, no hidden: no vuelve la sección contenedor de scroll */
+.bod-pin{position:relative}
+@media (min-width:960px){
+  /* Alto de la foto: la pantalla menos la cabecera (73 px) */
+  .bodegon{--bod-h:max(600px,calc(100svh - 73px))}   /* toda la pantalla bajo la cabecera: con el tope de 62vw quedaba una franja vacía a 1024 × 768 */
+  .bod-pin{position:relative;height:var(--bod-h)}
+  .bod-escena{position:absolute;inset:0;aspect-ratio:auto;--bod-mesa:60% 74%;--bod-taza:60% 70%;--mano-desde:8% -95%}
+  .bod-foto,.bod-capa{object-position:62% 62%}
+  .bod-escena::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(251,250,249,.9) 0,rgba(251,250,249,.74) 30%,rgba(251,250,249,0) 50%)}   /* el velo termina antes de la mesa: no lava los pocillos ni la mano */
+  .bod-texto{position:absolute;z-index:2;top:50%;translate:0 -50%;left:max(var(--s4),calc(50vw - 600px + var(--s4)));padding:0;max-width:min(28rem,34vw)}   /* sobre la cortina y la pared: no tapa la mesa ni la mano */
+  .bod-texto h2.bod-titulo{font-size:clamp(2.25rem,3.1vw,3.25rem)}
+  .bod-frases{border-color:rgba(42,30,23,.18)}
+  .bod-frase{font-size:clamp(1.375rem,1.7vw,1.625rem)}
+}
+/* Movimiento (14/12/2026): lo arma el guion con TRAMOS, con la línea de tiempo del scroll (ViewTimeline) donde existe y,
+   donde no (Firefox, iPhone antes de iOS 26), moviendo las mismas animaciones con el scroll. Aquí solo lo fijo y los
+   orígenes. (Reemplazado el 14/12/2026: antes eran animaciones de CSS con animation-timeline, y sin él la escena quedaba
+   quieta; en celular no se fijaba y la secuencia ocurría en media pantalla de scroll.) */
+.bod-recorrido{display:none}
+.con-mov .bod-recorrido{display:block;height:__RECORRIDO__}   /* recorrido de la escena fija */
+.con-mov .bod-pin{position:sticky;top:73px}   /* el guion ajusta top a la cabecera y, en pantallas bajas, sube lo justo para ver el texto */
+.bod-ancha{transform-origin:var(--bod-mesa)}   /* la cámara entra a la mesa */
+.bod-plano{transform-origin:var(--bod-taza)}
 """
+
+# 1: si hay video, arranca cuando la página terminó de cargar y se pausa fuera de la pantalla. Con «reducir movimiento», ahorro
+# de datos o ?captura no arranca. 2b: carga las capas solo si se van a mover y cuando la sección está cerca; si una falla,
+# queda la foto completa. Los tiempos salen de TRAMOS (arriba).
+HERO_JS = '''<script>
+(function () {
+  var raiz = document.documentElement;
+  function barra() { raiz.style.setProperty('--barra', (innerWidth - raiz.clientWidth) + 'px'); }
+  barra(); addEventListener('resize', barra);
+  var captura = /[?&]captura/.test(location.search);
+  var cel = !matchMedia('(min-width: 960px)').matches;
+
+  var c = document.querySelector('[data-video]');
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  if (c && !captura && !quieto) {
+    var v = c.querySelector('.pv-video'), visible = true, listo = false;
+    var correr = function () {
+      if (!v.getAttribute('src')) v.src = c.getAttribute(cel ? 'data-celular' : 'data-escritorio');
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    v.addEventListener('playing', function () { c.classList.add('pv-en-marcha'); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (!visible) { if (!v.paused) v.pause(); } else if (listo) correr();
+    }, { threshold: 0.15 }).observe(c);
+    var empezar = function () { listo = true; if (visible) correr(); };
+    if (document.readyState === 'complete') empezar(); else addEventListener('load', empezar);
+  }
+
+  var b = document.querySelector('[data-bodegon]');
+  if (!b || captura) return;
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches || !Element.prototype.animate) return;
+  var caja = b.querySelector('.bod-capas'), lista = (caja && caja.getAttribute('data-capas') || '').split('|').filter(Boolean);
+  if (!lista.length) return;
+  var pin = b.querySelector('.bod-pin'), escena = b.querySelector('.bod-escena'), cab = document.querySelector('.cabecera');
+  b.classList.add('con-mov');   // desde ya: recorrido, fijación y frases, sin esperar a las capas
+  // Fija bajo la cabecera. En celular, si la escena y sus frases no caben, la escena se achica (hasta 60 % de su ancho) para que
+  // se vean enteras; solo si aun así no caben, sube lo justo para que el texto se vea. (Reemplazado el 15/12/2026: antes solo
+  // subía, y a 390 × 844 la parte de arriba de la escena quedaba bajo la cabecera.)
+  var celu = matchMedia('(max-width: 959px)');
+  var ajustar = function () {
+    var alto = cab ? cab.offsetHeight : 0;
+    escena.style.height = escena.style.aspectRatio = '';
+    if (celu.matches) {
+      var falta = pin.offsetHeight - (innerHeight - alto);
+      if (falta > 0) { escena.style.aspectRatio = 'auto'; escena.style.height = Math.round(Math.max(escena.offsetWidth * .6, escena.offsetHeight - falta)) + 'px'; }
+    }
+    pin.style.top = Math.min(alto, innerHeight - pin.offsetHeight) + 'px';
+  };
+  ajustar(); addEventListener('resize', ajustar);
+  if (document.fonts) document.fonts.ready.then(ajustar);   // el alto del texto cambia cuando llegan las letras
+  var TRAMOS = __TRAMOS__;
+  var MOV = {
+    frase: [{ opacity: 0, translate: '-8px 0' }, { opacity: 1, translate: '0 0' }],
+    acerca: [{ transform: 'scale(1)' }, { transform: 'scale(1.7)' }],
+    funde: [{ opacity: 0 }, { opacity: 1 }],
+    sigue: [{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }],
+    mano: [{ translate: getComputedStyle(escena).getPropertyValue('--mano-desde').trim() }, { translate: '0 0' }]
+  };
+  // Con línea de tiempo del scroll, el navegador mueve todo; sin ella, cada animación queda en pausa y el scroll la lleva
+  var vista = 'ViewTimeline' in window ? new ViewTimeline({ subject: b, axis: 'block' }) : null, manual = [];
+  var pintar = function () {
+    var r = b.getBoundingClientRect(), p = 100 * Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    manual.forEach(function (m) { m[0].currentTime = 1000 * Math.min(1, Math.max(0, (p - m[1]) / (m[2] - m[1]))); });
+  };
+  var animar = function (cuales) {
+    TRAMOS.filter(cuales).forEach(function (t) {
+      var el = b.querySelector(t[0]); if (!el) return;
+      var op = { fill: 'both', easing: t[2] };
+      if (vista) { op.timeline = vista; op.rangeStart = 'contain ' + t[3] + '%'; op.rangeEnd = 'contain ' + t[4] + '%'; }
+      else op.duration = 1000;
+      var a = el.animate(MOV[t[1]], op);
+      if (!vista) { a.pause(); manual.push([a, t[3], t[4]]); }
+    });
+    if (!vista) pintar();
+  };
+  if (!vista) {
+    var pend = false;
+    addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; pintar(); }); } }, { passive: true });
+    addEventListener('resize', pintar);
+  }
+  var esFrase = function (t) { return t[0].indexOf('.bod-frase') === 0; };
+  animar(esFrase);
+  // La toma ancha va sola; el plano cercano, la sombra y la mano van juntos en .bod-plano (se funden y se acercan a la vez)
+  var plano = document.createElement('div'); plano.className = 'bod-plano';
+  var capas = function () {
+    Promise.all(lista.map(function (par) {
+      var p = par.split(' '), img = new Image();
+      img.className = 'bod-capa bod-' + p[0]; img.alt = ''; img.decoding = 'async';
+      img.src = 'fotos/escenas/' + p[1] + (cel ? '-m' : '') + '.webp';
+      (p[0] === 'ancha' ? caja : plano).appendChild(img);
+      return img.decode();
+    })).then(function () {
+      caja.appendChild(plano);
+      animar(function (t) { return !esFrase(t); });
+      b.classList.add('con-capas');
+    }).catch(function () {   // si una capa falla: la foto quieta, sin fijar y con las frases
+      b.classList.remove('con-mov'); pin.style.top = ''; escena.style.height = escena.style.aspectRatio = '';
+      removeEventListener('resize', ajustar);
+      manual.length = 0;   // sin esto, el scroll volvía a mover las animaciones canceladas y las frases quedaban ocultas
+      (b.getAnimations ? b.getAnimations({ subtree: true }) : []).forEach(function (a) { a.cancel(); });
+    });
+  };
+  if (!('IntersectionObserver' in window)) return capas();
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); capas(); } }, { rootMargin: '600px 0px' });
+  io.observe(b);
+})();
+</script>
+'''
+
+HERO_CSS = HERO_CSS.replace('__RECORRIDO__', RECORRIDO)
+HERO_JS = HERO_JS.replace('__TRAMOS__', '[' + ', '.join('[%s]' % ', '.join("'%s'" % v if isinstance(v, str) else str(v) for v in t) for t in TRAMOS) + ']')
 
 # ---------- 3 · ¿Qué lo trae hoy? Arcos con una foto de fondo en cada uno (sube junto a las categorías desde el 07/12/2026) ----------
 def colocar(forma, color, vidrio, cx, base, s):
@@ -257,7 +454,7 @@ ARCOS_HTML = ARCOS_HTML.replace('__FLECHAS__', _sitio.flechas('pista-motivos', '
 
 ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
    enlaces reales, foco igual que el cursor, sin superponer en celular, tonos de la marca, entra al verse una vez) */
-.arcos{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s3);perspective:1000px}
+.arcos{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s3)}
 .arcos a{display:flex;flex-direction:column;gap:var(--s3);text-decoration:none;color:var(--tinta)}
 .arco{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;height:280px;padding:var(--s6) var(--s3) 0;border-radius:50% 50% 0 0;background:var(--tono);overflow:hidden;
   transition:transform 250ms cubic-bezier(.2,.7,.2,1),box-shadow 250ms}
@@ -266,18 +463,17 @@ ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco 
 .arco-img{position:absolute;left:8%;right:8%;bottom:0;height:62%}
 .arco-img svg{width:100%;height:100%;display:block}
 .arco-cta{font-weight:500;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px;text-align:center}
-.arcos a:hover .arco,.arcos a:focus-visible .arco{transform:translateY(-10px) scale(1.03);box-shadow:0 14px 28px rgba(49,38,32,.14)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .arcos a:hover .arco{transform:translateY(-10px) scale(1.03);box-shadow:0 14px 28px rgba(49,38,32,.14)}
+}
 .arcos a:focus-visible{outline:none}
 .arcos a:focus-visible .arco-cta{outline:2px solid var(--tinta);outline-offset:4px}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .arcos li{animation:entrar-arco linear both;animation-timeline:view();animation-range:entry calc(5% + var(--i) * 6%) cover calc(22% + var(--i) * 2%)}
-    @keyframes entrar-arco{from{opacity:0;transform:translateY(48px) rotateX(14deg)}}
-  }
-}
 @media (prefers-reduced-motion:reduce){.arco{transition:none}.arcos a:hover .arco,.arcos a:focus-visible .arco{transform:none}}
+/* Al entrar, los arcos de categorías llegan de lado y el último sobresale un momento: la sección recorta lo que sobra a lo
+   ancho, con margen para el realce al pasar el cursor y el anillo de foco */
+section:has(> .carrusel > .arcos){overflow-x:clip;overflow-clip-margin:var(--s4)}
 @media (min-width:960px){
-  .arcos{grid-template-columns:repeat(4,1fr);gap:var(--s4);align-items:end}
+  .arcos{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);align-items:end}
   .arco{height:360px;padding-top:var(--s7)}
   .arco-t{font-size:1.5rem}
 }
@@ -298,7 +494,7 @@ ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco 
   border:1.5px solid rgba(251,250,249,.8);border-radius:2px;font:500 .9375rem/1.2 var(--texto);letter-spacing:.005em;color:var(--hueso);text-decoration:none;
   transition:background-color 200ms,color 200ms}
 .arcos-foto .arco-cta svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.arcos-foto a:hover .arco-img svg,.arcos-foto a:focus-visible .arco-img svg{transform:scale(1.06)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.arcos-foto a:hover .arco-img svg{transform:scale(1.06)}}
 .arcos-foto a:hover .arco-cta,.arcos-foto a:focus-visible .arco-cta{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
 .arcos-foto a:focus-visible .arco-cta{outline:none}
 .arcos-foto a:focus-visible .arco{outline:2px solid var(--tinta);outline-offset:4px}
@@ -329,10 +525,10 @@ CATS = [('Porcelanas y figuras', 'Figuras y piezas para la repisa', 'Ver porcela
         ('Decoraciones del hogar', 'Lámparas y objetos para cada rincón', 'Ver decoración', 'decoracion.html', ('esfera', '#F4F2EE', False))]
 TONOS_CAT = ['#E8DCC6', '#E4D7CC', '#E9E3DC', '#F1E4C9', '#DDD5CA', '#EAD9CF', '#E6E0D4']
 VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
-    <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Suave: los arcos entran al bajar y se levantan al pasar o enfocar (mismo arco de «¿Qué lo trae hoy?»)</span><span>7 recortes ≈ 25 KB · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Con el scroll (escritorio): los arcos llegan de lado, uno tras otro; se levantan al pasar o enfocar</span><span>7 recortes ≈ 25 KB · 0 KB de JavaScript</span></p>
     <div class="cab-vitrina">
       <div><h2 class="t" id="s6">Elija por tipo de pieza</h2>
-      <p class="apoyo">Siete categorías, de la porcelana a las lámparas. Cada pieza tiene su ficha con material, medidas y origen.</p></div>
+      <p class="apoyo">En cada una puede buscar por material, color y tamaño.</p></div>
     </div>
     <div class="carrusel">
     <ul class="arcos arcos-cat pista" id="pista-categorias">
@@ -353,7 +549,11 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio:
 .arcos-cat{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s5) calc(var(--s4) * -1) 0;padding:var(--s4) var(--s4) var(--s2);scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
 .arcos-cat li{flex:0 0 44%;scroll-snap-align:start}
 @media (max-width:959px){.arcos-cat li{animation:none}}
-.arcos-cat .arco{height:250px;padding-top:var(--s5)}
+.arcos-cat .arco{height:280px;padding-top:var(--s5)}
+/* El texto arriba y la pieza en el espacio que queda debajo: la pieza nunca tapa el título ni la línea,
+   aunque ocupen dos renglones (el 13/12/2026 se tapaban en pantallas medianas) */
+.arcos-cat .arco-img{position:relative;left:auto;right:auto;bottom:auto;flex:1 1 0;min-height:0;width:84%;height:auto;margin-top:var(--s2)}
+.arcos-cat .arco-img .recorte-img,.arcos-cat .arco-img svg{position:absolute;inset:0;width:100%;height:100%}
 /* Al pie: «Ver todo», centrado. En reposo solo una línea de bajo contraste (el texto sí tiene contraste pleno);
    al pasar el puntero o enfocar con teclado se llena de color sólido. En pantallas táctiles, el relleno se ve al tocar */
 .ver-todo{display:flex;justify-content:center;margin:var(--s6) 0 0}
@@ -364,10 +564,10 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio:
 .arcos-cat .arco-t{font-size:1.125rem}
 @media (min-width:960px){
   .arcos-cat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s3);overflow:visible;margin:var(--s5) 0 0;padding:0}
-  .arcos-cat .arco{height:300px;padding:var(--s6) var(--s2) 0}
+  .arcos-cat .arco{height:320px;padding:var(--s6) var(--s2) 0}
   .arcos-cat .arco-t{font-size:1.125rem}
   .arcos-cat .arco-d{font-size:.75rem}
-  .arcos-cat .arco-img{left:6%;right:6%;height:58%}
+  .arcos-cat .arco-img{width:90%}
   .arcos-cat .arco-cta{font-size:.875rem}
 }
 
@@ -383,14 +583,14 @@ GUIAS = [('Costumbres', 'El pesebre en casa', 'historia-pesebre.html', '#5E262D'
          ('Por comenzar', 'El primer jarrón de una casa', 'historia-primer-jarron.html', '#E8DCC6', ('panza', '#B8752A', True))]
 FLECHA = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 GUIAS_HTML = '''  <section class="sec" aria-labelledby="s9">
-    <p class="nota"><b>11</b><span>Confianza y búsqueda: contenido de la marca</span><span>CTA: Leer la guía · Ver todas las guías</span><span>Suave: la foto se oscurece y aparece «Leer la guía» al pasar o enfocar</span><span>4 fotos ≈ 40 KB, diferidas · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>11</b><span>Confianza y búsqueda: contenido de la marca</span><span>CTA: Leer la guía · Ver todas las guías de diseño</span><span>Suave: la foto se oscurece y aparece «Leer la guía» al pasar o enfocar</span><span>4 fotos ≈ 40 KB, diferidas · 0 KB de JavaScript</span></p>
     <header class="guias-cab">
       <h2 class="t" id="s9">Historias</h2>
       <p class="apoyo">Guías para poner la mesa, empezar una casa y conocer de dónde viene cada forma.</p>
     </header>
     <ul class="guias">
 %s    </ul>
-    <p class="guias-pie"><a class="boton sec2" href="historias.html">Ver todas las guías</a></p>
+    <p class="guias-pie"><a class="boton sec2" href="historias.html">Ver todas las guías de diseño</a></p>
   </section>
 ''' % ''.join(
     '      <li><a href="%s" style="--tono:%s"><span class="g-img">%s</span><span class="g-txt"><span class="g-tipo">%s</span>'
@@ -415,7 +615,7 @@ GUIAS_CSS = '''/* 9 · Historias: rejilla de image-gallery. Tarjetas cuadradas c
 .g-mas svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .guias a:hover::after,.guias a:focus-visible::after{opacity:1}
 .guias a:hover .g-mas,.guias a:focus-visible .g-mas{opacity:1;transform:none}
-.guias a:hover .g-img svg,.guias a:focus-visible .g-img svg{transform:scale(1.04)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.guias a:hover .g-img svg{transform:scale(1.04)}}
 .guias a:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 @media (hover:none){.g-mas{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.guias a::after,.g-mas,.g-img svg{transition:none}}
@@ -443,7 +643,11 @@ def bloque(texto, nombre, nuevo, ini_viejo, fin_viejo, css=False):
 
 
 # ---------- 7 · Estantería: piezas en repisas, viajan a su ficha y se agregan al carrito desde aquí ----------
-LAMPARA_ARTE = ('<svg class="arte" viewBox="40 40 120 200" aria-hidden="true" focusable="false">'
+# Mismo marco 2:3 que los dibujos de arte.py y la base en la misma línea (286 de 300): así se apoya en la repisa
+# igual que las demás piezas. Con el marco anterior (40 40 120 200) la lámpara salía más alta y bajaba su repisa (13/12/2026).
+LAMPARA_ARTE = ('<svg class="arte" viewBox="24 14.6 152 228" aria-hidden="true" focusable="false">'
+                '<defs><radialGradient id="lampara-s"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>'
+                '<ellipse cx="100" cy="233" rx="22" ry="4.5" fill="url(#lampara-s)"/>'
                 '<path d="M92 232 H108 L112 224 Q124 200 116 176 Q110 160 104 150 H96 Q90 160 84 176 Q76 200 88 224 Z" fill="#EFE6DA" stroke="#C9B9A6"/>'
                 '<rect x="98" y="126" width="4" height="26" fill="#3B2A20"/><path d="M68 128 L84 68 H116 L132 128 Z" fill="#EDE7DE" stroke="#B9AFA3"/></svg>')
 # nombre, material, precio, precio antes, sello, ficha, dibujo
@@ -485,10 +689,12 @@ NUEVO = [('Ave de porcelana azul', 94900, 'pieza-ave-de-porcelana-azul.html', ('
          ('Ave de porcelana blanca', 89900, 'pieza-ave-de-porcelana-blanca.html', ('figura', '#F4F2EE'), True),
          ('Bandeja con florero', 99900, 'pieza-bandeja-con-florero.html', ('flores', '#DDE6E8', True), False)]
 assert [clave_cat(n) for n, *_ in NUEVO] == NUEVAS, 'Lo nuevo del inicio debe coincidir con catalogo.NUEVAS'
-EN_INICIO = 4  # la cuadrícula del inicio muestra solo las 4 más recientes; el resto está en lo-nuevo.html
+EN_INICIO = 4  # en celular, la cuadrícula del inicio muestra solo las 4 más recientes; el resto está en lo-nuevo.html
+# En escritorio van todas las de NUEVAS, en una columna con scroll vertical propio, del alto de la foto (15/12/2026, a pedido
+# del negocio: «Las de la derecha deben tener un scroll vertical interno»). Antes: las 4 más recientes en 2 × 2, sin scroll propio
 
 
-def tarjeta_nueva(nombre, precio, href, dibujo, sello):
+def tarjeta_nueva(nombre, precio, href, dibujo, sello, mas=False):
     e = estado_pieza(nombre)  # el catálogo manda: oferta, quedan pocas, agotada
     antes, agotada = e['antes'], e['agotada']
     precio_html = '<strong>%s</strong>' % pesos(precio)
@@ -501,7 +707,7 @@ def tarjeta_nueva(nombre, precio, href, dibujo, sello):
              '<span class="pocas-txt">%s</span>' % texto_unidades(e['unidades']) if e['pocas'] else '')
     fav = (('<button type="button" class="fav" data-fav="%s" data-nombre="%s" aria-pressed="false" aria-label="Guardar %s en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + _sitio.CORAZON + '</svg></button>') % (href, nombre, nombre))
     return ('        <li class="nueva%s"><a href="%s%s"><span class="nuevo-foto">%s%s%s</span><h3>%s</h3><span class="nuevo-precio">%s</span>%s</a>%s</li>\n'
-            % (' agotada' if agotada else '', href, '#aviso-llegada' if agotada else '',
+            % ((' agotada' if agotada else '') + (' nueva-mas' if mas else ''), href, '#aviso-llegada' if agotada else '',
                '<span class="sello">Exclusivo</span>' if sello else '', '<span class="chips">%s</span>' % chips if chips else '',
                arte(*dibujo), nombre, precio_html, abajo, fav))
 
@@ -511,7 +717,7 @@ ESCENA_NUEVO = [(('panza', '#B8752A', True), 9, 46), (('centro', '#D9C7AE'), 33,
 ESCENA_NUEVO_HTML = ''.join('<span class="pz" style="left:%d%%;height:%d%%">%s</span>' % (x, h, arte(*dib)) for dib, x, h in ESCENA_NUEVO)
 
 NUEVO_HTML = """  <section class="sec sec-nuevo" aria-labelledby="s-nuevo">
-    <p class="nota"><b>4</b><span>Consideración: lo nuevo</span><span>CTA: Lo quiero todo (sobre la foto, lleva a Lo nuevo) · una por pieza</span><span>Suave: la pieza se acerca un poco al pasar o enfocar</span><span>1 foto ≈ 120 KB + 4 recortes ≈ 25 KB c/u, diferidos · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>4</b><span>Consideración: lo nuevo</span><span>CTA: Lo quiero todo (sobre la foto, lleva a Lo nuevo) · una por pieza</span><span>Suave: la pieza se acerca un poco al pasar o enfocar</span><span>Escritorio: las piezas van en una columna con scroll vertical propio, del alto de la foto (todas las nuevas); celular: las 4 más recientes debajo de la foto, sin scroll propio</span><span>1 foto ≈ 120 KB + 6 recortes ≈ 25 KB c/u (4 en celular), diferidos · 0 KB de JavaScript</span></p>
     <div class="cab-nuevo">
       <h2 class="t" id="s-nuevo">Lo nuevo</h2>
       <p class="apoyo">Las piezas que acaban de llegar a la tienda. <span class="pendiente">[POR CONFIRMAR: cada cuánto llegan piezas nuevas]</span></p>
@@ -526,10 +732,16 @@ NUEVO_HTML = """  <section class="sec sec-nuevo" aria-labelledby="s-nuevo">
 %s      </ul>
     </div>
   </section>
-""" % (ESCENA_NUEVO_HTML, ''.join(tarjeta_nueva(*x) for x in NUEVO[:EN_INICIO]))
+""" % (ESCENA_NUEVO_HTML, ''.join(tarjeta_nueva(*x, mas=i >= EN_INICIO) for i, x in enumerate(NUEVO)))
 
-NUEVO_CSS = """/* 3 · Lo nuevo: títulos centrados; debajo, una foto grande con «Lo quiero todo» y las 4 piezas más recientes (2 × 2).
-   Escritorio: la foto a la izquierda, del mismo alto que la cuadrícula. Celular: la foto arriba y las piezas debajo. Sin JavaScript */
+NUEVO_CSS = """/* 3 · Lo nuevo: títulos centrados; debajo, una foto grande con «Lo quiero todo» y las piezas más recientes (2 por fila).
+   Escritorio (15/12/2026, a pedido del negocio): la foto a la izquierda y, a la derecha, todas las piezas nuevas en una columna
+   con scroll vertical propio, del alto de la foto; la sección cabe en una pantalla. La barra de scroll se ve (delgada) y la
+   última fila queda cortada en el borde: así se nota que hay más. Al llegar al final, la rueda sigue bajando la página
+   (overscroll-behavior normal: no atrapa). Celular: la foto arriba y las 4 más recientes debajo, sin scroll propio (un scroll
+   dentro de otro, con el dedo, atrapa la página). Sin JavaScript.
+   (Reemplazado el 15/12/2026: en escritorio, las 4 más recientes en 2 × 2 y la foto del mismo alto que la cuadrícula.) */
+.nueva-mas{display:none}
 .cab-nuevo{text-align:center}
 .cab-nuevo .apoyo{margin-inline:auto}
 .nuevo{display:grid;gap:var(--s5);margin-top:var(--s5)}
@@ -545,8 +757,9 @@ NUEVO_CSS = """/* 3 · Lo nuevo: títulos centrados; debajo, una foto grande con
 .nueva{position:relative}
 .nueva:has(.fav) .chips{top:60px}
 .nueva a{display:block;text-decoration:none;color:inherit}
-.nuevo-foto{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#F6F4F1}
-.nuevo-foto .arte{display:block;height:80%;width:auto;max-width:100%;transition:transform 400ms var(--curva)}
+.nuevo-foto{position:relative;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:4/5;padding:0 var(--s2) 10%;overflow:hidden;border-radius:4px;background:#F6F4F1}
+.sec-nuevo .nueva .nuevo-foto{background:var(--placa)}
+.nuevo-foto .arte{position:relative;z-index:1;display:block;height:84%;width:auto;max-width:100%;transition:transform 400ms var(--curva)}
 .nuevo-foto .chips{top:var(--s2);right:var(--s2);margin:0}
 .nuevo-foto .sello{position:absolute;left:var(--s2);top:var(--s2);z-index:2;font:500 .75rem/1.4 var(--texto);letter-spacing:.1em;text-transform:uppercase;background:var(--hueso);border:1px solid var(--tinta);padding:2px 6px;border-radius:2px}
 .nueva h3{margin-top:var(--s3);font:600 1.25rem/1.2 var(--titulo)}
@@ -555,13 +768,15 @@ NUEVO_CSS = """/* 3 · Lo nuevo: títulos centrados; debajo, una foto grande con
 .nuevo-precio s{font-size:.9375rem;color:var(--cafe-humo)}
 .nuevo-precio .oferta{font-size:.875rem;font-weight:500;color:var(--borgona)}
 .nueva .pocas-txt,.nueva .agotado-txt{display:block;margin-top:2px;font-size:.875rem}
-.nueva a:hover .arte,.nueva a:focus-visible .arte{transform:scale(1.05)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.nueva a:hover .arte{transform:scale(1.05)}}
 .nueva a:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
 .nueva.agotada .arte{opacity:.5;filter:grayscale(.6)}
 @media (min-width:960px){
-  .nuevo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:stretch}
-  .nuevo-escena{aspect-ratio:auto;min-height:100%}
-  .nuevo-lista{gap:var(--s6) var(--s4)}
+  .nuevo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:stretch;height:clamp(34rem,calc(100svh - 12rem),50rem)}
+  .nuevo-escena{aspect-ratio:auto;height:100%;min-height:0}
+  /* el relleno de 6 px deja ver el contorno del foco (outline-offset 4 px) en los bordes; el margen negativo lo compensa */
+  .nuevo-lista{gap:var(--s6) var(--s4);align-content:start;height:calc(100% + 12px);margin:-6px 0 -6px -6px;padding:6px var(--s3) 6px 6px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--cafe-humo) transparent;scrollbar-gutter:stable}
+  .nueva-mas{display:block}
 }
 @media (prefers-reduced-motion:reduce){.nuevo-foto .arte,.nuevo-cta{transition:none}.nueva a:hover .arte,.nueva a:focus-visible .arte{transform:none}}
 
@@ -579,7 +794,7 @@ ESTANTE_HTML = '''  <section class="sec sec-estante" aria-labelledby="s7">
 %s    </ul>
     <div class="aviso-carrito" hidden><span></span><a href="carrito.html">Ver el carrito</a></div>
     <p class="sr" role="status" id="estado-estante"></p>
-    <p class="envio-meta">Envío gratis desde %s <span class="pendiente">[POR CONFIRMAR: monto y cobertura]</span></p>
+    <p class="envio-meta">Envío gratis desde %s <span class="pendiente">[POR CONFIRMAR: cobertura]</span></p>
   </section>
 ''' % (''.join(tarjeta_estante(*x) for x in ESTANTE), pesos(_sitio.ENVIO_GRATIS))
 
@@ -590,7 +805,11 @@ ESTANTE_CSS = '''/* 7 · Estantería: las piezas en repisas, como en las categor
 .sec-estante .rejilla{--hueco:var(--s3);list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7) var(--hueco)}
 .sec-estante .tarjeta{display:flex;flex-direction:column;text-align:center}
 .sec-estante .tarjeta>a{flex:1;display:flex;flex-direction:column;text-decoration:none;color:var(--tinta)}
-.sec-estante .foto{position:relative;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:4/5;padding:var(--s3) var(--s2) 0;background:none;font-size:inherit}
+.sec-estante .foto{position:relative;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:4/5;min-height:0;padding:var(--s3) var(--s2) 0;background:none;font-size:inherit}
+/* min-height:0: el recuadro mide lo que dice su proporción y el dibujo se ajusta a él; sin esto, un dibujo más alto estira
+   su tarjeta y su repisa queda más abajo que las vecinas */
+/* Placa de dirección de arte (solo «Lo nuevo»; en el estante la pieza se apoya en la repisa): fondo cálido y sombra de contacto */
+.sec-nuevo .nuevo-foto::before{content:"";position:absolute;left:20%;width:60%;bottom:calc(10% - 9px);height:18px;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(49,38,32,.22),transparent)}
 /* La repisa: una tabla de madera clara con sombra, continua entre piezas vecinas */
 .sec-estante .foto::after{content:"";position:absolute;left:calc(var(--hueco) / -2 - 1px);right:calc(var(--hueco) / -2 - 1px);top:100%;height:16px;
   background:linear-gradient(to bottom,#E2DDD6 0,#FBFAF9 8px,#fff 8px,#E7E2DB 16px);box-shadow:0 1px 0 rgba(49,38,32,.06),0 20px 22px -14px rgba(49,38,32,.36)}
@@ -626,7 +845,7 @@ a.agregar{display:inline-flex;align-items:center;justify-content:center;text-dec
 ::view-transition-group(pieza){animation-duration:550ms;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(pieza),::view-transition-new(pieza){width:100%;height:100%;object-fit:contain}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.sec-estante .arte,.agregar{transition:none}}
-@media (min-width:640px){.sec-estante .rejilla{--hueco:var(--s4)}.sec-estante .foto{aspect-ratio:1}}
+@media (min-width:640px){.sec-estante .rejilla{--hueco:var(--s4)}}
 @media (min-width:960px){.sec-estante .rejilla{--hueco:var(--s5);grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 '''
@@ -710,22 +929,31 @@ TEXTURAS = {
 }
 MATERIALES = [('porcelana', 'Porcelana', 'Esmalte liso, de brillo suave.', 'Ver piezas de porcelana', 'porcelanas.html', True),
               ('ceramica', 'Cerámica', 'Más gruesa, con una textura que se siente al tacto.', 'Ver piezas de cerámica', 'categoria.html', False),
-              ('vidrio', 'Vidrio', 'Transparente o en ámbar, como las copas y los jarrones.', 'Ver cristalería', 'mesa-cristaleria.html', False),
-              ('tela', 'Tela', 'Pétalos que no se marchitan ni piden agua.', 'Ver flores artificiales', 'flores-artificiales.html', False)]
+              ('vidrio', 'Vidrio', 'Soplado y liso, transparente o en ámbar, como los jarrones.', 'Ver piezas de vidrio', 'decoracion.html', False),
+              ('cristal', 'Cristal', 'Tallado en facetas que reparten la luz, como las copas.', 'Ver cristalería', 'mesa-cristaleria.html', False)]
+def mat_img(clave):
+    """La foto de detalle del material (fotos/escenas/mat-<clave>) o, si no hay, su textura dibujada."""
+    ruta = fotos._local('escenas', 'mat-' + clave)
+    if ruta:
+        return '<img src="%s" alt="" loading="lazy" decoding="async" data-clave="mat-%s" data-escena>' % (ruta, clave)
+    return ('<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">%s</svg>'
+            % (TEXTURAS.get(clave) or TEXTURAS['vidrio']))  # el cristal usa la textura del vidrio
+
+
 MAT_HTML = '''  <section class="sec sec-mat" aria-labelledby="s-mat">
-    <p class="nota"><b>10</b><span>Deseo y confianza: el material</span><span>CTA: uno por material</span><span>Suave: las texturas se mueven un poco al bajar</span><span>4 fotos de detalle ≈ 60 KB c/u, diferidas · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>10</b><span>Deseo y confianza: el material</span><span>CTA: uno por material</span><span>Con el scroll: al bajar, cada foto se acerca al material</span><span>4 fotos de detalle ≈ 60 KB c/u, diferidas · 0 KB de JavaScript</span></p>
     <div class="mat">
       <div class="mat-txt">
         <h2 class="t" id="s-mat">Calidad que se ve de cerca</h2>
-        <p class="apoyo">Mire de cerca el esmalte, el borde de una copa y la tela de un pétalo antes de elegir.</p>
-        <p class="mat-nota">El material exacto de cada pieza está en su ficha. <span class="pendiente">[POR CONFIRMAR: fotos de detalle de las piezas reales]</span></p>
+        <p class="apoyo">Mire de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir.</p>
+        <p class="mat-nota">El material exacto de cada pieza está en su ficha. <span class="pendiente">[EJEMPLO: fotos de detalle generadas con IA; se cambian por las de las piezas reales]</span></p>
       </div>
 %s    </div>
   </section>
 ''' % ''.join(
-    '      <a class="mat-t%s" href="%s"><span class="mat-img"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">%s</svg></span>'
+    '      <a class="mat-t%s" href="%s"><span class="mat-img">%s</span>'
     '<span class="mat-cap"><span class="mat-n">%s</span><span class="mat-d">%s</span><span class="mat-cta">%s</span></span></a>\n'
-    % (' grande' if grande else '', href, TEXTURAS[clave], n, d, cta) for clave, n, d, cta, href, grande in MATERIALES)
+    % (' grande' if grande else '', href, mat_img(clave), n, d, cta) for clave, n, d, cta, href, grande in MATERIALES)
 
 MAT_CSS = '''/* 8 · Materiales: fotos de detalle de cada material, como «Materials and details» del video.
    Texto a la izquierda, porcelana grande a la derecha y los otros tres debajo. Paralaje suave solo con transform. */
@@ -734,7 +962,7 @@ MAT_CSS = '''/* 8 · Materiales: fotos de detalle de cada material, como «Mater
 .mat-nota{margin-top:var(--s3);font-size:.875rem;color:#5E4C42}
 .mat-t{position:relative;display:block;overflow:clip;border-radius:8px;aspect-ratio:16/10;text-decoration:none;color:var(--tinta);background:var(--suave)}
 .mat-img{position:absolute;inset:-8% 0;display:block}
-.mat-img svg{width:100%;height:100%;display:block}
+.mat-img svg,.mat-img img{width:100%;height:100%;display:block;object-fit:cover}
 .mat-cap{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);max-width:300px;display:flex;flex-direction:column;gap:2px;padding:var(--s3);background:var(--hueso);border-radius:6px;box-shadow:0 8px 20px rgba(20,14,10,.16)}
 .mat-n{font:600 1.25rem/1.15 var(--titulo)}
 .mat-d{font-size:.875rem;color:#5E4C42}
@@ -744,8 +972,9 @@ MAT_CSS = '''/* 8 · Materiales: fotos de detalle de cada material, como «Mater
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     /* overflow:clip y no hidden: hidden convierte la tarjeta en contenedor de scroll y el paralaje no avanzaría */
-    .mat-img{animation:paralaje linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-    @keyframes paralaje{from{transform:translateY(-5%)}to{transform:translateY(5%)}}
+    /* «De cerca»: al bajar, la foto se acerca al material (zoom ligado al scroll) */
+    .mat-img{animation:acercar linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes acercar{from{transform:scale(1.02)}to{transform:scale(1.18)}}
   }
 }
 @media (min-width:640px){
@@ -831,7 +1060,7 @@ TESTI_CSS = """/* 3 · Testimonios: una fila de notas sin fin que pasa sola, des
 .testi-resp{font-size:.875rem;color:#5E4C42;padding:var(--s2) var(--s3);background:var(--hueso);border-radius:2px}
 html:not(.ver-notas) .testi-resp:has(.pendiente){display:none}   /* sin respuesta real, no se muestra el rótulo solo */
 .testi-tags{display:flex;flex-wrap:wrap;gap:6px var(--s3)}
-.testi-tags a,.testi-tags span{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;font-size:.875rem;color:#5E4C42;text-decoration:none}.testi-tags a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
+.testi-tags a,.testi-tags span{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;font-size:.875rem;color:#5E4C42;text-decoration:none}.testi-tags a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta);text-decoration:underline;text-underline-offset:2px}   /* enlace a la pieza: 44 px de alto para tocar (11/12/2026) */
 .testi-tags a:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .testi-nombre{margin-top:auto;padding-top:var(--s2);font-size:.875rem;font-weight:500}
 .testi-nombre .pendiente{font-weight:400;font-size:.6875rem}
@@ -846,7 +1075,8 @@ html:not(.ver-notas) .testi-resp:has(.pendiente){display:none}   /* sin respuest
   .testi .flechas .flecha{position:relative;top:auto;left:auto;right:auto;margin-top:0}
   /* El par va pegado al borde derecho: las dos etiquetas crecen hacia la izquierda para no salirse de la pantalla */
   .testi .flechas .flecha .flecha-tip{left:auto;right:0}}
-@media (min-width:960px){.testi{margin:var(--s5) 0 0;--fl-x:-22px}.testi-pista{padding-inline:0;scroll-padding:0}}
+/* Escritorio: las flechas salen 22 px del carrusel, pero nunca más allá del borde de la pantalla (de 960 a ~1060 px se salían) */
+@media (min-width:960px){.testi{margin:var(--s5) 0 0;--fl-x:max(-22px, calc((100% - 100vw + var(--barra,0px)) / 2 + 4px))}.testi-pista{padding-inline:0;scroll-padding:0}}
 
 """
 
@@ -865,12 +1095,12 @@ REPISAS = ''.join('<rect x="0" y="%d" width="1200" height="10" fill="#7A604B"/><
 ESCENA_CIERRE = ('<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
                  '<defs><linearGradient id="ci-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B382B"/><stop offset="1" stop-color="#2A1E17"/></linearGradient></defs>'
                  '<rect width="1200" height="600" fill="url(#ci-p)"/>' + REPISAS + ''.join(ESTANTES) + '</svg>')
-CIERRE_HTML = """  <section class="sec" aria-labelledby="s-cierre">
-    <p class="nota"><b>14</b><span>Acción: entrar a la tienda</span><span>CTA: Ver todos los artículos</span><span>Sin movimiento</span><span>1 foto ≈ 150 KB, diferida · 0 KB de JavaScript</span></p>
+CIERRE_HTML = """  <section class="sec sec-capitulo" aria-labelledby="s-cierre">
+    <p class="nota"><b>14</b><span>Acción: entrar a la tienda</span><span>CTA: Ver todos los artículos</span><span>Con el scroll: al llegar, la foto se abre del marco al ancho completo y se queda</span><span>1 foto ≈ 150 KB, diferida · 0 KB de JavaScript</span></p>
     <div class="cierre2">
       <div class="cierre2-img">%s</div>
       <div class="cierre2-txt">
-        <p class="ante">Tienda en línea</p>
+        <p class="cierre2-firma">Hay objetos que no solo decoran. Cuentan historias.</p>
         <h2 id="s-cierre">Recorra la tienda, pieza por pieza</h2>
         <p class="cierre2-sub">Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia.</p>
         <a class="boton grande" href="tienda.html">Ver todos los artículos</a>
@@ -889,7 +1119,9 @@ CIERRE_CSS = """/* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «
 .cierre2::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 72% at 50% 50%,rgba(31,24,20,.9) 0,rgba(31,24,20,.74) 55%,rgba(31,24,20,.5) 100%)}
 .cierre2-txt{position:relative;z-index:1;display:grid;justify-items:center;gap:var(--s3);padding:var(--s8) var(--s4);max-width:46rem}
 .cierre2 .ante{color:var(--champagne)}
-.cierre2 h2{font-size:clamp(2.25rem,5.4vw,3.75rem);line-height:1.05;max-width:14ch}
+.cierre2 h2{max-width:14ch}
+/* La firma del manual de marca (estaba en la escena 2b hasta el 14/12/2026) */
+.cierre2-firma{font:500 clamp(1.125rem,2.2vw,1.375rem)/1.3 var(--titulo);color:var(--oatmeal);max-width:32ch}
 .cierre2-sub{color:var(--oatmeal);max-width:46ch}
 .cierre2 .boton.grande{margin-top:var(--s3)}
 .cierre2 .boton.grande:hover{background:var(--oatmeal);border-color:var(--oatmeal)}
@@ -912,7 +1144,9 @@ t = bloque(t, 'hero', HERO_CSS, '/* 1 · Hero 3D */', '/* 2 · Lo que se pregunt
 t = bloque(t, 'arcos', ARCOS_CSS, '/* 4 · ¿Qué lo trae hoy? */', '/* 5 · Galería', css=True)
 t = bloque(t, 'vitrina', VITRINA_CSS, '/* 6 · Categorías por tipo */', '/* 7 · Estantería */', css=True)
 t = bloque(t, 'hero', HERO_HTML, '  <!-- 1 -->\n', '  <!-- 2 -->')
+t = bloque(t, 'hero-js', HERO_JS, '</body>', '</body>')
 t = bloque(t, 'arcos', ARCOS_HTML, '  <!-- 4 -->\n', '  <!-- 5 -->')
+t = bloque(t, 'escena', ESCENA_HTML, '<!-- arcos:ini -->', '<!-- arcos:ini -->')   # 2b: entre 2 (vitrina) y 3 (arcos)
 t = bloque(t, 'vitrina', VITRINA_HTML, '  <!-- 6 -->\n', '  <!-- 7 -->')
 t = bloque(t, 'vitrina-js', VITRINA_JS, '</body>', '</body>')
 t = bloque(t, 'nuevo', NUEVO_CSS, '/* testimonios:ini */', '/* testimonios:ini */', css=True)
@@ -927,13 +1161,89 @@ t = bloque(t, 'testimonios', TESTI_HTML, '<!-- testimonios:ini -->', '<!-- testi
 t = bloque(t, 'testimonios-js', TESTI_JS, '</body>', '</body>')
 t = bloque(t, 'cierre', CIERRE_CSS, '/* 12 · Cierre */', '/* 12 · Cierre */', css=True)
 t = bloque(t, 'cierre', CIERRE_HTML, '  <!-- 14 -->\n', '  <footer class="pie"')
+
+# Entradas del inicio (skill emil:animate; 12/12/2026, rehechas el 13/12/2026). El negocio vio que lo que subía al bajar
+# hacía ver la página dañada (13/12/2026), y tenía razón:
+#  · Las fotos grandes (lo nuevo, temporada, nosotros) se descubrían de abajo arriba con un recorte y una curva que arranca
+#    despacio: a los 210 ms solo se veía el 9 % de la foto y el resto era un hueco vacío, como una imagen que no cargó.
+#    Ahora el marco y la foto se ven siempre completos; al verse por primera vez la foto solo se asienta (escala 1,05 a 1).
+#  · Los arcos (¿Qué lo trae hoy? y Explorar por motivo) iban ligados al scroll, inclinados y transparentes: si uno dejaba
+#    de bajar a mitad de camino quedaban torcidos y a medio aparecer (opacidad 0,25 a 0,53 medida). Son enlaces que se
+#    usan, así que ahora entran una sola vez al verse, en 0,6 s con salida fuerte, subiendo 16 px sin inclinarse, con un
+#    escalonado corto (0, 60, 110 y 150 ms), y terminan aunque se deje de bajar. En escritorio los de categorías llegan
+#    24 px de lado.
+# Nada se esconde si el guion no corre: en ?captura, sin IntersectionObserver o sin guion todo se ve quieto. Con «reducir
+# movimiento» los arcos solo aparecen con un fundido corto y las fotos no se mueven.
+REVELA_CSS = """/* Entradas del inicio: una sola vez, al verse; no van ligadas al scroll */
+@media (prefers-reduced-motion:no-preference){
+  /* Fotos grandes: el marco y la foto se ven siempre completos; la foto se asienta */
+  .entra-on .revela .foto-img{transition:scale 1200ms var(--curva-sale)}
+  .entra-on .revela:not(.visto) .foto-img{scale:1.05}
+  /* Arcos: entran juntos con un escalonado corto y terminan aunque se deje de bajar */
+  .entra-on .arcos li{transition:opacity 500ms var(--curva-sale),transform 600ms var(--curva-sale)}
+  .entra-on .arcos:not(.visto) li{opacity:0;transform:translateY(16px)}
+  .entra-on .arcos li:nth-child(2){transition-delay:60ms}
+  .entra-on .arcos li:nth-child(3){transition-delay:110ms}
+  .entra-on .arcos li:nth-child(4){transition-delay:150ms}
+  @media (min-width:960px){.entra-on .arcos-cat:not(.visto) li{transform:translateX(24px)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .entra-on .arcos li{transition:opacity 300ms var(--curva-sale)}
+  .entra-on .arcos:not(.visto) li{opacity:0}
+}
+"""
+REVELA_JS = """<script>
+(function () {
+  if (/[?&]captura/.test(location.search) || !('IntersectionObserver' in window)) return;
+  var fotos = [].slice.call(document.querySelectorAll('.nuevo-escena:has(> .escena-img), .foto.con-foto'));
+  var arcos = [].slice.call(document.querySelectorAll('.arcos'));
+  if (!fotos.length && !arcos.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  fotos.forEach(function (f) { f.classList.add('revela'); io.observe(f); });
+  arcos.forEach(function (l) { io.observe(l); });
+  document.documentElement.classList.add('entra-on');
+})();
+</script>
+"""
+t = bloque(t, 'revela', REVELA_CSS, '/* testimonios:ini */', '/* testimonios:ini */', css=True)
+t = bloque(t, 'revela-js', REVELA_JS, '</body>', '</body>')
+
+# ---------- Escenas con el scroll (13/12/2026, scroll-craft) ----------
+# El negocio pidió más efecto de scroll en el inicio. Cada sección se mueve distinto y ninguna repite el movimiento
+# de la anterior: 1 capas fijadas (el pico) · 6 profundidad · 8 los tres niveles se encienden en orden ·
+# 10 el material se acerca · 14 la foto se abre al ancho completo. Solo CSS (animation-timeline); con movimiento reducido
+# o sin soporte, todo queda quieto, completo y legible. Los arcos (2 y 3) ya no van ligados al scroll: ver «Entradas».
+ESCENAS_CSS = """/* Escenas con el scroll del inicio: un movimiento distinto por sección, ligado al scroll y sin JavaScript */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    /* 6 · Temporada: profundidad; la foto se desliza más despacio que su marco */
+    .temporada .foto{overflow:clip;view-timeline:--temporada block}
+    .temporada .foto-img{animation:profundidad linear both;animation-timeline:--temporada;animation-range:cover 0% cover 100%}
+    @keyframes profundidad{from{transform:translateY(-5%) scale(1.12)}to{transform:translateY(5%) scale(1.12)}}
+    /* 8 · La marca: Hecho, Diseño e Historia se encienden en orden; a media pantalla ya están los tres completos */
+    .niveles{view-timeline:--niveles block}
+    .niveles li{animation:nivel linear both;animation-timeline:--niveles;animation-range:cover 12% cover 30%}
+    .niveles li:nth-child(2){animation-range:cover 18% cover 36%}
+    .niveles li:nth-child(3){animation-range:cover 24% cover 42%}
+    @keyframes nivel{from{opacity:.2;transform:translateX(-18px)}}
+    /* 14 · Cierre: la foto se abre del marco al ancho completo al llegar, y se queda abierta */
+    .cierre2{view-timeline:--cierre block;animation:cierre-abre linear both;animation-timeline:--cierre;animation-range:entry 0% cover 45%}
+    @keyframes cierre-abre{from{clip-path:inset(0 7% round 14px)}to{clip-path:inset(0 0 round 0)}}
+    .cierre2-img .foto-img{animation:cierre-foto linear both;animation-timeline:--cierre;animation-range:entry 0% cover 50%}
+    @keyframes cierre-foto{from{transform:scale(1.12)}}
+  }
+}
+"""
+t = bloque(t, 'escenas', ESCENAS_CSS, '/* testimonios:ini */', '/* testimonios:ini */', css=True)
 # ---------- Global · Modal de bienvenida (variante D, elegida el 23/11/2026) ----------
 # Reglas: una sola vez, desde la segunda página de la visita, a los 20 s o al bajar la mitad (lo que pase primero);
 # en computador también al ir a salir de la pestaña. No vuelve en 14 días si se cierra, ni nunca si ya se suscribió.
 # No aparece en carrito, pago, Mi cuenta ni ayuda: en el tema solo se carga en las páginas de catálogo e inicio.
 BIENVENIDA_CSS = """/* Modal de bienvenida (variante D). Prefijo bv- para no chocar con el inicio */
 html:has(.bv[open]){overflow:hidden}
-.bv{--error:#8E2B33;--error-fondo:#F5E3E4;border:0;padding:0;width:calc(100% - 32px);max-width:580px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;background:var(--hueso);color:var(--tinta);box-shadow:0 24px 64px rgba(30,20,14,.35)}
+.bv{--error:#8E2B33;--error-fondo:#F5E3E4;border:0;padding:0;width:calc(100% - 32px);max-width:480px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;background:var(--hueso);color:var(--tinta);box-shadow:0 24px 64px rgba(30,20,14,.35)}
 .bv::backdrop{background:rgba(49,38,32,.56)}
 .bv[open]{animation:bv-entra 260ms var(--curva)}
 @keyframes bv-entra{from{opacity:0;transform:translateY(14px)}}
@@ -942,9 +1252,10 @@ html:has(.bv[open]){overflow:hidden}
 .bv-piezas{display:grid;place-items:end center;height:112px;padding-top:var(--s4);background:var(--oatmeal)}
 .bv-piezas svg{display:block;width:190px;height:86px}
 .bv-cuerpo{padding:var(--s5);text-align:center}
-.bv-ante{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--borgona)}
 .bv-titulo{margin-top:var(--s2);font-size:1.875rem;line-height:1.1}
 .bv-linea{margin-top:var(--s2);color:var(--cafe-humo)}
+/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya le llegarán…» */
+.bv[data-suscrito="1"] :is(.bv-titulo,.bv-linea){display:none}
 .bv-linea strong{color:var(--tinta);font-weight:500}
 .bv-form{margin-top:var(--s5);text-align:left}
 .bv-campo{margin-bottom:var(--s4)}
@@ -953,8 +1264,6 @@ html:has(.bv[open]){overflow:hidden}
 .bv-campo input{width:100%;min-height:48px;padding:var(--s3) var(--s4);font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:2px}
 .bv-campo [aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
 .bv-ayuda{display:block;margin-top:var(--s1);font-size:.9375rem;color:var(--cafe-humo)}
-.bv-dos{display:grid;gap:0 var(--s3)}
-@media (min-width:480px){.bv-dos{grid-template-columns:1fr 1fr}}
 .bv-casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s1) 0;cursor:pointer}
 .bv-casilla input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tinta)}
 .bv-error{display:flex;gap:var(--s2);margin:var(--s1) 0 var(--s2);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--error);background:var(--error-fondo);border-radius:2px}
@@ -962,13 +1271,15 @@ html:has(.bv[open]){overflow:hidden}
 .bv-acciones{display:grid;gap:var(--s3);margin-top:var(--s4)}
 .bv-boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;border-radius:2px;border:1px solid var(--tinta);background:var(--tinta);color:var(--hueso);cursor:pointer;transition:background-color var(--dur) var(--curva)}
 .bv-boton:hover{background:#3E322B}
-/* «Por el momento no»: del mismo tamaño que el principal y con borde, para que se reconozca como botón */
+/* «Ahora no»: del mismo tamaño que el principal y con borde, para que se reconozca como botón */
 .bv-boton.sec{background:transparent;color:var(--tinta);border:2px solid var(--tinta)}
 .bv-boton.sec:hover{background:var(--suave)}
 .bv-chica{font-size:.9375rem;color:var(--cafe-humo);text-align:center}
 .bv-listo h3{font-size:1.75rem;line-height:1.15}
 .bv-listo p{margin-top:var(--s2)}
-.bv-listo .bv-boton{margin-top:var(--s5)}
+/* Paso 2 (ya suscrito): nombre y empresa opcionales; los botones quedan como los del paso 1 */
+.bv-mas{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--perla);text-align:left}
+.bv-mas-t{font-weight:500;margin-bottom:var(--s3)}
 /* [PROTOTIPO] botón para abrirlo sin esperar las reglas */
 .bv-proto{position:fixed;left:var(--s3);top:148px;z-index:40;min-height:44px;padding:0 var(--s4);font:500 .8125rem/1 var(--texto);color:var(--info);background:var(--info-fondo);border:1px solid var(--info);border-radius:999px;cursor:pointer}
 @media (max-width:639px){
@@ -991,35 +1302,38 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
       <circle cx="172" cy="9" r="5" fill="#722F37"/><rect x="0" y="92" width="220" height="5" fill="#5B4632"/></svg>
   </div>
   <div class="bv-cuerpo">
-    <p class="bv-ante">Boletín</p>
-    <h2 class="bv-titulo" id="bv-t">Nuevas piezas y precios especiales</h2>
-    <p class="bv-linea" id="bv-d"><strong>Suscríbase y entérese de todo.</strong> Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
+    <h2 class="bv-titulo" id="bv-t">Precios especiales solo para suscriptores</h2>
+    <p class="bv-linea" id="bv-d">Y le avisamos cuando lleguen piezas nuevas.</p>
     <form class="bv-form" novalidate>
-      <div class="bv-dos">
-        <div class="bv-campo"><label for="bv-nombre">Nombre y apellido</label>
-          <input id="bv-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="bv-e-nombre"><div id="bv-e-nombre" role="alert"></div></div>
-        <div class="bv-campo"><label for="bv-correo">Correo electrónico</label>
-          <input id="bv-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="bv-e-correo"><div id="bv-e-correo" role="alert"></div></div>
-      </div>
-      <div class="bv-dos">
-        <div class="bv-campo"><label for="bv-celular">Celular</label>
-          <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-a-celular bv-e-celular"><span class="bv-ayuda" id="bv-a-celular">Diez dígitos. Por ahí le avisamos por WhatsApp.</span><div id="bv-e-celular" role="alert"></div></div>
-        <div class="bv-campo"><label for="bv-empresa">Empresa <small>(opcional)</small></label>
-          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
-      </div>
-      <label class="bv-casilla"><input type="checkbox" name="datos" id="bv-datos" aria-describedby="bv-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
+      <div class="bv-campo"><label for="bv-correo">Correo electrónico</label>
+        <input id="bv-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="bv-e-correo"><div id="bv-e-correo" role="alert"></div></div>
+      <div class="bv-campo"><label for="bv-celular">Celular para WhatsApp</label>
+        <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
+      <p class="aviso-datos">""" + _sitio.AVISO_COMUN + """</p>
+      <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
+      <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="bv-e-datos" role="alert"></div>
       <div class="bv-acciones">
-        <button type="submit" class="bv-boton">Sí, quiero suscribirme</button>
-        <button type="button" class="bv-boton sec" data-bv-cerrar>Por el momento no</button>
-        <p class="bv-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
+        <button type="submit" class="bv-boton">Quiero los precios especiales</button>
+        <button type="button" class="bv-boton sec" data-bv-cerrar>Ahora no</button>
+        <p class="bv-chica">Puede darse de baja cuando quiera.</p>
       </div>
     </form>
     <div class="bv-listo" hidden>
-      <h3 tabindex="-1">Listo, le avisaremos</h3>
-      <p>Le escribiremos a <b data-bv="correo"></b> y por WhatsApp al <b data-bv="celular"></b> cuando lleguen piezas nuevas o haya precios especiales.</p>
+      <h3 tabindex="-1">Listo, ya le llegarán los precios especiales</h3>
+      <p data-bv="mensaje"></p>
+      <form class="bv-mas" novalidate>
+        <p class="bv-mas-t">Si quiere, cuéntenos un poco más</p>
+        <div class="bv-campo"><label for="bv-nombre">Su nombre <small>(opcional)</small></label>
+          <input id="bv-nombre" name="nombre" type="text" autocomplete="given-name"></div>
+        <div class="bv-campo"><label for="bv-empresa">Empresa <small>(opcional)</small></label>
+          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+        <div class="bv-acciones">
+          <button type="submit" class="bv-boton">Guardar</button>
+          <button type="button" class="bv-boton sec" data-bv-cerrar>Seguir mirando</button>
+        </div>
+      </form>
       <p><span class="pendiente">[PROTOTIPO: no se envía nada]</span></p>
-      <button type="button" class="bv-boton" data-bv-cerrar>Seguir mirando</button>
     </div>
   </div>
 </dialog>
@@ -1030,7 +1344,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
   const d = document.getElementById('bienvenida'); if (!d || !d.showModal) return;
   // ?captura (capturas y auditorías) esconde el modal con CSS; abrirlo igual dejaría la página inerte detrás de algo invisible
   if (new URLSearchParams(location.search).has('captura')) return;
-  const f = d.querySelector('form'), listo = d.querySelector('.bv-listo');
+  const f = d.querySelector('form'), listo = d.querySelector('.bv-listo'), mas = d.querySelector('.bv-mas');
   const CLAVE = 'hqh-bienvenida', DIAS = 14, SEGUNDOS = 20;   // [POR CONFIRMAR con prueba A/B]
   const evento = (e, x = {}) => (window.dataLayer = window.dataLayer || []).push({ event: e, variante: 'D', ...x });
   const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } };
@@ -1041,7 +1355,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
   const bloqueado = !!(est && (est.suscrito || (est.cerrado && Date.now() - est.cerrado < DIAS * 864e5)));
 
   function reiniciar() {
-    f.reset(); f.hidden = false; listo.hidden = true; d.dataset.suscrito = '';
+    f.reset(); mas.reset(); f.hidden = false; listo.hidden = true; d.dataset.suscrito = '';
     f.querySelectorAll('[role=alert]').forEach(e => e.replaceChildren());
     f.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
   }
@@ -1077,26 +1391,32 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
     const caja = $('bv-e-' + id), campo = $('bv-' + id);
     caja.replaceChildren();
     if (m) { const p = document.createElement('p'); p.className = 'bv-error'; p.textContent = m; caja.append(p); }
-    if (campo.type !== 'checkbox') campo.setAttribute('aria-invalid', m ? 'true' : 'false');
+    if (campo && campo.type !== 'checkbox') campo.setAttribute('aria-invalid', m ? 'true' : 'false');
   }
-  f.addEventListener('change', e => { if (e.target.id === 'bv-datos' && e.target.checked) marcar('datos', ''); });
+  f.addEventListener('change', e => { if (/^bv-novedades-/.test(e.target.id)) { marcar('datos', ''); marcar(e.target.id.endsWith('correo') ? 'correo' : 'celular', ''); } });
   f.addEventListener('submit', e => {
     e.preventDefault();
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\\D/g, '').replace(/^57(?=3\\d{9}$)/, '');
+    const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['nombre', el.nombre.value.trim().includes(' ') ? '' : 'Escriba su nombre y su apellido.'],
-      ['correo', !correo ? 'Escriba su correo para avisarle.' : /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', el.datos.checked ? '' : 'Para avisarle, autorice el tratamiento de sus datos.'],
+      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
-    if (primera) return $('bv-' + primera[0]).focus();
+    if (primera) return $('bv-' + (primera[0] === 'datos' ? 'novedades-correo' : primera[0])).focus();
     d.dataset.suscrito = '1'; guardar({ suscrito: true, fecha: Date.now() });   // [PROTOTIPO] en producción lo guarda la plataforma
-    evento('suscripcion_bienvenida', { beneficio: 'novedades', negocio: !!el.empresa.value.trim() });
-    listo.querySelector('[data-bv=correo]').textContent = correo;
-    listo.querySelector('[data-bv=celular]').textContent = cel.replace(/(\\d{3})(\\d{3})(\\d{4})/, '$1 $2 $3');
+    evento('suscripcion_bienvenida', { beneficio: 'precios_especiales' });
+    const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\\d{3})(\\d{3})(\\d{4})/, '$1 $2 $3')}`].filter(Boolean);
+    listo.querySelector('[data-bv=mensaje]').textContent = `Le escribiremos ${donde.join(' y ')}.`;
     f.hidden = true; listo.hidden = false; listo.querySelector('h3').focus();
+  });
+  // Paso 2: nombre y empresa son opcionales; solo se cuenta si los dejó, nunca el texto
+  mas.addEventListener('submit', e => {
+    e.preventDefault();
+    evento('suscripcion_datos', { nombre: !!mas.elements.nombre.value.trim(), negocio: !!mas.elements.empresa.value.trim() });
+    d.close('guardar');
   });
 
   document.getElementById('bv-proto').addEventListener('click', () => abrir('prototipo'));

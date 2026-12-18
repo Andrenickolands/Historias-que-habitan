@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding:72px 0 120px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--hueso);color:var(--tinta);font:400 1rem/1.5 var(--texto);touch-action:manipulation;-webkit-tap-highlight-color:rgba(49,38,32,.12);padding-bottom:96px;caret-color:var(--tinta)}
+body{margin:0;background:var(--hueso);color:var(--tinta);font:400 1rem/1.5 var(--texto);touch-action:manipulation;-webkit-tap-highlight-color:rgba(49,38,32,.12);padding-bottom:124px;caret-color:var(--tinta)}
 ::selection{background:var(--oatmeal)}
 a{color:var(--tinta);text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
@@ -95,6 +95,23 @@ h1:focus,h2:focus{outline:none}
 .resumen-error ul{margin:var(--s2) 0 0;padding-left:var(--s5)}
 .resumen-error a{color:var(--error)}
 .casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s2) 0;cursor:pointer}
+.aviso-datos{font-size:.9375rem;line-height:1.5;color:var(--cafe-humo);margin:var(--s3) 0;max-width:68ch}
+.aviso-datos a{color:inherit;text-decoration:underline}
+/* Privacidad (paso 1), casillas legales, pago seguro y pie: texto corto, sin recuadros ni alertas (el negocio, 15/12/2026) */
+.privacidad{margin:0 0 var(--s5);font-size:.9375rem;line-height:1.5;color:var(--cafe-humo);max-width:68ch}
+.privacidad p{margin:0}
+.privacidad p+p{margin-top:var(--s1)}
+.privacidad .privacidad-t{color:var(--tinta);font-weight:500}
+.privacidad a,.casilla-legal a{color:inherit;text-decoration:underline}
+.casilla-legal{margin-top:var(--s2);font-size:.9375rem;line-height:1.5}
+.reacepta{margin:var(--s2) 0 0;font-size:.9375rem;color:var(--tinta)}
+.pago-seguro{margin:var(--s2) 0 0;font-size:.8125rem;line-height:1.3;color:var(--cafe-humo);text-align:center}
+.pie-pago{max-width:600px;margin:var(--s6) auto 0;padding:var(--s3) var(--s4) 0;border-top:1px solid var(--perla)}
+.pie-pago ul{display:flex;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none;font-size:.875rem;color:var(--cafe-humo)}
+.pie-pago li+li::before{content:"·";margin:0 var(--s3)}
+.pie-pago li{display:inline-flex;align-items:center}
+.pie-pago a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+@media (max-width:559px){.pie-pago ul{flex-direction:column;align-items:center}.pie-pago li+li::before{content:none}}   /* en celular, una debajo de otra: sin el punto suelto al partir la línea */
 .casilla input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tinta)}
 .regalo{background:var(--suave);border-radius:6px;padding:var(--s4);margin:var(--s2) 0 var(--s5)}
 .regalo .campo:last-of-type{margin-bottom:var(--s3)}
@@ -108,7 +125,8 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 .opcion strong{display:flex;justify-content:space-between;gap:var(--s3);font-weight:500;font-variant-numeric:tabular-nums}
 .opcion small{display:block;color:var(--cafe-humo);font-size:.875rem}
 .opcion:has(input:checked) small{color:var(--tinta)}
-.aviso-fragil{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--suave);border-radius:6px;font-size:.9375rem;margin-bottom:var(--s5)}
+/* Embalaje: una línea, sin recuadro (antes con fondo suave y la promesa de reposición; reemplazado el 15/12/2026) */
+.aviso-fragil{display:flex;gap:var(--s2);align-items:center;font-size:.9375rem;margin:0 0 var(--s5)}
 .aviso-fragil svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--cafe-humo);stroke-width:1.5;stroke-linejoin:round}
 .pasarela{border:1px dashed var(--cafe-humo);border-radius:6px;padding:var(--s4);margin:0 0 var(--s5);font-size:.9375rem}
 
@@ -138,6 +156,8 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 .pago-btn .et-2,.pago-btn .et-3{opacity:0;scale:.8}
 .pago-btn.pagar .goo{opacity:1}
 .pago-btn.pagar .boton,.pago-btn.pagar .boton:hover{background:transparent;border-color:transparent;border-radius:26px}
+/* 15/12/2026, el negocio: «ese btn en negro se ve mal pasalo a blanco». En verde, la letra va en hueso (antes heredaba la tinta del botón principal) */
+.pago-btn.pagar .boton,.pago-btn.pagar .boton:hover{color:var(--hueso)}
 .pago-btn.pagar[data-fase=idle]:hover .pildora,.pago-btn.pagar[data-fase=idle]:hover .gota{background:#335A40}
 .pago-btn.pagar[data-fase=idle]:active .goo{scale:.98}
 .pago-btn:not([data-fase=idle]) .pildora{right:64px}
@@ -164,9 +184,8 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 .boton{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;border-radius:2px;border:1px solid var(--tinta);cursor:pointer;background:var(--tinta);color:var(--hueso);transition:background-color var(--dur) var(--curva)}
 .boton:hover{background:#3E322B}
 /* Botón de compra: champaña con canto ocre, igual que en la ficha y el carrito */
-.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(49,38,32,.32);transition:background-color 180ms ease-out,box-shadow 180ms ease-out,translate 180ms ease-out}
-.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22;translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 22px -10px rgba(49,38,32,.38)}
-.boton.comprar:active{translate:0 0}
+.boton.comprar{background:#F4D9A0;border-color:#B8862B;border-width:1.5px;color:var(--tinta);font-weight:500;transition:background-color 180ms ease-out,border-color 180ms ease-out,scale 160ms cubic-bezier(0.23, 1, 0.32, 1)}
+.boton.comprar:hover{background:#EDCB85;border-color:#9C6F22}
 .boton.secundario{background:transparent;color:var(--tinta);width:auto}
 .boton.secundario:hover{background:var(--oatmeal)}
 .wa-flotante{position:fixed;right:var(--s4);bottom:calc(96px + env(safe-area-inset-bottom));z-index:14;width:56px;height:56px;border-radius:50%;background:var(--tinta);color:var(--hueso);display:grid;place-content:center;box-shadow:0 4px 16px rgba(49,38,32,.28)}
@@ -192,7 +211,8 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 .acciones-fin{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;margin-bottom:var(--s6)}
 .cita{font:italic 500 1.375rem/1.27 var(--titulo);margin:0;padding-top:var(--s5);border-top:1px solid var(--perla)}
 
-@media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important}.monograma{animation:none}}
+/* Menos movimiento, no cero: se apaga lo que se desplaza o cambia de tamaño; los cambios de color y los fundidos se quedan */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,visibility,color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,box-shadow!important}.monograma{animation:none}}
 @media (min-width:720px){
   h1{font-size:2.5rem;margin-top:var(--s7)}
   .wa-flotante{right:var(--s5)}
@@ -200,11 +220,10 @@ fieldset.grupo{border:0;padding:0;margin:0 0 var(--s5);min-width:0}
 </style>
 <style>/* alta:ini */
 /* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
-/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+/* Botones: al presionar ceden un poco (0,97 en 160 ms, salida fuerte), como un botón de verdad; los secundarios con un trazo que se ve */
 @media (prefers-reduced-motion:no-preference){
-  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
-  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
-  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out,ease-out,ease-out,cubic-bezier(0.23, 1, 0.32, 1)}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button):active{scale:.97}
 }
 :is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
 /* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
@@ -221,8 +240,16 @@ p,li,dd{text-wrap:pretty}
 .pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
 .pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
 .pie-logo img{display:block;width:auto;height:96px}
-.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
-.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pie .pie-lema{margin:var(--s3) 0 var(--s5);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+/* Redes sociales: cuatro íconos de una tinta en círculos de 48 px, bajo el lema (14/12/2026) */
+.junto{white-space:nowrap}
+.pie-redes{display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin:0 0 var(--s6)}
+.pie .pie-legal .pie-redes-t{margin:0;font:500 .8125rem/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta)}
+.pie .pie-redes ul{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin:0;padding:0;list-style:none}
+.pie .pie-redes a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--perla);border-radius:50%;color:var(--tinta);transition:color var(--dur) var(--curva),border-color var(--dur) var(--curva)}
+.pie-redes svg{width:22px;height:22px;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.pie .pie-redes a:hover{color:var(--borgona);border-color:currentColor}}
+.pie .pie-legal p:not(.pie-lema,.pie-redes-t){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (min-width:960px){
   .marca img{height:34px}
   .pie-logo img{height:112px}
@@ -234,8 +261,9 @@ p,li,dd{text-wrap:pretty}
 .tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
 @media (prefers-reduced-motion:no-preference){
   .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
-  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
-  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.tarjeta,.nueva) a:hover .foto-img,.guias a:hover .foto-img,.arcos-foto a:hover .foto-img{scale:1.045}
 }
 /* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
 /* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
@@ -243,7 +271,7 @@ p,li,dd{text-wrap:pretty}
 /* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
    (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
 .sin-fondo{display:none}
-.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none;min-height:0}
 .estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
 .estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
 .sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
@@ -264,7 +292,7 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 <script>/* carrito-comun:ini */
 /* Carrito común (herramientas/sitio.py): monto del envío gratis, carrito guardado en el navegador y aviso de cuánto falta */
 window.hqhCarrito = (() => {
-  const CLAVE = 'hqh-carrito', GRATIS = 300000;
+  const CLAVE = 'hqh-carrito', GRATIS = 150000;
   const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
   const leer = () => { try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
   const guardar = c => { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} };
@@ -319,7 +347,7 @@ window.hqhCarrito = (() => {
         <dt id="t-regalo-dt" hidden>Empaque de regalo</dt><dd id="t-regalo" hidden>$8.000</dd>
         <dt class="total" id="t-total-dt">Total</dt><dd class="total" id="t-total">$251.800</dd>
       </dl>
-      <p class="nota"><span id="nota-gratis">Ya casi lo tiene: agregue algo más por $60.200 y el envío le sale gratis.</span> <span class="pendiente">[POR CONFIRMAR: operador, tarifa por ciudad y tiempo]</span></p>
+      <p class="nota"><span id="nota-gratis">Su pedido ya tiene envío gratis.</span> <span class="pendiente">[POR CONFIRMAR: tarifas manuales por zona en Shopify Basic y plazo por destino]</span></p>
       <span id="total-resumen" hidden></span>
     </section>
 
@@ -333,6 +361,13 @@ window.hqhCarrito = (() => {
         <p class="paso-resumen" id="r-1" hidden></p>
         <div class="paso-cuerpo">
           <p style="margin:0 0 var(--s5)" id="intro-1">Compra como invitado, sin crear cuenta. Solo pedimos lo necesario para el envío; si quiere, crea su cuenta al final.</p>
+          <!-- Aviso de privacidad antes de recoger los datos (el negocio, 15/12/2026, «Realiza los siguientes cambios en la página «Finalice su compra» de Historias que Habitan, conservando el diseño»).
+               «[Responsable]» del texto que trajo el negocio va como «Historias que Habitan» (decisión del mismo día) -->
+          <div class="privacidad" id="privacidad">
+            <p class="privacidad-t">Privacidad de sus datos</p>
+            <p>Historias que Habitan · <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a> · <a href="https://wa.me/573015278569" target="_blank" rel="noopener">+57 301 527 8569</a>.</p>
+            <p>Puede consultar, actualizar, corregir y solicitar la eliminación de sus datos o revocar su autorización cuando proceda. <a href="politica-de-datos.html#d-sus-derechos">Conozca sus derechos</a>.</p>
+          </div>
           <div class="resumen-error" id="errores-1" tabindex="-1"></div>
 
           <div class="campo"><label for="nombre">Nombre y apellido</label>
@@ -346,6 +381,10 @@ window.hqhCarrito = (() => {
 
           <label class="casilla"><input type="checkbox" id="es-regalo" name="es-regalo" aria-controls="bloque-regalo"><span>Es un regalo: lo recibe otra persona</span></label>
           <div class="regalo" id="bloque-regalo" hidden>
+            <!-- Políticas HqH v0.8, módulo 04 «Regalos»: la declaración va antes de pedir los datos de la otra persona. Por sí sola no acredita la
+                 autorización del destinatario. Shopify Basic no admite casillas propias en el pago: ver docs/legal/brechas-2026-12-15.md, sección 9 -->
+            <label class="casilla"><input type="checkbox" id="declara-regalo" name="declara-regalo" aria-describedby="e-declara-regalo"><span>Declaro que cuento con autorización del destinatario para proporcionar sus datos a Historias que Habitan y a sus socios transportistas exclusivamente para gestionar la entrega del pedido.</span></label>
+            <div id="e-declara-regalo" role="alert"></div>
             <div class="campo"><label for="recibe">Nombre de quien recibe</label>
               <input id="recibe" name="recibe" type="text" autocomplete="shipping name" aria-describedby="e-recibe"><div id="e-recibe" role="alert"></div></div>
             <div class="campo"><label for="celular-recibe">Celular de quien recibe</label><span class="ayuda-campo" id="a-celular-recibe">Lo usa la transportadora para coordinar la entrega. No le enviamos el precio.</span>
@@ -369,6 +408,13 @@ window.hqhCarrito = (() => {
             <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" aria-describedby="e-ciudad"><div id="e-ciudad" role="alert"></div></div>
           <div class="campo"><label for="pais">País</label><span class="ayuda-campo" id="a-pais">Por ahora enviamos solo dentro de Colombia.</span>
             <select id="pais" name="pais" autocomplete="country-name" aria-describedby="a-pais"><option selected>Colombia</option></select></div>
+          <!-- Autorización de datos: pasa a este paso (el negocio, 15/12/2026: «Trasladar la autorización de tratamiento de datos personales a este paso»).
+               Una sola casilla, sin marcar. Sin ella no se continúa al pago y nada de lo escrito se guarda en el navegador.
+               Dice «los socios transportistas de Historias que Habitan» y no «Envia.com y la transportadora asignada», como traía el texto del negocio:
+               Envia.com se nombra solo en las páginas legales (el negocio, 15/12/2026: «solo se nombre de los terminos y condiciones pilticas de datos y paginas legales que lo requieran»).
+               Shopify Basic no admite casillas propias en el pago nativo: ver docs/legal/brechas-2026-12-15.md, sección 9 -->
+          <label class="casilla casilla-legal"><input type="checkbox" id="autoriza-datos" name="autoriza-datos" aria-describedby="e-autoriza-datos"><span>Autorizo el tratamiento de mis datos para gestionar mi compra, facturación, entrega y posventa, y compartir los datos necesarios con los socios transportistas de Historias que Habitan, conforme a la <a href="politica-de-datos.html">Política de privacidad</a>.</span></label>
+          <div id="e-autoriza-datos" role="alert"></div>
         </div>
       </section>
 
@@ -376,7 +422,9 @@ window.hqhCarrito = (() => {
         <div class="paso-cab"><h2 id="h-2" tabindex="-1">Pago</h2></div>
         <div class="paso-cuerpo" hidden>
           <div class="resumen-error" id="errores-2" tabindex="-1"></div>
-          <p class="aviso-fragil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Z"/></svg><span>El embalaje para piezas frágiles ya está incluido. Si una pieza llega rota, le reponemos la pieza o se la cambiamos por otra. <span class="pendiente">[POR CONFIRMAR: política]</span></span></p>
+          <p class="aviso-fragil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Z"/></svg><span>Embalaje de protección incluido.</span></p>
+          <!-- Antes: «El embalaje para piezas frágiles ya está incluido. Si una pieza llega rota, le reponemos la pieza o se la cambiamos por otra.»
+               Se quitó la promesa de reposición (el negocio, 15/12/2026; reemplazado el 15/12/2026). Lo que aplica está en Cambios y garantía -->
           <fieldset class="grupo">
             <legend>Medio de pago <span class="pendiente">[POR CONFIRMAR: pasarela]</span></legend>
             <label class="opcion"><input type="radio" name="medio" value="Tarjeta" checked><div><strong><span>Tarjeta de crédito o débito</span></strong></div></label>
@@ -386,13 +434,26 @@ window.hqhCarrito = (() => {
           </fieldset>
           <p class="pasarela" id="pasarela">[CAMPOS DE LA PASARELA: número de tarjeta, vencimiento y código. Los pinta y los valida la pasarela, con autocompletado y teclado numérico.]</p>
           <label class="casilla"><input type="checkbox" name="misma" checked><span>Usar los mismos datos para la factura</span></label>
-          <!-- Dos permisos distintos, cada uno con su casilla (Ley 1480 de 2011 y Ley 1581 de 2012). Las dos empiezan sin marcar -->
-          <label class="casilla"><input type="checkbox" id="acepta-terminos" name="acepta-terminos" aria-describedby="e-acepta-terminos"><span>Acepto los <a href="terminos.html">términos y condiciones de compra</a>. <span class="pendiente">[POR CONFIRMAR: texto legal]</span></span></label>
+          <!-- Paso «Pago» (el negocio, 15/12/2026, «Realiza los siguientes cambios en la página «Finalice su compra» de Historias que Habitan, conservando el diseño»): sin el párrafo legal, sin «Novedades (opcional)» ni las casillas
+               de correo y WhatsApp, sin la explicación repetida del tratamiento y sin la casilla de datos, que pasó al paso 1. Una sola casilla, sin marcar,
+               justo antes del botón; la versión de los términos no se muestra: queda en el registro interno (hqh-consentimiento).
+               Si cambia el total, la dirección o el plazo después de aceptar, la casilla se desmarca y se pide de nuevo.
+               Shopify Basic no admite casillas propias en el pago nativo: ver docs/legal/brechas-2026-12-15.md, sección 9.
+               Antes: «Acepto los términos y condiciones de compra. [POR CONFIRMAR: texto legal]» (reemplazado el 15/12/2026)
+               Antes: «Autorizo el tratamiento de mis datos personales según la política de privacidad. [POR CONFIRMAR: texto legal]» (reemplazado el 15/12/2026)
+               Antes: «Quiero recibir novedades por WhatsApp o correo (opcional)» (reemplazado el 15/12/2026)
+               Antes (v0.5): «Acepto los términos y condiciones de compra (versión [identificador aprobado]) y confirmo el resumen del pedido y el plazo de entrega.» (reemplazado el 15/12/2026)
+               Antes (v0.5): «Autorizo a [responsable] a usar mis datos de contacto, facturación, pedido y entrega para gestionar el pago, facturar, despachar, comunicar el estado y atender la posventa según el aviso y la política.» (reemplazado el 15/12/2026)
+               Antes (15/12/2026, horas antes; reemplazado el 15/12/2026):
+               · «Historias que Habitan, NIT [NIT], [dirección], Bogotá, contactanos@historiasquehabitan.com, +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la Política de tratamiento de datos personales y ejerza sus derechos en contactanos@historiasquehabitan.com.»
+               · «Novedades (opcional)»: «Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.» y «… por WhatsApp. Puedo responder «No quiero recibir novedades».»
+               · «Para su compra, Historias que Habitan gestionará el pago, la facturación, el despacho, las comunicaciones del pedido y la posventa. Para realizar el envío, compartiremos los datos necesarios con nuestros socios transportistas. Esta autorización no incluye publicidad.»
+               · «Acepto los términos y condiciones de compra, versión [identificador aprobado].»
+               · «Autorizo a Historias que Habitan a tratar mis datos de contacto, facturación, pedido y entrega para gestionar mi compra, el pago, la factura y la posventa, y a compartir mi nombre, teléfono y dirección con sus socios transportistas para coordinar, realizar y hacer seguimiento a la entrega, conforme a la Política de tratamiento de datos personales.» -->
+          <p class="nota">Tiene 5 días hábiles desde que recibe su pedido para retractarse de la compra. <a href="cambios-y-garantia.html#retracto">Cómo retractarse</a></p>
+          <label class="casilla casilla-legal"><input type="checkbox" id="acepta-terminos" name="acepta-terminos" aria-describedby="reacepta e-acepta-terminos"><span>Acepto los <a href="terminos.html">Términos y condiciones de compra</a> y el plazo de entrega indicado.</span></label>
+          <p class="reacepta" id="reacepta" hidden>Cambió el total, la dirección o el plazo de entrega. Revíselos y acepte de nuevo.</p>
           <div id="e-acepta-terminos" role="alert"></div>
-          <label class="casilla"><input type="checkbox" id="acepta-datos" name="acepta-datos" aria-describedby="e-acepta-datos"><span>Autorizo el tratamiento de mis datos personales según la <a href="politica-de-datos.html">política de privacidad</a>. <span class="pendiente">[POR CONFIRMAR: texto legal]</span></span></label>
-          <div id="e-acepta-datos" role="alert"></div>
-          <label class="casilla"><input type="checkbox" name="novedades"><span>Quiero recibir novedades por WhatsApp o correo (opcional)</span></label>
-          <p class="nota">Puede retractarse dentro de los plazos de ley. <a href="cambios-y-garantia.html">Cambios, garantía y retracto</a></p>
         </div>
       </section>
     </form>
@@ -444,6 +505,14 @@ window.hqhCarrito = (() => {
   </section>
 </main>
 
+<!-- Pie del pago: solo las tres políticas (el negocio, 15/12/2026). En Shopify, los enlaces de las políticas del pie del pago nativo (Configuración → Políticas) -->
+<footer class="pie-pago">
+  <ul>
+    <li><a href="politica-de-datos.html">Política de privacidad</a></li>
+    <li><a href="terminos.html">Términos y condiciones</a></li>
+    <li><a href="cambios-y-garantia.html">Garantías y devoluciones</a></li>
+  </ul>
+</footer>
 
 <div class="barra" id="barra"><div>
   <p class="no-cierre" id="no-cierre" hidden>No cierre ni recargue esta página.</p>
@@ -452,6 +521,7 @@ window.hqhCarrito = (() => {
     <button class="boton comprar" type="submit" form="pago" id="accion"><span class="et et-1" id="accion-texto">Continuar al pago</span><span class="et et-2" aria-hidden="true">Procesando…</span><span class="et et-3" aria-hidden="true">Pago aprobado</span></button>
     <span class="icono-pago" aria-hidden="true"><i></i><svg viewBox="0 0 32 32"><path d="M9.5 16.5l4.5 4.5 8.5-10"/></svg></span>
   </div>
+  <p class="pago-seguro" id="pago-seguro" hidden>Pago seguro con Wompi.</p>
 </div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-10%" y="-60%" width="120%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></svg>
 
@@ -463,7 +533,9 @@ window.hqhCarrito = (() => {
 const $ = id => document.getElementById(id);
 const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
 const anunciar = t => { $('anuncio').textContent = ''; requestAnimationFrame(() => $('anuncio').textContent = t); };
-const track = (event, datos) => (window.dataLayer = window.dataLayer || []).push({ event, ...datos });
+// dataLayer sin datos personales: solo el nombre del evento, el medio de pago y el total (el negocio, 15/12/2026). Antes pasaba todo lo que recibía
+const SIN_DATOS_PERSONALES = ['medio', 'total'];
+const track = (event, datos = {}) => (window.dataLayer = window.dataLayer || []).push({ event, ...Object.fromEntries(Object.entries(datos).filter(([k]) => SIN_DATOS_PERSONALES.includes(k))) });
 const form = $('pago');
 const ENVIO_GRATIS = hqhCarrito.GRATIS, EMPAQUE = 8000; // el envío gratis sale de herramientas/sitio.py; el empaque [POR CONFIRMAR]
 // Un solo tipo de envío [POR CONFIRMAR: operador, tarifa por ciudad y tiempo]. Se conoce cuando hay ciudad
@@ -491,22 +563,54 @@ let paso = 1;
 
 
 
-/* Lo ya escrito no se pierde al recargar (salvo el pago) */
+/* Registro interno del consentimiento, sin datos personales: versión de las políticas, finalidad, estado, fecha y hora, e identificador del pedido
+   (el negocio, 15/12/2026). [PROTOTIPO] Vive en sessionStorage (hqh-consentimiento); en producción va con el pedido: ver docs/legal/brechas-2026-12-15.md, sección 9 */
+// Identificadores de las políticas vigentes desde el 15/12/2026 (herramientas/paginas_legales.py, VERSIONES; el negocio: «fecha de vigencia hoy apenas agreguemos el responsable crea los identificadores de la versión»).
+// Antes: VERSION_POLITICAS = '0.8', la versión del paquete de borrador (reemplazado el 15/12/2026)
+// HQH-PD-1.1 desde el 18/12/2026 (Shopify envía las novedades). Antes: 'HQH-PD-1.0'
+const VERSIONES = { datos: 'HQH-PD-1.1', terminos: 'HQH-TC-1.0' }, VERSION_POLITICAS = VERSIONES.terminos + ' + ' + VERSIONES.datos, CONSENTIMIENTO = 'hqh-consentimiento';
+const FINALIDAD = { datos: 'Gestionar la compra, la facturación, la entrega y la posventa, y compartir los datos necesarios con los socios transportistas',
+                    terminos: 'Aceptar los términos y condiciones de compra y el plazo de entrega indicado' };
+const consentimiento = (() => {
+  try { const c = JSON.parse(sessionStorage.getItem(CONSENTIMIENTO)); if (c && c.version === VERSION_POLITICAS && !c.cerrado) return c; } catch (e) {}
+  return { pedido: 'HQH-P-' + Date.now().toString(36).toUpperCase(), version: VERSION_POLITICAS, registros: [] };   // identificador provisional hasta que hay número de pedido
+})();
+function registrar(tipo, estado, extra = {}) {
+  consentimiento.registros.push({ tipo, finalidad: FINALIDAD[tipo], version: VERSIONES[tipo], estado, fecha: new Date().toISOString(), ...extra });
+  try { sessionStorage.setItem(CONSENTIMIENTO, JSON.stringify(consentimiento)); } catch (e) {}
+}
+const ultimo = tipo => [...consentimiento.registros].reverse().find(r => r.tipo === tipo);
+const datosAutorizados = () => (ultimo('datos') || {}).estado === 'otorgada';
+
+/* Lo escrito se guarda en el navegador para no perderlo al recargar solo después de autorizar el tratamiento de datos; antes vive solo en la página,
+   y al quitar la autorización se borra (el negocio, 15/12/2026). El pago nunca se guarda.
+   Antes: se guardaba en hqh-pago con cada tecla, sin autorización (reemplazado el 15/12/2026) */
 const SESION = (() => { try { return JSON.parse(localStorage.getItem('hqh-sesion')); } catch (e) { return null; } })();
 const GUARDAR = ['nombre','correo','celular','recibe','celular-recibe','mensaje','direccion','complemento','barrio','ciudad'];
-try { const g = JSON.parse(sessionStorage.getItem('hqh-pago') || '{}'); GUARDAR.forEach(c => { if (g[c]) form.elements[c].value = g[c]; }); } catch (e) {}
-form.addEventListener('input', () => { try { sessionStorage.setItem('hqh-pago', JSON.stringify(Object.fromEntries(GUARDAR.map(c => [c, form.elements[c].value])))); } catch (e) {} });
+const guardarDatos = () => { if (!$('autoriza-datos').checked) return; try { sessionStorage.setItem('hqh-pago', JSON.stringify(Object.fromEntries(GUARDAR.map(c => [c, form.elements[c].value])))); } catch (e) {} };
+const borrarDatos = () => { try { sessionStorage.removeItem('hqh-pago'); } catch (e) {} };
+$('autoriza-datos').checked = datosAutorizados();   // nunca marcada por defecto: solo si la persona ya autorizó en esta compra
+$('acepta-terminos').checked = false;               // la aceptación de los términos no se recupera al recargar: se da frente al total y el plazo a la vista
+if (datosAutorizados()) { try { const g = JSON.parse(sessionStorage.getItem('hqh-pago') || '{}'); GUARDAR.forEach(c => { if (g[c]) form.elements[c].value = g[c]; }); } catch (e) {} }
+else borrarDatos();                                  // lo que se haya guardado sin autorización (versiones anteriores del prototipo) se borra
+form.addEventListener('input', guardarDatos);
+$('autoriza-datos').addEventListener('change', e => {
+  if (e.target.checked) { registrar('datos', 'otorgada'); guardarDatos(); }
+  else { registrar('datos', 'revocada'); borrarDatos(); }
+});
 
 const celular = v => /^3\d{9}$/.test(v.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''));
 const REGLAS = {
   nombre: v => v.trim().includes(' ') ? '' : 'Escriba su nombre y su apellido.',
   correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Escriba un correo como nombre@ejemplo.com.',
   celular: v => celular(v) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.',
+  'declara-regalo': () => !form.elements['es-regalo'].checked || form.elements['declara-regalo'].checked ? '' : 'Para enviar un regalo, confirme que quien lo recibe le autorizó a darnos sus datos.',
   recibe: v => !form.elements['es-regalo'].checked || v.trim() ? '' : 'Escriba el nombre de quien recibe el regalo.',
   'celular-recibe': v => !form.elements['es-regalo'].checked || celular(v) ? '' : 'Escriba el celular de quien recibe: diez dígitos que empiecen por 3.',
   direccion: v => v.trim().length > 5 ? '' : 'Escriba la dirección completa. Ejemplo: Calle 85 # 12-34.',
   barrio: v => v.trim() ? '' : 'Escriba el barrio o el nombre del conjunto.',
   ciudad: v => v.trim() ? '' : 'Escriba la ciudad o el municipio.',
+  'autoriza-datos': () => form.elements['autoriza-datos'].checked ? '' : 'Para procesar y entregar su pedido necesitamos su autorización para utilizar los datos indicados. Esta autorización no incluye el envío de publicidad.',
 };
 function marcar(id, mensaje) {
   const caja = $('e-' + id); caja.replaceChildren();
@@ -521,7 +625,7 @@ function resumirErrores(caja, fallas) {
   fallas.forEach(([id, m]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + id; a.textContent = m; li.append(a); ul.append(li); });
   caja.append(t, ul); caja.focus(); return false;
 }
-form.addEventListener('focusout', e => { const r = REGLAS[e.target.name]; if (r && e.target.value) marcar(e.target.name, r(e.target.value)); });
+form.addEventListener('focusout', e => { const r = REGLAS[e.target.name]; if (r && e.target.type !== 'checkbox' && e.target.value) marcar(e.target.name, r(e.target.value)); });   // las casillas no avisan al salir de ellas, solo al continuar
 
 /* Regalo: la dirección se pide una sola vez; los campos extra aparecen solo si se marca */
 $('es-regalo').addEventListener('change', e => { $('bloque-regalo').hidden = !e.target.checked; if (!e.target.checked) $('empaque').checked = false; totales(); if (e.target.checked) $('recibe').focus(); });
@@ -535,13 +639,26 @@ form.addEventListener('change', e => {
       : `[CAMPOS DE LA PASARELA: número de celular de ${v}. Al pagar llega una notificación a la aplicación para aprobar.]`;
     totales();
   }
-  if (['acepta-terminos', 'acepta-datos'].includes(e.target.id) && e.target.checked) marcar(e.target.id, '');
+  if (['acepta-terminos', 'autoriza-datos', 'declara-regalo'].includes(e.target.id) && e.target.checked) marcar(e.target.id, '');
+  if (e.target.id === 'acepta-terminos') {
+    if (e.target.checked) { aceptadoCon = firma(); $('reacepta').hidden = true; registrar('terminos', 'aceptada', { total: total(), plazo: TIEMPO_ENVIO }); }
+    else { aceptadoCon = null; registrar('terminos', 'retirada'); }
+  }
 });
 
 /* Un solo tipo de envío: no se elige, se informa. Es gratis cuando el subtotal llega al monto [POR CONFIRMAR];
-   si no, se suma cuando la persona escribe su ciudad (o la trae su cuenta) */
+   si no, se suma cuando la persona escribe su dirección (o la trae su cuenta). Shopify Basic: tarifa manual por zona, no por ciudad */
+/* Si después de aceptar cambia el total, la dirección o el plazo de entrega, la aceptación se pide de nuevo (el negocio, 15/12/2026).
+   La firma vive solo en la página: no se guarda la dirección */
+let aceptadoCon = null;
+const firma = () => { const f = form.elements; return JSON.stringify([total(), f.direccion.value.trim(), f.complemento.value.trim(), f.barrio.value.trim(), f.ciudad.value.trim(), TIEMPO_ENVIO]); };
+function revisarAceptacion() {
+  if (!$('acepta-terminos').checked || aceptadoCon === firma()) return;
+  $('acepta-terminos').checked = false; aceptadoCon = null; $('reacepta').hidden = false;
+  registrar('terminos', 'pendiente', { motivo: 'Cambió el total, la dirección o el plazo de entrega' });
+}
 function costoEnvio() { return SUBTOTAL >= ENVIO_GRATIS || !envioListo ? 0 : COSTO_ENVIO; }
-const textoEnvio = () => SUBTOTAL >= ENVIO_GRATIS ? 'Gratis' : envioListo ? pesos(COSTO_ENVIO) : 'Según su ciudad';
+const textoEnvio = () => SUBTOTAL >= ENVIO_GRATIS ? 'Gratis' : envioListo ? pesos(COSTO_ENVIO) : 'Según el destino';
 function total() { return SUBTOTAL + costoEnvio() + ($('empaque').checked ? EMPAQUE : 0); }
 function totales() {
   const regalo = $('empaque').checked;
@@ -552,6 +669,8 @@ function totales() {
   $('nota-gratis').textContent = hqhCarrito.avisoEnvio(SUBTOTAL);
   $('pago-btn').classList.toggle('pagar', paso === 2);
   $('accion-texto').textContent = paso === 1 ? 'Continuar al pago' : `Pagar ${pesos(total())}`;
+  $('pago-seguro').hidden = paso !== 2;
+  revisarAceptacion();
 }
 
 function cerrarPaso1() {
@@ -592,8 +711,11 @@ form.addEventListener('submit', e => {
     cerrarPaso1();
     track('iniciar_pago'); track('confirmar_envio'); return irA(2); // el envío queda definido con la dirección
   }
-  // Cada permiso se valida por separado y tiene su propio mensaje
-  const permisos = [['acepta-terminos', 'Para pagar, acepte los términos y condiciones de compra.'], ['acepta-datos', 'Para pagar, autorice el tratamiento de sus datos personales.']];
+  // Sin la autorización de datos no se llega a pagar por ninguna ruta: vuelve al paso 1 con su mensaje
+  if (!datosAutorizados()) { irA(1); marcar('autoriza-datos', REGLAS['autoriza-datos']()); return resumirErrores($('errores-1'), [['autoriza-datos', REGLAS['autoriza-datos']()]]); }
+  // Una sola casilla en el paso «Pago» (el negocio, 15/12/2026)
+  // Antes (v0.5): «Para pagar, autorice el uso de sus datos para gestionar su pedido.»; antes (v0.8): «Para pagar, acepte los términos y condiciones de compra.» y el mensaje de la casilla de datos (reemplazado el 15/12/2026)
+  const permisos = [['acepta-terminos', 'Para pagar, acepte los Términos y condiciones de compra y el plazo de entrega indicado.']];
   const faltan = permisos.filter(([id]) => !$(id).checked);
   permisos.forEach(([id, msj]) => marcar(id, $(id).checked ? '' : msj));
   if (!resumirErrores($('errores-2'), faltan)) return;
@@ -652,12 +774,13 @@ function ver(estado) {
     const p = document.createElement('p'); p.style.margin = '8px 0 0'; p.textContent = 'No se hizo ningún cobro y sus datos siguen aquí. Revise los datos del medio de pago o intente con otro.';
     $('errores-2').append(t, p); $('errores-2').focus(); $('errores-2').scrollIntoView({ block: 'center' });
   }
-  if (estado === 'confirmado') { $('h-fin').focus({ preventScroll: true }); window.scrollTo(0, 0); track('compra', { total: total() }); try { sessionStorage.removeItem('hqh-pago'); if (!deEjemplo) localStorage.removeItem(hqhCarrito.CLAVE); } catch (e) {} }
+  if (estado === 'confirmado') { $('h-fin').focus({ preventScroll: true }); window.scrollTo(0, 0); track('compra', { total: total() }); consentimiento.pedido = 'HQH-0001'; consentimiento.cerrado = new Date().toISOString(); try { sessionStorage.setItem(CONSENTIMIENTO, JSON.stringify(consentimiento)); } catch (e) {} /* [EJEMPLO] número del pedido */ try { sessionStorage.removeItem('hqh-pago'); if (!deEjemplo) localStorage.removeItem(hqhCarrito.CLAVE); } catch (e) {} }
 }
 $('ver-estado').addEventListener('change', e => ver(e.target.value));
 
-/* Con sesión: los datos y la dirección guardados en la cuenta llenan el primer paso, que queda resumido,
-   con el envío a su ciudad ya sumado, y el pago abre en el paso «Pago». Se pueden cambiar solo para este pedido.
+/* Con sesión: los datos y la dirección guardados en la cuenta llenan el primer paso. Queda resumido, con el envío a su ciudad ya sumado,
+   y el pago abre en el paso «Pago» solo si ya autorizó el tratamiento de datos en esta compra (la casilla está en REGLAS); si no, abre en el paso 1
+   con los datos puestos y la casilla sin marcar (el negocio, 15/12/2026). Se pueden cambiar solo para este pedido.
    [PROTOTIPO] La sesión de ejemplo vive en el navegador (hqh-sesion, desde Mi cuenta); en producción la da la plataforma. */
 let pasoInicial = 1;
 if (SESION && SESION.ciudad) {
@@ -710,28 +833,21 @@ irA(pasoInicial, false);
     .observe(document.body || raiz, { childList: true, subtree: true });
 })();
 
-/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
-   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
-   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+/* El contador del carrito da un saltito al agregar: animación nativa del navegador, sin librerías.
+   Si ya está saltando no vuelve a empezar, y con «reducir movimiento» no salta. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
-    document.documentElement.classList.add('con-motion');
-    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
-      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
-      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('hqh:carrito', () => {
+    if (quieto.matches) return;
+    document.querySelectorAll('.contador:not([hidden])').forEach(c => {
+      if (!c.animate || c.getAnimations().some(a => a.playState === 'running')) return;
+      c.animate([
+        { scale: '1', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        { scale: '1.2', easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+        { scale: '1' }
+      ], { duration: 300 });
     });
-    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
-      const img = el.querySelector('img'); if (!img) return;
-      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
-      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
-    });
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-fav]'); if (!b) return;
-      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
-    });
-    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
-  }).catch(() => {});
+  });
 })();
 /* alta-js:fin */</script>
 </body>

@@ -14,8 +14,9 @@ No hay dependencias que instalar, ni pruebas automáticas ni linter: Python 3 co
 # Reconstruir todos los prototipos (páginas, fichas, galería de colecciones, inicio y fotos)
 py -3 herramientas/construir_todo.py prototipos
 
-# Servidor local (configurado en .claude/launch.json como «prototipos»; usar preview_start)
-py -3 -m http.server 4173 --bind 127.0.0.1 --directory prototipos
+# Servidor local (configurado en .claude/launch.json como «prototipos»; usar preview_start).
+# Es http.server con «Cache-Control: no-cache», para que el navegador no muestre la versión anterior tras reconstruir
+py -3 herramientas/servidor.py 4173 prototipos
 
 # Capturas de página completa en escritorio y celular (con el servidor encendido; usa Chrome sin interfaz, no instala nada)
 node herramientas/capturas.mjs http://localhost:4173 <carpeta>
@@ -39,7 +40,7 @@ Parámetros útiles en el navegador: `?notas` muestra las notas de estructura y 
   - `fotos.py`: foto de cada pieza/escena; una foto propia en `prototipos/fotos/piezas/<clave>.jpg` o `escenas/<clave>.jpg` reemplaza a la de banco, y los recortes sin fondo van en `prototipos/fotos/recortes/`.
 - **El inicio se escribe por bloques.** `inicio_secciones.py` reemplaza en `prototipos/inicio.html` lo que está entre marcadores (`hero`, `arcos`, `vitrina`, `vitrina-js`); el resto del inicio se conserva.
 - Cada tarjeta con precio genera su ficha (`pieza-<nombre>.html`); el nombre del archivo sale del nombre de la pieza.
-- El prototipo guarda estado en `localStorage`: `hqh-carrito`, `hqh-favoritos`, `hqh-avisos`, `hqh-sesion`, `hqh-bienvenida`.
+- El prototipo guarda estado en `localStorage`: `hqh-carrito`, `hqh-favoritos`, `hqh-avisos`, `hqh-sesion`, `hqh-bienvenida`, `hqh-cookies`; y en `sessionStorage`: `hqh-pago` (solo después de autorizar el tratamiento de datos en el pago) y `hqh-consentimiento` (registro del consentimiento, sin datos personales).
 
 ## Documentos que mandan
 
@@ -60,6 +61,6 @@ Parámetros útiles en el navegador: `?notas` muestra las notas de estructura y 
 ## Skills de scroll
 
 Cada una tiene un solo encargo (detalle en `docs/skill-registry.md`):
-- `scroll-craft`: escenas con scroll del **inicio**, con fotos reales, sin límite de tramos.
+- `scroll-craft`: arma las escenas con scroll del **inicio** (estructura, código, celular, movimiento reducido), sin límite de tramos.
 - `scrolltide-ai-studio`: prompts para Lovable, v0, Bolt o Cursor y exploraciones rápidas de un patrón.
-- `scroll-world`: campañas y lanzamientos **fuera de la tienda**, con escenas generadas por IA (Higgsfield y ChatGPT); se aprueba el costo antes de generar.
+- `scroll-world`: genera con IA (Higgsfield y ChatGPT) las **imágenes y videos premium del inicio** que pida la estructura, y campañas o lanzamientos fuera de la tienda. Las piezas a la venta se muestran con su foto real; se aprueba el costo antes de generar.

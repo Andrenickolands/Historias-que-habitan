@@ -96,7 +96,7 @@ rep('\n/* Esqueletos', r'''
 @media (min-width:640px){.barra-luz{padding-left:0;padding-right:0}}
 /* Escritorio: las fotos van en columna, como en toda ficha; el interruptor sube encima de la primera foto, que es la que se enciende */
 @media (min-width:960px){.galeria:has(.luces){display:flex;flex-direction:column}.galeria .barra-luz{order:-1;padding:0 0 var(--s3)}}
-@media (prefers-reduced-motion:reduce){.escena::before,.escena .halo,.escena .pantalla,.luz-foto small{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.escena::before,.escena .halo,.escena .pantalla,.luz-foto small{transition-duration:200ms!important}}
 
 /* Esqueletos''')
 

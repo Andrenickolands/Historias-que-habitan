@@ -1,5 +1,5 @@
 /* Historias que Habitan · comportamiento compartido de inicio y categoría (prototipo). */
-const WHATSAPP = ''; // [POR CONFIRMAR: número de la marca]
+const WHATSAPP = '573015278569'; // +57 301 527 8569 (Políticas HqH v0.5, 15/12/2026)
 const anuncio = document.getElementById('anuncio');
 window.anunciar = t => { anuncio.textContent = ''; requestAnimationFrame(() => anuncio.textContent = t); };
 window.track = (event, datos) => (window.dataLayer = window.dataLayer || []).push({ event, ...datos });
@@ -26,9 +26,37 @@ document.addEventListener('click', e => {
 
 /* El contador del carrito, la cuenta y los favoritos de la cabecera: ver SITIO_JS en herramientas/sitio.py */
 
-/* Aviso de cookies: no bloquea la página, las dos opciones pesan lo mismo y nada viene aceptado */
+/* Aviso de cookies (15/12/2026, Políticas HqH v0.5): «Solo necesarias», «Configurar» y «Aceptar todas» pesan lo mismo; nada viene
+   aceptado y cerrar no cuenta como aceptar. «hqh-cookies» guarda: necesarias, medicion, publicidad o todas.
+   window.hqhCookies.abrir() lo vuelve a mostrar con el panel abierto y la elección guardada (botón «Cambiar mi elección» de la política). */
 try {
   const aviso = document.getElementById('cookies');
-  if (aviso && !localStorage.getItem('hqh-cookies')) aviso.hidden = false;
-  aviso?.addEventListener('click', e => { const b = e.target.closest('[data-cookies]'); if (!b) return; localStorage.setItem('hqh-cookies', b.dataset.cookies); aviso.hidden = true; anunciar(b.dataset.cookies === 'todas' ? 'Cookies aceptadas' : 'Solo cookies necesarias'); });
+  if (aviso) {
+    const panel = aviso.querySelector('#cookies-panel'), conf = aviso.querySelector('[data-cookies-configurar]');
+    const casilla = n => panel?.querySelector(`[name="${n}"]`);
+    const leer = () => { try { return localStorage.getItem('hqh-cookies'); } catch (e) { return null; } };
+    const guardar = v => {
+      try { localStorage.setItem('hqh-cookies', v); } catch (e) {}
+      aviso.hidden = true; if (panel) panel.hidden = true; conf?.setAttribute('aria-expanded', 'false');
+      anunciar({ necesarias: 'Solo tecnologías necesarias', todas: 'Medición y publicidad aceptadas', medicion: 'Medición aceptada, publicidad no', publicidad: 'Publicidad aceptada, medición no' }[v]);
+      document.dispatchEvent(new CustomEvent('hqh-cookies', { detail: v }));
+    };
+    const abrirPanel = () => {
+      const v = leer();
+      if (casilla('medicion')) casilla('medicion').checked = v === 'todas' || v === 'medicion';
+      if (casilla('publicidad')) casilla('publicidad').checked = v === 'todas' || v === 'publicidad';
+      panel.hidden = false; conf.setAttribute('aria-expanded', 'true'); casilla('medicion')?.focus();
+    };
+    if (!leer()) aviso.hidden = false;
+    aviso.addEventListener('click', e => {
+      const b = e.target.closest('[data-cookies]');
+      if (b) return guardar(b.dataset.cookies);
+      if (e.target.closest('[data-cookies-configurar]')) return panel.hidden ? abrirPanel() : (panel.hidden = true, conf.setAttribute('aria-expanded', 'false'));
+      if (e.target.closest('[data-cookies-guardar]')) {
+        const m = casilla('medicion').checked, p = casilla('publicidad').checked;
+        guardar(m && p ? 'todas' : m ? 'medicion' : p ? 'publicidad' : 'necesarias');
+      }
+    });
+    window.hqhCookies = { leer, abrir() { aviso.hidden = false; if (panel && conf) abrirPanel(); else aviso.querySelector('button')?.focus(); } };
+  }
 } catch (e) {}

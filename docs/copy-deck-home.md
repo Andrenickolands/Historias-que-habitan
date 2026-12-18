@@ -41,9 +41,9 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 - **Espacios:** sala, comedor, alcoba y entrada, para el camino «Busco ideas para mi casa». Pide un campo «espacio» en cada pieza [POR CONFIRMAR].
 - **Usted en todo.** Los ejemplos del prompt vienen en tú; aquí «Baje para verla armarse y girar», «Mírela de cerca».
 - **Navidad:** se puede pedir cualquier día, sin fecha de corte. Ningún texto promete entrega antes del 24 de diciembre; el tiempo por ciudad se ve antes de pagar.
-- **Precios especiales (arco 4 de la sección 3 y página `descuentos.html`):** solo rebajas reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
+- **Precios especiales (arco 4 de la sección 3 y página `descuentos.html`):** solo rebajas reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» de la sección 13 (Por mayor).
 - **Retracto:** el inicio no fija días. El plazo lo definen la página legal y el aviso antes de pagar.
-- **Envío gratis desde $300.000** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
+- **Envío gratis desde $150.000** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
 
 ## 3. Estrategia en 5 líneas
 
@@ -60,7 +60,7 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 | H1 | Piezas que se miran desde todos sus lados | Sepa cómo es la pieza antes de comprarla |
 | Subtítulo | Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen. | El mismo |
 | CTA principal | Ver todos los artículos (a la tienda) | Ver todos los artículos (a la tienda) |
-| CTA secundario | Ayúdeme a elegir | Ayúdeme a elegir |
+| CTA secundario | Ninguno (desde el 11/12/2026, «Ayúdeme a elegir» va en la sección 13, bajo «Solicitar cotización por mayor») | Ninguno |
 | Movimiento | La Escultura curva blanca se arma por capas, se posa en su base mientras aparece la sala y gira sobre sí misma | El mismo |
 
 **Por qué A.** El titular dice lo que el movimiento muestra: la escultura gira y se ve por todos sus lados. El subtítulo dice qué se vende y qué distingue a la tienda.
@@ -71,9 +71,9 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 
 **Qué pasó con las variantes anteriores.** La A de la lámpara («La mesa puesta y la luz encendida») salió cuando la lámpara dejó el hero. La C de Navidad («Regalos que se guardan, para esta Navidad») ya no es hero: es la sección 6 y cambia con cada temporada; su nota de fechas quedó bajo el botón: «Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar.». La B sigue como la variante de la prueba A/B. La página que comparaba las tres (`inicio-variantes.html`) se borró el 07/12/2026, después de pasar aquí lo que servía; queda en el historial de git.
 
-**El inicio anterior.** Hasta el 07/12/2026 había otro `inicio.html`, el primer diseño, con el H1 «Porcelanas, jarrones y piezas para su mesa y su casa». Sus secciones están todas en el inicio aprobado, salvo dos que el negocio quitó: el retracto en «Antes de comprar» y el camino al cuestionario en «¿Qué lo trae hoy?», que se cambió por precios especiales. El cuestionario sigue a un clic, en «Ayúdeme a elegir» del hero. Ese H1 nombra lo que más se busca; si la prueba A/B no mejora los clics, es la alternativa para el posicionamiento.
+**El inicio anterior.** Hasta el 07/12/2026 había otro `inicio.html`, el primer diseño, con el H1 «Porcelanas, jarrones y piezas para su mesa y su casa». Sus secciones están todas en el inicio aprobado, salvo dos que el negocio quitó: el retracto en «Antes de comprar» y el camino al cuestionario en «¿Qué lo trae hoy?», que se cambió por precios especiales. El cuestionario sigue a un clic, en «Ayúdeme a elegir», bajo «Solicitar cotización por mayor» (sección 13). Ese H1 nombra lo que más se busca; si la prueba A/B no mejora los clics, es la alternativa para el posicionamiento.
 
-La frase del manual («Hay objetos que no solo decoran. Cuentan historias.») firma la portada: va bajo los botones, en la cursiva de los títulos (antes iba como antetítulo sobre el H1; se movió el 27/11/2026 porque la etiqueta en mayúsculas sobre el título es un recurso de plantilla). Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí.
+La frase del manual («Hay objetos que no solo decoran. Cuentan historias.») firma la portada hasta el 13/12/2026: iba bajo los botones, en la cursiva de los títulos (antes iba como antetítulo sobre el H1; se movió el 27/11/2026 porque la etiqueta en mayúsculas sobre el título es un recurso de plantilla). Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí. (Reemplazado el 14/12/2026: desde esa fecha la firma va en el cierre (14), como línea sobre el título; la 2b usa el texto del negocio «Descubra esas cosas que acompañan los domingos en familia».)
 
 ## 5. Copy deck
 
@@ -81,31 +81,34 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 
 | Sección | Elemento | Copy | Caracteres | Intención | Variante A/B |
 |---|---|---|---|---|---|
-| Global · Anuncio y cabecera | Barra de anuncio | Envío gratis en pedidos desde $300.000 [POR CONFIRMAR: monto y cobertura] | 38 | actuar | A |
+| Global · Anuncio y cabecera | Barra de anuncio | Envío gratis en pedidos desde $150.000 [POR CONFIRMAR: cobertura] | 38 | actuar | A |
 | Global · Anuncio y cabecera | Barra de anuncio (si no hay envío gratis) | Enviamos a todo el país, con embalaje para piezas frágiles | 58 | confiar | B |
 | Global · Anuncio y cabecera | Buscador: etiqueta | Buscar en la tienda | 19 | actuar | — |
 | Global · Anuncio y cabecera | Buscador: texto de ejemplo | Buscar jarrones, copas, lámparas… | 33 | actuar | — |
-| Global · Modal de bienvenida (variante D) | Antetítulo | Boletín | 7 | atrapar | — |
-| Global · Modal de bienvenida (variante D) | H2 | Nuevas piezas y precios especiales | 34 | atrapar | — |
-| Global · Modal de bienvenida (variante D) | Línea | Suscríbase y entérese de todo. Le avisamos sobre precios especiales y nuestros nuevos productos. | 96 | desear | — |
-| Global · Modal de bienvenida (variante D) | Ayuda del celular | Diez dígitos. Por ahí le avisamos por WhatsApp. | 47 | confiar | — |
-| Global · Modal de bienvenida (variante D) | Ayuda de la empresa (opcional) | Si compra para un negocio, le contamos también sobre los precios al por mayor. | 78 | confiar | — |
-| Global · Modal de bienvenida (variante D) | Casilla de datos | Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la política de privacidad. | 136 | confiar | — |
-| Global · Modal de bienvenida (variante D) | Botón principal | Sí, quiero suscribirme | 22 | actuar | — |
-| Global · Modal de bienvenida (variante D) | Botón secundario (grande, con borde) | Por el momento no | 17 | actuar | — |
-| Global · Modal de bienvenida (variante D) | Letra chica | Puede darse de baja cuando quiera, desde cualquier correo. | 58 | confiar | — |
-| Global · Modal de bienvenida (variante D) | Confirmación | Listo, le avisaremos. Le escribiremos a [correo] y por WhatsApp al [celular] cuando lleguen piezas nuevas o haya precios especiales. | 115 | confiar | — |
-| 1 · Hero 3D | Firma bajo los botones (manual de marca) | Hay objetos que no solo decoran. Cuentan historias. | 51 | atrapar | — |
-| 1 · Hero 3D | H1 | Piezas que se miran desde todos sus lados | 41 | atrapar | A (elegida) |
-| 1 · Hero 3D | H1 | Sepa cómo es la pieza antes de comprarla | 40 | confiar | B (prueba) |
-| 1 · Hero 3D | Subtítulo | Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen. | 111 | desear | A y B |
-| 1 · Hero 3D | CTA principal (lleva a la tienda) | Ver todos los artículos | 23 | actuar | — |
-| 1 · Hero 3D | Etiqueta de la pieza en la escena | Escultura curva blanca · $179.900 | 33 | desear | — |
-| 1 · Hero 3D | CTA secundario | Ayúdeme a elegir | 16 | actuar | — |
-| 1 · Hero 3D | Pista (escritorio) | Baje para verla armarse y girar | 31 | atrapar | — |
-| 1 · Hero 3D | Nombre accesible de la escena | Escultura curva blanca sobre un pedestal, en una sala con luz de tarde | 70 | confiar | — |
+| Global · Modal de bienvenida (variante D) | H2 | Precios especiales solo para suscriptores | 41 | atrapar | — |
+| Global · Modal de bienvenida (variante D) | Línea | Y le avisamos cuando lleguen piezas nuevas. | 43 | desear | — |
+| Global · Modal de bienvenida (variante D) | Etiqueta del celular | Celular para WhatsApp | 21 | confiar | — |
+| Global · Modal de bienvenida (variante D) | Casilla de novedades por correo (sin marcar) | Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje. | 118 | confiar | — |
+| Global · Modal de bienvenida (variante D) | Casilla de novedades por WhatsApp (sin marcar) | Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades». | 120 | confiar | — |
+| Global · Modal de bienvenida (variante D) | Botón principal | Quiero los precios especiales | 29 | actuar | — |
+| Global · Modal de bienvenida (variante D) | Botón secundario (grande, con borde) | Ahora no | 8 | actuar | — |
+| Global · Modal de bienvenida (variante D) | Letra chica | Puede darse de baja cuando quiera. | 34 | confiar | — |
+| Global · Modal de bienvenida (variante D) | Confirmación | Listo, ya le llegarán los precios especiales. Le escribiremos a [correo] y por WhatsApp al [celular]. | 84 | confiar | — |
+| Global · Modal de bienvenida (variante D) | Paso 2 · Invitación | Si quiere, cuéntenos un poco más | 32 | desear | — |
+| Global · Modal de bienvenida (variante D) | Paso 2 · Ayuda de la empresa (opcional) | Si compra para un negocio, así le contamos también los precios al por mayor. | 76 | confiar | — |
+| Global · Modal de bienvenida (variante D) | Paso 2 · Botones | Guardar / Seguir mirando | 24 | actuar | — |
+| 1 · Portada (video de la mesa puesta) | H1 | Decoración y regalos para el hogar | 34 | atrapar | A (elegida por el negocio, 13/12/2026) |
+| 1 · Portada (video de la mesa puesta) | H1 | Sepa cómo es la pieza antes de comprarla | 40 | confiar | B (prueba) |
+| 1 · Portada (video de la mesa puesta) | Subtítulo | Descubra vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a su hogar. | 117 | desear | A y B |
+| 1 · Portada (video de la mesa puesta) | CTA principal (lleva a la tienda) | Quiero ver cosas para el hogar | 30 | actuar | — |
+| 1 · Portada (video de la mesa puesta) | Nombre accesible de la foto | Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos | 191 | confiar | — |
+| 2b · Escena «domingos en familia» (entre 2 y 3) | H2 (texto del negocio, 14/12/2026) | Descubra esas cosas que acompañan los domingos en familia | 57 | atrapar | — |
+| 2b · Escena «domingos en familia» (entre 2 y 3) | Frase 1 (con la visita: las señoras toman tinto; palabras del negocio, 15/12/2026) | La vajilla bonita se alista para consentir a los que más quieres. | 65 | desear | — |
+| 2b · Escena «domingos en familia» (entre 2 y 3) | Frase 2 (mientras la mano sirve el pocillo; palabras del negocio, 15/12/2026) | El tinto se prepara con calma y se sirve con cariño. | 52 | desear | — |
+| 2b · Escena «domingos en familia» (entre 2 y 3) | Frase 3 (con el pocillo ya en la mesa; palabras del negocio, 15/12/2026) | E Historias junto con usted crean el ambiente para su hogar. | 60 | confiar | — |
+| 2b · Escena «domingos en familia» (entre 2 y 3) | Nombre accesible de la foto | Tres señoras toman tinto en pocillos con borde de flores, en una sala con luz de tarde: dos ríen en el sofá, la tercera las escucha desde la poltrona y al fondo hay un ánfora con flores crema y durazno | 201 | confiar | — |
 | 2 · Categorías por tipo (arcos) | H2 | Elija por tipo de pieza | 23 | actuar | — |
-| 2 · Categorías por tipo (arcos) | Apoyo | Siete categorías, de la porcelana a las lámparas. Cada pieza tiene su ficha con material, medidas y origen. | 107 | confiar | — |
+| 2 · Categorías por tipo (arcos) | Apoyo | En cada una puede buscar por material, color y tamaño. | 54 | confiar | — |
 | 2 · Categorías por tipo (arcos) | Porcelanas y figuras: línea | Figuras y piezas para la repisa | 31 | desear | — |
 | 2 · Categorías por tipo (arcos) | Porcelanas y figuras: CTA | Ver porcelanas | 14 | actuar | — |
 | 2 · Categorías por tipo (arcos) | Jarrones y recipientes: línea | Para flores, ramas o solos | 26 | desear | — |
@@ -193,18 +196,18 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 9 · Estantería | Botón tras agregar (1,3 s) | Agregada | 8 | confiar | — |
 | 9 · Estantería | Aviso tras agregar | Agregó [pieza]. [n] piezas en el carrito. Ya casi lo tiene: agregue algo más por [$] y el envío le sale gratis. | 98 | actuar | — |
 | 9 · Estantería | Enlace del aviso | Ver el carrito | 14 | actuar | — |
-| 9 · Estantería | Debajo de la repisa | Envío gratis desde $300.000 [POR CONFIRMAR: monto y cobertura] | 27 | actuar | — |
+| 9 · Estantería | Debajo de la repisa | Envío gratis desde $150.000 [POR CONFIRMAR: cobertura] | 27 | actuar | — |
 | 10 · Materiales | H2 | Calidad que se ve de cerca | 26 | desear | — |
-| 10 · Materiales | Apoyo | Mire de cerca el esmalte, el borde de una copa y la tela de un pétalo antes de elegir. | 86 | desear | — |
+| 10 · Materiales | Apoyo | Mire de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir. | 86 | desear | — |
 | 10 · Materiales | Nota | El material exacto de cada pieza está en su ficha. | 50 | confiar | — |
 | 10 · Materiales | Porcelana | Esmalte liso, de brillo suave. [POR CONFIRMAR con las piezas reales] | 30 | desear | — |
 | 10 · Materiales | CTA | Ver piezas de porcelana | 23 | actuar | — |
 | 10 · Materiales | Cerámica | Más gruesa, con una textura que se siente al tacto. | 51 | desear | — |
 | 10 · Materiales | CTA | Ver piezas de cerámica | 22 | actuar | — |
-| 10 · Materiales | Vidrio | Transparente o en ámbar, como las copas y los jarrones. | 55 | desear | — |
+| 10 · Materiales | Vidrio | Soplado y liso, transparente o en ámbar, como los jarrones. | 59 | desear | — |
+| 10 · Materiales | CTA | Ver piezas de vidrio | 20 | actuar | — |
+| 10 · Materiales | Cristal | Tallado en facetas que reparten la luz, como las copas. | 55 | desear | — |
 | 10 · Materiales | CTA | Ver cristalería | 15 | actuar | — |
-| 10 · Materiales | Tela | Pétalos que no se marchitan ni piden agua. | 42 | desear | — |
-| 10 · Materiales | CTA | Ver flores artificiales | 23 | actuar | — |
 | 11 · Historias | H2 | Historias | 9 | desear | — |
 | 11 · Historias | Apoyo | Guías para poner la mesa, empezar una casa y conocer de dónde viene cada forma. | 79 | desear | — |
 | 11 · Historias | Guía 1 | Costumbres · El pesebre en casa [GUÍA PENDIENTE] | 31 | desear | — |
@@ -212,9 +215,9 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 11 · Historias | Guía 3 | Origen · La forma del ánfora en el jarrón de hoy [GUÍA PENDIENTE] | 48 | desear | — |
 | 11 · Historias | Guía 4 | Por comenzar · El primer jarrón de una casa [GUÍA PENDIENTE] | 43 | desear | — |
 | 11 · Historias | Enlace de cada guía | Leer la guía | 12 | actuar | — |
-| 11 · Historias | CTA | Ver todas las guías | 19 | actuar | — |
+| 11 · Historias | CTA | Ver todas las guías de diseño | 29 | actuar | — |
 | 12 · Antes de comprar | H2 | Antes de comprar | 16 | confiar | — |
-| 12 · Antes de comprar | Envíos a todo el país | El costo y el tiempo se calculan con su ciudad antes de pagar. Gratis desde $300.000 [POR CONFIRMAR] | 84 | confiar | — |
+| 12 · Antes de comprar | Envíos a todo el país | El costo y el tiempo se calculan con su ciudad antes de pagar. Gratis desde $150.000 [POR CONFIRMAR: cobertura] | 84 | confiar | — |
 | 12 · Antes de comprar | Embalaje para piezas frágiles | En caja, con papel de seda y protección. [POR CONFIRMAR] | 40 | confiar | — |
 | 12 · Antes de comprar | Pago sin crear cuenta | Tarjeta, PSE, Nequi y Daviplata. [POR CONFIRMAR: pasarela] | 32 | confiar | — |
 | 12 · Antes de comprar | Cambios y garantía | Las condiciones están a la vista antes de pagar. [POR CONFIRMAR: plazo de cambios] | 48 | confiar | — |
@@ -229,7 +232,9 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 13 · Por mayor | H2 | ¿Compra para un negocio? | 24 | actuar | — |
 | 13 · Por mayor | Apoyo | Cotizamos por volumen y le respondemos por WhatsApp. | 52 | actuar | — |
 | 13 · Por mayor | CTA | Solicitar cotización por mayor | 30 | actuar | — |
+| 13 · Por mayor | CTA secundario | Escribirnos por WhatsApp | 24 | actuar | — |
 | 14 · Cierre | Antetítulo | Tienda en línea | 15 | atrapar | — |
+| 14 · Cierre | Firma del manual de marca (sobre el título; estaba en la 2b hasta el 14/12/2026) | Hay objetos que no solo decoran. Cuentan historias. | 51 | confiar | — |
 | 14 · Cierre | H2 | Recorra la tienda, pieza por pieza | 34 | actuar | — |
 | 14 · Cierre | Apoyo (palabras de búsqueda) | Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia. | 111 | desear | — |
 | 14 · Cierre | Botón grande | Ver todos los artículos | 23 | actuar | — |
@@ -243,15 +248,19 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | Página nueva · Lo nuevo | Introducción | Las piezas que acaban de llegar a la tienda, de la más reciente a la más antigua. [POR CONFIRMAR: cada cuánto llegan piezas nuevas y por cuánto tiempo una pieza se muestra aquí] | 81 | desear | — |
 | Página nueva · Lo nuevo | Pregunta 1 | ¿Cada cuánto llegan piezas nuevas? [POR CONFIRMAR] | 34 | confiar | — |
 | Página nueva · Lo nuevo | Descripción para buscadores | Piezas de decoración recién llegadas: porcelanas, jarrones, centros de mesa y vajilla. Envíos a todo Colombia. | 110 | atrapar | — |
-| Pie · Boletín | H2 | Guías y piezas nuevas en su correo | 34 | desear | — |
-| Pie · Boletín | Apoyo | [POR CONFIRMAR: frecuencia] le escribimos con una guía de decoración y las piezas que llegaron. Puede darse de baja con un clic. | 100 | confiar | — |
-| Pie · Boletín | Etiqueta | Correo electrónico | 18 | actuar | — |
-| Pie · Boletín | Casilla (sin marcar) | Autorizo a Historias que Habitan a tratar mis datos para enviarme correos, según la Política de tratamiento de datos. | 117 | confiar | — |
-| Pie · Boletín | Botón | Suscribirme | 11 | actuar | — |
-| Pie · Boletín | Confirmación | Listo. Le enviamos un correo para confirmar la suscripción. | 59 | confiar | — |
+| Pie · Boletín | H2 | Precios especiales solo para suscriptores | 41 | desear | — |
+| Pie · Boletín | Apoyo | Y le avisamos cuando lleguen piezas nuevas. | 43 | confiar | — |
+| Pie · Boletín | Etiqueta del correo | Correo electrónico | 18 | actuar | — |
+| Pie · Boletín | Etiqueta del celular | Celular para WhatsApp | 21 | actuar | — |
+| Pie · Boletín | Casilla de novedades por correo (sin marcar) | Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje. | 118 | confiar | — |
+| Pie · Boletín | Casilla de novedades por WhatsApp (sin marcar) | Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades». | 120 | confiar | — |
+| Pie · Boletín | Botón | Quiero los precios especiales | 29 | actuar | — |
+| Pie · Boletín | Letra chica | Puede darse de baja cuando quiera. | 34 | confiar | — |
+| Pie · Boletín | Confirmación | Listo, ya le llegarán los precios especiales. Le escribiremos a [correo] y por WhatsApp al [celular]. | 84 | confiar | — |
+| Pie · Boletín | Paso 2 · Invitación | Si quiere, cuéntenos un poco más | 32 | desear | — |
+| Pie · Boletín | Paso 2 · Botones | Guardar / Seguir mirando | 24 | actuar | — |
 | Pie · Boletín | Error: correo | Revise el correo: le falta la @ o el dominio. | 45 | confiar | — |
-| Pie · Boletín | Error: casilla | Para suscribirse, marque la autorización de datos. | 50 | confiar | — |
-| Pie · Boletín | Error: servidor | No pudimos guardar su correo. Intente de nuevo en unos minutos. | 63 | confiar | — |
+| Pie · Boletín | Error: casilla | Para avisarle, marque la casilla de autorización. | 49 | confiar | — |
 | Pie · Por mayor | Enlace | Solicitar cotización por mayor | 30 | actuar | — |
 | Microcopy | Buscador: sugerencias | Jarrones · Copas · Centros de mesa · Regalos de boda · Lámparas | 63 | actuar | — |
 | Microcopy | Buscador: sin resultados | No encontramos «{término}». Pruebe con «jarrón», «copa» o «lámpara», o escríbanos por WhatsApp. | 95 | confiar | — |
@@ -276,7 +285,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 **Cierre (14): SEO e incentivo.** Antes invitaba a los regalos de Navidad; ahora invita a recorrer toda la tienda y no cambia con la temporada (la temporada vive en la 6).
 - *SEO:* el H2 y la línea de apoyo nombran lo que la gente busca (porcelanas, jarrones, vajillas, flores artificiales, lámparas, decorar la casa, Colombia) en una frase natural, sin repetir palabras. El enlace dice adónde va («Ver todos los artículos») y siempre apunta a `/tienda`, la página comercial principal; el hero y la cabecera apuntan al mismo lugar, así esa señal se refuerza. En producción la foto de las repisas va como `<img>` con texto alternativo, carga diferida y medidas fijas.
 - *Incentivo:* «Recorra la tienda, pieza por pieza» invita a mirar sin presión, como en una tienda física. Las repisas llenas muestran surtido. Hay una sola acción grande, con el mismo texto del hero. Desde el 07/12/2026 no lleva frases de confianza debajo: envío, embalaje y compra sin cuenta se dicen una sola vez, en «Antes de comprar» (12). Sin urgencia ni escasez.
-- *Si se confirma:* «Más de [N] piezas» en el antetítulo (la cifra concreta convence más) y el envío gratis desde $300.000, solo con datos reales.
+- *Si se confirma:* «Más de [N] piezas» en el antetítulo (la cifra concreta convence más) y el envío gratis desde $150.000, solo con datos reales.
 
 **Estantería (9).** Cada pieza tiene «Agregar al carrito». Al agregar, el aviso dice cuánto falta para el envío gratis, con el monto real del carrito.
 
@@ -302,7 +311,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 
 1. **¿Será como en la foto?** Cada ficha trae medidas, material, origen y fotos de la pieza en una casa.
 2. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.
-3. **¿Desde qué valor el envío es gratis?** Desde $300.000 [POR CONFIRMAR: monto y ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
+3. **¿Desde qué valor el envío es gratis?** Desde $150.000 [POR CONFIRMAR: ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
 4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
 5. **¿Qué pasa si una pieza llega rota?** Le reponemos la pieza o se la cambiamos por otra. Repórtela con fotos en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
 6. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.
@@ -324,9 +333,12 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 
 ## 9. Revisión automática del copy deck
 
-181 textos revisados con un guion: límite de palabras por tipo, palabras prohibidas del manual (incluidas las de la lista ampliada), CTA genéricos («Ver más», «Enviar», «OK»), tuteo y rayas en textos cortos.
+190 textos revisados con un guion: límite de palabras por tipo, palabras prohibidas del manual (incluidas las de la lista ampliada), CTA genéricos («Ver más», «Enviar», «OK»), tuteo y rayas en textos cortos.
 
 Sin avisos: ningún texto pasa su límite de palabras, no aparece ninguna palabra prohibida, no hay CTA genéricos, tuteo ni rayas en textos cortos.
+
+Excepciones aprobadas:
+- 2b · Escena «domingos en familia» (entre 2 y 3) / Frase 1 (con la visita: las señoras toman tinto; palabras del negocio, 15/12/2026): «quieres» en «tú», pedido por el negocio el 15/12/2026 («cambia quiere por quieres»); el resto de la tienda va en «usted»
 
 Revisado a mano: «Exclusivo» solo como sello visual y nunca en textos, el origen solo en la ficha técnica y el tratamiento de usted.
 

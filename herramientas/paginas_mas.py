@@ -13,12 +13,14 @@ coleccion_pag('coleccion-protagonistas.html', 'Piezas protagonistas', 'tinta',
 
 
 # ---------------------------------------------------------------- Guías de Historias
-def guia(archivo, titulo, tipo, piezas, coleccion):
+# Cada guía abre con su foto (15/12/2026: la misma del índice de Historias) y el tipo va en la línea de la autora, no encima del título.
+def guia(archivo, titulo, tipo, piezas, coleccion, alt=''):
     tarjetas = ''.join(tarjeta(p[0], p[1], p[2], dibujo=p[3]) for p in piezas)
     cuerpo = migas(INI, ('Historias', 'historias.html'), (titulo, '')) + '''
   <article class="doc">
-    <header class="intro"><span class="tipo">%s</span><h1>[GUÍA PENDIENTE] %s</h1>
-      <p class="firma">Por [Autora, con su cargo] · Publicada el [fecha] · Actualizada el [fecha]</p></header>
+    <header class="intro"><h1>[GUÍA PENDIENTE] %s</h1>
+      <p class="firma">%s · Por [Autora, con su cargo] · Publicada el [fecha] · Actualizada el [fecha]</p></header>
+    %s
     <div class="caja"><p><strong>En corto:</strong> %s</p></div>
     <h2>[Subtítulo pendiente]</h2>
     <p>%s</p>
@@ -31,7 +33,8 @@ def guia(archivo, titulo, tipo, piezas, coleccion):
 %s  </ul>
   <p style="margin-top:var(--s6)"><a class="boton secundario" href="%s">Ver la colección %s</a></p>
   <p class="firma" style="max-width:68ch;margin-top:var(--s5)">Esta guía es contenido de Historias que Habitan y recomienda piezas de nuestra tienda.</p>''' % (
-        tipo, titulo, P % '[RESPUESTA EN DOS O TRES FRASES: lo escribe el agente de contenido]', P % '[TEXTO PENDIENTE]',
+        titulo, tipo, foto_marco(fotos.DESTINO_ESCENA[archivo], alt, 'guia-portada', '(min-width: 960px) 680px, 100vw', 'eager'),
+        P % '[RESPUESTA EN DOS O TRES FRASES: lo escribe el agente de contenido]', P % '[TEXTO PENDIENTE]',
         P % '[HECHO PENDIENTE: solo se publica con fuente verificada]', P % '[ENLACE A LA FUENTE]',
         P % '[INTERPRETACIÓN PENDIENTE, presentada como interpretación]', tarjetas, coleccion[1], coleccion[0])
     nueva(archivo, titulo, titulo + '. Guía de Historias que Habitan.', cuerpo)
@@ -40,15 +43,15 @@ def guia(archivo, titulo, tipo, piezas, coleccion):
 guia('historia-pesebre.html', 'El pesebre en casa', 'Costumbres',
      [('[Ave de porcelana blanca]', 'Porcelana · ' + CH, '$89.900', ('figura', '#F4F2EE')),
       ('[Figura de porcelana rosa]', 'Porcelana · ' + PA, '$129.900', ('figura', '#E7C3BB'))],
-     ('Regalos que se guardan', 'coleccion-regalos.html'))
+     ('Regalos que se guardan', 'coleccion-regalos.html'), 'Pesebre de porcelana blanca sobre un aparador, con ramas de pino y una vela')
 guia('historia-anfora.html', 'La forma del ánfora en el jarrón de hoy', 'Origen',
      [('[Ánfora decorativa de cerámica]', 'Cerámica · ' + CH, '$259.900', ('anfora', '#D9C7AE')),
       ('[Jarrón alto de porcelana]', 'Porcelana · ' + CH, '$319.900', ('alto', '#F4F2EE'))],
-     ('Piezas protagonistas', 'coleccion-protagonistas.html'))
+     ('Piezas protagonistas', 'coleccion-protagonistas.html'), 'Ánfora de cerámica sobre un pedestal claro, junto a una ventana')
 guia('historia-primer-jarron.html', 'El primer jarrón de una casa', 'Por comenzar',
      [('[Jarrón de vidrio ámbar]', 'Vidrio · ' + CH, '$129.900', ('panza', '#B8752A', True)),
       ('[Ramo de flores rosa y champaña]', 'Tela · ' + CH, '$49.900', ('flores', '#DDE6E8', True))],
-     ('Primer hogar', 'coleccion-primer-hogar.html'))
+     ('Primer hogar', 'coleccion-primer-hogar.html'), 'Jarrón blanco con una flor seca sobre una repisa de madera')
 
 # ---------------------------------------------------------------- Mi cuenta (opcional: se crea después de comprar)
 CUENTA = migas(INI, ('Mi cuenta', '')) + '''
@@ -81,7 +84,9 @@ CUENTA = migas(INI, ('Mi cuenta', '')) + '''
       <p id="sin-avisos">Cuando una pieza esté agotada, toque «Avisarme cuando llegue» en su ficha y aparecerá aquí.</p>
       <ul class="resultados" id="mis-avisos"></ul>
       <h3>Mis comunicaciones</h3>
-      <label class="casilla"><input type="checkbox" id="novedades"><span>Quiero recibir novedades por WhatsApp o correo</span></label>
+      <!-- Políticas HqH v0.5 (15/12/2026): una casilla por canal. Antes: «Quiero recibir novedades por WhatsApp o correo» (reemplazado el 15/12/2026) -->
+      <label class="casilla"><input type="checkbox" id="novedades-correo"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
+      <label class="casilla"><input type="checkbox" id="novedades-wa"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <p style="display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-top:var(--s5)"><button class="boton secundario" type="button" id="salir">Cerrar sesión</button><button class="enlace" type="button" data-proto>Eliminar mi cuenta</button></p>
       <p class="firma">Eliminar la cuenta borra sus datos guardados; los pedidos ya hechos se conservan por obligación legal. ''' + P % '[POR CONFIRMAR con un abogado]' + '''</p>
     </section>
@@ -117,7 +122,8 @@ function abrirPanel() { $('ingreso').hidden = true; $('panel').hidden = false; p
 $('demo').onclick = () => { try { localStorage.setItem('hqh-sesion', JSON.stringify(SESION)); } catch (e) {} document.dispatchEvent(new Event('hqh:sesion')); abrirPanel(); $('panel').focus(); };
 try { if (localStorage.getItem('hqh-sesion')) abrirPanel(); } catch (e) {}
 $('salir').onclick = () => { try { localStorage.removeItem('hqh-sesion'); } catch (e) {} document.dispatchEvent(new Event('hqh:sesion')); $('panel').hidden = true; $('ingreso').hidden = false; $('enviado').hidden = true; $('form-ingreso').hidden = false; anunciar('Cerró la sesión'); };
-$('novedades').onchange = e => anunciar(e.target.checked ? 'Recibirá novedades' : 'No recibirá novedades');
+$('novedades-correo').onchange = e => anunciar(e.target.checked ? 'Recibirá novedades por correo' : 'No recibirá novedades por correo');
+$('novedades-wa').onchange = e => anunciar(e.target.checked ? 'Recibirá novedades por WhatsApp' : 'No recibirá novedades por WhatsApp');
 </script>
 '''
 nueva('cuenta.html', 'Mi cuenta', 'Ingrese con su correo para ver sus pedidos y sus datos de envío.', CUENTA, guion=GUION_CUENTA)

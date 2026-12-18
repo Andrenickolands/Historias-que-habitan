@@ -36,12 +36,12 @@ Cada pieza se presenta con lo que se sabe de ella y lo que puede significar en u
 - Fuente única del estado comercial: `herramientas/catalogo.py`.
 - Cabecera y pie compartidos: `herramientas/sitio.py`.
 - El checkout de Shopify solo se personaliza a fondo con Plus.
-- [POR CONFIRMAR] pasarela de pago, operador logístico, monto de envío gratis, condiciones mayoristas, número de WhatsApp, dominio, razón social y NIT.
+- [POR CONFIRMAR] pasarela de pago, operador logístico, monto de envío gratis, condiciones mayoristas. (Novedades por correo: Shopify Messaging, 18/12/2026.) (El WhatsApp, la razón social, el NIT, la dirección y el dominio, en Hostinger, ya los dio el negocio, 15/12/2026.)
 
 ## Brand Commitments
 
 - Sistema de diseño en Claude Design «Historias que Habitan» (https://claude.ai/artifact/DERfYk944wQjPJfoG5VoVU) y `docs/tokens.json`: Cormorant Garamond para títulos, Jost para texto; base greige con `tinta`, acentos de vida (`borgona`, `oatmeal`, `champagne`, `mocha`, `verde-pino`, `lila`), un acento por pieza; logo original vectorizado (H, h interna, línea y estrella).
-- Voz: trato de **usted**, elegante y cercana, frases cortas, precios en formato colombiano ($120.000).
+- Voz: trato de **usted**, elegante y cercana, frases cortas, precios en formato colombiano ($120.000). Excepción aprobada por el negocio (15/12/2026): la primera frase de la escena con scroll del inicio (2b) dice «a los que más quieres», en «tú».
 - Palabras prohibidas: innovador, único, revolucionario, sostenible, lujo, monopolio, auténtico, original, histórico, artesanal, ecológico, heredado, de época, asesoría personalizada. «Exclusivo» solo como sello visual; «ofertas exclusivas» del modal de bienvenida es una excepción aprobada por el negocio.
 - El país de origen va solo en la ficha técnica.
 - Nada inventado: ni historias, ni cifras, ni reseñas. Los ejemplos se marcan como ejemplo. Sin urgencia ni escasez falsas.

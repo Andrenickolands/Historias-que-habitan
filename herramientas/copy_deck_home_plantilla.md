@@ -41,7 +41,7 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 - **Espacios:** sala, comedor, alcoba y entrada, para el camino «Busco ideas para mi casa». Pide un campo «espacio» en cada pieza [POR CONFIRMAR].
 - **Usted en todo.** Los ejemplos del prompt vienen en tú; aquí «Baje para verla armarse y girar», «Mírela de cerca».
 - **Navidad:** se puede pedir cualquier día, sin fecha de corte. Ningún texto promete entrega antes del 24 de diciembre; el tiempo por ciudad se ve antes de pagar.
-- **Precios especiales (arco 4 de la sección 3 y página `descuentos.html`):** solo rebajas reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» del hero.
+- **Precios especiales (arco 4 de la sección 3 y página `descuentos.html`):** solo rebajas reales, con el precio anterior verificable y sus fechas [POR CONFIRMAR: regla del precio anterior]. El cuestionario ya no está en la sección 3; sigue en el botón «Ayúdeme a elegir» de la sección 13 (Por mayor).
 - **Retracto:** el inicio no fija días. El plazo lo definen la página legal y el aviso antes de pagar.
 - **Envío gratis desde {{ENVIO_GRATIS}}** y **medios de pago** (tarjeta, PSE, Nequi, Daviplata) siguen [POR CONFIRMAR], igual que en la ficha y en Preguntas.
 
@@ -60,7 +60,7 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 | H1 | Piezas que se miran desde todos sus lados | Sepa cómo es la pieza antes de comprarla |
 | Subtítulo | Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen. | El mismo |
 | CTA principal | Ver todos los artículos (a la tienda) | Ver todos los artículos (a la tienda) |
-| CTA secundario | Ayúdeme a elegir | Ayúdeme a elegir |
+| CTA secundario | Ninguno (desde el 11/12/2026, «Ayúdeme a elegir» va en la sección 13, bajo «Solicitar cotización por mayor») | Ninguno |
 | Movimiento | La Escultura curva blanca se arma por capas, se posa en su base mientras aparece la sala y gira sobre sí misma | El mismo |
 
 **Por qué A.** El titular dice lo que el movimiento muestra: la escultura gira y se ve por todos sus lados. El subtítulo dice qué se vende y qué distingue a la tienda.
@@ -71,9 +71,9 @@ Un video de 14 s y tres capturas de redes sociales con cuatro sitios de otros es
 
 **Qué pasó con las variantes anteriores.** La A de la lámpara («La mesa puesta y la luz encendida») salió cuando la lámpara dejó el hero. La C de Navidad («Regalos que se guardan, para esta Navidad») ya no es hero: es la sección 6 y cambia con cada temporada; su nota de fechas quedó bajo el botón: «Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar.». La B sigue como la variante de la prueba A/B. La página que comparaba las tres (`inicio-variantes.html`) se borró el 07/12/2026, después de pasar aquí lo que servía; queda en el historial de git.
 
-**El inicio anterior.** Hasta el 07/12/2026 había otro `inicio.html`, el primer diseño, con el H1 «Porcelanas, jarrones y piezas para su mesa y su casa». Sus secciones están todas en el inicio aprobado, salvo dos que el negocio quitó: el retracto en «Antes de comprar» y el camino al cuestionario en «¿Qué lo trae hoy?», que se cambió por precios especiales. El cuestionario sigue a un clic, en «Ayúdeme a elegir» del hero. Ese H1 nombra lo que más se busca; si la prueba A/B no mejora los clics, es la alternativa para el posicionamiento.
+**El inicio anterior.** Hasta el 07/12/2026 había otro `inicio.html`, el primer diseño, con el H1 «Porcelanas, jarrones y piezas para su mesa y su casa». Sus secciones están todas en el inicio aprobado, salvo dos que el negocio quitó: el retracto en «Antes de comprar» y el camino al cuestionario en «¿Qué lo trae hoy?», que se cambió por precios especiales. El cuestionario sigue a un clic, en «Ayúdeme a elegir», bajo «Solicitar cotización por mayor» (sección 13). Ese H1 nombra lo que más se busca; si la prueba A/B no mejora los clics, es la alternativa para el posicionamiento.
 
-La frase del manual («Hay objetos que no solo decoran. Cuentan historias.») firma la portada: va bajo los botones, en la cursiva de los títulos (antes iba como antetítulo sobre el H1; se movió el 27/11/2026 porque la etiqueta en mayúsculas sobre el título es un recurso de plantilla). Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí.
+La frase del manual («Hay objetos que no solo decoran. Cuentan historias.») firma la portada hasta el 13/12/2026: iba bajo los botones, en la cursiva de los títulos (antes iba como antetítulo sobre el H1; se movió el 27/11/2026 porque la etiqueta en mayúsculas sobre el título es un recurso de plantilla). Su estructura («no solo… sino…») es la que la skill de copy pide evitar, pero es el lema del manual y no se cambia aquí. (Reemplazado el 14/12/2026: desde esa fecha la firma va en el cierre (14), como línea sobre el título; la 2b usa el texto del negocio «Descubra esas cosas que acompañan los domingos en familia».)
 
 ## 5. Copy deck
 
@@ -120,7 +120,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 
 1. **¿Será como en la foto?** Cada ficha trae medidas, material, origen y fotos de la pieza en una casa.
 2. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.
-3. **¿Desde qué valor el envío es gratis?** Desde {{ENVIO_GRATIS}} [POR CONFIRMAR: monto y ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
+3. **¿Desde qué valor el envío es gratis?** Desde {{ENVIO_GRATIS}} [POR CONFIRMAR: ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
 4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
 5. **¿Qué pasa si una pieza llega rota?** Le reponemos la pieza o se la cambiamos por otra. Repórtela con fotos en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
 6. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.

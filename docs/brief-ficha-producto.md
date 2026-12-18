@@ -71,7 +71,7 @@ La ficha sigue el orden **Atención → Interés → Deseo → Convicción → A
 | **Venta complementaria** | «Piezas que combinan», con botón propio | Piezas de otro tipo que acompañen (un ramo pide un florero, no otro ramo); nunca la misma pieza ni el mismo objeto. |
 | **Escasez honesta** | «Quedan N unidades» | Solo con el conteo real y un umbral fijo [POR CONFIRMAR: 3]. Sin cuentas regresivas ni «X personas están viendo». |
 | **Retener la demanda** | Aviso de llegada y «Parecidas y disponibles» en las agotadas; corazón de favoritos | El aviso se envía una sola vez y no suscribe a otros correos. |
-| **Umbral de envío gratis** | En la hoja del carrito: barra de progreso «Le faltan $X para el envío gratis» | Un solo monto para todo el sitio (`ENVIO_GRATIS` en `herramientas/sitio.py`) [POR CONFIRMAR: monto]. |
+| **Umbral de envío gratis** | En la hoja del carrito: barra de progreso «Le faltan $X para el envío gratis» | Un solo monto para todo el sitio (`ENVIO_GRATIS` en `herramientas/sitio.py`) [POR CONFIRMAR: cobertura; el monto, $150.000, lo confirmó el negocio el 11/12/2026]. |
 
 **Lo que no hacemos en la ficha:** urgencia inventada, ventanas emergentes, sellos de confianza falsos, reseñas filtradas, «Ahorra», palabras de la lista prohibida (innovador, único, lujo, auténtico, original, artesanal, entre otras). «Exclusivo» solo como sello visual, con su explicación.
 

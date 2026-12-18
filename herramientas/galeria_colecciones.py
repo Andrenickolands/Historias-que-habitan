@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arte import arte, FORMAS
 from catalogo import estado as estado_pieza, pesos as pesos_cat, texto_pocas, texto_unidades
 from sitio import flechas, FLECHAS_CSS, FLECHAS_JS   # flechas comunes de las galerías que se deslizan de lado
+import fotos   # fotos de ejemplo de cada colección (escenas/col-*)
 
 DEST = sys.argv[1]
 W, H = 800, 600  # lienzo de cada escena
@@ -76,6 +77,33 @@ COLECCIONES = [
 ]
 
 
+# Foto de cada colección (fotos/escenas/col-*.webp, 4:3 como el lienzo de 800 × 600) y el punto de cada pieza en ella,
+# en unidades del lienzo y en el mismo orden de la lista de piezas. Medidas sobre las fotos de ejemplo del 12/12/2026:
+# si cambia la foto, se vuelven a medir. Todas van entre x = 215 y 585 para que el punto se vea en celular.
+FOTO_COL = {
+    'coleccion.html': ('col-mesa', [(261, 329), (332, 339), (425, 356), (504, 307)]),
+    'coleccion-primer-hogar.html': ('col-primer-hogar', [(254, 325), (350, 263), (448, 344), (553, 325)]),
+    'coleccion-regalos.html': ('col-regalos', [(278, 370), (344, 325), (428, 364), (527, 353)]),
+    'coleccion-protagonistas.html': ('col-protagonistas', [(286, 356), (351, 370), (420, 367), (495, 300)]),
+}
+
+
+def escena_foto(href, piezas):
+    """Con foto: la imagen recortada igual que el lienzo (object-fit: cover, centrada = xMidYMid slice) y un SVG vacío
+    encima que sigue dando la matriz para ubicar los puntos. Sin foto: None y se dibuja la escena."""
+    if href not in FOTO_COL:
+        return None
+    clave, coords = FOTO_COL[href]
+    ruta = fotos._local('escenas', clave)
+    if not ruta:
+        return None
+    svg = ('<img class="foto-col" src="%s" alt="" loading="lazy" decoding="async" data-clave="%s" data-escena>'
+           '<svg class="dibujo" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>'
+           % (ruta, clave, W, H))
+    puntos = [(n, m, pr, h, x, y, (f, c, v)) for (n, m, pr, h, f, c, v, _cx, _b, _s), (x, y) in zip(piezas, coords)]
+    return svg, puntos
+
+
 def escena(i, fondo_svg, piezas, adornos):
     cuerpo, puntos = '', []
     for forma, color, vidrio, cx, base, s in adornos:  # piezas repetidas de la escena, sin punto propio
@@ -91,7 +119,7 @@ def escena(i, fondo_svg, piezas, adornos):
 
 def panel(i, col):
     nombre, href, texto, cta, fondo_svg, piezas, adornos = col
-    svg, puntos = escena(i, fondo_svg, piezas, adornos)
+    svg, puntos = escena_foto(href, piezas) or escena(i, fondo_svg, piezas, adornos)
     botones, tarjetas, lista = '', '', ''
     for j, (pn, mat, pr, ph, px, py, dib) in enumerate(puntos):
         tid = 't%d-%d' % (i, j)
@@ -159,9 +187,10 @@ p{margin:0}
 .galeria-cab h2{font-size:clamp(2rem,4vw,2.75rem);line-height:1.1}
 .galeria-cab p{margin:var(--s2) auto 0;color:var(--cafe-humo);max-width:56ch}
 .galeria{list-style:none;margin:var(--s5) calc(var(--s4) * -1) 0;padding:0 var(--s4) var(--s3);display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
-.panel{flex:0 0 86%;scroll-snap-align:start;min-width:0;display:flex;flex-direction:column}
+.panel{flex:0 0 90%;scroll-snap-align:start;min-width:0;display:flex;flex-direction:column}
 .escena-col{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--perla);border-radius:8px}
 .dibujo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.foto-col{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .abrir{display:none}
 .info{order:2;padding-top:var(--s3)}
 .info h3{font-size:1.5rem;line-height:1.2}
@@ -207,11 +236,12 @@ p{margin:0}
 /* Escritorio: diseño de image-gallery. La colección se abre al pasar el cursor, al llegar con el teclado o al tocarla.
    Las cerradas se ven como franjas de la foto con su nombre; la abierta muestra su texto y sus puntos. */
 @media (min-width:960px){
-  .galeria{margin:var(--s6) auto 0;padding:0;overflow:visible;max-width:64rem;height:clamp(400px,56vh,520px);gap:var(--s2)}
+  /* Fotos más grandes (pedido del negocio, 13/12/2026): todo el ancho del contenido y casi una pantalla de alto */
+  .galeria{margin:var(--s6) auto 0;padding:0;overflow:visible;max-width:none;height:clamp(520px,76vh,760px);gap:var(--s2)}
   .panel{flex:1 1 0;position:relative;transition:flex-grow 500ms var(--curva)}
   /* Cerrado, el panel mide poco: lo que no cabe (el botón oculto de la colección) no puede ensanchar la página */
   .galeria .panel{overflow:clip;overflow-clip-margin:4px}
-  .panel.activa{flex-grow:5}
+  .panel.activa{flex-grow:7}
   .escena-col{position:absolute;inset:0;aspect-ratio:auto}
   .abrir{display:flex;position:absolute;inset:0;z-index:4;width:100%;border:0;padding:var(--s4);cursor:pointer;align-items:flex-end;justify-content:flex-start;border-radius:8px;
     background:linear-gradient(0deg,rgba(31,24,20,.86),rgba(31,24,20,.56) 36%,rgba(31,24,20,0) 70%);color:var(--hueso);font:600 1.25rem/1.15 var(--titulo);text-align:left}
@@ -335,6 +365,42 @@ if os.path.exists(est):
     io.open(est, 'w', encoding='utf-8', newline='\n').write(e)
     print('inicio.html: galería', 'actualizada' if n else 'sin marcadores')
 print('galeria-colecciones.html', len(html) // 1024, 'KB', '· ids repetidos:', dup[:6] if dup else 'ninguno')
+
+# ---------- Índice «Colecciones» (colecciones.html, 14/12/2026): el negocio pidió darle vida a la lista de nombres.
+# Cada colección es un cuarto: su foto (FOTO_COL), el nombre, el texto, sus cuatro piezas con su foto y su estado, y el botón.
+# Mismos datos que la galería del inicio (COLECCIONES), así no hay dos listas de piezas. construir_paginas.py (paginas_extra.py)
+# arma la página con cabecera, migas y pie; aquí se pone el índice entre sus marcadores. Los estilos van en paginas_extra.py (CSS_DOC).
+# Encuadre de las fotos de ejemplo (acercamiento y punto focal) para que las piezas no queden perdidas en el cuarto: en Shopify
+# cada colección trae su foto ya encuadrada y con su punto focal, sin este ajuste.
+ENCUADRE = {'coleccion.html': ('1', '50% 60%'), 'coleccion-primer-hogar.html': ('1.1', '50% 58%'),
+            'coleccion-regalos.html': ('1.25', '32% 62%'), 'coleccion-protagonistas.html': ('1.6', '50% 60%')}
+
+
+def sala(i, c):
+    nombre, href, texto, cta, piezas = c[0], c[1], c[2], c[3], c[5]
+    zoom, foco = ENCUADRE[href]
+    foto = fotos.img(FOTO_COL[href][0], '', escena=True, sizes='(min-width: 960px) 56vw, 100vw')
+    filas = []
+    for p in piezas:
+        e = estado_pieza(p[0])
+        est = 'Agotada' if e['agotada'] else texto_pocas(e['unidades']) if e['pocas'] else 'Precio especial' if e['antes'] else ''
+        filas.append('<li><a href="%s">%s<span><span>%s</span>%s</span></a></li>'
+                     % (p[3], fotos.img(fotos.clave_de_pagina(p[3]), '', sizes='64px'), p[0], '<span class="oculto-visual">, </span><small>%s</small>' % est if est else ''))
+    return ('    <li class="sala" style="--zoom:%s;--foco:%s">\n'
+            '      <a class="sala-foto" href="%s" tabindex="-1" aria-hidden="true">%s</a>\n'
+            '      <div class="sala-texto">\n        <h2 id="sala-%d">%s</h2>\n        <p>%s</p>\n'
+            '        <ul class="sala-piezas" aria-label="Piezas de %s">%s</ul>\n'
+            '        <a class="boton secundario" href="%s">%s</a>\n      </div>\n    </li>\n'
+            % (zoom, foco, href, foto, i + 1, nombre, texto, nombre, ''.join(filas), href, cta))
+
+
+ind = os.path.join(DEST, 'colecciones.html')
+if os.path.exists(ind):
+    t = io.open(ind, encoding='utf-8').read()
+    indice = '  <ul class="salas">\n' + ''.join(sala(i, c) for i, c in enumerate(COLECCIONES)) + '  </ul>'
+    t, n = re.subn(r'(<!-- indice-colecciones:ini -->).*?(\s*<!-- indice-colecciones:fin -->)', lambda m: m.group(1) + '\n' + indice + m.group(2), t, flags=re.S)
+    io.open(ind, 'w', encoding='utf-8', newline='\n').write(t)
+    print('colecciones.html: índice', 'con fotos' if n else 'sin marcadores')
 
 # Alta fidelidad: fotos en lugar de los dibujos de marcador (herramientas/fotos.py)
 import alta_fidelidad

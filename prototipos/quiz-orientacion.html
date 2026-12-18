@@ -43,7 +43,8 @@ h1{font-size:2.25rem;line-height:1.17}
 h2{font-size:1.75rem;line-height:1.21}
 h1:focus,h2:focus{outline:none}
 .intro{font-size:1.125rem;line-height:1.56;margin:var(--s4) 0 0}
-.nota{color:var(--cafe-humo);font-size:.875rem;line-height:1.43;margin:var(--s3) 0 0}
+/* «aclara», no «nota»: la clase .nota es la de las anotaciones de estructura, que la vista para el cliente oculta */
+.aclara{color:var(--cafe-humo);font-size:.9375rem;line-height:1.47;margin:var(--s3) 0 0}
 .cita{font:italic 500 1.375rem/1.27 var(--titulo);margin:var(--s6) 0 0;padding-top:var(--s5);border-top:1px solid var(--perla)}
 
 /* Progreso real: paso actual sobre el total de la rama */
@@ -76,6 +77,10 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
 .campo .ayuda-campo{display:block;color:var(--cafe-humo);font-size:.875rem;margin-bottom:var(--s2)}
 .campo input{width:100%;min-height:48px;padding:var(--s3) var(--s4);font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:var(--r-boton)}
 .campo input[aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+/* «Otro»: al elegirlo aparece, justo debajo, un campo para escribir cuál (14/12/2026) */
+.campo-otro{margin:0 0 0 var(--s7);padding-left:var(--s4);border-left:2px solid var(--tinta)}
+.campo-otro[hidden]{display:none}
+@media (max-width:599px){.campo-otro{margin-left:var(--s4)}}
 .error{display:flex;gap:var(--s2);color:var(--error);background:var(--error-fondo);padding:var(--s2) var(--s3);margin:var(--s2) 0 0;font-size:.9375rem;border-radius:var(--r-boton)}
 .error::before{content:"!";font-weight:500;flex:none;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-content:center;font-size:.8125rem}
 .resumen-error{border:1px solid var(--error);background:var(--error-fondo);color:var(--error);padding:var(--s4);margin-bottom:var(--s5);border-radius:var(--r-tarjeta)}
@@ -83,7 +88,7 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
 .resumen-error a{color:var(--error)}
 .pendiente{display:inline-block;font-size:.8125rem;line-height:1.4;color:var(--info);background:var(--info-fondo);padding:2px var(--s2);border-radius:2px}
 
-.acciones{position:fixed;left:0;right:0;bottom:0;background:var(--hueso);border-top:1px solid var(--perla);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom))}
+.acciones{position:fixed;z-index:12;left:0;right:0;bottom:0;background:var(--hueso);border-top:1px solid var(--perla);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom))}
 .acciones div{max-width:560px;margin:0 auto;display:flex;gap:var(--s3)}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;text-align:center;border-radius:var(--r-boton);border:1px solid var(--tinta);cursor:pointer;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva)}
 .principal{background:var(--tinta);color:var(--hueso);flex:1}
@@ -104,6 +109,8 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
 .aviso{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s5);max-width:528px;margin:0 auto;background:var(--tinta);color:var(--hueso);padding:var(--s3) var(--s4);border-radius:var(--r-tarjeta);font-size:.9375rem}
 .casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;cursor:pointer}
 .casilla input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--tinta)}
+.aviso-datos{font-size:.9375rem;line-height:1.5;color:var(--cafe-humo);margin:var(--s3) 0;max-width:68ch}
+.aviso-datos a{color:inherit;text-decoration:underline}
 
 /* WhatsApp flotante: mismo lugar en todas las páginas, por encima de la barra inferior y sin taparla */
 .wa-flotante{position:fixed;right:var(--s4);bottom:calc(96px + env(safe-area-inset-bottom));z-index:14;width:56px;height:56px;border-radius:50%;background:var(--tinta);color:var(--hueso);display:grid;place-content:center;box-shadow:0 4px 16px rgba(49,38,32,.28);transition:background-color var(--dur) var(--curva)}
@@ -111,11 +118,31 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
 .wa-flotante svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:720px){.wa-flotante{right:var(--s5);bottom:var(--s5)}}
 
+/* Portada (13/12/2026): la primera pantalla deja de ser una columna angosta perdida en la página. Texto y botón a la
+   izquierda, una foto de piezas a la derecha (en celular, debajo del texto). Con ?para=negocio la portada es la de la
+   cotización por mayor y las preguntas empiezan en el tipo de negocio */
+main.con-portada{max-width:1120px}
+.portada{display:grid;gap:var(--s6)}
+.portada h1{font-size:clamp(2.5rem,7vw,3.75rem);line-height:1.08}
+.portada .intro{max-width:34rem}
+.portada-pasos{margin:var(--s5) 0 0;padding:0;list-style:none;max-width:34rem}
+.portada-pasos li{display:flex;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;border-top:1px solid var(--perla)}
+.portada-pasos li:last-child{border-bottom:1px solid var(--perla)}
+.portada-pasos b{font:600 1.25rem/1 var(--titulo);color:var(--cafe-humo);min-width:1.25rem;font-variant-numeric:tabular-nums}
+.portada-foto{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--suave)}
+.portada-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.portada .acciones div{max-width:none;margin:0}
+@media (min-width:960px){
+  .portada{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:var(--s8);align-items:center;min-height:calc(100svh - 72px - 2 * var(--s7))}
+  .portada-foto{aspect-ratio:4/5}
+  .portada .acciones div{max-width:24rem}
+}
 .paso{animation:entrar var(--dur) var(--curva)}
 @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .paso{animation:none}
-  *{transition-duration:0ms!important}
+  /* Menos movimiento, no cero: se apaga lo que se desplaza o cambia de tamaño; los cambios de color y los fundidos se quedan */
+  *,*::before,*::after{transition-property:opacity,visibility,color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,box-shadow!important}
 }
 @media (min-width:720px){
   main{padding-top:var(--s7)}
@@ -126,11 +153,10 @@ legend{padding:0;margin:0 0 var(--s2);width:100%}
 </style>
 <style>/* alta:ini */
 /* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
-/* Botones: al presionar ceden un poco, como un botón de verdad; los secundarios con un trazo que se ve */
+/* Botones: al presionar ceden un poco (0,97 en 160 ms, salida fuerte), como un botón de verdad; los secundarios con un trazo que se ve */
 @media (prefers-reduced-motion:no-preference){
-  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out}
-  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:.96}
-  html.con-motion :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha):active{scale:none}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.arco-cta,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button){transition-property:background-color,border-color,color,scale;transition-duration:160ms;transition-timing-function:ease-out,ease-out,ease-out,cubic-bezier(0.23, 1, 0.32, 1)}
+  :is(.boton,.pf-boton,.bv-boton,.agregar,.ver-todo a,.nuevo-cta,.fav-ficha,.atajo,.menu-dest,.fav,.fav-foto,.util,.boton-icono,.cantidad button):active{scale:.97}
 }
 :is(.boton.secundario,.boton.sec2,.ver-todo a,.agregar){border-width:1.5px}
 /* Foco de teclado: el ámbar quemado que el sistema de diseño reserva para el anillo de foco (en fondos oscuros, champaña) */
@@ -147,8 +173,16 @@ p,li,dd{text-wrap:pretty}
 .pie .pie-legal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--s7);border-top:1px solid var(--perla)}
 .pie-logo{display:inline-block;width:max-content;padding:var(--s2)}
 .pie-logo img{display:block;width:auto;height:96px}
-.pie .pie-lema{margin:var(--s3) 0 var(--s6);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
-.pie .pie-legal p:not(.pie-lema){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pie .pie-lema{margin:var(--s3) 0 var(--s5);font:italic 500 1.375rem/1.3 var(--titulo);color:var(--tinta)}
+/* Redes sociales: cuatro íconos de una tinta en círculos de 48 px, bajo el lema (14/12/2026) */
+.junto{white-space:nowrap}
+.pie-redes{display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin:0 0 var(--s6)}
+.pie .pie-legal .pie-redes-t{margin:0;font:500 .8125rem/1.3 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta)}
+.pie .pie-redes ul{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin:0;padding:0;list-style:none}
+.pie .pie-redes a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--perla);border-radius:50%;color:var(--tinta);transition:color var(--dur) var(--curva),border-color var(--dur) var(--curva)}
+.pie-redes svg{width:22px;height:22px;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.pie .pie-redes a:hover{color:var(--borgona);border-color:currentColor}}
+.pie .pie-legal p:not(.pie-lema,.pie-redes-t){max-width:62ch;margin:0 0 var(--s2);font-size:.9375rem;color:var(--cafe-humo);text-wrap:balance}.pie-notas{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--tinta);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (min-width:960px){
   .marca img{height:34px}
   .pie-logo img{height:112px}
@@ -160,8 +194,9 @@ p,li,dd{text-wrap:pretty}
 .tarjeta .foto:has(> .foto-img),.nuevo-foto:has(> .foto-img){background:var(--suave)}
 @media (prefers-reduced-motion:no-preference){
   .foto-img{transition:scale 600ms cubic-bezier(.2,.7,.2,1)}
-  :is(.tarjeta,.nueva) a:is(:hover,:focus-visible) .foto-img,.guias a:is(:hover,:focus-visible) .foto-img,
-  .arcos-foto a:is(:hover,:focus-visible) .foto-img{scale:1.045}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.tarjeta,.nueva) a:hover .foto-img,.guias a:hover .foto-img,.arcos-foto a:hover .foto-img{scale:1.045}
 }
 /* Categorías del inicio: el arco conserva su color arriba, con el nombre; la foto ocupa la parte de abajo, de lado a lado */
 /* Categorías del inicio: la pieza va recortada, sin fondo, de pie en la base del arco (el dibujo hasta tener el recorte) */
@@ -169,7 +204,7 @@ p,li,dd{text-wrap:pretty}
 /* Estanterías (tienda e inicio): en la vista de repisas va la pieza recortada, sin fondo, apoyada en la repisa
    (el recorte del negocio o, mientras tanto, el dibujo); en la cuadrícula, la foto */
 .sin-fondo{display:none}
-.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none}
+.estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none;min-height:0}
 .estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
 .estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
 .sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
@@ -210,7 +245,7 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 <script>
 /* Prototipo de diseño. No envía datos a ningún servidor.
    Pendientes: número de WhatsApp, rangos de precio, piezas reales, política de datos. */
-const WHATSAPP = ''; // [POR CONFIRMAR: número de la marca, formato 57XXXXXXXXXX]
+const WHATSAPP = '573015278569'; // +57 301 527 8569 (Políticas HqH v0.5, 15/12/2026)
 
 const P = {
   proposito: { titulo: '¿Para qué busca hoy?', pista: 'Elija la opción que más se parezca.', opciones: [
@@ -243,13 +278,14 @@ const P = {
   pieza: { titulo: '¿Qué imagina en ese espacio?', resumen: 'Busca', opciones: [
     ['escultura', 'Una escultura o figura que se note'], ['jarron', 'Un jarrón grande'],
     ['flores', 'Flores y un recipiente'], ['conjunto', 'Un conjunto de varias piezas']] },
-  presupuesto: { titulo: '¿Qué presupuesto tiene en mente?', pista: 'Los precios incluyen IVA. El costo de envío se muestra antes de pagar.',
+  presupuesto: { titulo: '¿Qué presupuesto tiene en mente?', pista: 'El costo de envío se muestra antes de pagar.',
     pendiente: '[POR CONFIRMAR: rangos según los precios reales]', resumen: 'Presupuesto', opciones: [
     ['a', 'Hasta $100.000'], ['b', 'Entre $100.000 y $300.000'],
     ['c', 'Más de $300.000'], ['todo', 'Prefiero ver todo']] },
-  tipoNegocio: { titulo: '¿Qué tipo de negocio tiene?', resumen: 'Negocio', opciones: [
+  tipoNegocio: { titulo: '¿Qué tipo de negocio tiene?', resumen: 'Tipo de negocio', opciones: [
     ['tienda', 'Tienda de decoración o regalos'], ['eventos', 'Floristería o eventos'],
-    ['horeca', 'Hotel, restaurante o café'], ['corporativo', 'Regalos corporativos'], ['otro', 'Otro']] },
+    ['horeca', 'Hotel, restaurante o café'], ['corporativo', 'Regalos corporativos'], ['otro', 'Otro']],
+    otro: { etiqueta: 'Escriba cuál', ayuda: 'Ejemplo: vivero, almacén de muebles o agencia de bodas.', error: 'Escriba qué tipo de negocio tiene.' } },
   categorias: { titulo: '¿Qué categorías le interesan?', pista: 'Puede marcar varias.', multiple: true, resumen: 'Categorías', opciones: [
     ['porcelanas', 'Porcelanas y figuras'], ['jarrones', 'Jarrones y recipientes'],
     ['flores', 'Flores artificiales'], ['mesa', 'Mesa: vajillas y cristalería'],
@@ -275,6 +311,12 @@ const form = document.getElementById('quiz');
 const anuncio = document.getElementById('anuncio');
 let r = {}, i = -1; // i = -1 portada; 0 propósito; luego los pasos de la rama
 try { const g = JSON.parse(sessionStorage.getItem('hqh-quiz')); if (g) { r = g.r; i = g.i; } } catch (e) {}
+// ?para=negocio (botones «Solicitar cotización por mayor»): entra directo a la rama del negocio, sin la pregunta del propósito
+const paraNegocio = new URLSearchParams(location.search).get('para') === 'negocio';
+if (paraNegocio && !(r.proposito === 'negocio' && r.directo)) { r = { proposito: 'negocio', directo: true }; i = -1; }
+if (!paraNegocio && r.directo) { r = {}; i = -1; } // el cuestionario general no hereda la cotización por mayor
+const desde = () => r.directo ? 1 : 0; // la primera pregunta que se muestra
+if (r.directo) document.title = 'Cotización por mayor · Historias que Habitan';
 
 const pasos = () => ['proposito', ...(RAMAS[r.proposito] || [])];
 const track = (evento, datos) => (window.dataLayer = window.dataLayer || []).push({ event: evento, ...datos });
@@ -286,7 +328,7 @@ function el(tag, attrs, ...hijos) {
   return n;
 }
 const texto = (id, v) => (P[id].opciones.find(o => o[0] === v) || [])[1];
-const valor = id => [].concat(r[id] || []).map(v => texto(id, v)).join(', ');
+const valor = id => [].concat(r[id] || []).map(v => v === 'otro' && r[id + 'Otro'] ? r[id + 'Otro'] : texto(id, v)).join(', ');
 
 function pintar(foco = true) {
   form.replaceChildren();
@@ -297,24 +339,39 @@ function pintar(foco = true) {
   else if (lista[i] === 'datos') vista = datos(lista);
   else vista = pregunta(lista[i], lista);
   form.append(vista);
+  form.parentElement.classList.toggle('con-portada', i < 0);
   guardar();
   if (foco) { const h = form.querySelector('h1,h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
 }
 
+function foto(src, alt) {
+  return el('figure', { class: 'portada-foto' }, el('img', { src, alt, width: 600, height: 800, decoding: 'async' }));
+}
 function portada() {
-  return el('section', { class: 'paso' },
-    el('h1', {}, 'Encuentre la pieza que busca'),
-    el('p', { class: 'intro' }, 'Cuéntenos para qué busca y le mostramos por dónde empezar. Son cuatro o cinco preguntas y toma cerca de un minuto.'),
-    el('p', { class: 'nota' }, 'No le pedimos datos para ver el resultado.'),
-    el('p', { class: 'cita' }, 'Hay objetos que no solo decoran. Cuentan historias.'),
-    barraAcciones(null, 'Empezar'));
+  if (r.directo) return el('section', { class: 'paso portada' },
+    el('div', {},
+      el('h1', {}, 'Cotización por mayor'),
+      el('p', { class: 'intro' }, 'Para tiendas de decoración y regalos, floristerías, eventos, hoteles, restaurantes y regalos corporativos. Le preparamos precios por volumen según lo que nos cuente.'),
+      el('ol', { class: 'portada-pasos', 'aria-label': 'Lo que le vamos a preguntar' },
+        ['Qué tipo de negocio tiene', 'Qué categorías le interesan', 'Cada cuánto piensa comprar', 'A quién le enviamos la cotización'].map((t, n) => el('li', {}, el('b', {}, String(n + 1)), t))),
+      el('p', { class: 'aclara' }, 'Toma cerca de dos minutos y no necesita crear cuenta. Le responde una persona por WhatsApp.'),
+      barraAcciones(null, 'Empezar la solicitud')),
+    foto('fotos/escenas/arco-buscar.webp', 'Repisa de pared con piezas de porcelana, cristal y un jarrón en fila'));
+  return el('section', { class: 'paso portada' },
+    el('div', {},
+      el('h1', {}, 'Encuentre la pieza que busca'),
+      el('p', { class: 'intro' }, 'Cuéntenos para qué busca y le mostramos por dónde empezar. Son cuatro o cinco preguntas y toma cerca de un minuto.'),
+      el('p', { class: 'aclara' }, 'No le pedimos datos para ver el resultado.'),
+      el('p', { class: 'cita' }, 'Hay objetos que no solo decoran. Cuentan historias.'),
+      barraAcciones(null, 'Empezar')),
+    foto('fotos/escenas/arco-ideas.webp', 'Sala cálida con floreros y flores en una repisa y una mesa de centro'));
 }
 
 function progreso(lista) {
-  const total = r.proposito ? lista.length : null;
+  const d = desde(), total = r.proposito ? lista.length - d : null;
   return el('div', { class: 'progreso' },
-    el('p', {}, total ? `Paso ${i + 1} de ${total}` : 'Paso 1 · Son cuatro o cinco preguntas'),
-    el('div', { class: 'barra', 'aria-hidden': 'true' }, el('span', { style: `transform:scaleX(${(i + 1) / (total || 5)})` })));
+    el('p', {}, total ? `Paso ${i + 1 - d} de ${total}` : 'Paso 1 · Son cuatro o cinco preguntas'),
+    el('div', { class: 'barra', 'aria-hidden': 'true' }, el('span', { style: `transform:scaleX(${(i + 1 - d) / (total || 5)})` })));
 }
 
 function pregunta(id, lista) {
@@ -322,13 +379,21 @@ function pregunta(id, lista) {
   const opciones = p.opciones.map(([v, t, d]) => el('label', { class: 'opcion' },
     el('input', { type: p.multiple ? 'checkbox' : 'radio', name: id, value: v, checked: actual.includes(v), 'aria-describedby': `error-${id}` }),
     el('span', {}, el('strong', {}, t), d ? el('span', {}, d) : null)));
+  if (p.otro) {
+    const c = `${id}-otro`;
+    opciones.push(el('div', { class: 'campo campo-otro', hidden: !actual.includes('otro') },
+      el('label', { for: c }, p.otro.etiqueta),
+      el('span', { class: 'ayuda-campo', id: `ayuda-${c}` }, p.otro.ayuda),
+      el('input', { id: c, name: c, type: 'text', autocomplete: 'off', maxlength: 80, value: r[id + 'Otro'] || '', 'aria-describedby': `ayuda-${c} error-${c}` }),
+      el('div', { id: `error-${c}`, role: 'alert' })));
+  }
   return el('section', { class: 'paso' }, progreso(lista),
     el('fieldset', {},
       el('legend', {}, el('h2', {}, p.titulo)),
       el('p', { class: 'pista' }, p.pista || 'Elija una opción.', p.pendiente ? [' ', el('span', { class: 'pendiente' }, p.pendiente)] : null),
       el('div', { class: 'opciones' }, opciones),
       el('div', { id: `error-${id}`, role: 'alert' })),
-    barraAcciones(i > 0 ? 'Atrás' : null, 'Continuar'));
+    barraAcciones(i > 0 || r.directo ? 'Atrás' : null, 'Continuar'));
 }
 
 const CAMPOS = [
@@ -350,11 +415,14 @@ function datos(lista) {
     el('h2', {}, '¿A quién le enviamos la cotización?'),
     el('p', { class: 'pista' }, 'Le responde una persona por WhatsApp. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: tiempo de respuesta]')),
     campos,
+    el('p', { class: 'aviso-datos' }, 'Historias que Habitan, NIT ', el('span', { style: 'white-space:nowrap' }, '1019080941-8'), ', ', el('span', { style: 'white-space:nowrap' }, 'Calle 152 B # 73-26'), ', Bogotá, ',
+      el('a', { href: 'mailto:contactanos@historiasquehabitan.com' }, 'contactanos@historiasquehabitan.com'),
+      ', +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la ',
+      el('a', { href: 'politica-de-datos.html' }, 'Política de tratamiento de datos personales'),
+      ' y ejerza sus derechos en contactanos@historiasquehabitan.com.'),
     el('label', { class: 'casilla' },
       el('input', { type: 'checkbox', id: 'autoriza', name: 'autoriza', 'aria-describedby': 'error-autoriza' }),
-      el('span', {}, 'Autorizo a Historias que Habitan a usar estos datos para responder mi solicitud, según la ',
-        el('a', { href: '/politica-de-datos' }, 'política de tratamiento de datos'), '. ',
-        el('span', { class: 'pendiente' }, '[POR CONFIRMAR: texto legal]'))),
+      el('span', {}, 'Autorizo a Historias que Habitan a usar mis datos y respuestas para preparar y enviarme por WhatsApp la cotización que solicité.')),
     el('div', { id: 'error-autoriza', role: 'alert' }),
     barraAcciones('Atrás', 'Ver mi solicitud'));
 }
@@ -389,7 +457,7 @@ function resultado() {
   const confianza = el('div', { class: 'bloque' }, el('h3', {}, 'Antes de comprar, usted verá'),
     el('ul', { class: 'lista' },
       el('li', {}, 'Medidas, material, acabado y origen de cada pieza.'),
-      el('li', {}, 'El precio con IVA incluido y el costo de envío antes de pagar.'),
+      el('li', {}, 'El precio y el costo de envío antes de pagar.'),
       el('li', {}, 'Envíos a todo el país y cómo llega embalada cada pieza. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: operador y política de roturas]')),
       el('li', {}, 'Cambios, garantía y derecho de retracto. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: revisión legal]'))));
   const reiniciar = el('p', {}, el('button', { type: 'button', class: 'enlace', 'data-accion': 'reiniciar' }, 'Cambiar mis respuestas'));
@@ -401,7 +469,7 @@ function resultado() {
     resumen,
     el('div', { class: 'cta' },
       el('a', { class: 'boton principal', href: '#', 'data-wa': 'mayorista' }, 'Enviar solicitud por WhatsApp')),
-    el('p', { class: 'nota' }, 'Se abre WhatsApp con el mensaje escrito. Usted decide si lo envía.'),
+    el('p', { class: 'aclara' }, 'Se abre WhatsApp con el mensaje escrito. Usted decide si lo envía.'),
     reiniciar);
 
   const rec = recomendar();
@@ -412,7 +480,7 @@ function resultado() {
     resumen,
     el('ul', { class: 'piezas', 'aria-label': 'Piezas sugeridas, pendientes del inventario' },
       [1, 2, 3].map(() => el('li', {}, '[FOTO DEL PRODUCTO]'))),
-    el('p', { class: 'nota' }, el('span', { class: 'pendiente' }, '[PIEZAS POR CONFIRMAR CON EL INVENTARIO]')),
+    el('p', { class: 'aclara' }, el('span', { class: 'pendiente' }, '[PIEZAS POR CONFIRMAR CON EL INVENTARIO]')),
     el('div', { class: 'cta' },
       el('a', { class: 'boton principal', href: rec.url, 'data-proto': !rec.url.endsWith('.html') }, rec.tipo === 'Por dónde empezar' ? `Ver ${rec.cats[0][0]}` : `Ver «${rec.nombre}»`),
       el('a', { class: 'boton secundario', href: '#', 'data-wa': 'detal' }, 'Recibir orientación por WhatsApp')),
@@ -457,7 +525,7 @@ const REGLAS = {
 form.addEventListener('submit', e => {
   e.preventDefault();
   const lista = pasos(), id = lista[i];
-  if (i < 0) { i = 0; track('quiz_inicio'); return pintar(); }
+  if (i < 0) { i = desde(); track('quiz_inicio', { para: r.directo ? 'negocio' : 'todos' }); return pintar(); }
   if (id === 'datos') {
     const d = Object.fromEntries(CAMPOS.map(([c]) => [c, form.elements[c].value]));
     r.datos = d; guardar();
@@ -479,22 +547,33 @@ form.addEventListener('submit', e => {
     error(id, P[id].multiple ? 'Marque al menos una categoría para continuar.' : 'Elija una opción para continuar.');
     return form.querySelector(`[name="${id}"]`).focus();
   }
+  if (P[id].otro && marcados[0] === 'otro') {
+    const campo = form.elements[`${id}-otro`], cual = campo.value.trim();
+    if (!cual) { error(campo.id, P[id].otro.error); return campo.focus(); }
+    r[id + 'Otro'] = cual;
+  } else delete r[id + 'Otro'];
   if (id === 'proposito' && r.proposito !== marcados[0]) r = {};
   r[id] = P[id].multiple ? marcados : marcados[0];
   i++; track('quiz_paso', { paso: id });
   pintar();
-  anuncio.textContent = i < pasos().length ? `Paso ${i + 1} de ${pasos().length}` : 'Resultado listo';
+  anuncio.textContent = i < pasos().length ? `Paso ${i + 1 - desde()} de ${pasos().length - desde()}` : 'Resultado listo';
 });
 
 form.addEventListener('focusout', e => { if (REGLAS[e.target.id] && e.target.value) error(e.target.id, REGLAS[e.target.id](e.target.value)); });
-form.addEventListener('change', e => { if (e.target.matches('.opcion input')) error(e.target.name, ''); });
+form.addEventListener('change', e => {
+  if (!e.target.matches('.opcion input')) return;
+  error(e.target.name, '');
+  const otro = document.getElementById(`${e.target.name}-otro`);
+  if (otro) otro.closest('.campo-otro').hidden = form.querySelector(`[name="${e.target.name}"]:checked`)?.value !== 'otro';
+});
+form.addEventListener('input', e => { if (e.target.matches('.campo-otro input') && e.target.value.trim()) error(e.target.id, ''); });
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-accion],[data-wa],[data-proto],.resumen-error a');
   if (!b) return;
   if (b.matches('.resumen-error a')) { e.preventDefault(); return document.querySelector(b.getAttribute('href')).focus(); }
-  if (b.dataset.accion === 'atras') { i--; return pintar(); }
-  if (b.dataset.accion === 'reiniciar') { i = 0; return pintar(); }
+  if (b.dataset.accion === 'atras') { i = i === desde() ? -1 : i - 1; return pintar(); }
+  if (b.dataset.accion === 'reiniciar') { i = desde(); return pintar(); }
   e.preventDefault();
   if (b.dataset.wa) {
     track('quiz_whatsapp', { origen: b.dataset.wa });
@@ -547,28 +626,21 @@ pintar(false);
     .observe(document.body || raiz, { childList: true, subtree: true });
 })();
 
-/* Motion (motion.dev, en JavaScript puro): los botones bajan con un resorte al presionarlos, las fotos se acercan
-   un poco al pasar el cursor, el corazón late al guardar y el contador del carrito salta al agregar.
-   Nada se mueve por hacer scroll. Con «reducir movimiento» no carga. */
+/* El contador del carrito da un saltito al agregar: animación nativa del navegador, sin librerías.
+   Si ya está saltando no vuelve a empezar, y con «reducir movimiento» no salta. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, press, hover }) => {
-    document.documentElement.classList.add('con-motion');
-    press('.boton, .pf-boton, .bv-boton, .agregar, .nuevo-cta, .arco-cta, .atajo, .menu-dest, .fav, .fav-foto', el => {
-      animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 32 });
-      return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('hqh:carrito', () => {
+    if (quieto.matches) return;
+    document.querySelectorAll('.contador:not([hidden])').forEach(c => {
+      if (!c.animate || c.getAnimations().some(a => a.playState === 'running')) return;
+      c.animate([
+        { scale: '1', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        { scale: '1.2', easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+        { scale: '1' }
+      ], { duration: 300 });
     });
-    hover('.rejilla:not(.estanteria) .tarjeta a, .combinan a, .fotos li, .blog-tarjeta, .cierre-foto', el => {
-      const img = el.querySelector('img'); if (!img) return;
-      animate(img, { scale: 1.03 }, { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] });
-      return () => animate(img, { scale: 1 }, { duration: 0.35, ease: 'easeOut' });
-    });
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-fav]'); if (!b) return;
-      requestAnimationFrame(() => { if (b.getAttribute('aria-pressed') === 'true') animate(b.querySelector('svg'), { scale: [1, 1.3, 1] }, { duration: 0.4, ease: 'easeOut' }); });
-    });
-    document.addEventListener('hqh:carrito', () => document.querySelectorAll('.contador:not([hidden])').forEach(c => animate(c, { scale: [1, 1.35, 1] }, { duration: 0.45, ease: 'easeOut' })));
-  }).catch(() => {});
+  });
 })();
 /* alta-js:fin */</script>
 </body>

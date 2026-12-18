@@ -11,33 +11,36 @@ LIM = {'h1': 8, 'sub': 20, 'apoyo': 25, 'confianza': 5, 'cat': 6, 'paso': 12}
 
 # (sección, elemento, copy, intención, variante, tipo de límite o None). Orden del inicio: versión 6, 07/12/2026
 D = [
-    ('Global · Anuncio y cabecera', 'Barra de anuncio', 'Envío gratis en pedidos desde ' + GRATIS + ' [POR CONFIRMAR: monto y cobertura]', 'actuar', 'A', None),
+    ('Global · Anuncio y cabecera', 'Barra de anuncio', 'Envío gratis en pedidos desde ' + GRATIS + ' [POR CONFIRMAR: cobertura]', 'actuar', 'A', None),
     ('Global · Anuncio y cabecera', 'Barra de anuncio (si no hay envío gratis)', 'Enviamos a todo el país, con embalaje para piezas frágiles', 'confiar', 'B', None),
     ('Global · Anuncio y cabecera', 'Buscador: etiqueta', 'Buscar en la tienda', 'actuar', '', None),
     ('Global · Anuncio y cabecera', 'Buscador: texto de ejemplo', 'Buscar jarrones, copas, lámparas…', 'actuar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Antetítulo', 'Boletín', 'atrapar', '', 'apoyo'),
-    ('Global · Modal de bienvenida (variante D)', 'H2', 'Nuevas piezas y precios especiales', 'atrapar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Línea', 'Suscríbase y entérese de todo. Le avisamos sobre precios especiales y nuestros nuevos productos.', 'desear', '', 'apoyo'),
-    ('Global · Modal de bienvenida (variante D)', 'Ayuda del celular', 'Diez dígitos. Por ahí le avisamos por WhatsApp.', 'confiar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Ayuda de la empresa (opcional)', 'Si compra para un negocio, le contamos también sobre los precios al por mayor.', 'confiar', '', 'apoyo'),
-    ('Global · Modal de bienvenida (variante D)', 'Casilla de datos', 'Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la política de privacidad.', 'confiar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Botón principal', 'Sí, quiero suscribirme', 'actuar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Botón secundario (grande, con borde)', 'Por el momento no', 'actuar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Letra chica', 'Puede darse de baja cuando quiera, desde cualquier correo.', 'confiar', '', None),
-    ('Global · Modal de bienvenida (variante D)', 'Confirmación', 'Listo, le avisaremos. Le escribiremos a [correo] y por WhatsApp al [celular] cuando lleguen piezas nuevas o haya precios especiales.', 'confiar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'H2', 'Precios especiales solo para suscriptores', 'atrapar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Línea', 'Y le avisamos cuando lleguen piezas nuevas.', 'desear', '', 'apoyo'),
+    ('Global · Modal de bienvenida (variante D)', 'Etiqueta del celular', 'Celular para WhatsApp', 'confiar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Casilla de novedades por correo (sin marcar)', 'Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.', 'confiar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Casilla de novedades por WhatsApp (sin marcar)', 'Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».', 'confiar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Botón principal', 'Quiero los precios especiales', 'actuar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Botón secundario (grande, con borde)', 'Ahora no', 'actuar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Letra chica', 'Puede darse de baja cuando quiera.', 'confiar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Confirmación', 'Listo, ya le llegarán los precios especiales. Le escribiremos a [correo] y por WhatsApp al [celular].', 'confiar', '', None),
+    ('Global · Modal de bienvenida (variante D)', 'Paso 2 · Invitación', 'Si quiere, cuéntenos un poco más', 'desear', '', 'apoyo'),
+    ('Global · Modal de bienvenida (variante D)', 'Paso 2 · Ayuda de la empresa (opcional)', 'Si compra para un negocio, así le contamos también los precios al por mayor.', 'confiar', '', 'apoyo'),
+    ('Global · Modal de bienvenida (variante D)', 'Paso 2 · Botones', 'Guardar / Seguir mirando', 'actuar', '', None),
 
-    ('1 · Hero 3D', 'Firma bajo los botones (manual de marca)', 'Hay objetos que no solo decoran. Cuentan historias.', 'atrapar', '', None),
-    ('1 · Hero 3D', 'H1', 'Piezas que se miran desde todos sus lados', 'atrapar', 'A (elegida)', 'h1'),
-    ('1 · Hero 3D', 'H1', 'Sepa cómo es la pieza antes de comprarla', 'confiar', 'B (prueba)', 'h1'),
-    ('1 · Hero 3D', 'Subtítulo', 'Esculturas, porcelanas, jarrones y lámparas para su casa. De cada pieza le contamos material, medidas y origen.', 'desear', 'A y B', 'sub'),
-    ('1 · Hero 3D', 'CTA principal (lleva a la tienda)', 'Ver todos los artículos', 'actuar', '', None),
-    ('1 · Hero 3D', 'Etiqueta de la pieza en la escena', 'Escultura curva blanca · $179.900', 'desear', '', None),
-    ('1 · Hero 3D', 'CTA secundario', 'Ayúdeme a elegir', 'actuar', '', None),
-    ('1 · Hero 3D', 'Pista (escritorio)', 'Baje para verla armarse y girar', 'atrapar', '', None),
-    ('1 · Hero 3D', 'Nombre accesible de la escena', 'Escultura curva blanca sobre un pedestal, en una sala con luz de tarde', 'confiar', '', None),
+    ('1 · Portada (video de la mesa puesta)', 'H1', 'Decoración y regalos para el hogar', 'atrapar', 'A (elegida por el negocio, 13/12/2026)', 'h1'),
+    ('1 · Portada (video de la mesa puesta)', 'H1', 'Sepa cómo es la pieza antes de comprarla', 'confiar', 'B (prueba)', 'h1'),
+    ('1 · Portada (video de la mesa puesta)', 'Subtítulo', 'Descubra vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a su hogar.', 'desear', 'A y B', 'sub'),
+    ('1 · Portada (video de la mesa puesta)', 'CTA principal (lleva a la tienda)', 'Quiero ver cosas para el hogar', 'actuar', '', None),
+    ('1 · Portada (video de la mesa puesta)', 'Nombre accesible de la foto', 'Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos', 'confiar', '', None),
+    ('2b · Escena «domingos en familia» (entre 2 y 3)', 'H2 (texto del negocio, 14/12/2026)', 'Descubra esas cosas que acompañan los domingos en familia', 'atrapar', '', None),
+    ('2b · Escena «domingos en familia» (entre 2 y 3)', 'Frase 1 (con la visita: las señoras toman tinto; palabras del negocio, 15/12/2026)', 'La vajilla bonita se alista para consentir a los que más quieres.', 'desear', '', 'apoyo'),   # antes «La vajilla bonita sale de la vitrina para consentir a los que más quiere.»; y antes «La sala se arregla antes de que suene el timbre.»
+    ('2b · Escena «domingos en familia» (entre 2 y 3)', 'Frase 2 (mientras la mano sirve el pocillo; palabras del negocio, 15/12/2026)', 'El tinto se prepara con calma y se sirve con cariño.', 'desear', '', 'apoyo'),   # antes «El tinto se prepara con calma y se sirve en los pocillos buenos.»; y antes «Los pocillos buenos salen cuando llega la visita.»
+    ('2b · Escena «domingos en familia» (entre 2 y 3)', 'Frase 3 (con el pocillo ya en la mesa; palabras del negocio, 15/12/2026)', 'E Historias junto con usted crean el ambiente para su hogar.', 'confiar', '', 'apoyo'),   # antes «Historias junto con usted crean el ambiente para su hogar.», «Historias y usted crean el ambiente de su hogar.» y «Con usted, Historias que Habitan crea el ambiente de su hogar.»
+    ('2b · Escena «domingos en familia» (entre 2 y 3)', 'Nombre accesible de la foto', 'Tres señoras toman tinto en pocillos con borde de flores, en una sala con luz de tarde: dos ríen en el sofá, la tercera las escucha desde la poltrona y al fondo hay un ánfora con flores crema y durazno', 'confiar', '', None),
 
     ('2 · Categorías por tipo (arcos)', 'H2', 'Elija por tipo de pieza', 'actuar', '', None),
-    ('2 · Categorías por tipo (arcos)', 'Apoyo', 'Siete categorías, de la porcelana a las lámparas. Cada pieza tiene su ficha con material, medidas y origen.', 'confiar', '', 'apoyo'),
+    ('2 · Categorías por tipo (arcos)', 'Apoyo', 'En cada una puede buscar por material, color y tamaño.', 'confiar', '', 'apoyo'),
     ('2 · Categorías por tipo (arcos)', 'Porcelanas y figuras: línea', 'Figuras y piezas para la repisa', 'desear', '', 'cat'),
     ('2 · Categorías por tipo (arcos)', 'Porcelanas y figuras: CTA', 'Ver porcelanas', 'actuar', '', None),
     ('2 · Categorías por tipo (arcos)', 'Jarrones y recipientes: línea', 'Para flores, ramas o solos', 'desear', '', 'cat'),
@@ -132,19 +135,19 @@ D = [
     ('9 · Estantería', 'Botón tras agregar (1,3 s)', 'Agregada', 'confiar', '', None),
     ('9 · Estantería', 'Aviso tras agregar', 'Agregó [pieza]. [n] piezas en el carrito. Ya casi lo tiene: agregue algo más por [$] y el envío le sale gratis.', 'actuar', '', None),
     ('9 · Estantería', 'Enlace del aviso', 'Ver el carrito', 'actuar', '', None),
-    ('9 · Estantería', 'Debajo de la repisa', 'Envío gratis desde ' + GRATIS + ' [POR CONFIRMAR: monto y cobertura]', 'actuar', '', None),
+    ('9 · Estantería', 'Debajo de la repisa', 'Envío gratis desde ' + GRATIS + ' [POR CONFIRMAR: cobertura]', 'actuar', '', None),
 
     ('10 · Materiales', 'H2', 'Calidad que se ve de cerca', 'desear', '', None),
-    ('10 · Materiales', 'Apoyo', 'Mire de cerca el esmalte, el borde de una copa y la tela de un pétalo antes de elegir.', 'desear', '', 'apoyo'),
+    ('10 · Materiales', 'Apoyo', 'Mire de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir.', 'desear', '', 'apoyo'),
     ('10 · Materiales', 'Nota', 'El material exacto de cada pieza está en su ficha.', 'confiar', '', None),
     ('10 · Materiales', 'Porcelana', 'Esmalte liso, de brillo suave. [POR CONFIRMAR con las piezas reales]', 'desear', '', 'apoyo'),
     ('10 · Materiales', 'CTA', 'Ver piezas de porcelana', 'actuar', '', None),
     ('10 · Materiales', 'Cerámica', 'Más gruesa, con una textura que se siente al tacto.', 'desear', '', 'apoyo'),
     ('10 · Materiales', 'CTA', 'Ver piezas de cerámica', 'actuar', '', None),
-    ('10 · Materiales', 'Vidrio', 'Transparente o en ámbar, como las copas y los jarrones.', 'desear', '', 'apoyo'),
+    ('10 · Materiales', 'Vidrio', 'Soplado y liso, transparente o en ámbar, como los jarrones.', 'desear', '', 'apoyo'),
+    ('10 · Materiales', 'CTA', 'Ver piezas de vidrio', 'actuar', '', None),
+    ('10 · Materiales', 'Cristal', 'Tallado en facetas que reparten la luz, como las copas.', 'desear', '', 'apoyo'),
     ('10 · Materiales', 'CTA', 'Ver cristalería', 'actuar', '', None),
-    ('10 · Materiales', 'Tela', 'Pétalos que no se marchitan ni piden agua.', 'desear', '', 'apoyo'),
-    ('10 · Materiales', 'CTA', 'Ver flores artificiales', 'actuar', '', None),
 
 
     ('11 · Historias', 'H2', 'Historias', 'desear', '', None),
@@ -154,10 +157,10 @@ D = [
     ('11 · Historias', 'Guía 3', 'Origen · La forma del ánfora en el jarrón de hoy [GUÍA PENDIENTE]', 'desear', '', None),
     ('11 · Historias', 'Guía 4', 'Por comenzar · El primer jarrón de una casa [GUÍA PENDIENTE]', 'desear', '', None),
     ('11 · Historias', 'Enlace de cada guía', 'Leer la guía', 'actuar', '', None),
-    ('11 · Historias', 'CTA', 'Ver todas las guías', 'actuar', '', None),
+    ('11 · Historias', 'CTA', 'Ver todas las guías de diseño', 'actuar', '', None),
 
     ('12 · Antes de comprar', 'H2', 'Antes de comprar', 'confiar', '', None),
-    ('12 · Antes de comprar', 'Envíos a todo el país', 'El costo y el tiempo se calculan con su ciudad antes de pagar. Gratis desde ' + GRATIS + ' [POR CONFIRMAR]', 'confiar', '', 'apoyo'),
+    ('12 · Antes de comprar', 'Envíos a todo el país', 'El costo y el tiempo se calculan con su ciudad antes de pagar. Gratis desde ' + GRATIS + ' [POR CONFIRMAR: cobertura]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Embalaje para piezas frágiles', 'En caja, con papel de seda y protección. [POR CONFIRMAR]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Pago sin crear cuenta', 'Tarjeta, PSE, Nequi y Daviplata. [POR CONFIRMAR: pasarela]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Cambios y garantía', 'Las condiciones están a la vista antes de pagar. [POR CONFIRMAR: plazo de cambios]', 'confiar', '', 'apoyo'),
@@ -173,9 +176,11 @@ D = [
     ('13 · Por mayor', 'H2', '¿Compra para un negocio?', 'actuar', '', None),
     ('13 · Por mayor', 'Apoyo', 'Cotizamos por volumen y le respondemos por WhatsApp.', 'actuar', '', 'apoyo'),
     ('13 · Por mayor', 'CTA', 'Solicitar cotización por mayor', 'actuar', '', None),
+    ('13 · Por mayor', 'CTA secundario', 'Escribirnos por WhatsApp', 'actuar', '', None),
 
 
     ('14 · Cierre', 'Antetítulo', 'Tienda en línea', 'atrapar', '', None),
+    ('14 · Cierre', 'Firma del manual de marca (sobre el título; estaba en la 2b hasta el 14/12/2026)', 'Hay objetos que no solo decoran. Cuentan historias.', 'confiar', '', None),
     ('14 · Cierre', 'H2', 'Recorra la tienda, pieza por pieza', 'actuar', '', None),
     ('14 · Cierre', 'Apoyo (palabras de búsqueda)', 'Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia.', 'desear', '', 'apoyo'),
     ('14 · Cierre', 'Botón grande', 'Ver todos los artículos', 'actuar', '', None),
@@ -190,15 +195,19 @@ D = [
     ('Página nueva · Lo nuevo', 'Pregunta 1', '¿Cada cuánto llegan piezas nuevas? [POR CONFIRMAR]', 'confiar', '', None),
     ('Página nueva · Lo nuevo', 'Descripción para buscadores', 'Piezas de decoración recién llegadas: porcelanas, jarrones, centros de mesa y vajilla. Envíos a todo Colombia.', 'atrapar', '', None),
 
-    ('Pie · Boletín', 'H2', 'Guías y piezas nuevas en su correo', 'desear', '', None),
-    ('Pie · Boletín', 'Apoyo', '[POR CONFIRMAR: frecuencia] le escribimos con una guía de decoración y las piezas que llegaron. Puede darse de baja con un clic.', 'confiar', '', 'apoyo'),
-    ('Pie · Boletín', 'Etiqueta', 'Correo electrónico', 'actuar', '', None),
-    ('Pie · Boletín', 'Casilla (sin marcar)', 'Autorizo a Historias que Habitan a tratar mis datos para enviarme correos, según la Política de tratamiento de datos.', 'confiar', '', None),
-    ('Pie · Boletín', 'Botón', 'Suscribirme', 'actuar', '', None),
-    ('Pie · Boletín', 'Confirmación', 'Listo. Le enviamos un correo para confirmar la suscripción.', 'confiar', '', None),
+    ('Pie · Boletín', 'H2', 'Precios especiales solo para suscriptores', 'desear', '', None),
+    ('Pie · Boletín', 'Apoyo', 'Y le avisamos cuando lleguen piezas nuevas.', 'confiar', '', 'apoyo'),
+    ('Pie · Boletín', 'Etiqueta del correo', 'Correo electrónico', 'actuar', '', None),
+    ('Pie · Boletín', 'Etiqueta del celular', 'Celular para WhatsApp', 'actuar', '', None),
+    ('Pie · Boletín', 'Casilla de novedades por correo (sin marcar)', 'Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.', 'confiar', '', None),
+    ('Pie · Boletín', 'Casilla de novedades por WhatsApp (sin marcar)', 'Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».', 'confiar', '', None),
+    ('Pie · Boletín', 'Botón', 'Quiero los precios especiales', 'actuar', '', None),
+    ('Pie · Boletín', 'Letra chica', 'Puede darse de baja cuando quiera.', 'confiar', '', None),
+    ('Pie · Boletín', 'Confirmación', 'Listo, ya le llegarán los precios especiales. Le escribiremos a [correo] y por WhatsApp al [celular].', 'confiar', '', None),
+    ('Pie · Boletín', 'Paso 2 · Invitación', 'Si quiere, cuéntenos un poco más', 'desear', '', 'apoyo'),
+    ('Pie · Boletín', 'Paso 2 · Botones', 'Guardar / Seguir mirando', 'actuar', '', None),
     ('Pie · Boletín', 'Error: correo', 'Revise el correo: le falta la @ o el dominio.', 'confiar', '', None),
-    ('Pie · Boletín', 'Error: casilla', 'Para suscribirse, marque la autorización de datos.', 'confiar', '', None),
-    ('Pie · Boletín', 'Error: servidor', 'No pudimos guardar su correo. Intente de nuevo en unos minutos.', 'confiar', '', None),
+    ('Pie · Boletín', 'Error: casilla', 'Para avisarle, marque la casilla de autorización.', 'confiar', '', None),
 
     ('Pie · Por mayor', 'Enlace', 'Solicitar cotización por mayor', 'actuar', '', None),
 
@@ -230,7 +239,10 @@ def palabras(t):
 
 
 # Excepciones que el negocio aprobó a sabiendas; quedan listadas en la revisión, no se esconden
-EXCEPCIONES = {('Global · Modal de bienvenida (variante D)', 'Línea'): '«exclusivas», aprobado por el negocio el 23/11/2026: hay ofertas que reciben solo los suscriptores'}
+EXCEPCIONES = {
+    ('2b · Escena «domingos en familia» (entre 2 y 3)', 'Frase 1 (con la visita: las señoras toman tinto; palabras del negocio, 15/12/2026)'):
+        '«quieres» en «tú», pedido por el negocio el 15/12/2026 («cambia quiere por quieres»); el resto de la tienda va en «usted»',
+}
 filas, avisos, aprobadas = [], [], []
 for sec, el, copy, intencion, var, lim in D:
     limpio = sin_marcas(copy)
@@ -248,7 +260,10 @@ for sec, el, copy, intencion, var, lim in D:
     if el.startswith('CTA') and re.match(CTA_DEBILES, copy):
         avisos.append('%s / %s: CTA genérico' % (sec, el))
     if re.search(TUTEO, limpio.lower()):
-        avisos.append('%s / %s: posible tuteo, revisar' % (sec, el))
+        if (sec, el) in EXCEPCIONES:
+            aprobadas.append('%s / %s: %s' % (sec, el, EXCEPCIONES[(sec, el)]))
+        else:
+            avisos.append('%s / %s: posible tuteo, revisar' % (sec, el))
     if '—' in copy:
         avisos.append('%s / %s: raya en texto corto' % (sec, el))
     filas.append('| %s | %s | %s | %d%s | %s | %s |' % (sec, el, copy, n, nota, intencion, var or '—'))

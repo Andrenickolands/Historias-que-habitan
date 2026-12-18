@@ -39,6 +39,33 @@
         ],
         "createdAt": "2026-11-30T17:36:58.122Z",
         "reason": "Claude: falso positivo verificado con detect; solo cuenta los px literales (~4px en 13 de 21: huecos de estrellas, sellos y píldoras). El espaciado real usa la escala --s1 a --s8 con grupos apretados (precio y nota a 4 px, bajada a 8 px) y secciones separadas (24 a 64 px)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototipos/inicio.html"
+        ],
+        "createdAt": "2026-12-12T20:00:00.000Z",
+        "reason": "Claude: falso positivo verificado en capturas a 1440 y 375 px del 12/12/2026; los contenedores marcados (.arco, .nuevo-escena, .nuevo-foto) son marcos de foto que la imagen llena de borde a borde a propósito, y .pie-invita es el bloque del boletín del pie con su propio margen"
+      },
+      {
+        "rule": "monotonous-spacing",
+        "value": "*",
+        "files": [
+          "prototipos/inicio.html"
+        ],
+        "createdAt": "2026-12-12T20:00:00.000Z",
+        "reason": "Claude: el detector solo cuenta px literales (~4px: huecos de chips, sellos y estrellas); el espaciado real usa la escala --s1 a --s8 de tokens.json, con secciones separadas de 48 a 64 px"
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "prototipos/inicio.html"
+        ],
+        "createdAt": "2026-12-12T20:00:00.000Z",
+        "reason": "Claude: son los dibujos de ejemplo (arte.py) de tres piezas de la estantería que aún no tienen recorte; decisión del 12/12/2026: las fotos de producto se hacen después y reemplazan al dibujo sin tocar código (fotos/recortes/<clave>)"
       }
     ]
   }
