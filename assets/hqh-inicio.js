@@ -266,7 +266,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     Promise.all(lista.map(function (par) {
       var p = par.split(' '), img = new Image();
       img.className = 'bod-capa bod-' + p[0]; img.alt = ''; img.decoding = 'async';
-      img.src = 'fotos/escenas/' + p[1] + (cel ? '-m' : '') + '.webp';
+      // En el tema de Shopify cada capa trae sus dos direcciones (computador y celular); en el prototipo, solo el nombre
+      img.src = p[2] ? p[cel ? 2 : 1] : 'fotos/escenas/' + p[1] + (cel ? '-m' : '') + '.webp';
       (p[0] === 'ancha' ? caja : plano).appendChild(img);
       return img.decode();
     })).then(function () {

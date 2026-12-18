@@ -1,7 +1,42 @@
 {%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s1). No se edita a mano. {%- endcomment -%}
 <section class="sec pv-sec" aria-labelledby="s1">
     
-    <div class="pv" data-video data-escritorio="videos/portada.mp4" data-celular="videos/portada-m.mp4">
+    {%- liquid
+  assign video_cel = section.settings.video
+  if section.settings.video_celular
+    assign video_cel = section.settings.video_celular
+  endif
+  assign url_video = ''
+  assign ancho = 0
+  for f in section.settings.video.sources
+    if f.mime_type == 'video/mp4'
+      if url_video == blank
+        assign url_video = f.url
+      endif
+      if f.width <= 1920 and f.width > ancho
+        assign url_video = f.url
+        assign ancho = f.width
+      endif
+    endif
+  endfor
+  assign url_video_cel = ''
+  assign ancho = 0
+  for f in video_cel.sources
+    if f.mime_type == 'video/mp4'
+      if url_video_cel == blank
+        assign url_video_cel = f.url
+      endif
+      if f.width <= 1080 and f.width > ancho
+        assign url_video_cel = f.url
+        assign ancho = f.width
+      endif
+    endif
+  endfor
+  if url_video == blank
+    assign url_video = url_video_cel
+  endif
+-%}
+<div class="pv"{%- if url_video != blank %} data-video data-escritorio="{{ url_video | escape }}" data-celular="{{ url_video_cel | escape }}"{% endif -%}>
       <div class="pv-medio">
         <picture><source media="(max-width:959px)" width="720" height="900"><img class="pv-poster" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-portada-mesa.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos{%- endif -%}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture>
         <video class="pv-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -18,6 +53,22 @@
 {
   "name": "Decoración y regalos para",
   "settings": [
+    {
+      "type": "header",
+      "content": "Video de la portada"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video para computador",
+      "info": "Horizontal 16:9 (1920 × 1080), sin sonido, de 8 a 15 segundos. Se sube en Contenido > Archivos. Sin video se ve la foto."
+    },
+    {
+      "type": "video",
+      "id": "video_celular",
+      "label": "Video para celular",
+      "info": "Vertical 4:5 (720 × 900). Si queda vacío, el celular usa el de computador."
+    },
     {
       "type": "image_picker",
       "id": "foto1",
