@@ -13,28 +13,28 @@
       <div class="bv-campo"><label for="bv-celular">{{ section.settings.t4 | escape }}</label>
         <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
       </div>
-      <p class="aviso-datos">{{ section.settings.t5 | escape }} <span class="junto">{{ section.settings.t6 | escape }}</span>, <span class="junto">{{ section.settings.t7 | escape }}</span>{{ section.settings.t8 | escape }} <a href="mailto:contactanos@historiasquehabitan.com">{{ section.settings.t9 | escape }}</a>{{ section.settings.t10 | escape }} <a href="/policies/privacy-policy">{{ section.settings.t11 | escape }}</a> {{ section.settings.t12 | escape }}</p>
-      <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>{{ section.settings.t13 | escape }}</span></label>
-      <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>{{ section.settings.t14 | escape }}</span></label>
+      <p class="bv-politica">{{ section.settings.t5 | escape }} <a href="/policies/privacy-policy">{{ section.settings.t6 | escape }}</a>.</p>
+      <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>{{ section.settings.t7 | escape }}</span></label>
+      <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>{{ section.settings.t8 | escape }}</span></label>
       <div id="bv-e-datos" role="alert"></div>
       <div class="bv-acciones">
-        <button type="submit" class="bv-boton">{{ section.settings.t15 | escape }}</button>
-        <button type="button" class="bv-boton sec" data-bv-cerrar>{{ section.settings.t16 | escape }}</button>
-        <p class="bv-chica">{{ section.settings.t17 | escape }}</p>
+        <button type="submit" class="bv-boton">{{ section.settings.t9 | escape }}</button>
+        <button type="button" class="bv-boton sec" data-bv-cerrar>{{ section.settings.t10 | escape }}</button>
+        <p class="bv-chica">{{ section.settings.t11 | escape }}</p>
       </div>
     </form>
     <div class="bv-listo" hidden>
-      <h3 tabindex="-1">{{ section.settings.t18 | escape }}</h3>
+      <h3 tabindex="-1">{{ section.settings.t12 | escape }}</h3>
       <p data-bv="mensaje"></p>
       <form class="bv-mas" novalidate>
-        <p class="bv-mas-t">{{ section.settings.t19 | escape }}</p>
-        <div class="bv-campo"><label for="bv-nombre">{{ section.settings.t20 | escape }} <small>{{ section.settings.t21 | escape }}</small></label>
+        <p class="bv-mas-t">{{ section.settings.t13 | escape }}</p>
+        <div class="bv-campo"><label for="bv-nombre">{{ section.settings.t14 | escape }} <small>{{ section.settings.t15 | escape }}</small></label>
           <input id="bv-nombre" name="nombre" type="text" autocomplete="given-name"></div>
-        <div class="bv-campo"><label for="bv-empresa">{{ section.settings.t22 | escape }} <small>{{ section.settings.t23 | escape }}</small></label>
-          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">{{ section.settings.t24 | escape }}</span></div>
+        <div class="bv-campo"><label for="bv-empresa">{{ section.settings.t16 | escape }} <small>{{ section.settings.t17 | escape }}</small></label>
+          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">{{ section.settings.t18 | escape }}</span></div>
         <div class="bv-acciones">
-          <button type="submit" class="bv-boton">{{ section.settings.t25 | escape }}</button>
-          <button type="button" class="bv-boton sec" data-bv-cerrar>{{ section.settings.t26 | escape }}</button>
+          <button type="submit" class="bv-boton">{{ section.settings.t19 | escape }}</button>
+          <button type="button" class="bv-boton sec" data-bv-cerrar>{{ section.settings.t20 | escape }}</button>
         </div>
       </form>
       <p></p>
@@ -81,133 +81,97 @@
     {
       "type": "text",
       "id": "t5",
-      "label": "Texto 5: Historias que Habitan, NIT",
-      "default": "Historias que Habitan, NIT"
+      "label": "Texto 5: Vea cómo tratamos sus datos en la",
+      "default": "Vea cómo tratamos sus datos en la"
     },
     {
       "type": "text",
       "id": "t6",
-      "label": "Texto 6: 1019080941-8",
-      "default": "1019080941-8"
-    },
-    {
-      "type": "text",
-      "id": "t7",
-      "label": "Texto 7: Calle 152 B # 73-26",
-      "default": "Calle 152 B # 73-26"
-    },
-    {
-      "type": "text",
-      "id": "t8",
-      "label": "Texto 8: , Bogotá,",
-      "default": ", Bogotá,"
-    },
-    {
-      "type": "text",
-      "id": "t9",
-      "label": "Texto 9: contactanos@historiasquehabitan.co…",
-      "default": "contactanos@historiasquehabitan.com"
-    },
-    {
-      "type": "textarea",
-      "id": "t10",
-      "label": "Texto 10: , +57 301 527 8569, tratará sus da…",
-      "default": ", +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la"
-    },
-    {
-      "type": "text",
-      "id": "t11",
-      "label": "Texto 11: Política de tratamiento de datos p…",
+      "label": "Texto 6: Política de tratamiento de datos p…",
       "default": "Política de tratamiento de datos personales"
     },
     {
-      "type": "text",
-      "id": "t12",
-      "label": "Texto 12: y ejerza sus derechos en contactan…",
-      "default": "y ejerza sus derechos en contactanos@historiasquehabitan.com."
-    },
-    {
       "type": "textarea",
-      "id": "t13",
-      "label": "Texto 13: Quiero recibir novedades y ofertas…",
+      "id": "t7",
+      "label": "Texto 7: Quiero recibir novedades y ofertas…",
       "default": "Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje."
     },
     {
       "type": "textarea",
-      "id": "t14",
-      "label": "Texto 14: Quiero recibir novedades y ofertas…",
+      "id": "t8",
+      "label": "Texto 8: Quiero recibir novedades y ofertas…",
       "default": "Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades»."
     },
     {
       "type": "text",
-      "id": "t15",
-      "label": "Texto 15: Quiero los precios especiales",
+      "id": "t9",
+      "label": "Texto 9: Quiero los precios especiales",
       "default": "Quiero los precios especiales"
     },
     {
       "type": "text",
-      "id": "t16",
-      "label": "Texto 16: Ahora no",
+      "id": "t10",
+      "label": "Texto 10: Ahora no",
       "default": "Ahora no"
     },
     {
       "type": "text",
-      "id": "t17",
-      "label": "Texto 17: Puede darse de baja cuando quiera.",
+      "id": "t11",
+      "label": "Texto 11: Puede darse de baja cuando quiera.",
       "default": "Puede darse de baja cuando quiera."
     },
     {
       "type": "text",
-      "id": "t18",
-      "label": "Texto 18: Listo, ya le llegarán los precios …",
+      "id": "t12",
+      "label": "Texto 12: Listo, ya le llegarán los precios …",
       "default": "Listo, ya le llegarán los precios especiales"
     },
     {
       "type": "text",
-      "id": "t19",
-      "label": "Texto 19: Si quiere, cuéntenos un poco más",
+      "id": "t13",
+      "label": "Texto 13: Si quiere, cuéntenos un poco más",
       "default": "Si quiere, cuéntenos un poco más"
     },
     {
       "type": "text",
-      "id": "t20",
-      "label": "Texto 20: Su nombre",
+      "id": "t14",
+      "label": "Texto 14: Su nombre",
       "default": "Su nombre"
     },
     {
       "type": "text",
-      "id": "t21",
-      "label": "Texto 21: (opcional)",
+      "id": "t15",
+      "label": "Texto 15: (opcional)",
       "default": "(opcional)"
     },
     {
       "type": "text",
-      "id": "t22",
-      "label": "Texto 22: Empresa",
+      "id": "t16",
+      "label": "Texto 16: Empresa",
       "default": "Empresa"
     },
     {
       "type": "text",
-      "id": "t23",
-      "label": "Texto 23: (opcional)",
+      "id": "t17",
+      "label": "Texto 17: (opcional)",
       "default": "(opcional)"
     },
     {
       "type": "text",
-      "id": "t24",
-      "label": "Texto 24: Si compra para un negocio, así le …",
+      "id": "t18",
+      "label": "Texto 18: Si compra para un negocio, así le …",
       "default": "Si compra para un negocio, así le contamos también los precios al por mayor."
     },
     {
       "type": "text",
-      "id": "t25",
-      "label": "Texto 25: Guardar",
+      "id": "t19",
+      "label": "Texto 19: Guardar",
       "default": "Guardar"
     },
     {
       "type": "text",
-      "id": "t26",
-      "label": "Texto 26: Seguir mirando",
+      "id": "t20",
+      "label": "Texto 20: Seguir mirando",
       "default": "Seguir mirando"
     }
   ]

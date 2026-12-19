@@ -9,6 +9,348 @@
   <p id="anuncio" class="oculto-visual" aria-live="polite"></p>
 
 </div>
+<script>
+/* Prototipo de diseño. No envía datos a ningún servidor.
+   Pendientes: número de WhatsApp, rangos de precio, piezas reales, política de datos. */
+const WHATSAPP = '573015278569'; // +57 301 527 8569 (Políticas HqH v0.5, 15/12/2026)
+
+const P = {
+  proposito: { titulo: '¿Para qué busca hoy?', pista: 'Elija la opción que más se parezca.', opciones: [
+    ['casa', 'Para mi casa', 'Una pieza o varias para un espacio propio.'],
+    ['regalo', 'Para regalar', 'Una boda, un primer hogar, una fecha especial.'],
+    ['lucir', 'Para un espacio que quiero lucir', 'Oficina, estudio, consultorio o local.'],
+    ['negocio', 'Para mi negocio', 'Compra por mayor para vender o ambientar.']] },
+  espacio: { titulo: '¿Para qué espacio de su casa?', resumen: 'Espacio', opciones: [
+    ['mesa', 'La mesa y el comedor'], ['sala', 'La sala'],
+    ['entrada', 'La entrada o un rincón'], ['nose', 'Todavía no lo sé']] },
+  momento: { titulo: '¿En qué momento está su casa?', resumen: 'Momento', opciones: [
+    ['primer', 'Estoy armando mi primer hogar'],
+    ['renovar', 'Quiero renovar con pocas piezas'],
+    ['recibir', 'Voy a recibir invitados'],
+    ['especial', 'Cuido mi casa hace años y busco una pieza especial']] },
+  estilo: { titulo: '¿Qué le atrae más?', pista: 'No hay respuesta correcta: la belleza es personal.', resumen: 'Gusto', opciones: [
+    ['clasico', 'Clásico y con detalle'], ['sencillo', 'Sencillo y de líneas limpias'],
+    ['color', 'Con color y carácter'], ['mezcla', 'Me gusta mezclar']] },
+  ocasion: { titulo: '¿Cuál es la ocasión?', resumen: 'Ocasión', opciones: [
+    ['boda', 'Una boda'], ['hogar', 'Un primer hogar o una inauguración'],
+    ['cumple', 'Un cumpleaños o un agradecimiento'], ['navidad', 'Navidad']] },
+  destinatario: { titulo: '¿Para quién es el regalo?', resumen: 'Para', opciones: [
+    ['anfitrion', 'Alguien que disfruta recibir en casa'],
+    ['cuida', 'Alguien que cuida mucho su casa'],
+    ['pareja', 'Una pareja que empieza'],
+    ['nose', 'No conozco bien sus gustos']] },
+  lugar: { titulo: '¿Qué espacio quiere lucir?', resumen: 'Espacio', opciones: [
+    ['oficina', 'Una oficina'], ['estudio', 'Un estudio o consultorio'],
+    ['sala', 'La sala de mi casa'], ['local', 'Un local o recepción']] },
+  pieza: { titulo: '¿Qué imagina en ese espacio?', resumen: 'Busca', opciones: [
+    ['escultura', 'Una escultura o figura que se note'], ['jarron', 'Un jarrón grande'],
+    ['flores', 'Flores y un recipiente'], ['conjunto', 'Un conjunto de varias piezas']] },
+  presupuesto: { titulo: '¿Qué presupuesto tiene en mente?', pista: 'El costo de envío se muestra antes de pagar.',
+    pendiente: '[POR CONFIRMAR: rangos según los precios reales]', resumen: 'Presupuesto', opciones: [
+    ['a', 'Hasta $100.000'], ['b', 'Entre $100.000 y $300.000'],
+    ['c', 'Más de $300.000'], ['todo', 'Prefiero ver todo']] },
+  tipoNegocio: { titulo: '¿Qué tipo de negocio tiene?', resumen: 'Tipo de negocio', opciones: [
+    ['tienda', 'Tienda de decoración o regalos'], ['eventos', 'Floristería o eventos'],
+    ['horeca', 'Hotel, restaurante o café'], ['corporativo', 'Regalos corporativos'], ['otro', 'Otro']],
+    otro: { etiqueta: 'Escriba cuál', ayuda: 'Ejemplo: vivero, almacén de muebles o agencia de bodas.', error: 'Escriba qué tipo de negocio tiene.' } },
+  categorias: { titulo: '¿Qué categorías le interesan?', pista: 'Puede marcar varias.', multiple: true, resumen: 'Categorías', opciones: [
+    ['porcelanas', 'Porcelanas y figuras'], ['jarrones', 'Jarrones y recipientes'],
+    ['flores', 'Flores artificiales'], ['mesa', 'Mesa: vajillas y cristalería'],
+    ['centros', 'Centros de mesa'], ['esculturas', 'Esculturas pequeñas']] },
+  volumen: { titulo: '¿Cada cuánto piensa comprar?', pista: 'Las cantidades mínimas y los precios se confirman en la cotización.',
+    pendiente: '[POR CONFIRMAR: mínimos y condiciones mayoristas]', resumen: 'Frecuencia', opciones: [
+    ['unica', 'Una sola compra'], ['temporada', 'Por temporada'],
+    ['mensual', 'Todos los meses'], ['nose', 'Aún no lo sé']] }
+};
+const RAMAS = {
+  casa: ['espacio', 'momento', 'estilo', 'presupuesto'],
+  regalo: ['ocasion', 'destinatario', 'presupuesto'],
+  lucir: ['lugar', 'pieza', 'presupuesto'],
+  negocio: ['tipoNegocio', 'categorias', 'volumen', 'datos']
+};
+const CAT = {
+  porcelanas: ['Porcelanas y figuras', '/collections/porcelanas-y-figuras'], jarrones: ['Jarrones y recipientes', '/collections/jarrones-y-recipientes'],
+  flores: ['Flores artificiales', '/collections/flores-artificiales'], mesa: ['Mesa', '/collections/mesa'],
+  centros: ['Centros de mesa', '/collections/centros-de-mesa'], esculturas: ['Esculturas pequeñas', '/collections/esculturas-pequenas']
+};
+
+const form = document.getElementById('quiz');
+const anuncio = document.getElementById('anuncio');
+let r = {}, i = -1; // i = -1 portada; 0 propósito; luego los pasos de la rama
+try { const g = JSON.parse(sessionStorage.getItem('hqh-quiz')); if (g) { r = g.r; i = g.i; } } catch (e) {}
+// ?para=negocio (botones «Solicitar cotización por mayor»): entra directo a la rama del negocio, sin la pregunta del propósito
+const paraNegocio = new URLSearchParams(location.search).get('para') === 'negocio';
+if (paraNegocio && !(r.proposito === 'negocio' && r.directo)) { r = { proposito: 'negocio', directo: true }; i = -1; }
+if (!paraNegocio && r.directo) { r = {}; i = -1; } // el cuestionario general no hereda la cotización por mayor
+const desde = () => r.directo ? 1 : 0; // la primera pregunta que se muestra
+if (r.directo) document.title = 'Cotización por mayor · Historias que Habitan';
+
+const pasos = () => ['proposito', ...(RAMAS[r.proposito] || [])];
+const track = (evento, datos) => (window.dataLayer = window.dataLayer || []).push({ event: evento, ...datos });
+const guardar = () => { try { sessionStorage.setItem('hqh-quiz', JSON.stringify({ r, i })); } catch (e) {} };
+function el(tag, attrs, ...hijos) {
+  const n = document.createElement(tag);
+  for (const k in attrs || {}) { if (attrs[k] === false || attrs[k] == null) continue; k === 'class' ? n.className = attrs[k] : n.setAttribute(k, attrs[k] === true ? '' : attrs[k]); }
+  hijos.flat().forEach(h => h != null && n.append(h));
+  return n;
+}
+const texto = (id, v) => (P[id].opciones.find(o => o[0] === v) || [])[1];
+const valor = id => [].concat(r[id] || []).map(v => v === 'otro' && r[id + 'Otro'] ? r[id + 'Otro'] : texto(id, v)).join(', ');
+
+function pintar(foco = true) {
+  form.replaceChildren();
+  const lista = pasos();
+  let vista;
+  if (i < 0) vista = portada();
+  else if (i >= lista.length) vista = resultado();
+  else if (lista[i] === 'datos') vista = datos(lista);
+  else vista = pregunta(lista[i], lista);
+  form.append(vista);
+  form.parentElement.classList.toggle('con-portada', i < 0);
+  guardar();
+  if (foco) { const h = form.querySelector('h1,h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+}
+
+function foto(src, alt) {
+  return el('figure', { class: 'portada-foto' }, el('img', { src, alt, width: 600, height: 800, decoding: 'async' }));
+}
+function portada() {
+  if (r.directo) return el('section', { class: 'paso portada' },
+    el('div', {},
+      el('h1', {}, 'Cotización por mayor'),
+      el('p', { class: 'intro' }, 'Para tiendas de decoración y regalos, floristerías, eventos, hoteles, restaurantes y regalos corporativos. Le preparamos precios por volumen según lo que nos cuente.'),
+      el('ol', { class: 'portada-pasos', 'aria-label': 'Lo que le vamos a preguntar' },
+        ['Qué tipo de negocio tiene', 'Qué categorías le interesan', 'Cada cuánto piensa comprar', 'A quién le enviamos la cotización'].map((t, n) => el('li', {}, el('b', {}, String(n + 1)), t))),
+      el('p', { class: 'aclara' }, 'Toma cerca de dos minutos y no necesita crear cuenta. Le responde una persona por WhatsApp.'),
+      barraAcciones(null, 'Empezar la solicitud')),
+    foto('{{ "escena-arco-buscar.webp" | asset_url }}', 'Repisa de pared con piezas de porcelana, cristal y un jarrón en fila'));
+  return el('section', { class: 'paso portada' },
+    el('div', {},
+      el('h1', {}, 'Encuentre la pieza que busca'),
+      el('p', { class: 'intro' }, 'Cuéntenos para qué busca y le mostramos por dónde empezar. Son cuatro o cinco preguntas y toma cerca de un minuto.'),
+      el('p', { class: 'aclara' }, 'No le pedimos datos para ver el resultado.'),
+      el('p', { class: 'cita' }, 'Hay objetos que no solo decoran. Cuentan historias.'),
+      barraAcciones(null, 'Empezar')),
+    foto('{{ "escena-arco-ideas.webp" | asset_url }}', 'Sala cálida con floreros y flores en una repisa y una mesa de centro'));
+}
+
+function progreso(lista) {
+  const d = desde(), total = r.proposito ? lista.length - d : null;
+  return el('div', { class: 'progreso' },
+    el('p', {}, total ? `Paso ${i + 1 - d} de ${total}` : 'Paso 1 · Son cuatro o cinco preguntas'),
+    el('div', { class: 'barra', 'aria-hidden': 'true' }, el('span', { style: `transform:scaleX(${(i + 1 - d) / (total || 5)})` })));
+}
+
+function pregunta(id, lista) {
+  const p = P[id], actual = [].concat(r[id] || []);
+  const opciones = p.opciones.map(([v, t, d]) => el('label', { class: 'opcion' },
+    el('input', { type: p.multiple ? 'checkbox' : 'radio', name: id, value: v, checked: actual.includes(v), 'aria-describedby': `error-${id}` }),
+    el('span', {}, el('strong', {}, t), d ? el('span', {}, d) : null)));
+  if (p.otro) {
+    const c = `${id}-otro`;
+    opciones.push(el('div', { class: 'campo campo-otro', hidden: !actual.includes('otro') },
+      el('label', { for: c }, p.otro.etiqueta),
+      el('span', { class: 'ayuda-campo', id: `ayuda-${c}` }, p.otro.ayuda),
+      el('input', { id: c, name: c, type: 'text', autocomplete: 'off', maxlength: 80, value: r[id + 'Otro'] || '', 'aria-describedby': `ayuda-${c} error-${c}` }),
+      el('div', { id: `error-${c}`, role: 'alert' })));
+  }
+  return el('section', { class: 'paso' }, progreso(lista),
+    el('fieldset', {},
+      el('legend', {}, el('h2', {}, p.titulo)),
+      el('p', { class: 'pista' }, p.pista || 'Elija una opción.', p.pendiente ? [' ', el('span', { class: 'pendiente' }, p.pendiente)] : null),
+      el('div', { class: 'opciones' }, opciones),
+      el('div', { id: `error-${id}`, role: 'alert' })),
+    barraAcciones(i > 0 || r.directo ? 'Atrás' : null, 'Continuar'));
+}
+
+const CAMPOS = [
+  ['nombre', 'Su nombre', 'text', 'name', null, true],
+  ['negocio', 'Nombre del negocio', 'text', 'organization', null, true],
+  ['ciudad', 'Ciudad', 'text', 'address-level2', 'Hacemos envíos a todo el país.', true],
+  ['nit', 'NIT o cédula (opcional)', 'text', 'off', 'Solo números, sin puntos ni dígito de verificación.', false],
+  ['whatsapp', 'Número de WhatsApp', 'tel', 'tel-national', 'Diez dígitos. Ejemplo: 300 123 4567. Por ahí le respondemos.', true]
+];
+function datos(lista) {
+  const campos = CAMPOS.map(([id, etq, tipo, auto, ayuda]) => el('div', { class: 'campo' },
+    el('label', { for: id }, etq),
+    ayuda ? el('span', { class: 'ayuda-campo', id: `ayuda-${id}` }, ayuda) : null,
+    el('input', { id, name: id, type: tipo, autocomplete: auto, value: (r.datos || {})[id] || '', inputmode: id === 'nit' ? 'numeric' : null,
+      spellcheck: 'false', 'aria-describedby': `${ayuda ? `ayuda-${id} ` : ''}error-${id}` }),
+    el('div', { id: `error-${id}`, role: 'alert' })));
+  return el('section', { class: 'paso' }, progreso(lista),
+    el('div', { id: 'resumen-error', tabindex: '-1' }),
+    el('h2', {}, '¿A quién le enviamos la cotización?'),
+    el('p', { class: 'pista' }, 'Le responde una persona por WhatsApp. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: tiempo de respuesta]')),
+    campos,
+    el('p', { class: 'aviso-datos' }, 'Historias que Habitan, NIT ', el('span', { style: 'white-space:nowrap' }, '1019080941-8'), ', ', el('span', { style: 'white-space:nowrap' }, 'Calle 152 B # 73-26'), ', Bogotá, ',
+      el('a', { href: 'mailto:contactanos@historiasquehabitan.com' }, 'contactanos@historiasquehabitan.com'),
+      ', +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la ',
+      el('a', { href: '/policies/privacy-policy' }, 'Política de tratamiento de datos personales'),
+      ' y ejerza sus derechos en contactanos@historiasquehabitan.com.'),
+    el('label', { class: 'casilla' },
+      el('input', { type: 'checkbox', id: 'autoriza', name: 'autoriza', 'aria-describedby': 'error-autoriza' }),
+      el('span', {}, 'Autorizo a Historias que Habitan a usar mis datos y respuestas para preparar y enviarme por WhatsApp la cotización que solicité.')),
+    el('div', { id: 'error-autoriza', role: 'alert' }),
+    barraAcciones('Atrás', 'Ver mi solicitud'));
+}
+
+function recomendar() {
+  const c = (...ids) => ids.map(k => CAT[k]);
+  if (r.proposito === 'regalo') {
+    const por = { boda: c('mesa', 'porcelanas'), hogar: c('jarrones', 'mesa'), cumple: c('porcelanas', 'esculturas'), navidad: c('centros', 'porcelanas') };
+    return { tipo: 'Colección sugerida', nombre: 'Regalos que se guardan', url: '/collections/regalos', cats: por[r.ocasion],
+      porque: 'Reúne piezas pensadas para regalar, con la medida, el material y el origen a la vista para que elija con seguridad aunque no conozca la casa de quien lo recibe.' };
+  }
+  if (r.proposito === 'lucir') {
+    const por = { escultura: c('esculturas', 'porcelanas'), jarron: c('jarrones', 'flores'), flores: c('flores', 'jarrones'), conjunto: c('centros', 'jarrones') };
+    return { tipo: 'Sección sugerida', nombre: 'Piezas protagonistas', url: '/collections/protagonistas', cats: por[r.pieza], pendiente: '[POR CONFIRMAR: nombre de la sección]',
+      porque: 'Son las piezas de mayor presencia del catálogo: las que se ven al entrar a un espacio. En cada una encontrará las medidas para confirmar que cabe donde la imagina.' };
+  }
+  if (r.momento === 'primer') return { tipo: 'Colección sugerida', nombre: 'Primer hogar', url: '/collections/primer-hogar', cats: c('jarrones', 'mesa'),
+    porque: 'Reúne pocas piezas que combinan entre sí, para empezar una casa sin tener que comprarlo todo de una vez.' };
+  if (r.momento === 'recibir' || r.espacio === 'mesa') return { tipo: 'Colección sugerida', nombre: 'La mesa que recibe', url: '/collections/la-mesa-que-recibe', cats: c('mesa', 'centros'),
+    porque: 'Reúne vajillas, cristalería y centros de mesa que funcionan juntos, para vestir la mesa con pocas piezas.' };
+  const por = { sala: c('jarrones', 'flores', 'esculturas'), entrada: c('jarrones', 'porcelanas'), nose: c('porcelanas', 'jarrones') };
+  return { tipo: 'Por dónde empezar', nombre: 'Dos categorías para su espacio', url: (por[r.espacio] || por.nose)[0][1], cats: por[r.espacio] || por.nose,
+    porque: 'Son las categorías que mejor responden al espacio que nos contó. Dentro de cada una puede filtrar por tamaño, color y precio.' };
+}
+
+function resultado() {
+  const mayor = r.proposito === 'negocio';
+  const lista = pasos().slice(1).filter(id => id !== 'datos' && r[id]);
+  const resumen = el('div', { class: 'usted' }, el('strong', {}, 'Usted nos contó'),
+    el('ul', {}, lista.map(id => el('li', {}, `${P[id].resumen}: ${valor(id)}`))));
+  track(mayor ? 'cotizacion_mayorista_lista' : 'quiz_resultado', { proposito: r.proposito });
+  const confianza = el('div', { class: 'bloque' }, el('h3', {}, 'Antes de comprar, usted verá'),
+    el('ul', { class: 'lista' },
+      el('li', {}, 'Medidas, material, acabado y origen de cada pieza.'),
+      el('li', {}, 'El precio y el costo de envío antes de pagar.'),
+      el('li', {}, 'Envíos a todo el país y cómo llega embalada cada pieza. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: operador y política de roturas]')),
+      el('li', {}, 'Cambios, garantía y derecho de retracto. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: revisión legal]'))));
+  const reiniciar = el('p', {}, el('button', { type: 'button', class: 'enlace', 'data-accion': 'reiniciar' }, 'Cambiar mis respuestas'));
+
+  if (mayor) return el('section', { class: 'paso' },
+    el('p', { class: 'etiqueta' }, 'Solicitud de cotización'),
+    el('h1', {}, 'Su solicitud está lista'),
+    el('p', { class: 'intro' }, `${r.datos.nombre}, revise el resumen y envíelo por WhatsApp. Una persona le responde con precios por volumen y condiciones.`),
+    resumen,
+    el('div', { class: 'cta' },
+      el('a', { class: 'boton principal', href: '#', 'data-wa': 'mayorista' }, 'Enviar solicitud por WhatsApp')),
+    el('p', { class: 'aclara' }, 'Se abre WhatsApp con el mensaje escrito. Usted decide si lo envía.'),
+    reiniciar);
+
+  const rec = recomendar();
+  return el('section', { class: 'paso' },
+    el('p', { class: 'etiqueta' }, rec.tipo),
+    el('h1', {}, rec.nombre), rec.pendiente ? el('span', { class: 'pendiente' }, rec.pendiente) : null,
+    el('p', { class: 'intro' }, rec.porque),
+    resumen,
+    el('ul', { class: 'piezas', 'aria-label': 'Piezas sugeridas, pendientes del inventario' },
+      [1, 2, 3].map(() => el('li', {}, '[FOTO DEL PRODUCTO]'))),
+    el('p', { class: 'aclara' }, el('span', { class: 'pendiente' }, '[PIEZAS POR CONFIRMAR CON EL INVENTARIO]')),
+    el('div', { class: 'cta' },
+      el('a', { class: 'boton principal', href: rec.url, 'data-proto': false }, rec.tipo === 'Por dónde empezar' ? `Ver ${rec.cats[0][0]}` : `Ver «${rec.nombre}»`),
+      el('a', { class: 'boton secundario', href: '#', 'data-wa': 'detal' }, 'Recibir orientación por WhatsApp')),
+    el('div', { class: 'bloque' }, el('h3', {}, 'También puede mirar'),
+      el('ul', { class: 'lista' }, rec.cats.map(([n, u]) => el('li', {}, el('a', { href: u, 'data-proto': false }, n))))),
+    confianza,
+    el('p', { class: 'cita' }, 'Objetos que se vuelven herencia.'),
+    reiniciar);
+}
+
+function barraAcciones(atras, siguiente) {
+  return el('div', { class: 'acciones' }, el('div', {},
+    atras ? el('button', { type: 'button', class: 'boton secundario', 'data-accion': 'atras' }, atras) : null,
+    el('button', { type: 'submit', class: 'boton principal' }, siguiente)));
+}
+
+function mensajeWa(tipo) {
+  if (tipo === 'ayuda') return 'Buen día. Tengo una pregunta sobre Historias que Habitan.';
+  const lineas = pasos().slice(1).filter(id => id !== 'datos' && r[id]).map(id => `${P[id].resumen}: ${valor(id)}`);
+  if (tipo === 'mayorista') return ['Buen día. Quiero solicitar una cotización por mayor.', `Negocio: ${r.datos.negocio} (${r.datos.ciudad})`, `Contacto: ${r.datos.nombre}`, ...lineas].join('\n');
+  return ['Buen día. Hice el cuestionario de orientación y busco ' + texto('proposito', r.proposito).toLowerCase() + '.', ...lineas].join('\n');
+}
+function aviso(t) {
+  document.querySelector('.aviso')?.remove();
+  const a = el('p', { class: 'aviso', role: 'status' }, t);
+  document.body.append(a); setTimeout(() => a.remove(), 5000);
+}
+function error(id, t) {
+  const caja = document.getElementById(`error-${id}`);
+  caja.replaceChildren(t ? el('p', { class: 'error' }, t) : '');
+  const campo = document.getElementById(id);
+  if (campo && campo.type !== 'checkbox') campo.setAttribute('aria-invalid', t ? 'true' : 'false');
+}
+const REGLAS = {
+  nombre: v => v.trim() ? '' : 'Escriba su nombre.',
+  negocio: v => v.trim() ? '' : 'Escriba el nombre de su negocio.',
+  ciudad: v => v.trim() ? '' : 'Escriba la ciudad a la que enviaríamos el pedido.',
+  nit: v => !v.trim() || /^\d{5,10}$/.test(v.replace(/[\s.]/g, '')) ? '' : 'Escriba solo números, entre 5 y 10 dígitos, o deje el campo vacío.',
+  whatsapp: v => /^3\d{9}$/.test(v.replace(/\D/g, '').replace(/^57/, '')) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'
+};
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const lista = pasos(), id = lista[i];
+  if (i < 0) { i = desde(); track('quiz_inicio', { para: r.directo ? 'negocio' : 'todos' }); return pintar(); }
+  if (id === 'datos') {
+    const d = Object.fromEntries(CAMPOS.map(([c]) => [c, form.elements[c].value]));
+    r.datos = d; guardar();
+    const fallas = CAMPOS.map(([c, etq]) => [c, etq, REGLAS[c](d[c])]).filter(f => f[2]);
+    if (!form.elements.autoriza.checked) fallas.push(['autoriza', 'Autorización', 'Marque la casilla para que podamos responderle.']);
+    CAMPOS.forEach(([c]) => error(c, REGLAS[c](d[c])));
+    error('autoriza', form.elements.autoriza.checked ? '' : 'Marque la casilla para que podamos responderle.');
+    const caja = document.getElementById('resumen-error');
+    if (fallas.length) {
+      caja.className = 'resumen-error';
+      caja.replaceChildren(el('strong', {}, fallas.length === 1 ? 'Falta corregir un dato' : `Falta corregir ${fallas.length} datos`),
+        el('ul', {}, fallas.map(([c, , m]) => el('li', {}, el('a', { href: `#${c}` }, m)))));
+      caja.focus(); return;
+    }
+    i++; return pintar();
+  }
+  const marcados = [...form.querySelectorAll(`[name="${id}"]:checked`)].map(n => n.value);
+  if (!marcados.length) {
+    error(id, P[id].multiple ? 'Marque al menos una categoría para continuar.' : 'Elija una opción para continuar.');
+    return form.querySelector(`[name="${id}"]`).focus();
+  }
+  if (P[id].otro && marcados[0] === 'otro') {
+    const campo = form.elements[`${id}-otro`], cual = campo.value.trim();
+    if (!cual) { error(campo.id, P[id].otro.error); return campo.focus(); }
+    r[id + 'Otro'] = cual;
+  } else delete r[id + 'Otro'];
+  if (id === 'proposito' && r.proposito !== marcados[0]) r = {};
+  r[id] = P[id].multiple ? marcados : marcados[0];
+  i++; track('quiz_paso', { paso: id });
+  pintar();
+  anuncio.textContent = i < pasos().length ? `Paso ${i + 1 - desde()} de ${pasos().length - desde()}` : 'Resultado listo';
+});
+
+form.addEventListener('focusout', e => { if (REGLAS[e.target.id] && e.target.value) error(e.target.id, REGLAS[e.target.id](e.target.value)); });
+form.addEventListener('change', e => {
+  if (!e.target.matches('.opcion input')) return;
+  error(e.target.name, '');
+  const otro = document.getElementById(`${e.target.name}-otro`);
+  if (otro) otro.closest('.campo-otro').hidden = form.querySelector(`[name="${e.target.name}"]:checked`)?.value !== 'otro';
+});
+form.addEventListener('input', e => { if (e.target.matches('.campo-otro input') && e.target.value.trim()) error(e.target.id, ''); });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-accion],[data-wa],[data-proto],.resumen-error a');
+  if (!b) return;
+  if (b.matches('.resumen-error a')) { e.preventDefault(); return document.querySelector(b.getAttribute('href')).focus(); }
+  if (b.dataset.accion === 'atras') { i = i === desde() ? -1 : i - 1; return pintar(); }
+  if (b.dataset.accion === 'reiniciar') { i = desde(); return pintar(); }
+  e.preventDefault();
+  if (b.dataset.wa) {
+    track('quiz_whatsapp', { origen: b.dataset.wa });
+    return window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensajeWa(b.dataset.wa))}`, '_blank', 'noopener');
+  }
+  aviso(`Prototipo: la página ${b.getAttribute('href')} todavía no existe.`);
+});
+
+pintar(false);
+</script>
 
 {% schema %}
 {

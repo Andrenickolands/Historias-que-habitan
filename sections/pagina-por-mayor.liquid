@@ -6,7 +6,7 @@
     <div>
       <h1 class="capitulo">{{ section.settings.t3 | escape }}</h1>
       <p class="bajada">{{ section.settings.t4 | escape }}</p>
-      <a class="boton" href="/pages/quiz-orientacion">{{ section.settings.t5 | escape }}</a>
+      <a class="boton" href="/pages/quiz-orientacion?para=negocio">{{ section.settings.t5 | escape }}</a>
       <p class="firma">{{ section.settings.t6 | escape }}</p>
     </div>
     <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-por-mayor.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Mesa larga servida para muchos invitados, con vajilla de porcelana de borde dorado, copas de cristal y centros de flores{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="eager" decoding="async" data-escena fetchpriority="high"></span>
@@ -42,7 +42,7 @@
   </section>
   <section class="cierre-doc" aria-labelledby="t-cotizar">
     <h2 class="titulo-sec" id="t-cotizar">{{ section.settings.t29 | escape }}</h2>
-    <div class="botones-doc"><a class="boton" href="/pages/quiz-orientacion">{{ section.settings.t30 | escape }}</a><a class="boton secundario" href="#" data-wa>{{ section.settings.t31 | escape }}</a></div>
+    <div class="botones-doc"><a class="boton" href="/pages/quiz-orientacion?para=negocio">{{ section.settings.t30 | escape }}</a><a class="boton secundario" href="#" data-wa>{{ section.settings.t31 | escape }}</a></div>
   </section>
 
 </div>
