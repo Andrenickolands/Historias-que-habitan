@@ -2,7 +2,7 @@
   "type": "header",
   "name": "Cabecera",
   "sections": {
-    "cabecera": { "type": "header", "settings": { "menu": "main-menu" } }
+    "cabecera": { "type": "header", "settings": {} }
   },
   "order": ["cabecera"]
 }
