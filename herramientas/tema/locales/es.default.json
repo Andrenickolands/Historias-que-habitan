@@ -43,7 +43,9 @@
     "casilla_correo": "Quiero recibir novedades y ofertas de {{ tienda }} por correo. Puedo retirarme con el enlace de cada mensaje.",
     "casilla_wa": "Quiero recibir novedades y ofertas de {{ tienda }} por WhatsApp. Puedo responder «No quiero recibir novedades».",
     "baja": "Puede darse de baja cuando quiera.",
-    "listo": "Listo, ya le llegarán los precios especiales"
+    "listo": "Listo, ya le llegarán los precios especiales",
+    "politica": "Vea cómo tratamos sus datos en la",
+    "politica_enlace": "Política de tratamiento de datos personales"
   },
   "avisos": {
     "datos_html": "tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la <a href=\"{{ politica }}\">Política de tratamiento de datos personales</a> y ejerza sus derechos en {{ correo }}."

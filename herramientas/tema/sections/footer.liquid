@@ -100,6 +100,15 @@
     </div>
   </div>
   <dialog class="suscribir" id="suscribirse" aria-labelledby="sus-t">
+    {%- comment -%} Misma ventana que la bienvenida: foto, dos columnas en computador y enlace corto a la política (19/12/2026) {%- endcomment -%}
+    <div class="sus-foto">
+      {%- if section.settings.boletin_foto -%}
+        {{ section.settings.boletin_foto | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', widths: '450, 900' }}
+      {%- else -%}
+        <img src="{{ 'escena-sala-escena-m.webp' | asset_url }}" alt="" width="900" height="900" loading="lazy" decoding="async">
+      {%- endif -%}
+    </div>
+    <div class="sus-cuerpo">
     <div class="sus-cab">
       <h2 id="sus-t">{{ section.settings.boletin_titulo | escape }}</h2>
       <button class="boton-icono" type="button" data-cerrar-suscribir aria-label="{{ 'general.cerrar' | t }}">{% render 'icono', nombre: 'cerrar' %}</button>
@@ -108,11 +117,11 @@
       {%- if form.posted_successfully? -%}<p class="oculto-visual" data-boletin-ok></p>{%- endif -%}
       {%- if form.errors -%}<div class="errores-form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
       <input type="hidden" name="contact[tags]" value="boletin" data-etiquetas>
-      <div class="pf-campo"><label for="pf-correo">{{ 'boletin.correo' | t }}</label>
+      <div class="pf-campos"><div class="pf-campo"><label for="pf-correo">{{ 'boletin.correo' | t }}</label>
         <input id="pf-correo" name="contact[email]" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
       <div class="pf-campo"><label for="pf-celular">{{ 'boletin.celular' | t }}</label>
-        <input id="pf-celular" name="contact[phone]" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div>
-      <p class="aviso-datos">{% render 'aviso-datos' %}</p>
+        <input id="pf-celular" name="contact[phone]" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div></div>
+      <p class="pf-politica">{{ 'boletin.politica' | t }} <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">{{ 'boletin.politica_enlace' | t }}</a>.</p>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="contact[accepts_marketing]" value="true" aria-describedby="pf-e-datos"><span>{{ 'boletin.casilla_correo' | t: tienda: shop.name }}</span></label>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" aria-describedby="pf-e-datos"><span>{{ 'boletin.casilla_wa' | t: tienda: shop.name }}</span></label>
       <div id="pf-e-datos" role="alert"></div>
@@ -120,6 +129,7 @@
       <p class="pf-chica">{{ 'boletin.baja' | t }}</p>
     {%- endform -%}
     <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">{{ 'boletin.listo' | t }}</p><p class="pf-ok-d"></p></div>
+    </div>
   </dialog>
 </footer>
 <a class="wa-flotante" href="#" data-wa aria-label="{{ 'general.ayuda_whatsapp' | t }}">{% render 'icono', nombre: 'whatsapp' %}</a>
@@ -134,6 +144,7 @@
     { "type": "text", "id": "boletin_titulo", "label": "Título", "default": "Precios especiales solo para suscriptores" },
     { "type": "text", "id": "boletin_texto", "label": "Texto", "default": "Y le avisamos cuando lleguen piezas nuevas." },
     { "type": "text", "id": "boletin_boton", "label": "Botón", "default": "Quiero los precios especiales" },
+    { "type": "image_picker", "id": "boletin_foto", "label": "Foto de la ventana de suscripción", "info": "Si queda vacía, se usa la foto de la sala del prototipo." },
     { "type": "header", "content": "Columnas" },
     { "type": "link_list", "id": "menu_1", "label": "Menú de la columna 1" },
     { "type": "text", "id": "titulo_1", "label": "Título de la columna 1", "default": "Tienda" },

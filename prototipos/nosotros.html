@@ -251,13 +251,30 @@ dialog.panel:not([open]){display:none!important}
 .pie-invita p{margin:0;max-width:34ch;color:var(--cafe-humo)}
 .pie-invita .boton{margin-top:var(--s2)}
 /* Ventana de suscripción: centrada en escritorio, hoja desde abajo en celular */
-.suscribir{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:var(--s5);border:0;border-radius:2px;background:var(--hueso);color:var(--tinta);box-shadow:0 16px 40px rgba(49,38,32,.18);overflow:auto;overscroll-behavior:contain}
+.suscribir{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:2px;background:var(--hueso);color:var(--tinta);box-shadow:0 16px 40px rgba(49,38,32,.18);overflow:auto;overscroll-behavior:contain}
 .suscribir:not([open]){display:none}
 .suscribir::backdrop{background:rgba(49,38,32,.48)}
 .sus-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
 .sus-cab h2{margin:0;padding-top:6px;font:600 1.75rem/1.15 var(--titulo)}
 .suscribir .pf-ok{background:var(--suave)}
 @media (max-width:599px){.suscribir{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}}
+/* Como la bienvenida del inicio (19/12/2026): franja de foto arriba en celular; en computador foto a la izquierda,
+   formulario a la derecha con los dos campos en una fila y un enlace corto a la política */
+.suscribir[open]{display:grid}
+.sus-foto{position:relative;height:144px;overflow:hidden;background:var(--oatmeal)}
+.sus-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
+.sus-cuerpo{padding:var(--s5)}
+.pf-politica{margin:var(--s1) 0 var(--s3);font-size:.9375rem;line-height:1.5;color:var(--cafe-humo)}
+.pf-politica a,.pie .pf-politica a{display:inline;min-height:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:760px){
+  .suscribir{width:min(920px,100% - 48px);max-width:none;overflow:hidden}
+  .suscribir[open]{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+  .sus-foto{height:auto}
+  .sus-foto img{position:absolute;inset:0;object-position:80% 50%}
+  .sus-cuerpo{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:var(--s6) var(--s6) var(--s5)}
+  .pf-campos{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+  .suscribir .pf-boton{width:auto}
+}
 .pf-campo{margin-bottom:var(--s3)}
 .pf-campo label{display:block;margin-bottom:var(--s1);font-weight:500;color:var(--tinta)}
 .pf-campo label small{font-weight:400;font-size:.9375rem;color:var(--mocha)}
@@ -946,16 +963,20 @@ window.hqhCarrito = (() => {
     </div>
   </div>
   <dialog class="suscribir" id="suscribirse" aria-labelledby="sus-t">
+    <!-- Misma ventana que la bienvenida del inicio: foto, dos columnas en computador y un enlace corto a la política
+         (19/12/2026, el negocio mostró esta ventana con el aviso largo: «así se ve el modal») -->
+    <div class="sus-foto"><img src="fotos/escenas/sala-escena-m.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+    <div class="sus-cuerpo">
     <div class="sus-cab">
       <h2 id="sus-t">Precios especiales solo para suscriptores</h2>
       <button class="boton-icono" type="button" data-cerrar-suscribir aria-label="Cerrar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <form class="pie-form" novalidate data-boletin>
-      <div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
+      <div class="pf-campos"><div class="pf-campo"><label for="pf-correo">Correo electrónico</label>
         <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
       <div class="pf-campo"><label for="pf-celular">Celular para WhatsApp</label>
-        <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div>
-      <p class="aviso-datos">Historias que Habitan, NIT <span class="junto">1019080941-8</span>, <span class="junto">Calle 152 B # 73-26</span>, Bogotá, <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a>, +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a> y ejerza sus derechos en contactanos@historiasquehabitan.com.</p>
+        <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div></div>
+      <p class="pf-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="novedades-correo" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" name="novedades-wa" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="pf-e-datos" role="alert"></div>
@@ -972,6 +993,7 @@ window.hqhCarrito = (() => {
         <button type="submit" class="pf-boton">Guardar</button>
         <button type="button" class="pf-boton sec" data-cerrar-suscribir>Seguir mirando</button>
       </form>
+    </div>
     </div>
   </dialog>
 </footer>
