@@ -7,6 +7,10 @@
   assign menu = linklists[section.settings.menu]
   assign atajos = linklists[section.settings.menu_atajos]
   assign tienda = linklists[section.settings.menu_tienda]
+  # Sin menú elegido, el de Contenido → Menús → «Categorías» (handle categorias, 19/12/2026)
+  if tienda.links.size == 0
+    assign tienda = linklists['categorias']
+  endif
   assign ayuda = linklists[section.settings.menu_ayuda]
 -%}
 <a class="salto" href="#contenido">{{ 'general.saltar' | t }}</a>
@@ -144,7 +148,7 @@
     { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Vacío, se ve el logotipo de la marca." },
     { "type": "link_list", "id": "menu", "label": "Menú principal (escritorio)", "info": "Vacío, se ven los enlaces de la marca: Tienda, Lo nuevo, Precios especiales, Colecciones e Historias. El menú «main-menu» que trae Shopify tiene enlaces de ejemplo." },
     { "type": "link_list", "id": "menu_atajos", "label": "Atajos de celular" },
-    { "type": "link_list", "id": "menu_tienda", "label": "Menú lateral: categorías" },
+    { "type": "link_list", "id": "menu_tienda", "label": "Menú lateral: categorías", "info": "Vacío, se usa el menú «Categorías» (Contenido → Menús). Una categoría nueva aparece aquí cuando se agrega a ese menú." },
     { "type": "link_list", "id": "menu_ayuda", "label": "Menú lateral: cuenta y ayuda" }
   ]
 }
