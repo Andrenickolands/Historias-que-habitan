@@ -1,5 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "current": "Default",
+  "current": {
+    "social_instagram_link": "https://www.instagram.com/historiasquehabitan.co/",
+    "social_tiktok_link": "https://www.tiktok.com/@historiasquehabitan",
+    "social_facebook_link": "https://www.facebook.com/people/Historias-que-habitan/61597208797616/",
+    "social_pinterest_link": "https://co.pinterest.com/somoshistoriasquehabitan/",
+    "content_for_index": []
+  },
   "presets": {
     "Default": {}
   }
