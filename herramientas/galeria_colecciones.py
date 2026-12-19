@@ -177,7 +177,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 h1,h2,h3,h4{font-family:var(--titulo);font-weight:600;margin:0;text-wrap:balance}
 p{margin:0}
-.ancho{max-width:1200px;margin:0 auto;padding:0 var(--s4)}
+.ancho{max-width:1360px;margin:0 auto;padding:0 var(--s4)}
 .proto{background:var(--info-fondo);color:var(--info);font-size:.875rem;padding:var(--s2) var(--s4)}
 .proto a{font-weight:500}
 

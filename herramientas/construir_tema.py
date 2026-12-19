@@ -92,8 +92,8 @@ def ruta(href):
 
 
 # ---------------------------------------------------------------- Fotos y logo → assets/
-# Los videos no van en el tema (18/12/2026): se suben en Contenido > Archivos y se eligen en los ajustes de video
-# de la portada (VIDEO_AJUSTES). Shopify los sirve en varias calidades y no se sabe si acepta .mp4 dentro de assets/.
+# Los videos no van en assets/ (18/12/2026): Shopify no asegura que acepte .mp4 ahí. Van en Contenido > Archivos.
+# Si en el editor no se elige ninguno, la portada usa los del prototipo (VIDEO_PREDETERMINADO, más abajo).
 CARPETAS = (('fotos/escenas', 'escena-'), ('fotos/recortes', 'recorte-'), ('fotos/piezas', 'pieza-'), ('marca', 'marca-'))
 
 
@@ -127,7 +127,7 @@ def capas_tema(valor):
 VIDEO_AJUSTES = [
     {'type': 'header', 'content': 'Video de la portada'},
     {'type': 'video', 'id': 'video', 'label': 'Video para computador',
-     'info': 'Horizontal 16:9 (1920 × 1080), sin sonido, de 8 a 15 segundos. Se sube en Contenido > Archivos. Sin video se ve la foto.'},
+     'info': 'Horizontal 16:9 (1920 × 1080), sin sonido, de 8 a 15 segundos. Se sube en Contenido > Archivos. Si queda vacío, se ve el video del prototipo (portada.mp4).'},
     {'type': 'video', 'id': 'video_celular', 'label': 'Video para celular',
      'info': 'Vertical 4:5 (720 × 900). Si queda vacío, el celular usa el de computador.'},
 ]
@@ -165,8 +165,23 @@ VIDEO_LIQUID = '''{%- liquid
   if url_video == blank
     assign url_video = url_video_cel
   endif
+  if url_video == blank
+    assign url_video = '@@VIDEO_ESCRITORIO@@'
+    assign url_video_cel = '@@VIDEO_CELULAR@@'
+  endif
 -%}
 '''
+# Video del prototipo cuando el editor no tiene ninguno elegido (el negocio, 19/12/2026: «se supone que el video de la
+# portada es el del prototipo»). Son portada.mp4 (1080p) y portada-m.mp4 (720 × 900) subidos a Contenido > Archivos de
+# hq1p0m-hi el 19/12/2026; si se borran de Archivos, la portada se queda con la foto (el video solo se muestra cuando arranca).
+VIDEO_PREDETERMINADO = (
+    'https://cdn.shopify.com/videos/c/vp/771797f277c24266a63bfcc05c77cb15/'
+    '771797f277c24266a63bfcc05c77cb15.HD-1080p-2.5Mbps-105849867.mp4',
+    'https://cdn.shopify.com/videos/c/vp/df48151068724b019b1eacd03b79e4c6/'
+    'df48151068724b019b1eacd03b79e4c6.HD-720p-1.6Mbps-105849868.mp4',
+)
+VIDEO_LIQUID = (VIDEO_LIQUID.replace('@@VIDEO_ESCRITORIO@@', VIDEO_PREDETERMINADO[0])
+                .replace('@@VIDEO_CELULAR@@', VIDEO_PREDETERMINADO[1]))
 VIDEO_ATRIBUTOS = ('{%- if url_video != blank %} data-video data-escritorio="{{ url_video | escape }}"'
                    ' data-celular="{{ url_video_cel | escape }}"{% endif -%}')
 
@@ -394,6 +409,20 @@ def bucle_piezas(i, estilo, n):
         {'type': 'range', 'id': 'cuantas%d' % i, 'label': 'Cuántas piezas', 'min': 2, 'max': 24, 'step': 1, 'default': max(4, min(24, n))}]
 
 
+# Nombre de la sección en el editor de Shopify (máximo 25 caracteres). Sin esta tabla sale el título cortado
+# («Decoración y regalos para»), y el negocio no encontraba la portada (19/12/2026: «no encuentro la sección»).
+NOMBRES_EDITOR = {
+    'Decoración y regalos para': 'Portada con video',
+    'Descubra esas cosas que': 'Bodegón con scroll',
+    'Lo que dicen quienes': 'Testimonios',
+    'Regalos que se guardan': 'Banda de temporada',
+    'Mire cada colección': 'Galería de colecciones',
+    'Calidad que se ve': 'Materiales',
+    'Recorra la tienda': 'Cierre del inicio',
+    'Precios especiales solo': 'Ventana de bienvenida',
+}
+
+
 def a_seccion(trozo, nombre, origen, envoltura=None, extra_css=None, guion=''):
     """Una sección de Shopify a partir de un trozo de HTML del prototipo."""
     trozo, listas = listas_de_piezas(trozo)
@@ -409,6 +438,9 @@ def a_seccion(trozo, nombre, origen, envoltura=None, extra_css=None, guion=''):
     if envoltura:
         cuerpo = envoltura[0] + cuerpo + envoltura[1]
     titulo = (c.titulo or nombre).replace('¿', '').replace('?', '')
+    for inicio_titulo, corto in NOMBRES_EDITOR.items():
+        if titulo.startswith(inicio_titulo):
+            titulo = corto
     esquema = {'name': (titulo[:25]).strip(), 'settings': ajustes}
     if nombre.startswith('inicio-'):
         esquema['presets'] = [{'name': (titulo[:25]).strip()}]

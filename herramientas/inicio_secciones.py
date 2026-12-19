@@ -1096,7 +1096,7 @@ REPISAS = ''.join('<rect x="0" y="%d" width="1200" height="10" fill="#7A604B"/><
 ESCENA_CIERRE = ('<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
                  '<defs><linearGradient id="ci-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B382B"/><stop offset="1" stop-color="#2A1E17"/></linearGradient></defs>'
                  '<rect width="1200" height="600" fill="url(#ci-p)"/>' + REPISAS + ''.join(ESTANTES) + '</svg>')
-CIERRE_HTML = """  <section class="sec sec-capitulo" aria-labelledby="s-cierre">
+CIERRE_HTML = """  <section class="sec sec-capitulo sec-cierre" aria-labelledby="s-cierre">
     <p class="nota"><b>14</b><span>Acción: entrar a la tienda</span><span>CTA: Ver todos los artículos</span><span>Con el scroll: al llegar, la foto se abre del marco al ancho completo y se queda</span><span>1 foto ≈ 150 KB, diferida · 0 KB de JavaScript</span></p>
     <div class="cierre2">
       <div class="cierre2-img">%s</div>
@@ -1114,7 +1114,10 @@ CIERRE_HTML = """  <section class="sec sec-capitulo" aria-labelledby="s-cierre">
 CIERRE_CSS = """/* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «estante» de la tienda) y una sola acción grande.
    Sin frases de confianza debajo: envío, embalaje y pago se dicen una sola vez, en «Antes de comprar» (07/12/2026).
    El velo oscuro del centro asegura el contraste del texto. */
-.cierre2{position:relative;overflow:hidden;margin:0 calc(var(--s4) * -1);min-height:520px;display:grid;place-items:center;background:#2A1E17;color:var(--hueso);text-align:center}
+/* Pantalla completa (19/12/2026, el negocio: «esta debe ser full screen»): todo el ancho y todo el alto bajo la cabecera,
+   como la portada. La sección pierde su aire de arriba y de abajo para que la foto no quede entre franjas claras */
+.sec-cierre{padding-block:0}
+.cierre2{position:relative;overflow:hidden;margin:0 calc(50% - 50vw + var(--barra,0px) / 2);min-height:max(520px,calc(100svh - 64px));display:grid;place-items:center;background:#2A1E17;color:var(--hueso);text-align:center}
 .cierre2-img{position:absolute;inset:0}
 .cierre2-img svg{width:100%;height:100%;display:block}
 .cierre2::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 72% at 50% 50%,rgba(31,24,20,.9) 0,rgba(31,24,20,.74) 55%,rgba(31,24,20,.5) 100%)}
@@ -1128,7 +1131,7 @@ CIERRE_CSS = """/* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «
 .cierre2 .boton.grande:hover{background:var(--oatmeal);border-color:var(--oatmeal)}
 .cierre2 :focus-visible{outline-color:var(--champagne)}
 .cierre2-nota{margin-top:var(--s3)}
-@media (min-width:960px){.cierre2{margin:0;min-height:580px}}
+@media (min-width:960px){.cierre2{min-height:max(580px,calc(100svh - 73px))}}
 
 """
 
@@ -1250,8 +1253,9 @@ html:has(.bv[open]){overflow:hidden}
 @keyframes bv-entra{from{opacity:0;transform:translateY(14px)}}
 .bv-cerrar{position:absolute;top:var(--s2);right:var(--s2);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(251,250,249,.92);color:var(--tinta);cursor:pointer}
 .bv-cerrar svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
-.bv-piezas{display:grid;place-items:end center;height:112px;padding-top:var(--s4);background:var(--oatmeal)}
-.bv-piezas svg{display:block;width:190px;height:86px}
+/* Foto de una sala puesta (19/12/2026, el negocio: «la imagen de arriba es un dibujo»). Celular y tableta: franja arriba */
+.bv-foto{position:relative;height:144px;overflow:hidden;background:var(--oatmeal)}
+.bv-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
 .bv-cuerpo{padding:var(--s5);text-align:center}
 .bv-titulo{margin-top:var(--s2);font-size:1.875rem;line-height:1.1}
 .bv-linea{margin-top:var(--s2);color:var(--cafe-humo)}
@@ -1283,6 +1287,20 @@ html:has(.bv[open]){overflow:hidden}
 .bv-mas-t{font-weight:500;margin-bottom:var(--s3)}
 /* [PROTOTIPO] botón para abrirlo sin esperar las reglas */
 .bv-proto{position:fixed;left:var(--s3);top:148px;z-index:40;min-height:44px;padding:0 var(--s4);font:500 .8125rem/1 var(--texto);color:var(--info);background:var(--info-fondo);border:1px solid var(--info);border-radius:999px;cursor:pointer}
+/* Desde 760 px: foto a la izquierda y formulario a la derecha, con los dos campos y los dos botones en una fila,
+   para que la ventana quepa en una pantalla de portátil sin cortarse. Si aun así no cabe, solo el formulario se desplaza */
+@media (min-width:760px){
+  .bv{width:min(920px,100% - 48px);max-width:none}
+  .bv[open]{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);overflow:hidden}
+  .bv-foto{height:auto}
+  .bv-foto img{position:absolute;inset:0;object-position:80% 50%}
+  .bv-cuerpo{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:var(--s6) var(--s6) var(--s5);text-align:left}
+  .bv-titulo{margin-top:0;padding-right:var(--s7)}
+  .bv-campos{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+  .bv-acciones{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .bv-boton.sec{width:auto}
+  .bv-chica{grid-column:1/-1;text-align:left}
+}
 @media (max-width:639px){
   .bv{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:16px 16px 0 0}
   .bv[open]{animation:bv-sube 300ms var(--curva)}
@@ -1294,22 +1312,17 @@ html:has(.bv[open]){overflow:hidden}
 
 BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" aria-describedby="bv-d">
   <button type="button" class="bv-cerrar" data-bv-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="bv-piezas" aria-hidden="true">
-    <svg viewBox="0 0 220 100"><g stroke="#5B4632" stroke-width="1.3" stroke-linejoin="round">
-      <path d="M44 92 Q34 70 41 52 Q47 39 45 28 L43 19 H65 L63 28 Q61 39 67 52 Q74 70 64 92 Z" fill="#FBFAF9"/>
-      <path d="M88 74 Q90 92 110 92 Q130 92 132 74 Z" fill="#F4D9A0"/>
-      <path d="M163 92 Q154 80 160 66 Q164 58 166 47 L166 36 H174 L174 47 Q176 58 180 66 Q186 80 177 92 Z" fill="#D9C7AE"/>
-      <path d="M170 36 Q168 22 172 9" fill="none"/></g>
-      <circle cx="172" cy="9" r="5" fill="#722F37"/><rect x="0" y="92" width="220" height="5" fill="#5B4632"/></svg>
-  </div>
+  <div class="bv-foto"><img src="fotos/escenas/sala-escena-m.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
   <div class="bv-cuerpo">
     <h2 class="bv-titulo" id="bv-t">Precios especiales solo para suscriptores</h2>
     <p class="bv-linea" id="bv-d">Y le avisamos cuando lleguen piezas nuevas.</p>
     <form class="bv-form" novalidate>
+      <div class="bv-campos">
       <div class="bv-campo"><label for="bv-correo">Correo electrónico</label>
         <input id="bv-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="bv-e-correo"><div id="bv-e-correo" role="alert"></div></div>
       <div class="bv-campo"><label for="bv-celular">Celular para WhatsApp</label>
         <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
+      </div>
       <p class="aviso-datos">""" + _sitio.AVISO_COMUN + """</p>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
