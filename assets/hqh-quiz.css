@@ -1,4 +1,100 @@
-/* Generado desde prototipos/quiz-orientacion.html */
+/* Generado desde prototipos/quiz-orientacion.html: estilos propios del cuestionario */
+.quiz-pagina{max-width:560px;margin:0 auto;padding:var(--s5) var(--s4) 136px}
+.quiz-pagina .etiqueta{font:500 .75rem/1.33 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--cafe-humo);margin:0 0 var(--s2)}
+.quiz-pagina h1,.quiz-pagina h2{font-family:var(--titulo);font-weight:600;text-wrap:balance;margin:0}
+.quiz-pagina h1{font-size:2.25rem;line-height:1.17}
+.quiz-pagina h2{font-size:1.75rem;line-height:1.21}
+.quiz-pagina h1:focus,.quiz-pagina h2:focus{outline:none}
+.quiz-pagina .intro{font-size:1.125rem;line-height:1.56;margin:var(--s4) 0 0}
+.quiz-pagina .aclara{color:var(--cafe-humo);font-size:.9375rem;line-height:1.47;margin:var(--s3) 0 0}
+.quiz-pagina .cita{font:italic 500 1.375rem/1.27 var(--titulo);margin:var(--s6) 0 0;padding-top:var(--s5);border-top:1px solid var(--perla)}
+.quiz-pagina .progreso{margin-bottom:var(--s5)}
+.quiz-pagina .progreso p{font-size:.875rem;color:var(--cafe-humo);margin:0 0 var(--s2);font-variant-numeric:tabular-nums}
+.quiz-pagina .barra{height:4px;background:var(--perla);border-radius:2px;overflow:hidden}
+.quiz-pagina .barra span{display:block;height:100%;background:var(--tinta);transform-origin:left;transition:transform var(--dur) var(--curva)}
+.quiz-pagina fieldset{border:0;padding:0;margin:0;min-width:0}
+.quiz-pagina legend{padding:0;margin:0 0 var(--s2);width:100%}
+.quiz-pagina .pista{color:var(--cafe-humo);margin:0 0 var(--s5)}
+.quiz-pagina .opciones{display:grid;gap:var(--s3)}
+.quiz-pagina .opcion{position:relative;display:flex;gap:var(--s3);align-items:flex-start;min-height:56px;padding:var(--s4);border:1px solid var(--cafe-humo);border-radius:var(--r-tarjeta);background:var(--hueso);cursor:pointer;transition:background-color var(--dur) var(--curva),box-shadow var(--dur) var(--curva)}
+.quiz-pagina .opcion:hover{background:#F3F0ED}
+.quiz-pagina .opcion input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--cafe-humo);border-radius:50%;background:var(--hueso);display:grid;place-content:center}
+.quiz-pagina .opcion input[type=checkbox]{border-radius:3px}
+.quiz-pagina .opcion input::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hueso);transform:scale(0);transition:transform var(--dur) var(--curva)}
+.quiz-pagina .opcion input[type=checkbox]::before{border-radius:1px}
+.quiz-pagina .opcion input:checked{background:var(--tinta);border-color:var(--tinta)}
+.quiz-pagina .opcion input:checked::before{transform:scale(1)}
+.quiz-pagina .opcion:has(input:checked){background:var(--oatmeal);box-shadow:inset 0 0 0 1px var(--tinta);border-color:var(--tinta)}
+.quiz-pagina .opcion:has(input:focus-visible){outline:2px solid var(--tinta);outline-offset:3px}
+.quiz-pagina .opcion input:focus-visible{outline:none}
+.quiz-pagina .opcion strong{display:block;font-weight:500}
+.quiz-pagina .opcion span span{display:block;color:var(--cafe-humo);font-size:.875rem;line-height:1.43;margin-top:2px}
+.quiz-pagina .opcion:has(input:checked) span span{color:var(--tinta)}
+.quiz-pagina .campo{margin-bottom:var(--s5)}
+.quiz-pagina .campo label{display:block;font-weight:500;margin-bottom:var(--s1)}
+.quiz-pagina .campo .ayuda-campo{display:block;color:var(--cafe-humo);font-size:.875rem;margin-bottom:var(--s2)}
+.quiz-pagina .campo input{width:100%;min-height:48px;padding:var(--s3) var(--s4);font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:var(--r-boton)}
+.quiz-pagina .campo input[aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.quiz-pagina .campo-otro{margin:0 0 0 var(--s7);padding-left:var(--s4);border-left:2px solid var(--tinta)}
+.quiz-pagina .campo-otro[hidden]{display:none}
+@media (max-width:599px){
+.quiz-pagina .campo-otro{margin-left:var(--s4)}
+}
+.quiz-pagina .error{display:flex;gap:var(--s2);color:var(--error);background:var(--error-fondo);padding:var(--s2) var(--s3);margin:var(--s2) 0 0;font-size:.9375rem;border-radius:var(--r-boton)}
+.quiz-pagina .error::before{content:"!";font-weight:500;flex:none;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-content:center;font-size:.8125rem}
+.quiz-pagina .resumen-error{border:1px solid var(--error);background:var(--error-fondo);color:var(--error);padding:var(--s4);margin-bottom:var(--s5);border-radius:var(--r-tarjeta)}
+.quiz-pagina .resumen-error ul{margin:var(--s2) 0 0;padding-left:var(--s5)}
+.quiz-pagina .resumen-error a{color:var(--error)}
+.quiz-pagina .acciones{position:fixed;z-index:12;left:0;right:0;bottom:0;background:var(--hueso);border-top:1px solid var(--perla);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom))}
+.quiz-pagina .acciones div{max-width:560px;margin:0 auto;display:flex;gap:var(--s3)}
+.quiz-pagina .boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);font:500 1rem/1.25 var(--texto);letter-spacing:.005em;text-decoration:none;text-align:center;border-radius:var(--r-boton);border:1px solid var(--tinta);cursor:pointer;transition:background-color var(--dur) var(--curva),color var(--dur) var(--curva)}
+.quiz-pagina .principal{background:var(--tinta);color:var(--hueso);flex:1}
+.quiz-pagina .principal:hover{background:#1F1814}
+.quiz-pagina .secundario{background:transparent;color:var(--tinta)}
+.quiz-pagina .secundario:hover{background:var(--oatmeal)}
+.quiz-pagina .enlace{background:none;border:0;padding:0 var(--s2);min-height:48px;font:inherit;color:var(--tinta);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.quiz-pagina .usted{background:var(--oatmeal);padding:var(--s4);border-radius:var(--r-tarjeta);margin:var(--s5) 0}
+.quiz-pagina .usted ul{margin:var(--s2) 0 0;padding-left:var(--s5)}
+.quiz-pagina .piezas{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:var(--s4) 0 var(--s2);padding:0;list-style:none}
+.quiz-pagina .piezas li{aspect-ratio:4/5;background:var(--perla);display:grid;place-content:center;text-align:center;font-size:.75rem;color:var(--tinta);padding:var(--s2)}
+.quiz-pagina .lista{margin:var(--s3) 0 0;padding:0;list-style:none}
+.quiz-pagina .lista li{padding:var(--s3) 0;border-top:1px solid var(--perla)}
+.quiz-pagina .bloque{margin-top:var(--s6)}
+.quiz-pagina .bloque h3{font:600 1.375rem/1.27 var(--titulo);margin:0}
+.quiz-pagina .cta{display:grid;gap:var(--s3);margin-top:var(--s5)}
+.aviso{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s5);max-width:528px;margin:0 auto;background:var(--tinta);color:var(--hueso);padding:var(--s3) var(--s4);border-radius:var(--r-tarjeta);font-size:.9375rem}
+.quiz-pagina .casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;cursor:pointer}
+.quiz-pagina .casilla input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--tinta)}
+.quiz-pagina.con-portada{max-width:1120px}
+.quiz-pagina .portada{display:grid;gap:var(--s6)}
+.quiz-pagina .portada h1{font-size:clamp(2.5rem,7vw,3.75rem);line-height:1.08}
+.quiz-pagina .portada .intro{max-width:34rem}
+.quiz-pagina .portada-pasos{margin:var(--s5) 0 0;padding:0;list-style:none;max-width:34rem}
+.quiz-pagina .portada-pasos li{display:flex;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;border-top:1px solid var(--perla)}
+.quiz-pagina .portada-pasos li:last-child{border-bottom:1px solid var(--perla)}
+.quiz-pagina .portada-pasos b{font:600 1.25rem/1 var(--titulo);color:var(--cafe-humo);min-width:1.25rem;font-variant-numeric:tabular-nums}
+.quiz-pagina .portada-foto{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--suave)}
+.quiz-pagina .portada-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.quiz-pagina .portada .acciones div{max-width:none;margin:0}
+@media (min-width:960px){
+.quiz-pagina .portada{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:var(--s8);align-items:center;min-height:calc(100svh - 72px - 2 * var(--s7))}
+.quiz-pagina .portada-foto{aspect-ratio:4/5}
+.quiz-pagina .portada .acciones div{max-width:24rem}
+}
+.quiz-pagina .paso{animation:entrar var(--dur) var(--curva)}
+@keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+.quiz-pagina .paso{animation:none}
+.quiz-pagina *::before,.quiz-pagina *::after{transition-property:opacity,visibility,color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,box-shadow!important}
+}
+@media (min-width:720px){
+.quiz-pagina{padding-top:var(--s7)}
+.quiz-pagina h1{font-size:3rem;line-height:1.125}
+.quiz-pagina .acciones{position:static;border:0;padding:var(--s6) 0 0;background:none}
+.quiz-pagina{padding-bottom:var(--s7)}
+}
+@media (max-width:719px){.wa-flotante{bottom:calc(96px + env(safe-area-inset-bottom))}}
+
 /* alta:ini */
 /* ===== Alta fidelidad: logo, fotos y detalles (herramientas/fotos.py y alta_fidelidad.py) ===== */
 /* Botones: al presionar ceden un poco (0,97 en 160 ms, salida fuerte), como un botón de verdad; los secundarios con un trazo que se ve */
