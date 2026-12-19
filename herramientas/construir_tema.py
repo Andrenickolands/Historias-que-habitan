@@ -86,9 +86,24 @@ def ruta(href):
     else:
         destino = '/'
     if resto.startswith('?'):
-        resto = resto.split('#', 1)[1] if '#' in resto else ''
-        resto = '#' + resto if resto else ''
+        # ?para=negocio lleva al quiz directo a la rama del negocio («Solicitar cotización»); ?ejemplo, ?notas y ?captura
+        # son solo del prototipo y se quitan
+        consulta, _, ancla = resto[1:].partition('#')
+        utiles = '&'.join(q for q in consulta.split('&') if q and q.split('=')[0] not in ('ejemplo', 'notas', 'captura'))
+        resto = ('?' + utiles if utiles else '') + ('#' + ancla if ancla else '')
     return destino + resto
+
+
+def rutas_en_guion(js):
+    """Las direcciones y fotos del prototipo escritas dentro de un guion ('mesa.html') pasan a las de Shopify, y los enlaces que
+    el prototipo marcaba como «todavía no existe» (data-proto, los que no terminan en .html) ya existen en la tienda."""
+    js = re.sub(r"(['\"])([\w-]+\.html(?:[?#][^'\"]*)?)\1", lambda m: m.group(1) + ruta(m.group(2)) + m.group(1), js)
+    # Fotos con la ruta del prototipo ('fotos/escenas/arco-ideas.webp') → su dirección en assets/ (el guion va dentro de la sección)
+    def foto_asset(m):
+        nombre = nombre_asset(m.group(2))
+        return m.group(1) + '{{ "%s" | asset_url }}' % nombre + m.group(1) if nombre else m.group(0)
+    js = re.sub(r"(['\"])((?:fotos/[\w-]+|marca)/[\w.-]+)\1", foto_asset, js)
+    return re.sub(r"'data-proto': ![\w.]+\.endsWith\('\.html'\)", "'data-proto': false", js)
 
 
 # ---------------------------------------------------------------- Fotos y logo → assets/
@@ -488,6 +503,12 @@ def inicio(salida):
 
 
 # ---------------------------------------------------------------- Páginas de información
+# La copia de prototipos/base.js que llevan las páginas (su comportamiento ya está en hqh-sitio.js) se reconoce por su primera
+# línea. Antes se reconocía por «const WHATSAPP», y eso dejaba fuera el guion del quiz, que declara su propio número: el quiz
+# salía en blanco en la tienda (19/12/2026, el negocio: «solicitar cotización está en blanco»).
+BASE_JS = 'comportamiento compartido de inicio y categoría'
+
+
 def paginas(salida):
     resumen = []
     for nombre in PAGINAS:
@@ -500,8 +521,8 @@ def paginas(salida):
         envoltura = ('<div class="%s">\n' % (clase.group(1) if clase else 'ancho'), '\n</div>')
         # Guiones propios de la página (los comunes ya van en el tema)
         propios = [g for g in bloques(nombre + '.html', 'script') if 'carrito-comun' not in g and not re.search(r'window\.hqhCarrito\s*=', g)
-                   and 'Sitio: cuenta, carrito, favoritos' not in g and 'const WHATSAPP' not in g and 'Alta fidelidad' not in g]
-        guion = ''.join('<script>\n%s\n</script>\n' % g.strip() for g in propios)
+                   and 'Sitio: cuenta, carrito, favoritos' not in g and BASE_JS not in g and 'Alta fidelidad' not in g]
+        guion = ''.join('<script>\n%s\n</script>\n' % rutas_en_guion(g.strip()) for g in propios)
         liquid, n = a_seccion(main.group(2), 'pagina-' + nombre, nombre + '.html', envoltura=envoltura, guion=guion)
         escribir(os.path.join(salida, 'sections', 'pagina-%s.liquid' % nombre), liquid)
         plantilla = {'sections': {'principal': {'type': 'pagina-' + nombre, 'settings': {}}}, 'order': ['principal']}

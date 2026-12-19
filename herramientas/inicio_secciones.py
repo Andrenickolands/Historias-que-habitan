@@ -1269,6 +1269,9 @@ html:has(.bv[open]){overflow:hidden}
 .bv-campo input{width:100%;min-height:48px;padding:var(--s3) var(--s4);font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--cafe-humo);border-radius:2px}
 .bv-campo [aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
 .bv-ayuda{display:block;margin-top:var(--s1);font-size:.9375rem;color:var(--cafe-humo)}
+/* Sin el aviso largo de datos (19/12/2026, el negocio: «quita esto de la modal»): queda solo el enlace a la política */
+.bv-politica{margin:0 0 var(--s3);font-size:.9375rem;line-height:1.5;color:var(--cafe-humo)}
+.bv-politica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .bv-casilla{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s1) 0;cursor:pointer}
 .bv-casilla input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tinta)}
 .bv-error{display:flex;gap:var(--s2);margin:var(--s1) 0 var(--s2);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--error);background:var(--error-fondo);border-radius:2px}
@@ -1323,7 +1326,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
       <div class="bv-campo"><label for="bv-celular">Celular para WhatsApp</label>
         <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
       </div>
-      <p class="aviso-datos">""" + _sitio.AVISO_COMUN + """</p>
+      <p class="bv-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="bv-e-datos" role="alert"></div>
