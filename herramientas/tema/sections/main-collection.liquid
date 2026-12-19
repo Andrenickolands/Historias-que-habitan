@@ -2,15 +2,49 @@
   Categoría o colección: el marcado de las categorías del prototipo (tienda.html). Filtros: Search & Discovery de Shopify
   (material, color, tamaño y precio, desde los metacampos). Orden y páginas: los de Shopify.
 {%- endcomment -%}
-{%- assign tienda = linklists[section.settings.menu_categorias] -%}
+{%- liquid
+  # Botones de categorías, como en el prototipo (19/12/2026, el negocio: «las categorías salen en la tienda y la barra lateral»):
+  # - Tienda (/collections/all): las categorías del menú, más Lo nuevo y Precios especiales (tienda.html)
+  # - una categoría con subcategorías en el menú (Mesa): sus subcategorías; en una subcategoría, sus hermanas (mesa.html)
+  # - las demás categorías y las colecciones: sin botones (categoria.html, coleccion.html)
+  # El menú es el de Contenido → Menús → «Categorías» (handle categorias), o el que se elija en el ajuste de esta sección.
+  assign tienda = linklists[section.settings.menu_categorias]
+  if tienda.links.size == 0
+    assign tienda = linklists['categorias']
+  endif
+  assign padre = nil
+  for link in tienda.links
+    if link.links.size > 0
+      if link.object.handle == collection.handle
+        assign padre = link
+      endif
+      for hijo in link.links
+        if hijo.object.handle == collection.handle
+          assign padre = link
+          assign es_hija = true
+        endif
+      endfor
+    endif
+  endfor
+-%}
 <div class="ancho">
-  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li><li><span aria-current="page">{{ collection.title | escape }}</span></li></ol></nav>
+  <nav class="migas" aria-label="{{ 'general.migas' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.inicio' | t }}</a></li>
+    {%- if es_hija -%}<li><a href="{{ padre.url }}">{{ padre.title | escape }}</a></li>{%- endif -%}
+    <li><span aria-current="page">{{ collection.title | escape }}</span></li></ol></nav>
   <header class="intro">
     <h1>{{ collection.title | escape }}</h1>
     {%- if collection.description != blank -%}<div class="texto-shopify">{{ collection.description }}</div>{%- endif -%}
   </header>
-  {%- if tienda.links.size > 0 -%}
-    <nav class="subcats" aria-label="{{ 'coleccion.categorias' | t }}">{%- for link in tienda.links -%}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{%- endfor -%}</nav>
+  {%- if collection.handle == 'all' and tienda.links.size > 0 -%}
+    <nav class="subcats" aria-label="{{ 'coleccion.categorias' | t }}">
+      {%- for link in tienda.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+      {%- if collections['lo-nuevo'] != blank -%}<a href="{{ collections['lo-nuevo'].url }}">{{ collections['lo-nuevo'].title | escape }}</a>{%- endif -%}
+      {%- if collections['precios-especiales'] != blank -%}<a href="{{ collections['precios-especiales'].url }}">{{ collections['precios-especiales'].title | escape }}</a>{%- endif -%}
+    </nav>
+  {%- elsif padre -%}
+    <nav class="subcats" aria-label="{{ 'coleccion.tipos_en' | t: nombre: padre.title }}">
+      {%- for hijo in padre.links -%}<a href="{{ hijo.url }}"{% if hijo.object.handle == collection.handle %} aria-current="page"{% endif %}>{{ hijo.title | escape }}</a>{%- endfor -%}
+    </nav>
   {%- endif -%}
   {%- paginate collection.products by section.settings.por_pagina -%}
     {%- comment -%} No usar id="filtros": en el CSS del prototipo es el panel lateral de filtros (440 px y alto completo). {%- endcomment -%}
@@ -61,7 +95,7 @@
 {
   "name": "Lista de piezas",
   "settings": [
-    { "type": "link_list", "id": "menu_categorias", "label": "Menú de categorías (encima de la lista)" },
+    { "type": "link_list", "id": "menu_categorias", "label": "Menú de categorías (encima de la lista)", "info": "Vacío, se usa el menú «Categorías» (Contenido → Menús). En Tienda salen todas; en una categoría con subcategorías (Mesa), sus subcategorías." },
     { "type": "range", "id": "por_pagina", "label": "Piezas por página", "min": 8, "max": 48, "step": 4, "default": 24 }
   ]
 }

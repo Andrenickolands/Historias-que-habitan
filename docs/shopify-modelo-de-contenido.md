@@ -133,6 +133,7 @@ Cada sección del prototipo es una sección del tema con ajustes. El movimiento 
   - Menú «Atajos de celular» de Navegación.
   - Íconos de cuenta, favoritos y carrito.
 - **Menú lateral:** menú «Tienda», más las dos tarjetas destacadas (Lo nuevo y Precios especiales) como ajustes.
+- **Categorías y colecciones (19/12/2026):** las *categorías* son tipos de producto: colecciones automáticas con la condición «Tipo de producto es igual a …» (una pieza entra sola al ponerle el tipo). Las *colecciones* son conjuntos de piezas que combinan: colecciones manuales. El menú **«Categorías»** (Contenido → Menús, handle `categorias`) ordena las categorías: alimenta el menú lateral y los botones de la página Tienda (`/collections/all`, con Lo nuevo y Precios especiales al final); una categoría con subcategorías dentro del menú (Mesa → Vajillas, Cristalería, Accesorios de mesa) muestra sus subcategorías como botones y en las migas. Agregar una categoría: crear la colección automática por tipo y añadirla a ese menú.
 - **Pie:**
   - Franja del boletín, con títulos y textos por ajuste.
   - Cuatro menús de Navegación: Tienda, Ayuda, Su cuenta y La marca.

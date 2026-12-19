@@ -103,6 +103,7 @@
   },
   "coleccion": {
     "categorias": "Categorías de la tienda",
+    "tipos_en": "Tipos de pieza en {{ nombre }}",
     "filtrar": "Filtrar",
     "desde": "Desde",
     "hasta": "Hasta",
