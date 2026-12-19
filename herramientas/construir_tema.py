@@ -237,10 +237,76 @@ def estilos(salida):
              + bloques('nosotros.html')[1])
     escribir(os.path.join(a, 'hqh-inicio.css'), '/* Generado desde prototipos/inicio.html */\n' + '\n'.join(bloques('inicio.html')) + TEMA_CSS)
     escribir(os.path.join(a, 'hqh-ficha.css'), '/* Generado desde prototipos/ficha-producto.html */\n' + bloques('ficha-producto.html')[0] + TEMA_CSS)
-    # El quiz trae sus propios estilos además de los comunes
+    # El cuestionario es una página hecha a mano y completa: su primer bloque de estilos trae los tokens, su propia cabecera
+    # y los estilos del cuestionario. Antes se saltaba entero y la página salía sin estilos en la tienda (19/12/2026,
+    # el negocio: «la página de cotización se ve mal»). Ahora se toman sus estilos propios, encerrados en .quiz-pagina
     q = bloques('quiz-orientacion.html')
-    if len(q) > 1:
-        escribir(os.path.join(a, 'hqh-quiz.css'), '/* Generado desde prototipos/quiz-orientacion.html */\n' + '\n'.join(q[1:]))
+    escribir(os.path.join(a, 'hqh-quiz.css'), '/* Generado desde prototipos/quiz-orientacion.html: estilos propios del cuestionario */\n'
+             + css_quiz(q[0]) + '\n' + '\n'.join(q[1:]))
+
+
+# ---------------------------------------------------------------- Estilos del cuestionario
+QUIZ_CAJA = 'quiz-pagina'   # envoltura de la sección (en el prototipo el cuestionario vive directo en <main>)
+# Reglas del prototipo que el tema ya tiene o que chocarían con la cabecera y el pie de la tienda
+QUIZ_FUERA = re.compile(r'^(:root|\*|html|body|a|:focus-visible|\.salto(:focus)?|\.oculto-visual|\.cabecera|\.marca|\.ayuda'
+                        r'|\.pendiente|\.aviso-datos( a)?|\.wa-flotante.*)$')
+QUIZ_SIN_CAJA = re.compile(r'^\.aviso$')   # el aviso flotante se agrega al <body>, fuera de la envoltura
+
+
+def _reglas_css(css):
+    """(encabezado, cuerpo) de cada regla de primer nivel; el cuerpo de un @media trae sus propias reglas."""
+    salida, i = [], 0
+    while True:
+        j = css.find('{', i)
+        if j < 0:
+            return salida
+        nivel, k = 1, j + 1
+        while nivel:
+            nivel += {'{': 1, '}': -1}.get(css[k], 0)
+            k += 1
+        salida.append((css[i:j].strip(), css[j + 1:k - 1]))
+        i = k
+
+
+def _selectores(encabezado):
+    partes, nivel, actual = [], 0, ''
+    for c in encabezado:
+        nivel += {'(': 1, ')': -1}.get(c, 0)
+        if c == ',' and not nivel:
+            partes.append(actual.strip()); actual = ''
+        else:
+            actual += c
+    return partes + [actual.strip()]
+
+
+def css_quiz(css):
+    """Estilos propios del cuestionario, encerrados en .quiz-pagina para que no toquen la cabecera ni el pie."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+
+    def caja(sel):
+        if QUIZ_SIN_CAJA.match(sel):
+            return sel
+        if sel == 'main' or sel.startswith('main.'):
+            return '.' + QUIZ_CAJA + sel[4:]
+        return '.%s %s' % (QUIZ_CAJA, sel[5:] if sel.startswith('main ') else sel)
+
+    def pasar(css):
+        fuera = []
+        for encabezado, cuerpo in _reglas_css(css):
+            if encabezado.startswith('@keyframes'):
+                fuera.append('%s{%s}' % (encabezado, cuerpo))
+            elif encabezado.startswith('@'):
+                dentro = pasar(cuerpo)
+                if dentro:
+                    fuera.append('%s{\n%s\n}' % (encabezado, dentro))
+            else:
+                sels = [s for s in _selectores(encabezado) if not QUIZ_FUERA.match(s)]
+                if sels:
+                    fuera.append('%s{%s}' % (','.join(caja(s) for s in sels), cuerpo.strip()))
+        return '\n'.join(fuera)
+
+    # En celular la barra de botones queda fija abajo: el botón de WhatsApp sube para no taparla (como en el prototipo)
+    return pasar(css) + '\n@media (max-width:719px){.wa-flotante{bottom:calc(96px + env(safe-area-inset-bottom))}}\n'
 
 
 # Lo que la tienda necesita además de los estilos del prototipo: notas ocultas siempre, formularios de Shopify y paginación
@@ -518,7 +584,7 @@ def paginas(salida):
         s = leer(archivo)
         main = re.search(r'<main([^>]*)>(.*?)</main>', s, re.S)
         clase = re.search(r'class="([^"]*)"', main.group(1))
-        envoltura = ('<div class="%s">\n' % (clase.group(1) if clase else 'ancho'), '\n</div>')
+        envoltura = ('<div class="%s">\n' % (QUIZ_CAJA if nombre == 'quiz-orientacion' else clase.group(1) if clase else 'ancho'), '\n</div>')
         # Guiones propios de la página (los comunes ya van en el tema)
         propios = [g for g in bloques(nombre + '.html', 'script') if 'carrito-comun' not in g and not re.search(r'window\.hqhCarrito\s*=', g)
                    and 'Sitio: cuenta, carrito, favoritos' not in g and BASE_JS not in g and 'Alta fidelidad' not in g]
