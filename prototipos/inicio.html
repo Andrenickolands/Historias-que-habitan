@@ -44,7 +44,9 @@ p{margin:0}
 .boton.sec2{background:transparent;color:var(--tinta)}
 .enlace{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 h2.t{font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.12}
-.apoyo{margin-top:var(--s2);color:var(--cafe-humo);max-width:58ch;font-size:1.0625rem}
+/* Aire entre el título y su frase (pedido del negocio, 19/12/2026: «muy pegado»): 16 px; 24 px bajo los títulos grandes */
+.apoyo{margin-top:var(--s4);color:var(--cafe-humo);max-width:58ch;font-size:1.0625rem}
+.sec-capitulo .apoyo{margin-top:var(--s5)}
 .ante{font:500 .75rem/1.5 var(--texto);letter-spacing:.14em;text-transform:uppercase}
 
 /* hero:ini */
@@ -1282,7 +1284,7 @@ window.hqhCarrito = (() => {
    Las cerradas se ven como franjas de la foto con su nombre; la abierta muestra su texto y sus puntos. */
 @media (min-width:960px){
   /* Fotos más grandes (pedido del negocio, 13/12/2026): todo el ancho del contenido y casi una pantalla de alto */
-  .galeria{margin:var(--s6) auto 0;padding:0;overflow:visible;max-width:none;height:clamp(520px,76vh,760px);gap:var(--s2)}
+  .galeria{margin:var(--s7) auto 0;padding:0;overflow:visible;max-width:none;height:clamp(520px,76vh,760px);gap:var(--s2)}
   .panel{flex:1 1 0;position:relative;transition:flex-grow 500ms var(--curva)}
   /* Cerrado, el panel mide poco: lo que no cabe (el botón oculto de la colección) no puede ensanchar la página */
   .galeria .panel{overflow:clip;overflow-clip-margin:4px}
