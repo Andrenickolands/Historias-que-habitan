@@ -22,7 +22,7 @@ img,svg{display:block}
 .oculto-visual{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .salto{position:absolute;left:var(--s4);top:-100px;background:var(--tinta);color:var(--hueso);padding:var(--s3) var(--s4);z-index:30}
 .salto:focus{top:var(--s2)}
-.ancho{max-width:1200px;margin:0 auto;padding:0 var(--s4)}
+.ancho{max-width:1360px;margin:0 auto;padding:0 var(--s4)}
 .pendiente{display:inline-block;font:400 .8125rem/1.4 var(--texto);color:var(--info);background:var(--info-fondo);padding:2px var(--s2);border-radius:2px}
 
 /* Panel del prototipo: no es parte del diseño */
@@ -314,7 +314,7 @@ html.pagina-completa .barra-compra{display:none}
 .barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--hueso);border-top:1px solid var(--perla);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;transition:transform var(--dur) var(--curva),visibility 0s var(--dur)}
 .barra-compra.visible{transform:none;visibility:visible;transition:transform var(--dur) var(--curva)}
 /* Al bajar por la ficha: el precio queda a la vista (actual, anterior tachado y descuento) con los dos botones */
-.barra-fila{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s3) var(--s4)}
+.barra-fila{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s3) var(--s4)}
 .barra-compra p{margin:0;min-width:0}
 .barra-nombre{font:600 1.125rem/1.25 var(--titulo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .barra-precio{display:flex;align-items:baseline;gap:var(--s2);line-height:1.2;white-space:nowrap}

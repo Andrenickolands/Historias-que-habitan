@@ -24,7 +24,7 @@ p{margin:0}
 .oculto-visual{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .salto{position:absolute;left:var(--s4);top:-100px;background:var(--tinta);color:var(--hueso);padding:var(--s3) var(--s4);z-index:40}
 .salto:focus{top:var(--s2)}
-.ancho{max-width:1200px;margin:0 auto;padding:0 var(--s4)}
+.ancho{max-width:1360px;margin:0 auto;padding:0 var(--s4)}
 .pendiente{display:inline-block;font:400 .8125rem/1.4 var(--texto);font-style:normal;color:var(--info);background:var(--info-fondo);padding:2px var(--s2);border-radius:2px}
 .proto{background:var(--info-fondo);color:var(--info);font-size:.875rem;padding:var(--s2) var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center}
 .proto label{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px}

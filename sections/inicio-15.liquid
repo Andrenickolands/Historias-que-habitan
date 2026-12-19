@@ -1,5 +1,5 @@
 {%- comment -%} Generado por herramientas/construir_tema.py a partir de prototipos/inicio.html (sección s-cierre). No se edita a mano. {%- endcomment -%}
-<section class="sec sec-capitulo" aria-labelledby="s-cierre">
+<section class="sec sec-capitulo sec-cierre" aria-labelledby="s-cierre">
     
     <div class="cierre2">
       <div class="cierre2-img"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cierre.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" sizes="100vw" loading="lazy" decoding="async" data-escena></div>
@@ -14,7 +14,7 @@
 
 {% schema %}
 {
-  "name": "Recorra la tienda, pieza",
+  "name": "Cierre del inicio",
   "settings": [
     {
       "type": "image_picker",
@@ -49,7 +49,7 @@
   ],
   "presets": [
     {
-      "name": "Recorra la tienda, pieza"
+      "name": "Cierre del inicio"
     }
   ],
   "enabled_on": {

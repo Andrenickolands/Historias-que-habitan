@@ -2,22 +2,17 @@
 {%- if template.name == 'index' and section.settings.activo -%}
 <dialog class="bv" id="bienvenida" aria-labelledby="bv-t" aria-describedby="bv-d">
   <button type="button" class="bv-cerrar" data-bv-cerrar aria-label="Cerrar"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
-  <div class="bv-piezas" aria-hidden="true">
-    <svg viewbox="0 0 220 100"><g stroke="#5B4632" stroke-width="1.3" stroke-linejoin="round">
-      <path d="M44 92 Q34 70 41 52 Q47 39 45 28 L43 19 H65 L63 28 Q61 39 67 52 Q74 70 64 92 Z" fill="#FBFAF9" />
-      <path d="M88 74 Q90 92 110 92 Q130 92 132 74 Z" fill="#F4D9A0" />
-      <path d="M163 92 Q154 80 160 66 Q164 58 166 47 L166 36 H174 L174 47 Q176 58 180 66 Q186 80 177 92 Z" fill="#D9C7AE" />
-      <path d="M170 36 Q168 22 172 9" fill="none" /></g>
-      <circle cx="172" cy="9" r="5" fill="#722F37" /><rect x="0" y="92" width="220" height="5" fill="#5B4632" /></svg>
-  </div>
+  <div class="bv-foto"><img src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-sala-escena-m.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" width="900" height="900" loading="lazy" decoding="async"></div>
   <div class="bv-cuerpo">
     <h2 class="bv-titulo" id="bv-t">{{ section.settings.t1 | escape }}</h2>
     <p class="bv-linea" id="bv-d">{{ section.settings.t2 | escape }}</p>
     <form class="bv-form" novalidate>
+      <div class="bv-campos">
       <div class="bv-campo"><label for="bv-correo">{{ section.settings.t3 | escape }}</label>
         <input id="bv-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="bv-e-correo"><div id="bv-e-correo" role="alert"></div></div>
       <div class="bv-campo"><label for="bv-celular">{{ section.settings.t4 | escape }}</label>
         <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
+      </div>
       <p class="aviso-datos">{{ section.settings.t5 | escape }} <span class="junto">{{ section.settings.t6 | escape }}</span>, <span class="junto">{{ section.settings.t7 | escape }}</span>{{ section.settings.t8 | escape }} <a href="mailto:contactanos@historiasquehabitan.com">{{ section.settings.t9 | escape }}</a>{{ section.settings.t10 | escape }} <a href="/policies/privacy-policy">{{ section.settings.t11 | escape }}</a> {{ section.settings.t12 | escape }}</p>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>{{ section.settings.t13 | escape }}</span></label>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>{{ section.settings.t14 | escape }}</span></label>
@@ -50,9 +45,15 @@
 
 {% schema %}
 {
-  "name": "Precios especiales solo p",
+  "name": "Ventana de bienvenida",
   "settings": [
     {"type": "checkbox", "id": "activo", "label": "Mostrar el modal de bienvenida", "default": true},
+    {
+      "type": "image_picker",
+      "id": "foto1",
+      "label": "Foto 1",
+      "info": "Vacía, se ve la foto del prototipo (sala-escena-m.webp)."
+    },
     {
       "type": "text",
       "id": "t1",

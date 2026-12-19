@@ -14,7 +14,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
 h1,h2,h3{font-family:var(--titulo);font-weight:600;margin:0;text-wrap:balance}
 p{margin:0}
-.ancho{max-width:1200px;margin:0 auto;padding:0 var(--s4)}
+/* Ancho del contenido 1360 px (antes 1200; el negocio, 19/12/2026: «reducir un poco el padding a los costados») */
+.ancho{max-width:1360px;margin:0 auto;padding:0 var(--s4)}
 .proto{background:var(--info-fondo);color:var(--info);font-size:.875rem;padding:var(--s2) var(--s4)}
 .pendiente{display:inline-block;font-size:.8125rem;color:var(--info);background:var(--info-fondo);padding:1px var(--s2);border-radius:2px}
 
@@ -194,8 +195,9 @@ html:has(.bv[open]){overflow:hidden}
 @keyframes bv-entra{from{opacity:0;transform:translateY(14px)}}
 .bv-cerrar{position:absolute;top:var(--s2);right:var(--s2);z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(251,250,249,.92);color:var(--tinta);cursor:pointer}
 .bv-cerrar svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
-.bv-piezas{display:grid;place-items:end center;height:112px;padding-top:var(--s4);background:var(--oatmeal)}
-.bv-piezas svg{display:block;width:190px;height:86px}
+/* Foto de una sala puesta (19/12/2026, el negocio: «la imagen de arriba es un dibujo»). Celular y tableta: franja arriba */
+.bv-foto{position:relative;height:144px;overflow:hidden;background:var(--oatmeal)}
+.bv-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
 .bv-cuerpo{padding:var(--s5);text-align:center}
 .bv-titulo{margin-top:var(--s2);font-size:1.875rem;line-height:1.1}
 .bv-linea{margin-top:var(--s2);color:var(--cafe-humo)}
@@ -227,6 +229,20 @@ html:has(.bv[open]){overflow:hidden}
 .bv-mas-t{font-weight:500;margin-bottom:var(--s3)}
 /* [PROTOTIPO] botón para abrirlo sin esperar las reglas */
 .bv-proto{position:fixed;left:var(--s3);top:148px;z-index:40;min-height:44px;padding:0 var(--s4);font:500 .8125rem/1 var(--texto);color:var(--info);background:var(--info-fondo);border:1px solid var(--info);border-radius:999px;cursor:pointer}
+/* Desde 760 px: foto a la izquierda y formulario a la derecha, con los dos campos y los dos botones en una fila,
+   para que la ventana quepa en una pantalla de portátil sin cortarse. Si aun así no cabe, solo el formulario se desplaza */
+@media (min-width:760px){
+  .bv{width:min(920px,100% - 48px);max-width:none}
+  .bv[open]{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);overflow:hidden}
+  .bv-foto{height:auto}
+  .bv-foto img{position:absolute;inset:0;object-position:80% 50%}
+  .bv-cuerpo{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:var(--s6) var(--s6) var(--s5);text-align:left}
+  .bv-titulo{margin-top:0;padding-right:var(--s7)}
+  .bv-campos{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+  .bv-acciones{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .bv-boton.sec{width:auto}
+  .bv-chica{grid-column:1/-1;text-align:left}
+}
 @media (max-width:639px){
   .bv{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:16px 16px 0 0}
   .bv[open]{animation:bv-sube 300ms var(--curva)}
@@ -314,7 +330,8 @@ html:not(.ver-notas) .testi-resp:has(.pendiente){display:none}   /* sin respuest
 
 /* testimonios:fin */
 /* 3 · Temporada */
-.temporada{display:grid;gap:0;background:#5E262D;color:var(--hueso);margin:0 calc(var(--s4) * -1);padding:0}
+/* Banda a todo el ancho de la pantalla (19/12/2026), con la misma resta de la barra de desplazamiento que la portada */
+.temporada{display:grid;gap:0;background:#5E262D;color:var(--hueso);margin:0 calc(50% - 50vw + var(--barra,0px) / 2);padding:0}
 .temporada>div:first-child{padding:var(--s6) var(--s4)}
 .temporada .ante{color:var(--champagne)}
 .temporada .apoyo{color:var(--oatmeal)}
@@ -575,7 +592,10 @@ details p{padding-bottom:var(--s3);color:var(--cafe-humo)}
 /* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «estante» de la tienda) y una sola acción grande.
    Sin frases de confianza debajo: envío, embalaje y pago se dicen una sola vez, en «Antes de comprar» (07/12/2026).
    El velo oscuro del centro asegura el contraste del texto. */
-.cierre2{position:relative;overflow:hidden;margin:0 calc(var(--s4) * -1);min-height:520px;display:grid;place-items:center;background:#2A1E17;color:var(--hueso);text-align:center}
+/* Pantalla completa (19/12/2026, el negocio: «esta debe ser full screen»): todo el ancho y todo el alto bajo la cabecera,
+   como la portada. La sección pierde su aire de arriba y de abajo para que la foto no quede entre franjas claras */
+.sec-cierre{padding-block:0}
+.cierre2{position:relative;overflow:hidden;margin:0 calc(50% - 50vw + var(--barra,0px) / 2);min-height:max(520px,calc(100svh - 64px));display:grid;place-items:center;background:#2A1E17;color:var(--hueso);text-align:center}
 .cierre2-img{position:absolute;inset:0}
 .cierre2-img svg{width:100%;height:100%;display:block}
 .cierre2::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 72% at 50% 50%,rgba(31,24,20,.9) 0,rgba(31,24,20,.74) 55%,rgba(31,24,20,.5) 100%)}
@@ -589,7 +609,7 @@ details p{padding-bottom:var(--s3);color:var(--cafe-humo)}
 .cierre2 .boton.grande:hover{background:var(--oatmeal);border-color:var(--oatmeal)}
 .cierre2 :focus-visible{outline-color:var(--champagne)}
 .cierre2-nota{margin-top:var(--s3)}
-@media (min-width:960px){.cierre2{margin:0;min-height:580px}}
+@media (min-width:960px){.cierre2{min-height:max(580px,calc(100svh - 73px))}}
 
 /* cierre:fin */
 /* 12 · Cierre */
@@ -604,12 +624,14 @@ details p{padding-bottom:var(--s3);color:var(--cafe-humo)}
   .garantias{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:960px){
+  .ancho{padding:0 var(--s6)}
   .hero{grid-template-columns:1fr 1.05fr;min-height:min(86vh,700px);margin:0}
   .hero .texto{padding:var(--s8) var(--s7);align-self:center}
   .escenario{min-height:100%}
-  .temporada{grid-template-columns:2fr 3fr;align-items:stretch;padding:0;margin:0}
-  .temporada>div:first-child{padding:var(--s7);align-self:center}
-  .temporada .foto{order:0;min-height:480px;margin:0}
+  .temporada{grid-template-columns:2fr 3fr;align-items:stretch;padding:0;margin-block:0}
+  /* El texto arranca donde arranca el contenido de las demás secciones (1360 px centrados, con 32 px de margen) */
+  .temporada>div:first-child{padding:var(--s7) var(--s7) var(--s7) max(var(--s7), calc((100vw - var(--barra,0px) - 1360px) / 2 + var(--s6)));align-self:center}
+  .temporada .foto{order:0;min-height:clamp(480px,40vw,640px);margin:0}
   .caminos{grid-template-columns:repeat(4,1fr)}
   .carrusel{margin:var(--s5) 0 0;padding:0 0 var(--s3)}
   .carrusel li{flex-basis:calc((100% - 6 * var(--s3)) / 5)}

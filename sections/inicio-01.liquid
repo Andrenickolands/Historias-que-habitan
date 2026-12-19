@@ -35,6 +35,10 @@
   if url_video == blank
     assign url_video = url_video_cel
   endif
+  if url_video == blank
+    assign url_video = 'https://cdn.shopify.com/videos/c/vp/771797f277c24266a63bfcc05c77cb15/771797f277c24266a63bfcc05c77cb15.HD-1080p-2.5Mbps-105849867.mp4'
+    assign url_video_cel = 'https://cdn.shopify.com/videos/c/vp/df48151068724b019b1eacd03b79e4c6/df48151068724b019b1eacd03b79e4c6.HD-720p-1.6Mbps-105849868.mp4'
+  endif
 -%}
 <div class="pv"{%- if url_video != blank %} data-video data-escritorio="{{ url_video | escape }}" data-celular="{{ url_video_cel | escape }}"{% endif -%}>
       <div class="pv-medio">
@@ -51,7 +55,7 @@
 
 {% schema %}
 {
-  "name": "Decoración y regalos para",
+  "name": "Portada con video",
   "settings": [
     {
       "type": "header",
@@ -61,7 +65,7 @@
       "type": "video",
       "id": "video",
       "label": "Video para computador",
-      "info": "Horizontal 16:9 (1920 × 1080), sin sonido, de 8 a 15 segundos. Se sube en Contenido > Archivos. Sin video se ve la foto."
+      "info": "Horizontal 16:9 (1920 × 1080), sin sonido, de 8 a 15 segundos. Se sube en Contenido > Archivos. Si queda vacío, se ve el video del prototipo (portada.mp4)."
     },
     {
       "type": "video",
@@ -96,7 +100,7 @@
   ],
   "presets": [
     {
-      "name": "Decoración y regalos para"
+      "name": "Portada con video"
     }
   ],
   "enabled_on": {
