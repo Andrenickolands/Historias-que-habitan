@@ -45,7 +45,9 @@
 </head>
 <body class="plantilla-{{ template.name }}{% if template.suffix %} plantilla-{{ template.suffix }}{% endif %}">
   {% sections 'header-group' %}
-  <main id="contenido"{% unless template.name == 'index' or template.name == 'product' %} class="principal"{% endunless %}>
+  {%- comment -%} Como en los prototipos: el inicio va dentro de main.ancho (ancho máximo y margen a los lados). Las demás
+      plantillas traen su propio div.ancho en la sección. («principal» era la clase del botón oscuro y no va aquí.) {%- endcomment -%}
+  <main id="contenido"{% if template.name == 'index' %} class="ancho"{% endif %}>
     {{ content_for_layout }}
   </main>
   {% sections 'footer-group' %}

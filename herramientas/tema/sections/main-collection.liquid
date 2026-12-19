@@ -13,7 +13,8 @@
     <nav class="subcats" aria-label="{{ 'coleccion.categorias' | t }}">{%- for link in tienda.links -%}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{%- endfor -%}</nav>
   {%- endif -%}
   {%- paginate collection.products by section.settings.por_pagina -%}
-    <form class="barra-lista" id="filtros" method="get" action="{{ collection.url }}">
+    {%- comment -%} No usar id="filtros": en el CSS del prototipo es el panel lateral de filtros (440 px y alto completo). {%- endcomment -%}
+    <form class="barra-lista" id="barra-orden" method="get" action="{{ collection.url }}">
       {%- if collection.filters.size > 0 -%}
         <details class="filtros-panel">
           <summary class="boton secundario">{{ 'coleccion.filtrar' | t }}{% assign activos = 0 %}{% for f in collection.filters %}{% assign activos = activos | plus: f.active_values.size %}{% endfor %}{% if activos > 0 %} ({{ activos }}){% endif %}</summary>
