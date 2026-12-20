@@ -8,7 +8,7 @@
       <p class="nos-frase">{{ section.settings.t4 | escape }}</p>
       <p class="bajada">{{ section.settings.t5 | escape }}</p>
     </div>
-    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-nosotros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Jarrón blanco en su caja, entre papel de seda, junto a una etiqueta de regalo{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="eager" decoding="async" data-escena fetchpriority="high"></span>
+    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-nosotros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Jarrón blanco en su caja, entre papel de seda, junto a una etiqueta de regalo{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1448{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}1086{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="eager" decoding="async" data-escena fetchpriority="high"{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}></span>
   </header>
   <section class="nos-h" aria-labelledby="t-h">
     <div>
@@ -16,7 +16,7 @@
       <p>{{ section.settings.t7 | escape }}</p>
       <p></p>
     </div>
-    <span class="marco arco-ventana"><img class="foto-img" src="{%- if section.settings.foto2 -%}{{ section.settings.foto2 | image_url: width: 1800 }}{%- else -%}{{ 'escena-arco-ideas.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto2.alt != blank -%}{{ section.settings.foto2.alt | escape }}{%- else -%}Sala con un sillón, una mesa de centro y un jarrón con flores{%- endif -%}" sizes="(min-width: 960px) 360px, 80vw" loading="lazy" decoding="async" data-escena></span>
+    <span class="marco arco-ventana"><img class="foto-img" src="{%- if section.settings.foto2 -%}{{ section.settings.foto2 | image_url: width: 1800 }}{%- else -%}{{ 'escena-arco-ideas.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto2.alt != blank -%}{{ section.settings.foto2.alt | escape }}{%- else -%}Sala con un sillón, una mesa de centro y un jarrón con flores{%- endif -%}" width="{%- if section.settings.foto2 -%}{{ section.settings.foto2.width }}{%- else -%}900{%- endif -%}" height="{%- if section.settings.foto2 -%}{{ section.settings.foto2.height }}{%- else -%}1200{%- endif -%}" sizes="(min-width: 960px) 360px, 80vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto2 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto2 -%}"{% endif -%}></span>
   </section>
   <section class="nos-elegir" aria-labelledby="t-elegir">
     <div>
@@ -25,7 +25,7 @@
       <h3>{{ section.settings.t12 | escape }}</h3>
       <p>{{ section.settings.t13 | escape }}</p>
     </div>
-    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto3 -%}{{ section.settings.foto3 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-porcelana.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto3.alt != blank -%}{{ section.settings.foto3.alt | escape }}{%- else -%}Borde dorado de un cuenco de porcelana, visto de cerca{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="lazy" decoding="async" data-escena></span>
+    <span class="marco"><img class="foto-img" src="{%- if section.settings.foto3 -%}{{ section.settings.foto3 | image_url: width: 1800 }}{%- else -%}{{ 'escena-mat-porcelana.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto3.alt != blank -%}{{ section.settings.foto3.alt | escape }}{%- else -%}Borde dorado de un cuenco de porcelana, visto de cerca{%- endif -%}" width="{%- if section.settings.foto3 -%}{{ section.settings.foto3.width }}{%- else -%}1200{%- endif -%}" height="{%- if section.settings.foto3 -%}{{ section.settings.foto3.height }}{%- else -%}675{%- endif -%}" sizes="(min-width: 960px) 58vw, 100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto3 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto3 -%}"{% endif -%}></span>
   </section>
   <section class="nos-niveles" aria-labelledby="t-niveles">
     <h2 class="titulo-sec" id="t-niveles">{{ section.settings.t14 | escape }}</h2>

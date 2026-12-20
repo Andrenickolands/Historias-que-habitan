@@ -3,7 +3,7 @@
    Las piezas se agregan por su variante: el botón que se toca lleva data-variante. */
 window.hqhCarrito = (() => {
   const A = window.hqhAjustes || {}, RAIZ = A.raiz || '/', GRATIS = +A.envioGratis || 150000;
-  const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(Math.round(n));
+  const pesos = (f => n => '$' + f.format(Math.round(n)))(new Intl.NumberFormat('es-CO'));   // un solo formateador
   const convertir = c => (c && c.items ? c.items.map(x => ({
     id: x.variant_id, clave: x.key, nombre: x.product_title,
     variante: x.variant_title && x.variant_title !== 'Default Title' ? x.variant_title : '',

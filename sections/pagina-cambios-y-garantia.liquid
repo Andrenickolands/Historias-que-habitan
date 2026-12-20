@@ -35,7 +35,7 @@
     <p>{{ section.settings.t36 | escape }}</p>
     <p>{{ section.settings.t37 | escape }}</p>
     <section class="rota-bloque" aria-label="Reportar una pieza rota">
-      <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cambios-rota.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado{%- endif -%}" sizes="(min-width: 640px) 260px, 100vw" loading="lazy" decoding="async" data-escena></span>
+      <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cambios-rota.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1400{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}933{%- endif -%}" sizes="(min-width: 640px) 260px, 100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}></span>
       <div><p>{{ section.settings.t38 | escape }}</p>
         <a class="boton secundario" href="/pages/pieza-rota">{{ section.settings.t39 | escape }}</a></div>
     </section>

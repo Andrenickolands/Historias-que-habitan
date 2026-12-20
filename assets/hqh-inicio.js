@@ -184,8 +184,12 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
 ;
 (function () {
   var raiz = document.documentElement;
-  function barra() { raiz.style.setProperty('--barra', (innerWidth - raiz.clientWidth) + 'px'); }
-  barra(); addEventListener('resize', barra);
+  // El ancho de la barra de desplazamiento se mide en el aviso del vigía (ResizeObserver), con la página ya maquetada, y se
+  // escribe solo si cambia (20/12/2026): leer clientWidth al cargar obligaba a maquetar la página entera (~0,8 s en celular x4).
+  // En celular la barra no ocupa ancho: vale 0px, como el respaldo del CSS, y la raíz no se toca.
+  var puesta = '0px';
+  function barra() { var v = (innerWidth - raiz.clientWidth) + 'px'; if (v !== puesta) { puesta = v; raiz.style.setProperty('--barra', v); } }
+  if ('ResizeObserver' in window) new ResizeObserver(barra).observe(raiz); else { barra(); addEventListener('resize', barra); }
   var captura = /[?&]captura/.test(location.search);
   var cel = !matchMedia('(min-width: 960px)').matches;
 
@@ -226,8 +230,14 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     }
     pin.style.top = Math.min(alto, innerHeight - pin.offsetHeight) + 'px';
   };
-  ajustar(); addEventListener('resize', ajustar);
-  if (document.fonts) document.fonts.ready.then(ajustar);   // el alto del texto cambia cuando llegan las letras
+  // Medir obliga al navegador a maquetar toda la página. La escena está más abajo de la portada: se ajusta cuando se acerca
+  // (a una pantalla de distancia) y no mientras la página carga (19/12/2026: hasta 1 s de maquetación forzada medida en
+  // celular con CPU x4). Un cambio de tamaño o la llegada de las letras la dejan pendiente hasta entonces.
+  var cerca = !('IntersectionObserver' in window), porAjustar = true, parado = false;
+  var pedir = function () { porAjustar = true; if (cerca && !parado) { porAjustar = false; ajustar(); } };
+  if (!cerca) new IntersectionObserver(function (e) { cerca = e[0].isIntersecting; if (cerca && porAjustar) pedir(); }, { rootMargin: '100% 0px' }).observe(b);
+  pedir(); addEventListener('resize', pedir);
+  if (document.fonts) document.fonts.ready.then(pedir);   // el alto del texto cambia cuando llegan las letras
   var TRAMOS = [['.bod-frase:nth-child(1)', 'frase', 'linear', 0, 10], ['.bod-ancha', 'acerca', 'cubic-bezier(.77,0,.175,1)', 10, 44], ['.bod-plano', 'funde', 'linear', 34, 46], ['.bod-plano', 'sigue', 'linear', 34, 100], ['.bod-mano', 'mano', 'cubic-bezier(.33,1,.68,1)', 46, 76], ['.bod-sombra', 'funde', 'linear', 66, 75], ['.bod-frase:nth-child(2)', 'frase', 'linear', 56, 70], ['.bod-frase:nth-child(3)', 'frase', 'linear', 82, 94]];
   var MOV = {
     frase: [{ opacity: 0, translate: '-8px 0' }, { opacity: 1, translate: '0 0' }],
@@ -276,7 +286,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
       b.classList.add('con-capas');
     }).catch(function () {   // si una capa falla: la foto quieta, sin fijar y con las frases
       b.classList.remove('con-mov'); pin.style.top = ''; escena.style.height = escena.style.aspectRatio = '';
-      removeEventListener('resize', ajustar);
+      removeEventListener('resize', pedir); parado = true;
       manual.length = 0;   // sin esto, el scroll volvía a mover las animaciones canceladas y las frases quedaban ocultas
       (b.getAnimations ? b.getAnimations({ subtree: true }) : []).forEach(function (a) { a.cancel(); });
     });

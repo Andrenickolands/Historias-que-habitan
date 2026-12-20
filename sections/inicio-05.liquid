@@ -7,7 +7,7 @@
     </div>
     <div class="nuevo">
       <div class="nuevo-escena">
-        <img class="foto-img escena-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-lo-nuevo.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Piezas nuevas puestas en una sala{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena>
+        <img class="foto-img escena-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-lo-nuevo.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Piezas nuevas puestas en una sala{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1122{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}1402{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}>
         <a class="nuevo-cta" href="/collections/lo-nuevo" aria-label="Lo quiero todo: ver todo lo nuevo">{{ section.settings.t3 | escape }}</a>
       </div>
       <ul class="nuevo-lista">{{ section.settings.t4 | escape }}</ul>

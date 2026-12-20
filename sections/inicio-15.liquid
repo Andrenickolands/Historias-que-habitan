@@ -2,7 +2,7 @@
 <section class="sec sec-capitulo sec-cierre" aria-labelledby="s-cierre">
     
     <div class="cierre2">
-      <div class="cierre2-img"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cierre.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" sizes="100vw" loading="lazy" decoding="async" data-escena></div>
+      <div class="cierre2-img"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cierre.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1672{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}941{%- endif -%}" sizes="100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}></div>
       <div class="cierre2-txt">
         <p class="cierre2-firma">{{ section.settings.t1 | escape }}</p>
         <h2 id="s-cierre">{{ section.settings.t2 | escape }}</h2>

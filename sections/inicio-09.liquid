@@ -2,7 +2,7 @@
 <section class="sec sec-capitulo" aria-labelledby="s8">
     
     <div class="nosotros">
-      <div class="foto con-foto"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-nosotros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Repisa con piezas de decoración en una sala{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena></div>
+      <div class="foto con-foto"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-nosotros.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Repisa con piezas de decoración en una sala{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1448{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}1086{%- endif -%}" sizes="(min-width: 960px) 50vw, 100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}></div>
       <div>
         <h2 class="t" id="s8">{{ section.settings.t1 | escape }}</h2>
         <p class="apoyo">{{ section.settings.t2 | escape }}</p>

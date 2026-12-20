@@ -150,6 +150,20 @@
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const modo = () => quieto.matches ? 'auto' : 'smooth';
   const desliza = p => p.scrollWidth - p.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(p).overflowX);
+  // Medidas en dos tiempos (19/12/2026): un solo vigía (ResizeObserver) lee todas las filas y después escribe clases, flechas
+  // y su altura. Leer una medida justo después de escribir obliga al navegador a maquetar la página otra vez; con varias filas,
+  // y mientras llegan fotos y letras, eso sumaba hasta 1 s de maquetación forzada en el inicio (celular, CPU x4). El vigía avisa
+  // después de maquetar, así que leer ahí no cuesta otra maquetación; al desplazarse solo se lee la posición.
+  // Cada fila va aislada: si una falla, el error sale en la consola y las demás se actualizan igual.
+  const tareas = new Map();
+  const aparte = f => { try { return f(); } catch (e) { setTimeout(() => { throw e; }); return aparte; } };
+  const medir = lista => { const v = lista.map(t => aparte(t.leer)); lista.forEach((t, i) => { if (v[i] !== aparte) aparte(() => t.escribir(v[i])); }); };
+  const vigia = 'ResizeObserver' in window && new ResizeObserver(es => medir(es.flatMap(e => tareas.get(e.target) || [])));
+  const vigilar = (p, t) => {
+    if (!tareas.has(p)) { tareas.set(p, []); if (vigia) vigia.observe(p); }
+    tareas.get(p).push(t);
+    if (!vigia) medir([t]);
+  };
   const puestos = p => {   // dónde empieza cada tarjeta, medido desde la primera
     const li = p.querySelectorAll(':scope > li');
     return li.length ? [...li].map(x => x.offsetLeft - li[0].offsetLeft) : [0];
@@ -162,9 +176,7 @@
 
   function arrastrar(p) {
     let x0 = 0, s0 = 0, xa = 0, ta = 0, v = 0, activo = false, movio = false;
-    const marca = () => p.classList.toggle('arrastrable', desliza(p));
-    if ('ResizeObserver' in window) new ResizeObserver(marca).observe(p);
-    marca();
+    vigilar(p, { leer: () => desliza(p), escribir: si => { if (p.classList.contains('arrastrable') !== si) p.classList.toggle('arrastrable', si); } });
     p.addEventListener('dragstart', e => e.preventDefault());
     p.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0 || !desliza(p)) return;
@@ -205,7 +217,12 @@
     });
     const vuelta = () => p.children[orig.length].offsetLeft - orig[0].offsetLeft;
     copiar();
-    while (p.children.length < orig.length * 5 && p.scrollWidth - p.clientWidth < vuelta()) copiar();
+    // Si la fila no alcanza a correr una vuelta entera, faltan copias (cada una suma una vuelta). Se cuentan en el aviso del
+    // vigía, con la página ya maquetada (20/12/2026): medir aquí al cargar obligaba a maquetar la página entera (~1 s, celular x4).
+    vigilar(p, {
+      leer: () => { const w = vuelta(), falta = w - (p.scrollWidth - p.clientWidth); return w > 0 && falta > 0 ? Math.ceil(falta / w) : 0; },
+      escribir: n => { for (let i = 0; i < n && p.children.length < orig.length * 5; i++) copiar(); }
+    });
     p.classList.add('en-bucle');
     // Quieta en una punta, la fila salta a la vuelta idéntica: el salto no se ve y siempre se puede seguir
     let espera = 0;
@@ -270,20 +287,34 @@
       b.setAttribute('aria-disabled', fin);
       if (fin && document.activeElement === b) otra.focus({ preventScroll: true });
     };
-    const centrar = () => {   // con data-centro, las flechas quedan a media altura de la foto (o a data-centro-en de su alto)
+    const centro = () => {   // con data-centro, las flechas quedan a media altura de la foto (o a data-centro-en de su alto)
       const m = p.dataset.centro && p.querySelector(p.dataset.centro);
-      if (!m) return;
+      if (!m) return null;
       const a = m.getBoundingClientRect(), b = caja.getBoundingClientRect(), en = parseFloat(p.dataset.centroEn) || .5;
-      caja.style.setProperty('--fl-centro', Math.round(a.top - b.top + a.height * en) + 'px');
+      return Math.round(a.top - b.top + a.height * en) + 'px';
     };
-    let pendiente = false;
-    const estado = () => {
+    let puede = false, max = 0, pendiente = false;
+    const flechasEn = x => {
+      marcar(antes, despues, !vuelta && x < 2);
+      marcar(despues, antes, !vuelta && x > max - 2);
+    };
+    vigilar(p, {
+      leer: () => { const si = desliza(p); return { si, max: p.scrollWidth - p.clientWidth, x: p.scrollLeft, c: si && !caja.hidden ? centro() : null }; },
+      escribir: m => {
+        puede = m.si; max = m.max;
+        if (caja.hidden !== !puede) caja.hidden = !puede;
+        if (!puede) return;
+        flechasEn(m.x);
+        const c = m.c !== null ? m.c : centro();   // recién mostradas, se miden aquí (pasa una vez)
+        if (c !== null && caja.style.getPropertyValue('--fl-centro') !== c) caja.style.setProperty('--fl-centro', c);
+      }
+    });
+    const estado = () => {   // al desplazarse: solo la posición; las medidas las trae el vigía
       pendiente = false;
-      caja.hidden = !desliza(p);
-      if (caja.hidden) return;
-      const max = p.scrollWidth - p.clientWidth;
-      marcar(antes, despues, !vuelta && p.scrollLeft < 2);
-      marcar(despues, antes, !vuelta && p.scrollLeft > max - 2);
+      if (!puede) return;
+      const x = p.scrollLeft;
+      if (x > max - 2) max = p.scrollWidth - p.clientWidth;   // cerca del final, por si la fila creció
+      flechasEn(x);
     };
     // A dónde va la fila tras un clic: mientras se desliza, el siguiente clic cuenta desde ahí y no desde donde va pasando,
     // así dos clics rápidos avanzan dos pasos. Se olvida al llegar, cuando la fila se queda quieta 150 ms, cuando la toman
@@ -314,8 +345,6 @@
       if (b.getAttribute('aria-disabled') !== 'true') ir(dir);
     }));
     p.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(estado); } }, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(() => { estado(); centrar(); }).observe(p);
-    estado(); centrar();
     if (vuelta && 'pasaSolo' in p.dataset) pasaSolo(p, vuelta);
   });
 })();

@@ -2,7 +2,7 @@
 {%- if template.name == 'index' and section.settings.activo -%}
 <dialog class="bv" id="bienvenida" aria-labelledby="bv-t" aria-describedby="bv-d">
   <button type="button" class="bv-cerrar" data-bv-cerrar aria-label="Cerrar"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
-  <div class="bv-foto"><img src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-sala-escena-m.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" width="900" height="900" loading="lazy" decoding="async"></div>
+  <div class="bv-foto"><img src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-sala-escena-m.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}{%- endif -%}" width="900" height="900" loading="lazy" decoding="async"{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}" sizes="auto, 100vw"{% endif -%}></div>
   <div class="bv-cuerpo">
     <h2 class="bv-titulo" id="bv-t">{{ section.settings.t1 | escape }}</h2>
     <p class="bv-linea" id="bv-d">{{ section.settings.t2 | escape }}</p>
