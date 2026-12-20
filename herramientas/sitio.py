@@ -339,7 +339,7 @@ FLECHAS_JS = r'''
 
 CATEGORIAS = [('Porcelanas y figuras', 'porcelanas.html'), ('Jarrones y recipientes', 'categoria.html'), ('Flores artificiales', 'flores-artificiales.html'),
               ('Mesa', 'mesa.html'), ('Centros de mesa', 'centros-de-mesa.html'), ('Esculturas pequeñas', 'esculturas.html'),
-              ('Decoraciones del hogar', 'decoracion.html')]
+              ('Decoraciones del hogar', 'decoracion.html'), ('Candelabros y portavelas', 'candelabros.html'), ('Navidad y pesebres', 'navidad.html'), ('Bolsos y sombrillas', 'bolsos-y-sombrillas.html')]
 
 
 def _cur(si):

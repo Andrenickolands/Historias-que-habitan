@@ -7,7 +7,8 @@ SIN_COLOR, SIN_TAMANO = 'Color de la foto', 'Estándar'  # cuando la pieza no ti
 COLORES = {'#F4F2EE': 'Blanco', '#F1EEE8': 'Blanco', '#E8E2D8': 'Blanco', '#D9C7AE': 'Arena', '#DDE6E8': 'Transparente', '#B8752A': 'Ámbar',
            '#C9934E': 'Ámbar', '#6E7F68': 'Verde', '#8A9A82': 'Verde', '#C9D6E3': 'Azul', '#E7C3BB': 'Rosa', '#5B4632': 'Café', '#7A5C48': 'Café'}
 CATEGORIAS_ARCH = {'Porcelanas y figuras': 'porcelanas.html', 'Jarrones y recipientes': 'categoria.html', 'Flores artificiales': 'flores-artificiales.html',
-                   'Mesa': 'mesa.html', 'Centros de mesa': 'centros-de-mesa.html', 'Esculturas pequeñas': 'esculturas.html', 'Decoraciones del hogar': 'decoracion.html'}
+                   'Mesa': 'mesa.html', 'Centros de mesa': 'centros-de-mesa.html', 'Esculturas pequeñas': 'esculturas.html', 'Decoraciones del hogar': 'decoracion.html',
+                   'Candelabros y portavelas': 'candelabros.html', 'Navidad y pesebres': 'navidad.html', 'Bolsos y sombrillas': 'bolsos-y-sombrillas.html'}
 
 
 

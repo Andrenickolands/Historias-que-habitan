@@ -75,9 +75,9 @@
       <p class="precio" data-precio-bloque>
         {%- if variante.compare_at_price > variante.price -%}
           {%- assign pct = variante.compare_at_price | minus: variante.price | times: 100 | divided_by: variante.compare_at_price | round -%}
-          <span id="oferta-antes"><span class="oculto-visual">{{ 'piezas.antes' | t }} </span><s id="precio-antes">{{ variante.compare_at_price | money }}</s><span class="oculto-visual">. </span></span><span class="oculto-visual" id="pre-ahora">{{ 'piezas.ahora' | t }} </span><strong id="precio">{{ variante.price | money }}</strong><span class="sello-oferta" id="oferta-pct"><span class="oculto-visual">. {{ 'piezas.precio_especial_pct' | t: pct: pct }} </span><span aria-hidden="true">−{{ pct }} %</span></span>
+          <span id="oferta-antes"><span class="oculto-visual">{{ 'piezas.antes' | t }} </span><s id="precio-antes">{{ variante.compare_at_price | money_without_trailing_zeros }}</s><span class="oculto-visual">. </span></span><span class="oculto-visual" id="pre-ahora">{{ 'piezas.ahora' | t }} </span><strong id="precio">{{ variante.price | money_without_trailing_zeros }}</strong><span class="sello-oferta" id="oferta-pct"><span class="oculto-visual">. {{ 'piezas.precio_especial_pct' | t: pct: pct }} </span><span aria-hidden="true">−{{ pct }} %</span></span>
         {%- else -%}
-          <strong id="precio">{{ variante.price | money }}</strong>
+          <strong id="precio">{{ variante.price | money_without_trailing_zeros }}</strong>
         {%- endif -%}
       </p>
 
@@ -236,7 +236,7 @@
             {%- assign v = p.selected_or_first_available_variant -%}
             <li>
               <div class="mini">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 128 }}" alt="" width="64" height="64" loading="lazy">{%- endif -%}</div>
-              <div><strong>{{ p.title | escape }}</strong><span>{{ v.price | money }}</span></div>
+              <div><strong>{{ p.title | escape }}</strong><span>{{ v.price | money_without_trailing_zeros }}</span></div>
               <button class="boton secundario chico" type="button" data-rec="{{ p.title | escape }}" data-variante="{{ v.id }}" aria-label="{{ 'carrito.agregar_rec' | t: nombre: p.title | escape }}">{{ 'carrito.agregar' | t }}</button>
             </li>
           {%- endif -%}

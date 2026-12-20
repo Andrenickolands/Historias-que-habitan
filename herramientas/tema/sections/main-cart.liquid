@@ -13,7 +13,7 @@
       <div class="gratis" style="max-width:800px;margin:var(--s5) 0 var(--s4)">
         <p id="envio-texto">
           {%- if cart.total_price >= gratis -%}{{ 'carrito.ya_gratis' | t }}
-          {%- else -%}{%- assign falta = gratis | minus: cart.total_price | money -%}{{ 'carrito.falta' | t: monto: falta }}{%- endif -%}
+          {%- else -%}{%- assign falta = gratis | minus: cart.total_price | money_without_trailing_zeros -%}{{ 'carrito.falta' | t: monto: falta }}{%- endif -%}
         </p>
         <progress id="envio-barra" max="{{ gratis }}" value="{{ cart.total_price | at_most: gratis }}" aria-labelledby="envio-texto"></progress>
       </div>
@@ -21,8 +21,8 @@
         {%- for item in cart.items -%}
           <li data-clave="{{ item.key }}">
             <div class="mini">{%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: class: 'foto-img', alt: '', loading: 'lazy' }}{%- endif -%}</div>
-            <div class="info"><strong><a href="{{ item.url }}">{{ item.product.title | escape }}</a></strong><span>{% unless item.product.has_only_default_variant %}{{ item.variant.title | escape }} · {% endunless %}{{ item.final_price | money }} {{ 'carrito.c_u' | t }}</span>
-              {%- for d in item.line_level_discount_allocations -%}<small>{{ d.discount_application.title | escape }} (−{{ d.amount | money }})</small>{%- endfor -%}</div>
+            <div class="info"><strong><a href="{{ item.url }}">{{ item.product.title | escape }}</a></strong><span>{% unless item.product.has_only_default_variant %}{{ item.variant.title | escape }} · {% endunless %}{{ item.final_price | money_without_trailing_zeros }} {{ 'carrito.c_u' | t }}</span>
+              {%- for d in item.line_level_discount_allocations -%}<small>{{ d.discount_application.title | escape }} (−{{ d.amount | money_without_trailing_zeros }})</small>{%- endfor -%}</div>
             <a class="boton-icono" href="{{ item.url_to_remove }}" data-quitar aria-label="{{ 'carrito.quitar' | t: nombre: item.product.title | escape }}">{% render 'icono', nombre: 'cerrar' %}</a>
             <div class="pie-linea">
               <div class="paso-cant">
@@ -31,14 +31,14 @@
                 <button type="button" data-d="1" aria-label="{{ 'carrito.mas' | t: nombre: item.product.title | escape }}">{% render 'icono', nombre: 'mas' %}</button>
                 <input type="hidden" name="updates[]" value="{{ item.quantity }}">
               </div>
-              <b>{{ item.final_line_price | money }}</b>
+              <b>{{ item.final_line_price | money_without_trailing_zeros }}</b>
             </div>
           </li>
         {%- endfor -%}
       </ul>
       <div class="resumen-carro">
-        {%- for d in cart.cart_level_discount_applications -%}<p class="fila"><span>{{ d.title | escape }}</span><strong>−{{ d.total_allocated_amount | money }}</strong></p>{%- endfor -%}
-        <p class="fila"><span>{{ 'carrito.subtotal' | t }} <span id="n-piezas">({{ 'carrito.n_piezas' | t: count: cart.item_count }})</span><br><small id="nota-envio" style="color:var(--cafe-humo)">{% if cart.total_price >= gratis %}{{ 'carrito.envio_gratis' | t }}{% else %}{{ 'carrito.envio_se_suma' | t }}{% endif %}</small></span><strong id="subtotal">{{ cart.total_price | money }}</strong></p>
+        {%- for d in cart.cart_level_discount_applications -%}<p class="fila"><span>{{ d.title | escape }}</span><strong>−{{ d.total_allocated_amount | money_without_trailing_zeros }}</strong></p>{%- endfor -%}
+        <p class="fila"><span>{{ 'carrito.subtotal' | t }} <span id="n-piezas">({{ 'carrito.n_piezas' | t: count: cart.item_count }})</span><br><small id="nota-envio" style="color:var(--cafe-humo)">{% if cart.total_price >= gratis %}{{ 'carrito.envio_gratis' | t }}{% else %}{{ 'carrito.envio_se_suma' | t }}{% endif %}</small></span><strong id="subtotal">{{ cart.total_price | money_without_trailing_zeros }}</strong></p>
         {%- if section.settings.texto_regalo != blank -%}<p style="font-size:.9375rem">{{ section.settings.texto_regalo | escape }}</p>{%- endif -%}
       </div>
       <div class="ir-pagar"><button class="boton comprar" type="submit" name="checkout">{{ 'carrito.ir_a_pagar' | t }}</button></div>

@@ -50,6 +50,7 @@ COLECCIONES = {
     'tienda': 'all', 'categoria': 'jarrones-y-recipientes', 'porcelanas': 'porcelanas-y-figuras', 'flores-artificiales': 'flores-artificiales',
     'mesa': 'mesa', 'mesa-vajillas': 'vajillas', 'mesa-cristaleria': 'cristaleria', 'mesa-accesorios': 'accesorios-de-mesa',
     'centros-de-mesa': 'centros-de-mesa', 'esculturas': 'esculturas-pequenas', 'decoracion': 'decoraciones-del-hogar',
+    'candelabros': 'candelabros-y-portavelas', 'navidad': 'navidad-y-pesebres', 'bolsos-y-sombrillas': 'bolsos-y-sombrillas',
     'lamparas': 'lamparas', 'lo-nuevo': 'lo-nuevo', 'descuentos': 'precios-especiales', 'coleccion': 'la-mesa-que-recibe',
     'coleccion-primer-hogar': 'primer-hogar', 'coleccion-protagonistas': 'protagonistas', 'coleccion-regalos': 'regalos',
     'lampara-2': 'lamparas', 'lampara-3': 'lamparas', 'lampara-4': 'lamparas', 'lampara-5': 'lamparas', 'lampara-6': 'lamparas',

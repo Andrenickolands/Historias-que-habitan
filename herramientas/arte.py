@@ -35,6 +35,8 @@ FORMAS.update({
     'centro': ('M50 236 H150 Q154 236 153 242 Q148 274 122 284 Q119 286 114 286 H86 Q81 286 78 284 Q52 274 47 242 Q46 236 50 236 Z', (46, 236, 108, 50)),
     'escultura': ('M86 286 H114 V272 Q144 252 136 204 Q130 164 100 140 Q74 164 66 202 Q58 248 86 272 Z', (58, 140, 86, 146)),
     'esfera': ('M72 286 H128 L122 262 H108 Q136 250 136 214 Q136 176 100 176 Q64 176 64 214 Q64 250 92 262 H78 Z', (64, 176, 72, 110)),
+    'vela': ('M66 286 H134 Q134 274 114 270 L108 268 V214 Q124 210 124 200 H76 Q76 210 92 214 V268 L86 270 Q66 274 66 286 Z', (66, 200, 68, 86)),
+    'bolso': ('M60 176 H140 Q146 176 147 182 L154 280 Q154 286 148 286 H52 Q46 286 46 280 L53 182 Q54 176 60 176 Z', (46, 176, 108, 110)),
 })
 
 _TALLOS = '<path d="%s" fill="none" stroke="#6E7F68" stroke-width="2.2" stroke-linecap="round"/>'
@@ -56,6 +58,10 @@ EXTRAS = {
     'flores': lambda i: (_ramo(222, 150), ''),
     'centro': lambda i: (_ramo(246, 96), ''),
     'plato': lambda i: ('', '<path d="M38 262 H162 M42 272 H158" stroke="#000" stroke-opacity=".08" stroke-width="1.5"/>'),
+    'vela': lambda i: ('', '<rect x="89" y="122" width="22" height="80" rx="3" fill="#F4F2EE"/><rect x="89" y="122" width="7" height="80" fill="#fff" opacity=".5"/>'
+                       '<path d="M100 98 Q109 111 100 122 Q91 111 100 98 Z" fill="#E0A84E"/><path d="M100 108 Q104 114 100 120 Q96 114 100 108 Z" fill="#F7E2B0"/>'),
+    'bolso': lambda i: ('<path d="M78 178 Q78 128 100 128 Q122 128 122 178" fill="none" stroke="url(#%s-c)" stroke-width="7" stroke-linecap="round"/>' % i,
+                        '<path d="M58 196 H142" stroke="#000" stroke-opacity=".1" stroke-width="2"/>'),
 }
 _n = [0]
 

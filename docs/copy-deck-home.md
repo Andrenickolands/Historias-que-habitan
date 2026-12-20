@@ -121,8 +121,14 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 2 · Categorías por tipo (arcos) | Centros de mesa: CTA | Ver centros de mesa | 19 | actuar | — |
 | 2 · Categorías por tipo (arcos) | Esculturas pequeñas: línea | Formas para la mesa de centro | 29 | desear | — |
 | 2 · Categorías por tipo (arcos) | Esculturas pequeñas: CTA | Ver esculturas | 14 | actuar | — |
-| 2 · Categorías por tipo (arcos) | Decoraciones del hogar: línea | Lámparas y objetos para cada rincón | 35 | desear | — |
+| 2 · Categorías por tipo (arcos) | Decoraciones del hogar: línea | Relojes y objetos para cada rincón | 34 | desear | — |
 | 2 · Categorías por tipo (arcos) | Decoraciones del hogar: CTA | Ver decoración | 14 | actuar | — |
+| 2 · Categorías por tipo (arcos) | Candelabros y portavelas: línea | Luz para la mesa y repisas | 26 | desear | — |
+| 2 · Categorías por tipo (arcos) | Candelabros y portavelas: CTA | Ver candelabros | 15 | actuar | — |
+| 2 · Categorías por tipo (arcos) | Navidad y pesebres: línea | Pesebres, faroles y bolas de nieve | 34 | desear | — |
+| 2 · Categorías por tipo (arcos) | Navidad y pesebres: CTA | Ver Navidad | 11 | actuar | — |
+| 2 · Categorías por tipo (arcos) | Bolsos y sombrillas: línea | Para llevar todos los días | 26 | desear | — |
+| 2 · Categorías por tipo (arcos) | Bolsos y sombrillas: CTA | Ver bolsos y sombrillas | 23 | actuar | — |
 | 2 · Categorías por tipo (arcos) | Botón al pie (centrado, lleva a la tienda) | Ver todos los artículos | 23 | actuar | — |
 | 2 · Categorías por tipo (arcos) | Flechas en celular y tableta (nombre y etiqueta) | Ver categorías anteriores · Ver categorías siguientes | 53 | actuar | — |
 | 3 · ¿Qué lo trae hoy? (arcos con foto) | H2 | ¿Qué lo trae hoy? | 17 | actuar | — |
@@ -333,7 +339,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 
 ## 9. Revisión automática del copy deck
 
-190 textos revisados con un guion: límite de palabras por tipo, palabras prohibidas del manual (incluidas las de la lista ampliada), CTA genéricos («Ver más», «Enviar», «OK»), tuteo y rayas en textos cortos.
+196 textos revisados con un guion: límite de palabras por tipo, palabras prohibidas del manual (incluidas las de la lista ampliada), CTA genéricos («Ver más», «Enviar», «OK»), tuteo y rayas en textos cortos.
 
 Sin avisos: ningún texto pasa su límite de palabras, no aparece ninguna palabra prohibida, no hay CTA genéricos, tuteo ni rayas en textos cortos.
 

@@ -534,8 +534,11 @@ CATS = [('Porcelanas y figuras', 'Figuras y piezas para la repisa', 'Ver porcela
         ('Mesa', 'Vajillas, copas y accesorios para servir', 'Ver la mesa', 'mesa.html', ('copa', '#DDE6E8', True)),
         ('Centros de mesa', 'Para el centro del comedor', 'Ver centros de mesa', 'centros-de-mesa.html', ('centro', '#D9C7AE', False)),
         ('Esculturas pequeñas', 'Formas para la mesa de centro', 'Ver esculturas', 'esculturas.html', ('escultura', '#5B4632', False)),
-        ('Decoraciones del hogar', 'Lámparas y objetos para cada rincón', 'Ver decoración', 'decoracion.html', ('esfera', '#F4F2EE', False))]
-TONOS_CAT = ['#E8DCC6', '#E4D7CC', '#E9E3DC', '#F1E4C9', '#DDD5CA', '#EAD9CF', '#E6E0D4']
+        ('Decoraciones del hogar', 'Relojes y objetos para cada rincón', 'Ver decoración', 'decoracion.html', ('esfera', '#F4F2EE', False)),
+        ('Candelabros y portavelas', 'Luz para la mesa y repisas', 'Ver candelabros', 'candelabros.html', ('vela', '#DDE6E8', True)),
+        ('Navidad y pesebres', 'Pesebres, faroles y bolas de nieve', 'Ver Navidad', 'navidad.html', ('esfera', '#7A2E36', False)),
+        ('Bolsos y sombrillas', 'Para llevar todos los días', 'Ver bolsos y sombrillas', 'bolsos-y-sombrillas.html', ('bolso', '#6E7F68', False))]
+TONOS_CAT = ['#E8DCC6', '#E4D7CC', '#E9E3DC', '#F1E4C9', '#DDD5CA', '#EAD9CF', '#E6E0D4', '#E4DDD2', '#EBDAD6', '#DFE3DA']
 VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
     <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Con el scroll (escritorio): los arcos llegan de lado, uno tras otro; se levantan al pasar o enfocar</span><span>7 recortes ≈ 25 KB · 0 KB de JavaScript</span></p>
     <div class="cab-vitrina">
@@ -555,7 +558,8 @@ VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
 
 VITRINA_HTML = VITRINA_HTML.replace('__FLECHAS__', _sitio.flechas('pista-categorias', 'categorías', 960))
 
-VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio: los siete en una fila.
+VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio: los diez en dos filas de cinco (20/12/2026: llegaron
+   del inventario Candelabros y portavelas, Navidad y pesebres, y Bolsos y sombrillas).
    Celular: pasan de lado (en un carrusel la entrada ligada al scroll no avanza, así que ahí no se anima). */
 .cab-vitrina{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s2) var(--s5)}
 .arcos-cat{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s5) calc(var(--s4) * -1) 0;padding:var(--s4) var(--s4) var(--s2);scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
@@ -575,7 +579,7 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio:
 @media (prefers-reduced-motion:reduce){.ver-todo a{transition:none}}
 .arcos-cat .arco-t{font-size:1.125rem}
 @media (min-width:960px){
-  .arcos-cat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s3);overflow:visible;margin:var(--s5) 0 0;padding:0}
+  .arcos-cat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5) var(--s3);overflow:visible;margin:var(--s5) 0 0;padding:0}
   .arcos-cat .arco{height:320px;padding:var(--s6) var(--s2) 0}
   .arcos-cat .arco-t{font-size:1.125rem}
   .arcos-cat .arco-d{font-size:.75rem}

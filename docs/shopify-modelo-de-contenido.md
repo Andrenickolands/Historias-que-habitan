@@ -69,7 +69,7 @@ Para los filtros por color y material, se usan los metacampos estándar de la ca
 
 | Colección | Tipo | Regla en Shopify |
 |---|---|---|
-| Porcelanas y figuras, Jarrones y recipientes, Flores artificiales, Mesa, Centros de mesa, Esculturas pequeñas, Decoraciones del hogar, Lámparas | Automática | «Tipo de producto» igual a la categoría |
+| Porcelanas y figuras, Jarrones y recipientes, Flores artificiales, Mesa, Centros de mesa, Esculturas pequeñas, Decoraciones del hogar, Lámparas, Candelabros y portavelas, Navidad y pesebres, Bolsos y sombrillas | Automática | «Tipo de producto» igual a la categoría (Mesa reúne Vajillas, Cristalería y Accesorios de mesa). Las tres últimas llegaron con el inventario de Drive el 20/12/2026 |
 | Toda la tienda | La de Shopify | `/collections/all` ya existe |
 | Lo nuevo | Automática | Etiqueta igual a `nuevo`, ordenada «de la más nueva a la más antigua». Shopify no tiene regla por fecha de creación; se quita la etiqueta cuando la pieza deja de ser nueva [POR CONFIRMAR: después de cuántos días; se puede automatizar con Shopify Flow] |
 | Precios especiales (identificador `descuentos`) | Automática, «cumplir todas» | Precio de comparación mayor que 0 **y** inventario mayor que 0: así una agotada no sale en Precios especiales |

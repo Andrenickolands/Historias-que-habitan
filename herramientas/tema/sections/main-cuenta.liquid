@@ -60,11 +60,11 @@
       <p>{{ order.created_at | date: '%d/%m/%Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
       <table class="tabla-pedidos">
         <thead><tr><th>{{ 'cuenta.pieza' | t }}</th><th>{{ 'ficha.cantidad' | t }}</th><th>{{ 'cuenta.total' | t }}</th></tr></thead>
-        <tbody>{%- for item in order.line_items -%}<tr><td>{{ item.title | escape }}{% if item.fulfillment %}<br><small>{% if item.fulfillment.tracking_url %}<a href="{{ item.fulfillment.tracking_url }}" rel="noopener">{{ 'cuenta.seguir_envio' | t }}</a>{% endif %}</small>{% endif %}</td><td>{{ item.quantity }}</td><td>{{ item.final_line_price | money }}</td></tr>{%- endfor -%}</tbody>
+        <tbody>{%- for item in order.line_items -%}<tr><td>{{ item.title | escape }}{% if item.fulfillment %}<br><small>{% if item.fulfillment.tracking_url %}<a href="{{ item.fulfillment.tracking_url }}" rel="noopener">{{ 'cuenta.seguir_envio' | t }}</a>{% endif %}</small>{% endif %}</td><td>{{ item.quantity }}</td><td>{{ item.final_line_price | money_without_trailing_zeros }}</td></tr>{%- endfor -%}</tbody>
         <tfoot>
-          <tr><th colspan="2">{{ 'carrito.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr>
-          {%- for envio in order.shipping_methods -%}<tr><th colspan="2">{{ envio.title | escape }}</th><td>{{ envio.price | money }}</td></tr>{%- endfor -%}
-          <tr><th colspan="2">{{ 'cuenta.total' | t }}</th><td>{{ order.total_price | money }}</td></tr>
+          <tr><th colspan="2">{{ 'carrito.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money_without_trailing_zeros }}</td></tr>
+          {%- for envio in order.shipping_methods -%}<tr><th colspan="2">{{ envio.title | escape }}</th><td>{{ envio.price | money_without_trailing_zeros }}</td></tr>{%- endfor -%}
+          <tr><th colspan="2">{{ 'cuenta.total' | t }}</th><td>{{ order.total_price | money_without_trailing_zeros }}</td></tr>
         </tfoot>
       </table>
       {%- if order.shipping_address -%}<h2>{{ 'cuenta.direccion_envio' | t }}</h2><p>{{ order.shipping_address | format_address }}</p>{%- endif -%}
@@ -91,7 +91,7 @@
       {%- paginate customer.orders by 20 -%}
         {%- if customer.orders.size > 0 -%}
           <table class="tabla-pedidos"><thead><tr><th>{{ 'cuenta.numero' | t }}</th><th>{{ 'cuenta.fecha' | t }}</th><th>{{ 'cuenta.estado' | t }}</th><th>{{ 'cuenta.total' | t }}</th></tr></thead><tbody>
-            {%- for order in customer.orders -%}<tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>{%- endfor -%}
+            {%- for order in customer.orders -%}<tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money_without_trailing_zeros }}</td></tr>{%- endfor -%}
           </tbody></table>
           {% render 'paginacion', paginate: paginate %}
         {%- else -%}<p>{{ 'cuenta.sin_pedidos' | t }}</p>{%- endif -%}

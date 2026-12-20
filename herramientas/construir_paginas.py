@@ -16,7 +16,8 @@ WA_ICONO = ('<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="
 CATEGORIAS = [('Porcelanas y figuras', '/porcelanas', None), ('Jarrones y recipientes', '/jarrones', 'categoria.html'),
               ('Flores artificiales', '/flores-artificiales', None), ('Mesa', '/mesa', None),
               ('Centros de mesa', '/centros-de-mesa', None), ('Esculturas pequeñas', '/esculturas', None),
-              ('Decoraciones del hogar', '/decoracion', None)]
+              ('Decoraciones del hogar', '/decoracion', None), ('Candelabros y portavelas', '/candelabros', 'candelabros.html'),
+              ('Navidad y pesebres', '/navidad', 'navidad.html'), ('Bolsos y sombrillas', '/bolsos-y-sombrillas', 'bolsos-y-sombrillas.html')]
 
 
 def enlace(nombre, url, archivo, extra=''):

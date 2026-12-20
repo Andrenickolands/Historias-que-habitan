@@ -142,6 +142,25 @@ categoria_pag('decoracion.html', 'Decoraciones del hogar',
               despues_intro='  <section class="destacado" aria-labelledby="t-luz"><div><h2 id="t-luz">Lámparas</h2><p>Véalas apagadas y encendidas, y en luz cálida, neutra o fría.</p></div><a class="boton" href="lamparas.html">Ver lámparas</a></section>')
 
 
+# Categorías que llegaron con el inventario de Drive (20/12/2026). Las piezas son de ejemplo: en la tienda salen de Shopify
+categoria_pag('candelabros.html', 'Candelabros y portavelas',
+              'Candelabros, portavelas y flores de loto en vidrio para dar luz a la mesa, la repisa o la mesa de noche. En cada pieza encuentra el material y los colores que hay.',
+              [('[Juego de 3 candelabros de vidrio]', 'Vidrio', '$199.900', ('Vidrio', 'Transparente', 'Mediano', 'Comedor'), ('vela', '#DDE6E8', True)),
+               ('[Flor de loto de vidrio]', 'Vidrio', '$129.900', ('Vidrio', 'Ámbar', 'Pequeño', 'Sala'), ('cuenco', '#C9934E', True)),
+               ('[Candelabro en vidrio]', 'Vidrio', '$89.900', ('Vidrio', 'Transparente', 'Pequeño', 'Comedor'), ('vela', '#DDE6E8', True))],
+              'Cómo elegir un candelabro', [EMBALAJE, ENVIOS])
+categoria_pag('navidad.html', 'Navidad y pesebres',
+              'Pesebres, faroles, ángeles, capillas y bolas de nieve para armar la Navidad en casa.',
+              [('[Pesebre con ángeles]', 'Resina', '$449.900', ('Resina', 'Blanco', 'Grande', 'Sala'), ('figura', '#F4F2EE')),
+               ('[Bola de nieve navideña]', 'Resina', '$14.900', ('Resina', 'Transparente', 'Pequeño', 'Sala'), ('esfera', '#DDE6E8', True)),
+               ('[Farol navideño con pesebre]', 'Plástico', '$179.900', ('Plástico', 'Rojo', 'Mediano', 'Entrada'), ('tarro', '#7A2E36'))],
+              'Dónde armar el pesebre', [EMBALAJE, ENVIOS])
+categoria_pag('bolsos-y-sombrillas.html', 'Bolsos y sombrillas',
+              'Bolsos plegables y paraguas para llevar en el día a día.',
+              [('[Bolso plegable]', 'Poliéster y PVC', '$10.900', ('Poliéster', 'Azul', 'Mediano', 'Entrada'), ('bolso', '#6E7F68')),
+               ('[Paraguas plegable]', 'Hierro y poliéster', '$49.900', ('Poliéster', 'Negro', 'Mediano', 'Entrada'), ('bolso', '#3E3A36'))],
+              'Cómo elegir un bolso plegable', [ENVIOS])
+
 # ---------------------------------------------------------------- Toda la tienda y Precios especiales
 # Las piezas de Jarrones y recipientes se escriben en construir_paginas.py con tarjeta(); aquí van como datos para la tienda
 JARRONES = [('Jarrón de cerámica blanca con asas', 'Cerámica · ' + CH, '$189.900', ('Cerámica', 'Blanco', 'Mediano', 'Entrada'), ('anfora', '#F1EEE8'), {'sello': True, 'href': 'ficha-producto.html'}),
@@ -156,7 +175,7 @@ TODAS[:0] = [pz for pz in JARRONES if pz[0] not in [x[0] for x in TODAS]]
 CATS_TIENDA = ('  <nav class="subcats" aria-label="Categorías de la tienda">'
                + ''.join('<a href="%s">%s</a>' % (u, t) for t, u in [('Porcelanas y figuras', 'porcelanas.html'), ('Jarrones y recipientes', 'categoria.html'),
                                                                      ('Flores artificiales', 'flores-artificiales.html'), ('Mesa', 'mesa.html'), ('Centros de mesa', 'centros-de-mesa.html'),
-                                                                     ('Esculturas pequeñas', 'esculturas.html'), ('Decoraciones del hogar', 'decoracion.html'), ('Lámparas', 'lamparas.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html')])
+                                                                     ('Esculturas pequeñas', 'esculturas.html'), ('Decoraciones del hogar', 'decoracion.html'), ('Lámparas', 'lamparas.html'), ('Candelabros y portavelas', 'candelabros.html'), ('Navidad y pesebres', 'navidad.html'), ('Bolsos y sombrillas', 'bolsos-y-sombrillas.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html')])
                + '</nav>')
 categoria_pag('tienda.html', 'Todos los artículos',
               'Porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas para decorar su casa, con envío a todo Colombia. En cada pieza encuentra el material, las medidas y el origen.',
