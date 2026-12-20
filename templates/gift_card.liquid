@@ -11,7 +11,7 @@
   <main class="ancho" style="padding:var(--s7) var(--s4);max-width:560px">
     <img src="{{ 'marca-logo-tinta.svg' | asset_url }}" width="160" height="117" alt="{{ shop.name | escape }}">
     <h1 style="margin:var(--s5) 0 var(--s3)">{{ 'tarjeta_regalo.titulo' | t }}</h1>
-    <p style="font-size:2rem">{{ gift_card.balance | money }}</p>
+    <p style="font-size:2rem">{{ gift_card.balance | money_without_trailing_zeros }}</p>
     {%- if gift_card.expired or gift_card.enabled == false -%}<p>{{ 'tarjeta_regalo.vencida' | t }}</p>{%- endif -%}
     <p>{{ 'tarjeta_regalo.codigo' | t }} <b>{{ gift_card.code | format_code }}</b></p>
     <div id="qr" data-identifier="{{ gift_card.qr_identifier }}" style="margin:var(--s4) 0"></div>

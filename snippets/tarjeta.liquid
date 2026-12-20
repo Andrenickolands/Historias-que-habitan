@@ -84,9 +84,9 @@
     {%- if estilo == 'tarjeta' -%}<p class="meta">{{ material | escape }}</p>{%- elsif estilo == 'estante' -%}<span class="meta">{{ material | escape }}</span>{%- endif -%}
     {%- capture precio -%}
       {%- if en_oferta -%}
-        <span class="oculto-visual">{{ 'piezas.ahora' | t }} </span><strong>{{ product.price | money }}</strong><span class="oculto-visual">. {{ 'piezas.antes' | t }} </span><s>{{ product.compare_at_price | money }}</s><span class="oferta"><span class="oculto-visual">. {{ 'piezas.precio_especial_pct' | t: pct: pct }} </span><span aria-hidden="true">−{{ pct }} %</span></span>
+        <span class="oculto-visual">{{ 'piezas.ahora' | t }} </span><strong>{{ product.price | money_without_trailing_zeros }}</strong><span class="oculto-visual">. {{ 'piezas.antes' | t }} </span><s>{{ product.compare_at_price | money_without_trailing_zeros }}</s><span class="oferta"><span class="oculto-visual">. {{ 'piezas.precio_especial_pct' | t: pct: pct }} </span><span aria-hidden="true">−{{ pct }} %</span></span>
       {%- else -%}
-        <strong>{% if product.price_varies %}{{ 'piezas.desde' | t }} {% endif %}{{ product.price | money }}</strong>
+        <strong>{% if product.price_varies %}{{ 'piezas.desde' | t }} {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>
       {%- endif -%}
     {%- endcapture -%}
     {%- if estilo == 'tarjeta' -%}<p class="precio">{{ precio }}</p>{%- elsif estilo == 'nueva' -%}<span class="nuevo-precio">{{ precio }}</span>{%- else -%}<span class="precio">{{ precio }}</span>{%- endif -%}

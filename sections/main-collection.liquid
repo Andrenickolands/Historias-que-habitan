@@ -57,8 +57,8 @@
               <legend>{{ filtro.label | escape }}</legend>
               {%- case filtro.type -%}
                 {%- when 'price_range' -%}
-                  <label>{{ 'coleccion.desde' | t }} <input type="number" name="{{ filtro.min_value.param_name }}" value="{{ filtro.min_value.value | money_without_currency | remove: '.' }}" min="0" inputmode="numeric"></label>
-                  <label>{{ 'coleccion.hasta' | t }} <input type="number" name="{{ filtro.max_value.param_name }}" value="{{ filtro.max_value.value | money_without_currency | remove: '.' }}" min="0" inputmode="numeric"></label>
+                  <label>{{ 'coleccion.desde' | t }} <input type="number" name="{{ filtro.min_value.param_name }}" value="{%- if filtro.min_value.value != nil -%}{{ filtro.min_value.value | divided_by: 100 }}{%- endif -%}" min="0" inputmode="numeric"></label>
+                  <label>{{ 'coleccion.hasta' | t }} <input type="number" name="{{ filtro.max_value.param_name }}" value="{%- if filtro.max_value.value != nil -%}{{ filtro.max_value.value | divided_by: 100 }}{%- endif -%}" min="0" inputmode="numeric"></label>
                 {%- else -%}
                   {%- for valor in filtro.values -%}
                     <label class="casilla"><input type="checkbox" name="{{ valor.param_name }}" value="{{ valor.value }}"{% if valor.active %} checked{% endif %}{% if valor.count == 0 and valor.active == false %} disabled{% endif %}><span>{{ valor.label | escape }} ({{ valor.count }})</span></label>
