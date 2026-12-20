@@ -109,7 +109,48 @@ def rutas_en_guion(js):
 # ---------------------------------------------------------------- Fotos y logo → assets/
 # Los videos no van en assets/ (18/12/2026): Shopify no asegura que acepte .mp4 ahí. Van en Contenido > Archivos.
 # Si en el editor no se elige ninguno, la portada usa los del prototipo (VIDEO_PREDETERMINADO, más abajo).
-CARPETAS = (('fotos/escenas', 'escena-'), ('fotos/recortes', 'recorte-'), ('fotos/piezas', 'pieza-'), ('marca', 'marca-'))
+CARPETAS = (('fotos/escenas', 'escena-'), ('fotos/recortes', 'recorte-'), ('fotos/piezas', 'pieza-'), ('marca', 'marca-'),
+            ('letras', 'letra-'))
+
+
+def medidas(src):
+    """Ancho y alto en píxeles de una foto del prototipo (webp, png, jpg o svg), para los atributos width y height: reservan
+    su lugar mientras carga. None si no es un archivo del prototipo o no se puede leer."""
+    ruta = os.path.join(PROTO, src.split('?')[0].split('#')[0])
+    if not os.path.isfile(ruta):
+        return None
+    with open(ruta, 'rb') as f:
+        b = f.read(65536)
+    try:
+        if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+            k = b[12:16]
+            if k == b'VP8X':
+                return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+            if k == b'VP8 ':
+                return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+            if k == b'VP8L':
+                v = int.from_bytes(b[21:25], 'little')
+                return (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+        if b[:8] == b'\x89PNG\r\n\x1a\n':
+            return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+        if b[:2] == b'\xff\xd8':
+            i = 2
+            while i + 9 < len(b):
+                if b[i] != 0xff:
+                    i += 1
+                    continue
+                m = b[i + 1]
+                if m in (0xc0, 0xc1, 0xc2):
+                    return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+                i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+        if ruta.endswith('.svg'):
+            s = b.decode('utf-8', 'ignore')
+            caja = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', s)
+            if caja:
+                return round(float(caja.group(1))), round(float(caja.group(2)))
+    except (ValueError, IndexError):
+        pass
+    return None
 
 
 def nombre_asset(src):
@@ -218,6 +259,8 @@ def copiar_recursos(salida):
 # ---------------------------------------------------------------- Estilos y guiones de los prototipos
 def bloques(pagina, que='style'):
     s = leer(os.path.join(PROTO, pagina))
+    # Las letras de la cabeza no van en los CSS: el tema las pone con snippets/letras.liquid (y correrían las posiciones [0], [1])
+    s = re.sub(re.escape(sitio.LETRAS_INI) + '.*?' + re.escape(sitio.LETRAS_FIN), '', s, flags=re.S)
     if que == 'style':
         return re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)
     return re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S)
@@ -313,6 +356,7 @@ def css_quiz(css):
 TEMA_CSS = r'''
 /* ===== Tema de Shopify (herramientas/construir_tema.py) ===== */
 .nota,.pendiente,.proto,.solo-proto{display:none!important}
+.mini img{display:block;width:100%;height:100%;object-fit:cover}   /* foto de la pieza en la hoja del carrito (20/12/2026) */
 .paginacion{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center;margin:var(--s6) 0;list-style:none;padding:0}
 .paginacion a,.paginacion span{display:inline-grid;place-content:center;min-width:44px;min-height:44px;padding:0 var(--s3);border:1px solid var(--perla);border-radius:2px;text-decoration:none}
 .paginacion [aria-current]{background:var(--tinta);color:var(--hueso);border-color:var(--tinta)}
@@ -384,7 +428,23 @@ class Conversor(HTMLParser):
         respaldo = "{{ '%s' | asset_url }}" % local if local else html.escape(src, quote=True)
         return (('{%%- if section.settings.%s -%%}{{ section.settings.%s | image_url: width: 1800 }}{%%- else -%%}%s{%%- endif -%%}' % (id_, id_, respaldo)),
                 ('{%%- if section.settings.%s.alt != blank -%%}{{ section.settings.%s.alt | escape }}{%%- else -%%}%s{%%- endif -%%}'
-                 % (id_, id_, html.escape(alt or '', quote=True))))
+                 % (id_, id_, html.escape(alt or '', quote=True))), id_, medidas(src) if local else None)
+
+    @staticmethod
+    def medidas_foto(id_, wh, a):
+        """Atributos de rendimiento de una foto del editor (19/12/2026). Con foto elegida: srcset con los anchos que tenga
+        (snippets/foto-srcset), para que el navegador pida al CDN de Shopify el tamaño que se ve según «sizes» y no siempre
+        1800 px; ancho y alto de la foto. Sin foto: ancho y alto del archivo del prototipo. Devuelve (pares, extra)."""
+        s = 'section.settings.' + id_
+        tamanos = '' if a.get('sizes') else (' sizes="auto, 100vw"' if a.get('loading') == 'lazy' else ' sizes="100vw"')
+        extra = '{%%- if %s %%} srcset="{%%- render \'foto-srcset\', foto: %s -%%}"%s{%% endif -%%}' % (s, s, tamanos)
+        if 'width' in a or 'height' in a:
+            return [], extra
+        if wh:
+            return [('width', '{%%- if %s -%%}{{ %s.width }}{%%- else -%%}%d{%%- endif -%%}' % (s, s, wh[0])),
+                    ('height', '{%%- if %s -%%}{{ %s.height }}{%%- else -%%}%d{%%- endif -%%}' % (s, s, wh[1]))], extra
+        # Respaldo remoto (foto de banco): sin medidas conocidas; las pone la foto propia cuando se elige
+        return [], extra.replace('{% endif -%}', ' width="{{ %s.width }}" height="{{ %s.height }}"{%% endif -%%}' % (s, s))
 
     # -- recorrido
     def handle_starttag(self, tag, attrs, vacio=False):
@@ -396,7 +456,12 @@ class Conversor(HTMLParser):
         if tag in FIJO:
             self.fijo += tag not in VACIOS and not vacio
         a = dict(attrs)
-        nuevos, extra = [], ''
+        nuevos, extra, sin_foto = [], '', None
+        # Foto de celular de un <picture> (dirección de arte: recorte 4:5 de la portada, 20/12/2026). Antes se perdía su srcset
+        # y el celular bajaba la foto 16:9 de escritorio. Va con el archivo del prototipo y solo mientras la sección no tenga foto
+        # propia: con foto elegida manda el srcset de esa foto (la <img> que sigue es la foto N+1 de la sección).
+        if tag == 'source' and a.get('srcset') and a.get('media') and not self.fijo:
+            sin_foto = 'foto%d' % (self.n_img + 1)
         if 'data-video' in a:       # portada: el video sale de los ajustes de video, no de videos/ del prototipo
             self.fuera.append(VIDEO_LIQUID)
             self.ajustes.extend(VIDEO_AJUSTES)
@@ -410,21 +475,30 @@ class Conversor(HTMLParser):
                 v = capas_tema(v)
             elif k in ('src', 'poster') and v and tag in ('img', 'source', 'video') and not v.startswith('{'):
                 if tag == 'img' and not self.fijo:
-                    src, alt = self.foto(v, a.get('alt'))
+                    src, alt, id_, wh = self.foto(v, a.get('alt'))
                     nuevos.append(('src', src))
                     nuevos.append(('alt', alt))
+                    pares, mas = self.medidas_foto(id_, wh, a)
+                    nuevos.extend(pares)
+                    extra += mas
                     continue
                 local = nombre_asset(v)
                 if local:
                     v = "{{ '%s' | asset_url }}" % local
             elif k == 'alt' and tag == 'img' and not self.fijo:
                 continue            # lo pone foto()
+            elif k == 'srcset' and sin_foto:
+                v = ', '.join(' '.join([("{{ '%s' | asset_url }}" % nombre_asset(c.split()[0])) if nombre_asset(c.split()[0]) else c.split()[0]] + c.split()[1:])
+                              for c in v.split(','))
             elif k in ('srcset', 'data-ref', 'data-clave'):
                 continue
             elif k == 'action' and v:
                 v = ruta(v)
             nuevos.append((k, v))
-        self.fuera.append('<%s%s%s%s>' % (tag, atributos(nuevos), extra, ' /' if vacio and self.fijo else ''))
+        etiqueta = '<%s%s%s%s>' % (tag, atributos(nuevos), extra, ' /' if vacio and self.fijo else '')
+        if sin_foto:
+            etiqueta = '{%%- unless section.settings.%s -%%}%s{%%- endunless -%%}' % (sin_foto, etiqueta)
+        self.fuera.append(etiqueta)
         if tag not in VACIOS and not vacio:
             self.pila.append((tag, clases))
 
@@ -622,7 +696,7 @@ def sin_rutas_del_prototipo(salida):
         for f in sorted(os.listdir(os.path.join(salida, carpeta))):
             if not f.endswith(('.liquid', '.json', '.css')):
                 continue
-            for m in re.finditer(r'''["'(=](?:\.\./)*(?:fotos|videos|marca)/[^"')\s]*''', leer(os.path.join(salida, carpeta, f))):
+            for m in re.finditer(r'''["'(=](?:\.\./)*(?:fotos|videos|marca|letras)/[^"')\s]*''', leer(os.path.join(salida, carpeta, f))):
                 malas.append('%s/%s: %s' % (carpeta, f, m.group(0)[1:]))
     if malas:
         raise SystemExit('Rutas del prototipo que Shopify no encuentra:\n  ' + '\n  '.join(malas))
@@ -637,6 +711,10 @@ def main():
         os.makedirs(p)
     copiar_fuente(salida)
     n = copiar_recursos(salida)
+    escribir(os.path.join(salida, 'snippets', 'letras.liquid'),   # las letras del manual desde assets/ (sitio.py · LETRAS)
+             '{%- comment -%} Generado por construir_tema.py desde sitio.py · LETRAS {%- endcomment -%}\n'
+             + sitio.letras(lambda a: "{{ 'letra-%s' | asset_url }}" % a,
+                            lambda a: "{{ 'letra-%s' | asset_url | preload_tag: as: 'font', type: 'font/woff2' }}" % a) + '\n')
     estilos(salida)
     r = inicio(salida) + paginas(salida)
     sin_rutas_del_prototipo(salida)

@@ -4,9 +4,10 @@ Las escenas son dibujos de ejemplo (arte.py); en producción cada una es una fot
 import io, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reintento  # noqa: F401,E402  reintenta escrituras bloqueadas por Windows
 from arte import arte, FORMAS
 from catalogo import estado as estado_pieza, pesos as pesos_cat, texto_pocas, texto_unidades
-from sitio import flechas, FLECHAS_CSS, FLECHAS_JS   # flechas comunes de las galerías que se deslizan de lado
+from sitio import flechas, FLECHAS_CSS, FLECHAS_JS, LETRAS   # flechas comunes de las galerías que se deslizan de lado
 import fotos   # fotos de ejemplo de cada colección (escenas/col-*)
 
 DEST = sys.argv[1]
@@ -159,9 +160,7 @@ PAGINA = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galería de colecciones · Historias que Habitan</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..600;1,500&family=Jost:wght@400..500&display=swap" rel="stylesheet">
+__LETRAS__
 <style>
 :root{
   --tinta:#312620; --cafe-humo:#705C51; --piedra:#BBB2A8; --perla:#CDC9C6; --hueso:#FBFAF9; --oatmeal:#E8DCC6; --suave:#F3F0ED;
@@ -348,7 +347,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
 
 paneles = '\n'.join('      ' + panel(i, c) for i, c in enumerate(COLECCIONES))
 FLECHAS_COL = flechas('pista-colecciones', 'colecciones', 960)
-html = (PAGINA.replace('%(paneles)s', paneles).replace('__FLECHAS__', FLECHAS_COL)
+html = (PAGINA.replace('__LETRAS__', LETRAS).replace('%(paneles)s', paneles).replace('__FLECHAS__', FLECHAS_COL)
         .replace('__FLECHAS_CSS__', FLECHAS_CSS).replace('__FLECHAS_JS__', FLECHAS_JS))
 io.open(os.path.join(DEST, 'galeria-colecciones.html'), 'w', encoding='utf-8', newline='\n').write(html)
 ids = re.findall(r' id="([^"]+)"', html)

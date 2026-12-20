@@ -1,0 +1,17 @@
+{%- comment -%}
+  Valor de srcset de una foto elegida en el editor (19/12/2026): los anchos que la foto tenga, para que el navegador pida al
+  CDN de Shopify solo el tamaño que se ve (según «sizes» de la etiqueta) en vez de 1800 px en todas las pantallas.
+  Uso (lo escribe herramientas/construir_tema.py): srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"
+{%- endcomment -%}
+{%- liquid
+  assign anchos = '360,540,720,900,1200,1500,1800' | split: ','
+  for a in anchos
+    assign n = a | plus: 0
+    if n <= foto.width or forloop.first
+      unless forloop.first
+        echo ', '
+      endunless
+      echo foto | image_url: width: n | append: ' ' | append: n | append: 'w'
+    endif
+  endfor
+-%}

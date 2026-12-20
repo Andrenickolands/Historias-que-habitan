@@ -203,8 +203,56 @@
   {%- endif -%}
 </div>
 
+{%- comment -%}
+  Hoja del carrito (20/12/2026): la misma de la ficha del prototipo (herramientas/plantillas/ficha-producto.html). Se abre al agregar
+  y con el ícono del carrito de la cabecera; la llena hqh-ficha.js con el carrito de Shopify. Recomendadas: dos piezas disponibles de
+  «Combínela con» (metacampo custom.combina_con, elegidas a mano en el admin); si no tiene, dos de su misma categoría.
+{%- endcomment -%}
+{%- liquid
+  assign recs = m.combina_con.value
+  if recs == blank and categoria
+    assign recs = categoria.products
+  endif
+-%}
+<dialog class="hoja" id="carrito-panel" aria-labelledby="t-carrito" data-agregada="{{ 'carrito.agregada' | t }}">
+  <div class="hoja-cab">
+    <h2 id="t-carrito" tabindex="-1">{{ 'carrito.titulo' | t }}</h2>
+    <button class="boton-icono" type="button" data-cerrar-carrito aria-label="{{ 'carrito.cerrar' | t }}">{% render 'icono', nombre: 'cerrar' %}</button>
+  </div>
+  <div class="gratis">
+    <p><span id="envio-texto"></span><span id="envio-pct">0 %</span></p>
+    <progress id="envio-barra" max="{{ settings.envio_gratis }}" value="0" aria-labelledby="envio-texto"></progress>
+  </div>
+  <div class="hoja-cuerpo">
+    <p id="carrito-vacio" style="margin:var(--s5) 0">{{ 'carrito.vacio' | t }}. <a href="{{ routes.collections_url }}">{{ 'carrito.ver_colecciones' | t }}</a></p>
+    <ul class="lineas" id="lineas" data-texto-quitar="{{ 'carrito.quitar' | t: nombre: '__N__' }}" data-texto-menos="{{ 'carrito.menos' | t: nombre: '__N__' }}" data-texto-mas="{{ 'carrito.mas' | t: nombre: '__N__' }}" data-cu="{{ 'carrito.c_u' | t }}" data-una="{{ 'carrito.n_piezas' | t: count: 1 }}" data-varias="{{ 'carrito.n_piezas' | t: count: 2 }}"></ul>
+    <div id="recomendadas" hidden>
+      <h3>{{ 'carrito.combinan' | t }}</h3>
+      <ul class="lineas">
+        {%- assign n_rec = 0 -%}
+        {%- for p in recs -%}
+          {%- if p.available and p.id != product.id and n_rec < 2 -%}
+            {%- assign n_rec = n_rec | plus: 1 -%}
+            {%- assign v = p.selected_or_first_available_variant -%}
+            <li>
+              <div class="mini">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 128 }}" alt="" width="64" height="64" loading="lazy">{%- endif -%}</div>
+              <div><strong>{{ p.title | escape }}</strong><span>{{ v.price | money }}</span></div>
+              <button class="boton secundario chico" type="button" data-rec="{{ p.title | escape }}" data-variante="{{ v.id }}" aria-label="{{ 'carrito.agregar_rec' | t: nombre: p.title | escape }}">{{ 'carrito.agregar' | t }}</button>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+  <p class="fila-subtotal" id="fila-subtotal" hidden><span>{{ 'carrito.subtotal' | t }} <span id="n-piezas"></span><small>{{ 'carrito.sin_envio' | t }}</small></span><strong id="subtotal"></strong></p>
+  <div class="pie-hoja">
+    <button class="enlace-boton" type="button" data-cerrar-carrito>{{ 'carrito.seguir' | t }}</button>
+    <a class="boton principal comprar" href="{{ routes.root_url }}checkout" id="pagar" hidden><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18"/></svg>{{ 'carrito.ir_a_pagar' | t }}</a>
+  </div>
+</dialog>
+
 <script type="application/json" id="datos-producto">{{ product | json }}</script>
-<script src="{{ 'hqh-ficha.js' | asset_url }}" defer></script>
+{%- comment -%} hqh-ficha.js va al final de layout/theme.liquid, después del carrito y del sitio (usa hqhCarrito; los tres con defer). {%- endcomment -%}
 
 {% schema %}
 {

@@ -9,6 +9,7 @@ Cada bloque se reemplaza entre sus marcadores; la primera vez usa los comentario
 import io, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reintento  # noqa: F401,E402  reintenta escrituras bloqueadas por Windows
 import arte as _arte
 from arte import arte
 from catalogo import estado as estado_pieza, texto_pocas, texto_unidades
@@ -259,8 +260,12 @@ body{overflow-x:clip}
 HERO_JS = '''<script>
 (function () {
   var raiz = document.documentElement;
-  function barra() { raiz.style.setProperty('--barra', (innerWidth - raiz.clientWidth) + 'px'); }
-  barra(); addEventListener('resize', barra);
+  // El ancho de la barra de desplazamiento se mide en el aviso del vigía (ResizeObserver), con la página ya maquetada, y se
+  // escribe solo si cambia (20/12/2026): leer clientWidth al cargar obligaba a maquetar la página entera (~0,8 s en celular x4).
+  // En celular la barra no ocupa ancho: vale 0px, como el respaldo del CSS, y la raíz no se toca.
+  var puesta = '0px';
+  function barra() { var v = (innerWidth - raiz.clientWidth) + 'px'; if (v !== puesta) { puesta = v; raiz.style.setProperty('--barra', v); } }
+  if ('ResizeObserver' in window) new ResizeObserver(barra).observe(raiz); else { barra(); addEventListener('resize', barra); }
   var captura = /[?&]captura/.test(location.search);
   var cel = !matchMedia('(min-width: 960px)').matches;
 
@@ -301,8 +306,14 @@ HERO_JS = '''<script>
     }
     pin.style.top = Math.min(alto, innerHeight - pin.offsetHeight) + 'px';
   };
-  ajustar(); addEventListener('resize', ajustar);
-  if (document.fonts) document.fonts.ready.then(ajustar);   // el alto del texto cambia cuando llegan las letras
+  // Medir obliga al navegador a maquetar toda la página. La escena está más abajo de la portada: se ajusta cuando se acerca
+  // (a una pantalla de distancia) y no mientras la página carga (19/12/2026: hasta 1 s de maquetación forzada medida en
+  // celular con CPU x4). Un cambio de tamaño o la llegada de las letras la dejan pendiente hasta entonces.
+  var cerca = !('IntersectionObserver' in window), porAjustar = true, parado = false;
+  var pedir = function () { porAjustar = true; if (cerca && !parado) { porAjustar = false; ajustar(); } };
+  if (!cerca) new IntersectionObserver(function (e) { cerca = e[0].isIntersecting; if (cerca && porAjustar) pedir(); }, { rootMargin: '100% 0px' }).observe(b);
+  pedir(); addEventListener('resize', pedir);
+  if (document.fonts) document.fonts.ready.then(pedir);   // el alto del texto cambia cuando llegan las letras
   var TRAMOS = __TRAMOS__;
   var MOV = {
     frase: [{ opacity: 0, translate: '-8px 0' }, { opacity: 1, translate: '0 0' }],
@@ -351,7 +362,7 @@ HERO_JS = '''<script>
       b.classList.add('con-capas');
     }).catch(function () {   // si una capa falla: la foto quieta, sin fijar y con las frases
       b.classList.remove('con-mov'); pin.style.top = ''; escena.style.height = escena.style.aspectRatio = '';
-      removeEventListener('resize', ajustar);
+      removeEventListener('resize', pedir); parado = true;
       manual.length = 0;   // sin esto, el scroll volvía a mover las animaciones canceladas y las frases quedaban ocultas
       (b.getAnimations ? b.getAnimations({ subtree: true }) : []).forEach(function (a) { a.cancel(); });
     });
@@ -1137,7 +1148,8 @@ CIERRE_CSS = """/* 14 · Cierre: repisas llenas de piezas a todo el ancho (el «
 
 t = io.open(ARCHIVO, encoding='utf-8').read()
 # Tokens de movimiento que usan la galería y la estantería
-if '--curva:' not in t.split('</style>')[0]:
+_raiz = t[t.index(':root{'):t.index('}', t.index(':root{'))]   # el bloque de tokens (el primer <style> ahora es el de las letras)
+if '--curva:' not in _raiz:
     t = t.replace('  --titulo:"Cormorant Garamond"', '  --dur:200ms; --curva:cubic-bezier(.2,.7,.2,1);\n  --titulo:"Cormorant Garamond"', 1)
 t = bloque(t, 'estante', ESTANTE_CSS, '/* 7 · Estantería */', '/* 8 · Nosotros */', css=True)
 t = bloque(t, 'estante', ESTANTE_HTML, '  <!-- 7 -->\n', '  <!-- 8 -->')

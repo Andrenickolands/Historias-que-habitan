@@ -1,28 +1,14 @@
 import io, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arte import arte
-import time
-# Windows a veces bloquea un archivo un instante (antivirus o indexador) y la escritura falla con OSError 22: se reintenta
-_abrir = io.open
-def _abrir_con_reintento(archivo, modo='r', *a, **k):
-    if 'w' not in modo:
-        return _abrir(archivo, modo, *a, **k)
-    for intento in range(6):
-        try:
-            return _abrir(archivo, modo, *a, **k)
-        except OSError:
-            if intento == 5:
-                raise
-            time.sleep(.25)
-io.open = _abrir_con_reintento
+import reintento  # noqa: F401  Windows bloquea a veces un archivo recién escrito: io.open reintenta las escrituras
 from catalogo import estado as estado_pieza, pct as pct_pieza, pesos as pesos_cat, texto_pocas, texto_unidades
 # Cabecera, menú, pie con boletín y favoritos: una sola fuente para todas las páginas
 from sitio import cabecera as cabecera_sitio, FOOTER as PIE_SITIO, EXTRAS as EXTRAS_SITIO, SITIO_CSS, SITIO_JS, sincronizar, CORAZON as CORAZON_SITIO, \
-    ENVIO_GRATIS as ENVIO_GRATIS_SITIO, AVISO_COMUN
+    ENVIO_GRATIS as ENVIO_GRATIS_SITIO, AVISO_COMUN, LETRAS as LETRAS_SITIO
 dest = sys.argv[1]
 
-FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-           '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..600;1,500&family=Jost:wght@400..500&display=swap" rel="stylesheet">')
+FUENTES = LETRAS_SITIO   # letras servidas desde la tienda (sitio.py)
 
 WA_ICONO = ('<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.85L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/>'
             '<path d="M9.2 8.6c-.3 2.9 2.3 5.8 5.3 6.2l1-1.3-1.7-1-.7.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.7-1-1.7z"/></svg>')

@@ -9,6 +9,7 @@ Qué hace en cada página:
 - La galería de cada ficha: foto principal, la pieza en un ambiente, el detalle y la escala.
 - El inicio: la escena de Lo nuevo, la temporada, Nosotros y el cierre a todo el ancho.
 - Las notas «[FOTO: …]» que ya tienen foto quedan marcadas para ocultarse en la vista para el cliente.
+- Las letras: el bloque de sitio.LETRAS en la cabeza, en lugar del enlace a Google Fonts.
 """
 import glob
 import io
@@ -18,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fotos  # noqa: E402
+from sitio import poner_letras  # noqa: E402  letras servidas desde la tienda, en todas las páginas
 
 SVG_ARTE = re.compile(r'<svg class="arte"[^>]*>.*?</svg>', re.S)
 HREF = re.compile(r'<a\s[^>]*?href="([^"#?]*)')
@@ -286,7 +288,7 @@ def correr(dest):
         if archivo.startswith('_'):
             continue
         html = io.open(ruta, encoding='utf-8').read()   # primero se lee: abrir para escribir vacía el archivo
-        nuevo = pasar(html, archivo)
+        nuevo = poner_letras(pasar(html, archivo))
         if nuevo != html:
             io.open(ruta, 'w', encoding='utf-8', newline='\n').write(nuevo)
             cambiadas += 1

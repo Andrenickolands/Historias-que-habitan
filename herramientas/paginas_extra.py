@@ -786,7 +786,7 @@ const distancia = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_,
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
 const coincide = (palabra, texto) => texto.split(' ').some(t => t.startsWith(palabra) || (palabra.length > 3 && distancia(palabra, t.slice(0, Math.max(palabra.length, t.length))) <= (palabra.length > 6 ? 2 : 1)));
 const buscar = q => { const ps = limpio(q).split(' ').filter(Boolean); return ps.length ? PIEZAS.filter(p => ps.every(w => coincide(w, limpio(p.nombre + ' ' + p.cat)))) : []; };
-const $ = id => document.getElementById(id), pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
+const $ = id => document.getElementById(id), pesos = (f => n => '$' + f.format(n))(new Intl.NumberFormat('es-CO'));
 const fila = (p, clase) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = p.url || '/pieza/ejemplo'; if (!p.url) a.dataset.proto = '';
   if (clase) { const n = document.createElement('span'), c = document.createElement('span'); n.textContent = p.nombre; c.textContent = p.cat; a.append(n, c); }
   else { const n = document.createElement('strong'), b = document.createElement('b'), c = document.createElement('span'); n.textContent = p.nombre; b.textContent = pesos(p.precio); c.textContent = p.cat; a.append(n, b, c);
@@ -830,7 +830,7 @@ nueva('carrito.html', 'Su carrito', 'Revise las piezas de su carrito antes de pa
     <p class="firma tras-pagar">Compra como invitado: no necesita crear cuenta.</p>
     <p class="seguir"><a class="enlace" href="categoria.html">Seguir mirando</a></p>
   </div>''', guion=r'''<script>
-const $ = id => document.getElementById(id), pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n), GRATIS = hqhCarrito.GRATIS;
+const $ = id => document.getElementById(id), pesos = (f => n => '$' + f.format(n))(new Intl.NumberFormat('es-CO')), GRATIS = hqhCarrito.GRATIS;
 let carro = hqhCarrito.leer();
 // [PROTOTIPO] carrito.html?ejemplo muestra un carrito de ejemplo si está vacío (para capturas y presentaciones)
 if (!carro.length && new URLSearchParams(location.search).has('ejemplo'))

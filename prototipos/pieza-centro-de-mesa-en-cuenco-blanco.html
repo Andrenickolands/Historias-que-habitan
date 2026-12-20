@@ -8,9 +8,13 @@
 <title>[EJEMPLO] [Centro de mesa en cuenco blanco] · Historias que Habitan</title>
 <meta name="description" content="Centro de mesa en cuenco blanco, de látex y cerámica. $149.900. Envíos a todo Colombia.">
 <script type="application/ld+json" id="datos-producto">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Centro de mesa en cuenco blanco","brand":{"@type":"Brand","name":"Historias que Habitan"},"category":"Centros de mesa","offers":{"@type":"Offer","priceCurrency":"COP","price":"149900","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"},"material":"Látex y cerámica","color":"Blanco"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"inicio.html"},{"@type":"ListItem","position":2,"name":"Centros de mesa","item":"centros-de-mesa.html"},{"@type":"ListItem","position":3,"name":"Centro de mesa en cuenco blanco"}]}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..600;1,500&family=Jost:wght@400..500&display=swap" rel="stylesheet">
+<!-- letras:ini -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 600;font-display:swap;src:url(letras/cormorant-garamond-500-600.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(letras/cormorant-garamond-italica-500.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400 500;font-display:swap;src:url(letras/jost-400-500.woff2) format("woff2")}
+</style>
+<!-- letras:fin -->
 <link rel="expect" blocking="render" href="#fotos">
 <script>addEventListener('pagereveal', e => { document.documentElement.dataset.transicion = e.viewTransition ? 'si' : 'no'; if (e.viewTransition) { e.viewTransition.ready.catch(() => {}); e.viewTransition.finished.catch(() => {}); } });</script>
 <style>
@@ -861,7 +865,7 @@ button.flecha:focus-visible .flecha-tip{opacity:1}
 /* Carrito común (herramientas/sitio.py): monto del envío gratis, carrito guardado en el navegador y aviso de cuánto falta */
 window.hqhCarrito = (() => {
   const CLAVE = 'hqh-carrito', GRATIS = 150000;
-  const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
+  const pesos = (f => n => '$' + f.format(n))(new Intl.NumberFormat('es-CO'));   // un solo formateador: crear uno por llamada era lento
   const leer = () => { try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
   const guardar = c => { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {} };
   const piezas = c => c.reduce((t, x) => t + (x.cantidad || 0), 0);
@@ -1317,7 +1321,7 @@ window.hqhCarrito = (() => {
 <script>
 /* Prototipo de diseño. En producción, precio, existencias y variantes llegan en el HTML del servidor. */
 const $ = id => document.getElementById(id);
-const pesos = n => '$' + new Intl.NumberFormat('es-CO').format(n);
+const pesos = (f => n => '$' + f.format(n))(new Intl.NumberFormat('es-CO'));   // un solo formateador: crear uno por llamada era lento
 const anunciar = t => { $('anuncio').textContent = ''; requestAnimationFrame(() => $('anuncio').textContent = t); };
 const track = (event, datos) => (window.dataLayer = window.dataLayer || []).push({ event, ...datos });
 const WHATSAPP = '573015278569'; // +57 301 527 8569 (Políticas HqH v0.5, 15/12/2026)
@@ -1381,7 +1385,8 @@ if (minis && minis.children.length && wa) {
   addEventListener('resize', pedir);
   minis.addEventListener('scroll', pedir, { passive: true });
   wa.addEventListener('transitionend', pedir);
-  pedir();
+  // La primera revisión, ya pintado el primer cuadro: leer antes obligaba a maquetar toda la página de golpe (~1,9 s con CPU ×4, 20/12/2026)
+  requestAnimationFrame(() => setTimeout(revisar));
 }
 /* En escritorio las fotos van en columna y no se pasan con flechas: la lista deja de ser una parada de Tab */
 const escritorio = matchMedia('(min-width:960px)');
@@ -1547,8 +1552,9 @@ pintarCarrito();
   const FESTIVOS = ['2026-12-08', '2026-12-25', '2027-01-01', '2027-01-11', '2027-03-22', '2027-03-25', '2027-03-26', '2027-05-01'];
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const habiles = n => { const d = new Date(); d.setHours(12, 0, 0, 0); for (let k = 0; k < n;) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 && !FESTIVOS.includes(iso(d))) k++; } return d; };
-  const dia = d => d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric' }).replace(',', '');
-  const mes = d => d.toLocaleDateString('es-CO', { month: 'long' });
+  const fDia = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric' }), fMes = new Intl.DateTimeFormat('es-CO', { month: 'long' });
+  const dia = d => fDia.format(d).replace(',', '');
+  const mes = d => fMes.format(d);
   const a = habiles(2), b = habiles(5);
   $('entrega-fechas').textContent = a.getMonth() === b.getMonth() ? `entre el ${dia(a)} y el ${dia(b)} de ${mes(b)}` : `entre el ${dia(a)} de ${mes(a)} y el ${dia(b)} de ${mes(b)}`;
 }
@@ -1574,9 +1580,14 @@ pintarCierre();
 }
 /* Escritorio: el bloque de compra queda fijo junto a las fotos; si es más alto que la pantalla, se fija por abajo */
 {
+  // Su alto llega en el aviso del vigía (ResizeObserver), cuando la página ya está maquetada, y la variable va en el bloque y
+  // solo cuando cambia (20/12/2026): leer offsetHeight al cargar obligaba a maquetar la página entera, y escribir la variable
+  // en la raíz recalculaba el estilo de toda la página con cada foto o letra que llegaba (hasta 5 s de CPU en celular x4).
   const c = document.querySelector('.compra');
-  const fijar = () => document.documentElement.style.setProperty('--compra-top', Math.min(88, innerHeight - c.offsetHeight - 24) + 'px');
-  fijar(); addEventListener('resize', fijar); new ResizeObserver(fijar).observe(c);
+  let alto = 0, puesto = '';
+  const fijar = () => { const v = Math.min(88, innerHeight - alto - 24) + 'px'; if (v !== puesto) { puesto = v; c.style.setProperty('--compra-top', v); } };
+  new ResizeObserver(([e]) => { alto = e.borderBoxSize ? e.borderBoxSize[0].blockSize : c.offsetHeight; fijar(); }).observe(c);
+  addEventListener('resize', fijar);
 }
 /* Un enlace a una sección plegada (envíos, cambios) la abre */
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1); for (let d = id && document.getElementById(id); d; d = d.parentElement && d.parentElement.closest('details')) if (d.tagName === 'DETAILS') d.open = true; });
@@ -1636,8 +1647,11 @@ $('controles-3d').addEventListener('click', e => { const b = e.target.closest('[
 {
   const barra = $('barra-compra'), raiz = document.documentElement;
   $('nombre-barra').textContent = document.querySelector('h1').textContent;
-  const medir = () => raiz.style.setProperty('--alto-barra', barra.offsetHeight + 'px');
-  medir(); addEventListener('resize', medir);
+  let altoBarra = '';   // como el bloque de compra: el alto llega en el aviso del vigía y se escribe solo si cambia
+  new ResizeObserver(([e]) => {
+    const v = Math.round(e.borderBoxSize ? e.borderBoxSize[0].blockSize : barra.offsetHeight) + 'px';
+    if (v !== altoBarra) { altoBarra = v; raiz.style.setProperty('--alto-barra', v); }
+  }).observe(barra);
   let pasada = false, cierre = false;
   const pintar = () => { const ver = pasada && !cierre; barra.classList.toggle('visible', ver); raiz.classList.toggle('con-barra', ver); };
   new IntersectionObserver(([z]) => { pasada = !z.isIntersecting && z.boundingClientRect.top < 0; pintar(); }).observe($('form-compra'));   // solo al bajar
@@ -1941,6 +1955,20 @@ document.addEventListener('click', e => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const modo = () => quieto.matches ? 'auto' : 'smooth';
   const desliza = p => p.scrollWidth - p.clientWidth > 1 && /auto|scroll/.test(getComputedStyle(p).overflowX);
+  // Medidas en dos tiempos (19/12/2026): un solo vigía (ResizeObserver) lee todas las filas y después escribe clases, flechas
+  // y su altura. Leer una medida justo después de escribir obliga al navegador a maquetar la página otra vez; con varias filas,
+  // y mientras llegan fotos y letras, eso sumaba hasta 1 s de maquetación forzada en el inicio (celular, CPU x4). El vigía avisa
+  // después de maquetar, así que leer ahí no cuesta otra maquetación; al desplazarse solo se lee la posición.
+  // Cada fila va aislada: si una falla, el error sale en la consola y las demás se actualizan igual.
+  const tareas = new Map();
+  const aparte = f => { try { return f(); } catch (e) { setTimeout(() => { throw e; }); return aparte; } };
+  const medir = lista => { const v = lista.map(t => aparte(t.leer)); lista.forEach((t, i) => { if (v[i] !== aparte) aparte(() => t.escribir(v[i])); }); };
+  const vigia = 'ResizeObserver' in window && new ResizeObserver(es => medir(es.flatMap(e => tareas.get(e.target) || [])));
+  const vigilar = (p, t) => {
+    if (!tareas.has(p)) { tareas.set(p, []); if (vigia) vigia.observe(p); }
+    tareas.get(p).push(t);
+    if (!vigia) medir([t]);
+  };
   const puestos = p => {   // dónde empieza cada tarjeta, medido desde la primera
     const li = p.querySelectorAll(':scope > li');
     return li.length ? [...li].map(x => x.offsetLeft - li[0].offsetLeft) : [0];
@@ -1953,9 +1981,7 @@ document.addEventListener('click', e => {
 
   function arrastrar(p) {
     let x0 = 0, s0 = 0, xa = 0, ta = 0, v = 0, activo = false, movio = false;
-    const marca = () => p.classList.toggle('arrastrable', desliza(p));
-    if ('ResizeObserver' in window) new ResizeObserver(marca).observe(p);
-    marca();
+    vigilar(p, { leer: () => desliza(p), escribir: si => { if (p.classList.contains('arrastrable') !== si) p.classList.toggle('arrastrable', si); } });
     p.addEventListener('dragstart', e => e.preventDefault());
     p.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0 || !desliza(p)) return;
@@ -1996,7 +2022,12 @@ document.addEventListener('click', e => {
     });
     const vuelta = () => p.children[orig.length].offsetLeft - orig[0].offsetLeft;
     copiar();
-    while (p.children.length < orig.length * 5 && p.scrollWidth - p.clientWidth < vuelta()) copiar();
+    // Si la fila no alcanza a correr una vuelta entera, faltan copias (cada una suma una vuelta). Se cuentan en el aviso del
+    // vigía, con la página ya maquetada (20/12/2026): medir aquí al cargar obligaba a maquetar la página entera (~1 s, celular x4).
+    vigilar(p, {
+      leer: () => { const w = vuelta(), falta = w - (p.scrollWidth - p.clientWidth); return w > 0 && falta > 0 ? Math.ceil(falta / w) : 0; },
+      escribir: n => { for (let i = 0; i < n && p.children.length < orig.length * 5; i++) copiar(); }
+    });
     p.classList.add('en-bucle');
     // Quieta en una punta, la fila salta a la vuelta idéntica: el salto no se ve y siempre se puede seguir
     let espera = 0;
@@ -2061,20 +2092,34 @@ document.addEventListener('click', e => {
       b.setAttribute('aria-disabled', fin);
       if (fin && document.activeElement === b) otra.focus({ preventScroll: true });
     };
-    const centrar = () => {   // con data-centro, las flechas quedan a media altura de la foto (o a data-centro-en de su alto)
+    const centro = () => {   // con data-centro, las flechas quedan a media altura de la foto (o a data-centro-en de su alto)
       const m = p.dataset.centro && p.querySelector(p.dataset.centro);
-      if (!m) return;
+      if (!m) return null;
       const a = m.getBoundingClientRect(), b = caja.getBoundingClientRect(), en = parseFloat(p.dataset.centroEn) || .5;
-      caja.style.setProperty('--fl-centro', Math.round(a.top - b.top + a.height * en) + 'px');
+      return Math.round(a.top - b.top + a.height * en) + 'px';
     };
-    let pendiente = false;
-    const estado = () => {
+    let puede = false, max = 0, pendiente = false;
+    const flechasEn = x => {
+      marcar(antes, despues, !vuelta && x < 2);
+      marcar(despues, antes, !vuelta && x > max - 2);
+    };
+    vigilar(p, {
+      leer: () => { const si = desliza(p); return { si, max: p.scrollWidth - p.clientWidth, x: p.scrollLeft, c: si && !caja.hidden ? centro() : null }; },
+      escribir: m => {
+        puede = m.si; max = m.max;
+        if (caja.hidden !== !puede) caja.hidden = !puede;
+        if (!puede) return;
+        flechasEn(m.x);
+        const c = m.c !== null ? m.c : centro();   // recién mostradas, se miden aquí (pasa una vez)
+        if (c !== null && caja.style.getPropertyValue('--fl-centro') !== c) caja.style.setProperty('--fl-centro', c);
+      }
+    });
+    const estado = () => {   // al desplazarse: solo la posición; las medidas las trae el vigía
       pendiente = false;
-      caja.hidden = !desliza(p);
-      if (caja.hidden) return;
-      const max = p.scrollWidth - p.clientWidth;
-      marcar(antes, despues, !vuelta && p.scrollLeft < 2);
-      marcar(despues, antes, !vuelta && p.scrollLeft > max - 2);
+      if (!puede) return;
+      const x = p.scrollLeft;
+      if (x > max - 2) max = p.scrollWidth - p.clientWidth;   // cerca del final, por si la fila creció
+      flechasEn(x);
     };
     // A dónde va la fila tras un clic: mientras se desliza, el siguiente clic cuenta desde ahí y no desde donde va pasando,
     // así dos clics rápidos avanzan dos pasos. Se olvida al llegar, cuando la fila se queda quieta 150 ms, cuando la toman
@@ -2105,8 +2150,6 @@ document.addEventListener('click', e => {
       if (b.getAttribute('aria-disabled') !== 'true') ir(dir);
     }));
     p.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(estado); } }, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(() => { estado(); centrar(); }).observe(p);
-    estado(); centrar();
     if (vuelta && 'pasaSolo' in p.dataset) pasaSolo(p, vuelta);
   });
 })();

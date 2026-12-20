@@ -139,7 +139,14 @@
     "invitado": "Compra como invitado: no necesita crear cuenta.",
     "seguir": "Seguir mirando",
     "agregado": "Agregó la pieza al carrito.",
-    "no_agregado": "No pudimos agregar la pieza. Intente de nuevo."
+    "no_agregado": "No pudimos agregar la pieza. Intente de nuevo.",
+    "agregada": "Agregada al carrito",
+    "cerrar": "Cerrar el carrito",
+    "combinan": "Combinan con esta pieza",
+    "agregar": "Agregar",
+    "agregar_rec": "Agregar {{ nombre }} al carrito",
+    "sin_envio": "Sin el envío",
+    "ver_carrito": "Ver el carrito"
   },
   "busqueda": {
     "titulo": "Buscar en la tienda",
