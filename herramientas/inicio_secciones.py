@@ -540,7 +540,7 @@ CATS = [('Porcelanas y figuras', 'Figuras y piezas para la repisa', 'Ver porcela
         ('Bolsos y sombrillas', 'Para llevar todos los días', 'Ver bolsos y sombrillas', 'bolsos-y-sombrillas.html', ('bolso', '#6E7F68', False))]
 TONOS_CAT = ['#E8DCC6', '#E4D7CC', '#E9E3DC', '#F1E4C9', '#DDD5CA', '#EAD9CF', '#E6E0D4', '#E4DDD2', '#EBDAD6', '#DFE3DA']
 VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
-    <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Con el scroll (escritorio): los arcos llegan de lado, uno tras otro; se levantan al pasar o enfocar</span><span>7 recortes ≈ 25 KB · 0 KB de JavaScript</span></p>
+    <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Una sola fila que se desliza de lado, con flechas, también en escritorio (20/12/2026)</span><span>Con el scroll (escritorio): los arcos llegan de lado, uno tras otro; se levantan al pasar o enfocar</span></p>
     <div class="cab-vitrina">
       <div><h2 class="t" id="s6">Elija por tipo de pieza</h2>
       <p class="apoyo">En cada una puede buscar por material, color y tamaño.</p></div>
@@ -556,11 +556,13 @@ VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
     '      <li style="--tono:%s;--i:%d"><a href="%s"><span class="arco"><span class="arco-t">%s</span><span class="arco-d">%s</span><span class="arco-img">%s</span></span><span class="arco-cta">%s</span></a></li>\n'
     % (TONOS_CAT[i], i, href, n, d, arte(*dib), cta) for i, (n, d, cta, href, dib) in enumerate(CATS))
 
-VITRINA_HTML = VITRINA_HTML.replace('__FLECHAS__', _sitio.flechas('pista-categorias', 'categorías', 960))
+VITRINA_HTML = VITRINA_HTML.replace('__FLECHAS__', _sitio.flechas('pista-categorias', 'categorías'))
 
-VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio: los diez en dos filas de cinco (20/12/2026: llegaron
-   del inventario Candelabros y portavelas, Navidad y pesebres, y Bolsos y sombrillas).
-   Celular: pasan de lado (en un carrusel la entrada ligada al scroll no avanza, así que ahí no se anima). */
+VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Diez arcos (20/12/2026: llegaron del inventario Candelabros y
+   portavelas, Navidad y pesebres, y Bolsos y sombrillas) en una sola fila que se desliza de lado, con flechas, en celular
+   y en escritorio (pedido del negocio el 20/12/2026; antes, en escritorio, eran dos filas de cinco). En escritorio se ven
+   cinco y un borde del sexto, para que se note que hay más. En celular no se anima (en un carrusel la entrada ligada al
+   scroll no avanza). */
 .cab-vitrina{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s2) var(--s5)}
 .arcos-cat{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s5) calc(var(--s4) * -1) 0;padding:var(--s4) var(--s4) var(--s2);scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
 .arcos-cat li{flex:0 0 44%;scroll-snap-align:start}
@@ -579,7 +581,9 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Escritorio:
 @media (prefers-reduced-motion:reduce){.ver-todo a{transition:none}}
 .arcos-cat .arco-t{font-size:1.125rem}
 @media (min-width:960px){
-  .arcos-cat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5) var(--s3);overflow:visible;margin:var(--s5) 0 0;padding:0}
+  .arcos-cat{margin:var(--s5) 0 0;padding:var(--s4) 0 var(--s2);scroll-padding:0}
+  .arcos-cat li{flex:0 0 calc((100% - 5 * var(--s3)) / 5.35)}
+  #pista-categorias ~ .flechas{--fl-centro:176px;--fl-x:max(-22px, calc((100% - 100vw + var(--barra,0px)) / 2 + 4px))}
   .arcos-cat .arco{height:320px;padding:var(--s6) var(--s2) 0}
   .arcos-cat .arco-t{font-size:1.125rem}
   .arcos-cat .arco-d{font-size:.75rem}

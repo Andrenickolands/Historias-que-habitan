@@ -140,6 +140,13 @@
   </div>
 </dialog>
 
+{%- comment -%} La cabecera queda fija arriba al bajar por la página (20/12/2026, como en el prototipo). Shopify la envuelve en
+  el div de la sección, que mide lo mismo que su contenido, y «sticky» no tenía hacia dónde moverse: sin la caja del div,
+  la cabecera se pega al cuerpo de la página y los atajos de celular de abajo siguen pasando con el scroll. {%- endcomment -%}
+{% stylesheet %}
+.seccion-cabecera{display:contents}
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Cabecera",
