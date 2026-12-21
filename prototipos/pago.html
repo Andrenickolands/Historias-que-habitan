@@ -278,6 +278,11 @@ p,li,dd{text-wrap:pretty}
 .estanteria .tarjeta .foto:has(> .sin-fondo){overflow:visible;background:none;min-height:0}
 .estanteria .tarjeta .foto:has(> .sin-fondo) > .foto-img{display:none}
 .estanteria .tarjeta .sin-fondo{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+/* Sin recorte ni dibujo (la tienda en Shopify mientras las piezas no tienen recorte, 20/12/2026): la foto, con su fondo,
+   se apoya en la repisa como un cuadro. La caja no recorta, porque la repisa cuelga debajo de ella y quedaba oculta; por
+   eso aquí la foto no se acerca al pasar el cursor (se saldría de su caja): basta el subrayado del nombre. */
+.estanteria .tarjeta .foto:not(:has(> .sin-fondo)){overflow:visible}
+.estanteria .tarjeta a:hover .foto:not(:has(> .sin-fondo)) > .foto-img{scale:none}
 .sin-fondo .recorte-img{position:relative;z-index:1;display:block;width:auto;height:86%;max-width:100%;object-fit:contain;object-position:50% 100%;translate:0 7px}
 /* Lo nuevo y el cierre: la escena es una foto */
 .nuevo-escena:has(> .escena-img){background:var(--mocha)}
