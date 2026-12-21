@@ -78,7 +78,9 @@
       </select>
       <noscript><button class="boton secundario" type="submit">{{ 'coleccion.ordenar' | t }}</button></noscript>
     </form>
-    <div class="estado-lista"><p id="cuenta" role="status">{{ 'coleccion.n_piezas' | t: count: collection.products_count }}</p></div>
+    <div class="estado-lista"><p id="cuenta" role="status">{{ 'coleccion.n_piezas' | t: count: collection.products_count }}</p><div class="vistas" role="group" aria-label="Ver las piezas como"><button type="button" data-vista="estanteria" aria-pressed="true">Estantería</button><button type="button" data-vista="cuadricula" aria-pressed="false">Cuadrícula</button></div></div>
+    {%- comment -%} Estantería o cuadrícula, como en el prototipo (20/12/2026) {%- endcomment -%}
+    <script>document.querySelector('.vistas').addEventListener('click',function(e){var b=e.target.closest('[data-vista]');if(!b)return;document.getElementById('lista').classList.toggle('estanteria',b.dataset.vista==='estanteria');document.querySelectorAll('[data-vista]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});});</script>
     <h2 class="oculto-visual">{{ 'coleccion.piezas_de' | t }}</h2>
     <ul class="rejilla estanteria" id="lista">
       {%- for product in collection.products -%}

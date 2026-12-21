@@ -412,9 +412,11 @@ section:has(> .carrusel > .arcos){overflow-x:clip;overflow-clip-margin:var(--s4)
 .mini-galeria div:first-child{flex:4;background:var(--oatmeal)}
 
 /* vitrina:ini */
-/* 6 · Categorías por tipo con los arcos de la 4. Escritorio: los diez en dos filas de cinco (20/12/2026: llegaron
-   del inventario Candelabros y portavelas, Navidad y pesebres, y Bolsos y sombrillas).
-   Celular: pasan de lado (en un carrusel la entrada ligada al scroll no avanza, así que ahí no se anima). */
+/* 6 · Categorías por tipo con los arcos de la 4. Diez arcos (20/12/2026: llegaron del inventario Candelabros y
+   portavelas, Navidad y pesebres, y Bolsos y sombrillas) en una sola fila que se desliza de lado, con flechas, en celular
+   y en escritorio (pedido del negocio el 20/12/2026; antes, en escritorio, eran dos filas de cinco). En escritorio se ven
+   cinco y un borde del sexto, para que se note que hay más. En celular no se anima (en un carrusel la entrada ligada al
+   scroll no avanza). */
 .cab-vitrina{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s2) var(--s5)}
 .arcos-cat{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s5) calc(var(--s4) * -1) 0;padding:var(--s4) var(--s4) var(--s2);scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
 .arcos-cat li{flex:0 0 44%;scroll-snap-align:start}
@@ -433,7 +435,9 @@ section:has(> .carrusel > .arcos){overflow-x:clip;overflow-clip-margin:var(--s4)
 @media (prefers-reduced-motion:reduce){.ver-todo a{transition:none}}
 .arcos-cat .arco-t{font-size:1.125rem}
 @media (min-width:960px){
-  .arcos-cat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5) var(--s3);overflow:visible;margin:var(--s5) 0 0;padding:0}
+  .arcos-cat{margin:var(--s5) 0 0;padding:var(--s4) 0 var(--s2);scroll-padding:0}
+  .arcos-cat li{flex:0 0 calc((100% - 5 * var(--s3)) / 5.35)}
+  #pista-categorias ~ .flechas{--fl-centro:176px;--fl-x:max(-22px, calc((100% - 100vw + var(--barra,0px)) / 2 + 4px))}
   .arcos-cat .arco{height:320px;padding:var(--s6) var(--s2) 0}
   .arcos-cat .arco-t{font-size:1.125rem}
   .arcos-cat .arco-d{font-size:.75rem}
