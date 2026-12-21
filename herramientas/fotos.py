@@ -101,7 +101,9 @@ DESTINO_ESCENA = {
     'porcelanas.html': 'cat-porcelanas', 'categoria.html': 'cat-jarrones', 'flores-artificiales.html': 'cat-flores',
     'mesa.html': 'cat-mesa', 'mesa-vajillas.html': 'cat-mesa', 'mesa-cristaleria.html': 'cat-mesa', 'mesa-accesorios.html': 'cat-mesa',
     'centros-de-mesa.html': 'cat-centros', 'esculturas.html': 'cat-esculturas', 'decoracion.html': 'cat-decoracion',
-    'lamparas.html': 'cat-lamparas', 'coleccion.html': 'col-mesa', 'coleccion-primer-hogar.html': 'col-primer-hogar',
+    'lamparas.html': 'cat-lamparas',
+    'candelabros.html': 'cat-candelabros', 'navidad.html': 'cat-navidad', 'bolsos-y-sombrillas.html': 'cat-bolsos',   # del inventario (20/12/2026)
+    'coleccion.html': 'col-mesa', 'coleccion-primer-hogar.html': 'col-primer-hogar',
     'coleccion-regalos.html': 'col-regalos', 'coleccion-protagonistas.html': 'col-protagonistas', 'lo-nuevo.html': 'lo-nuevo',
     'historia-primer-jarron.html': 'historia-1', 'historia-anfora.html': 'historia-2', 'historia-pesebre.html': 'historia-3',
     'historia.html': 'historia-4',

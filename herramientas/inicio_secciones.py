@@ -219,6 +219,9 @@ body{overflow-x:clip}
 .bod-frases{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--perla)}
 .bod-frase{margin:0;font:500 1.375rem/1.3 var(--titulo);color:var(--tinta);max-width:24ch;text-wrap:pretty}
 .bod-frase+.bod-frase{margin-top:var(--s3)}
+/* Un filete corto entre frase y frase (pedido del negocio el 20/12/2026), del mismo trazo que la línea de arriba: entra con
+   la frase que sigue, porque es parte de ella. */
+.bod-frase+.bod-frase::before{content:"";display:block;width:min(10rem,45%);height:1px;margin-bottom:var(--s3);background:var(--perla)}
 /* Celular (15/12/2026): escena y frases van fijas juntas bajo la cabecera; con el texto más compacto caben enteras a 390 × 844
    (antes medían 859 px y la parte de arriba de la escena quedaba bajo la cabecera). En pantallas más bajas el guion achica la
    escena lo justo (ajustar). Las frases conservan su tamaño de letra: solo se quita aire y se deja la línea más larga. */
@@ -227,6 +230,7 @@ body{overflow-x:clip}
   .bod-frases{margin-top:var(--s4);padding-top:var(--s3)}
   .bod-frase{max-width:none}
   .bod-frase+.bod-frase{margin-top:var(--s2)}
+  .bod-frase+.bod-frase::before{margin-bottom:var(--s2)}
 }
 .bod-sec{position:relative;z-index:2;overflow-x:clip}   /* clip, no hidden: no vuelve la sección contenedor de scroll */
 .bod-pin{position:relative}
@@ -240,7 +244,8 @@ body{overflow-x:clip}
     background:linear-gradient(90deg,rgba(251,250,249,.9) 0,rgba(251,250,249,.74) 30%,rgba(251,250,249,0) 50%)}   /* el velo termina antes de la mesa: no lava los pocillos ni la mano */
   .bod-texto{position:absolute;z-index:2;top:50%;translate:0 -50%;left:max(var(--s4),calc(50vw - 600px + var(--s4)));padding:0;max-width:min(28rem,34vw)}   /* sobre la cortina y la pared: no tapa la mesa ni la mano */
   .bod-texto h2.bod-titulo{font-size:clamp(2.25rem,3.1vw,3.25rem)}
-  .bod-frases{border-color:rgba(42,30,23,.18)}
+  .bod-frases{border-color:rgba(42,30,23,.3)}   /* .18 hasta el 20/12/2026: sobre la foto casi no se veía */
+  .bod-frase+.bod-frase::before{background:rgba(42,30,23,.3)}
   .bod-frase{font-size:clamp(1.375rem,1.7vw,1.625rem)}
 }
 /* Movimiento (14/12/2026): lo arma el guion con TRAMOS, con la línea de tiempo del scroll (ViewTimeline) donde existe y,
@@ -566,6 +571,12 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Diez arcos 
 .cab-vitrina{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s2) var(--s5)}
 .arcos-cat{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s5) calc(var(--s4) * -1) 0;padding:var(--s4) var(--s4) var(--s2);scroll-padding:0 var(--s4);overscroll-behavior-x:contain}
 .arcos-cat li{flex:0 0 44%;scroll-snap-align:start}
+/* Flechas de los arcos (20/12/2026): van sobre el papel y no sobre una foto. La tinta translúcida de las demás galerías
+   se veía gris turbio aquí y, en escritorio, la sección (overflow-x:clip) cortaba la mitad de la flecha que salía del
+   borde. Van dentro del borde, en papel con filete, como un botón secundario; al pasar el cursor se llenan de tinta. */
+#pista-categorias ~ .flechas button.flecha{background:var(--hueso);border-color:var(--perla);color:var(--tinta);box-shadow:0 2px 10px rgba(49,38,32,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+#pista-categorias ~ .flechas button.flecha svg{filter:none}
+@media (hover:hover){#pista-categorias ~ .flechas button.flecha:hover{background:var(--tinta);border-color:var(--tinta);color:var(--hueso)}}
 @media (max-width:959px){.arcos-cat li{animation:none}}
 .arcos-cat .arco{height:280px;padding-top:var(--s5)}
 /* El texto arriba y la pieza en el espacio que queda debajo: la pieza nunca tapa el título ni la línea,
@@ -583,7 +594,7 @@ VITRINA_CSS = '''/* 6 · Categorías por tipo con los arcos de la 4. Diez arcos 
 @media (min-width:960px){
   .arcos-cat{margin:var(--s5) 0 0;padding:var(--s4) 0 var(--s2);scroll-padding:0}
   .arcos-cat li{flex:0 0 calc((100% - 5 * var(--s3)) / 5.35)}
-  #pista-categorias ~ .flechas{--fl-centro:176px;--fl-x:max(-22px, calc((100% - 100vw + var(--barra,0px)) / 2 + 4px))}
+  #pista-categorias ~ .flechas{--fl-centro:176px}
   .arcos-cat .arco{height:320px;padding:var(--s6) var(--s2) 0}
   .arcos-cat .arco-t{font-size:1.125rem}
   .arcos-cat .arco-d{font-size:.75rem}
