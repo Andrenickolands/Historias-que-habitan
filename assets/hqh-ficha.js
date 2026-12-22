@@ -27,6 +27,9 @@
 
   /* Variantes: las opciones elegidas buscan su variante; cambia precio, disponibilidad, foto y dirección */
   const idCampo = form.querySelector('[data-variante-id]'), agregar = $('agregar'), zona = $('zona-compra');
+  // Los botones de comprar van dos veces: en el bloque de compra y en la barra fija de abajo; se activan y se nombran juntos
+  const agregares = [agregar, $('agregar-barra')].filter(Boolean), ahoras = [$('comprar-ahora'), $('ahora-barra')].filter(Boolean);
+  const activar = si => [...agregares, ...ahoras].forEach(b => { b.disabled = !si; });
   function elegidas() { return [...form.querySelectorAll('fieldset')].map((f, i) => (form.querySelector(`[data-opcion="${i}"]:checked`) || {}).value); }
   function pintarPrecio(v) {
     const bloque = document.querySelector('[data-precio-bloque]'); if (!bloque) return;
@@ -34,14 +37,20 @@
       const pct = Math.round((v.compare_at_price - v.price) * 100 / v.compare_at_price);
       bloque.innerHTML = `<span id="oferta-antes"><span class="oculto-visual">Antes </span><s id="precio-antes">${pesos(v.compare_at_price)}</s><span class="oculto-visual">. </span></span><span class="oculto-visual">Ahora </span><strong id="precio">${pesos(v.price)}</strong><span class="sello-oferta"><span class="oculto-visual">. Precio especial, ${pct} % menos. </span><span aria-hidden="true">−${pct} %</span></span>`;
     } else bloque.innerHTML = `<strong id="precio">${pesos(v.price)}</strong>`;
+    if ($('precio-barra')) {   // la barra dice el mismo precio que el bloque de compra
+      const oferta = v.compare_at_price > v.price;
+      $('precio-barra').textContent = pesos(v.price);
+      $('antes-barra').hidden = $('pct-barra').hidden = !oferta;
+      if (oferta) { $('antes-barra').textContent = pesos(v.compare_at_price); $('pct-barra').textContent = `−${Math.round((v.compare_at_price - v.price) * 100 / v.compare_at_price)} %`; }
+    }
   }
   form.addEventListener('change', e => {
     const radio = e.target.closest('[data-opcion]'); if (!radio) return;
     const elegido = document.querySelector(`[data-elegido="${radio.dataset.opcion}"]`); if (elegido) elegido.textContent = radio.value;
     const ops = elegidas(), v = producto.variants.find(x => x.options.every((o, i) => o === ops[i]));
-    if (!v) { agregar.disabled = true; decir('Esa combinación no está disponible.'); return; }
-    idCampo.value = v.id; agregar.dataset.variante = v.id; agregar.disabled = !v.available;
-    agregar.textContent = v.available ? 'Agregar al carrito' : 'Agotada';
+    if (!v) { activar(false); decir('Esa combinación no está disponible.'); return; }
+    idCampo.value = v.id; agregar.dataset.variante = v.id; activar(v.available);
+    agregares.forEach(b => { b.textContent = v.available ? 'Agregar al carrito' : 'Agotada'; });
     if ($('bajada-color')) $('bajada-color').textContent = v.title;
     pintarPrecio(v);
     if (v.featured_media && fotos) { const li = fotos.querySelector(`[data-media="${v.featured_media.id}"]`); if (li) li.scrollIntoView({ block: 'nearest', inline: 'start' }); }
@@ -63,7 +72,7 @@
   };
   async function agregarAlCarrito(abrirHoja) {
     const n = Math.max(1, +cant.value || 1);
-    agregar.disabled = true;
+    activar(false);
     try {
       const carro = await hqhCarrito.agregar(idCampo.value, n);
       const total = hqhCarrito.piezas(carro);
@@ -71,12 +80,33 @@
       if (abrirHoja && hoja) hoja.abrir(hoja.agregada);
       return true;
     } catch (err) { confirmar(err.message); return false; }
-    finally { agregar.disabled = false; }
+    finally { activar(true); }
   }
   form.addEventListener('submit', e => { e.preventDefault(); agregarAlCarrito(true); });
-  $('comprar-ahora') && $('comprar-ahora').addEventListener('click', async () => {
+  ahoras.forEach(b => b.addEventListener('click', async () => {
     if (await agregarAlCarrito(false)) location.href = ((window.hqhAjustes || {}).raiz || '/') + 'checkout';
-  });
+  }));
+
+  /* La compra acompaña a la persona al bajar (21/12/2026), igual que en la ficha del prototipo:
+     1. En escritorio, el bloque de compra queda fijo junto a las fotos (sticky); si es más alto que la pantalla, se fija por abajo.
+     2. Cuando el formulario ya quedó arriba, aparece la barra fija de abajo con el precio y los dos botones.
+     Los altos llegan en el aviso del vigía (ResizeObserver) y se escriben solo si cambian: así no se maqueta la página de más. */
+  const bloqueCompra = document.querySelector('.compra'), raiz = document.documentElement, barra = $('barra-compra');
+  const alto = e => Math.round(e.borderBoxSize ? e.borderBoxSize[0].blockSize : e.target.offsetHeight);
+  if (bloqueCompra) {
+    let mide = 0, puesto = '';
+    const fijar = () => { const v = Math.min(88, innerHeight - mide - 24) + 'px'; if (v !== puesto) { puesto = v; bloqueCompra.style.setProperty('--compra-top', v); } };
+    new ResizeObserver(([e]) => { mide = alto(e); fijar(); }).observe(bloqueCompra);
+    addEventListener('resize', fijar);
+  }
+  if (barra) {
+    let altoBarra = '';
+    new ResizeObserver(([e]) => { const v = alto(e) + 'px'; if (v !== altoBarra) { altoBarra = v; raiz.style.setProperty('--alto-barra', v); } }).observe(barra);
+    new IntersectionObserver(([z]) => {
+      const ver = !z.isIntersecting && z.boundingClientRect.top < 0;   // solo al bajar: ya pasó el formulario
+      barra.classList.toggle('visible', ver); raiz.classList.toggle('con-barra', ver);
+    }).observe(form);
+  } else raiz.style.setProperty('--alto-barra', '0px');   // agotada: sin barra, el pie no le guarda espacio
 
   /* Hoja del carrito (20/12/2026): la misma de la ficha del prototipo (herramientas/plantillas/ficha-producto.html), con el carrito de
      Shopify. Barra y texto de lo que falta para el envío gratis, líneas con cantidad y quitar, subtotal y dos piezas que combinan */
