@@ -204,6 +204,31 @@
 </div>
 
 {%- comment -%}
+  Barra de compra (21/12/2026): la misma de la ficha del prototipo. Va fija abajo y aparece cuando la persona ya pasó el formulario
+  de compra, con el nombre, el precio y los dos botones; la maneja hqh-ficha.js. Una pieza agotada no la lleva.
+{%- endcomment -%}
+{%- if product.available -%}
+  <div class="barra-compra" id="barra-compra">
+    <div class="barra-fila">
+      <p class="barra-nombre" aria-hidden="true">{{ product.title | escape }}</p>
+      {%- liquid
+        assign en_oferta = false
+        assign pct_barra = 0
+        if variante.compare_at_price > variante.price
+          assign en_oferta = true
+          assign pct_barra = variante.compare_at_price | minus: variante.price | times: 100 | divided_by: variante.compare_at_price | round
+        endif
+      -%}
+      <p class="barra-precio" aria-hidden="true"><s id="antes-barra"{% unless en_oferta %} hidden{% endunless %}>{{ variante.compare_at_price | money_without_trailing_zeros }}</s><strong id="precio-barra">{{ variante.price | money_without_trailing_zeros }}</strong><span class="sello-oferta" id="pct-barra"{% unless en_oferta %} hidden{% endunless %}>−{{ pct_barra }} %</span></p>
+      <div class="barra-botones">
+        <button class="boton secundario" type="button" id="ahora-barra">{{ 'ficha.comprar_ahora' | t }}</button>
+        <button class="boton principal comprar" type="submit" form="form-compra" id="agregar-barra">{{ 'piezas.agregar' | t }}</button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- comment -%}
   Hoja del carrito (20/12/2026): la misma de la ficha del prototipo (herramientas/plantillas/ficha-producto.html). Se abre al agregar
   y con el ícono del carrito de la cabecera; la llena hqh-ficha.js con el carrito de Shopify. Recomendadas: dos piezas disponibles de
   «Combínela con» (metacampo custom.combina_con, elegidas a mano en el admin); si no tiene, dos de su misma categoría.
