@@ -45,7 +45,7 @@
 /* Muestra la elección guardada por el aviso de cookies (base.js, «hqh-cookies») y la deja cambiar con el panel «Configurar» */
 (() => {
   const texto = { necesarias: 'solo necesarias', medicion: 'medición sí, publicidad no', publicidad: 'publicidad sí, medición no', todas: 'medición y publicidad' };
-  const pintar = () => { const v = window.hqhCookies ? window.hqhCookies.leer() : null; document.getElementById('eleccion').textContent = texto[v] || 'todavía no ha elegido'; };
+  const pintar = () => { const v = window.hqhCookies ? window.hqhCookies.leer() : null; document.getElementById('eleccion').textContent = texto[v] || 'todavía no has elegido'; };
   pintar();
   document.getElementById('cambiar-cookies').addEventListener('click', () => window.hqhCookies && window.hqhCookies.abrir());
   document.addEventListener('hqh-cookies', pintar);
@@ -89,8 +89,8 @@
     {
       "type": "text",
       "id": "t6",
-      "label": "Texto 6: todavía no ha elegido",
-      "default": "todavía no ha elegido"
+      "label": "Texto 6: todavía no has elegido",
+      "default": "todavía no has elegido"
     },
     {
       "type": "text",
