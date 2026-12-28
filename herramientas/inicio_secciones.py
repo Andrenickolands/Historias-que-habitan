@@ -1,8 +1,8 @@
 """Secciones 1, 4 y 6 del inicio (prototipos/inicio.html).
 1: portada (foto o video de una mesa puesta, sin efecto de scroll). 2b: «Domingos en familia», la sala con el florero al fondo;
 al bajar, la cámara se acerca a la mesa y, en un plano cercano, una mano apoya un pocillo con tinto (14/12/2026; antes, la
-firma de la marca sobre un bodegón por capas). Va entre «Elija por tipo de pieza» y «¿Qué lo trae hoy?».
-4: «¿Qué lo trae hoy?» con tarjetas en arco y la pieza saliendo del arco (diseño de team-showcase, adaptado).
+firma de la marca sobre un bodegón por capas). Va entre «Elige por tipo de pieza» y «¿Qué te trae hoy?».
+4: «¿Qué te trae hoy?» con tarjetas en arco y la pieza saliendo del arco (diseño de team-showcase, adaptado).
 6: categorías por tipo en tarjetas con flechas, como en el video.
 Uso: python herramientas/inicio_secciones.py prototipos
 Cada bloque se reemplaza entre sus marcadores; la primera vez usa los comentarios de sección del archivo."""
@@ -22,8 +22,8 @@ ARCHIVO = os.path.join(sys.argv[1], 'inicio.html')
 # ---------- 1 · Portada y 2b · escena con scroll (13/12/2026) ----------
 # Lo que se aprendió de la competencia (docs/competencia-hero.md): las marcas de porcelana y cristal abren con su pieza real en
 # escena (foto o video), un título corto y una sola acción; ninguna tienda colombiana de las revisadas se mueve con el scroll.
-# Por eso la portada no se mueve con el scroll y el efecto pasa a la escena 2b, entre «Elija por tipo de pieza» y
-# «¿Qué lo trae hoy?» (pedido del negocio, 13/12/2026).
+# Por eso la portada no se mueve con el scroll y el efecto pasa a la escena 2b, entre «Elige por tipo de pieza» y
+# «¿Qué te trae hoy?» (pedido del negocio, 13/12/2026).
 #
 # 1 · Portada: video de 12 s en bucle, sin sonido (13/12/2026, aprobado por el negocio). Sigue como plantilla el video de banco que le
 # gustó al negocio (Pexels 6949594, «una persona poniendo la mesa», de Mikhail Nilov): una mujer con delantal de lino pone la servilleta
@@ -77,8 +77,8 @@ TRAMOS = (('.bod-frase:nth-child(1)', 'frase', 'linear', 0, 10),    # la visita:
 RECORRIDO = '120svh'   # el recorrido de la escena fija (escritorio y celular): unas dos pantallas de sección a 1440 × 900
 # Frases que tocan la emoción: hoy son tres, una con cada momento (ver FRASES abajo). (Reemplazado el 15/12/2026: «Dos frases
 # que tocan la emoción, una con cada plano».) Sin enlaces (14/12/2026: el negocio pidió quitar los enlaces y la línea de
-# mayoristas, que «no hacían nada ahí»). Las categorías siguen en «Elija por tipo de pieza» (2) y la venta por mayor en
-# «¿Compra para un negocio?»: no se pierde nada. (Reemplazado el 14/12/2026: la segunda frase era «Y cuando la visita se va,
+# mayoristas, que «no hacían nada ahí»). Las categorías siguen en «Elige por tipo de pieza» (2) y la venta por mayor en
+# «¿Compras para un negocio?»: no se pierde nada. (Reemplazado el 14/12/2026: la segunda frase era «Y cuando la visita se va,
 # las flores se quedan.», que iba con el foco en el ánfora; la de los pocillos era la primera y ahora va con la mano.)
 HERO_ALT = ('Tres señoras toman tinto en pocillos con borde de flores, en una sala con luz de tarde: dos ríen en el sofá, la tercera las escucha desde la poltrona y al fondo hay un ánfora con flores crema y durazno')
 # (Reemplazado el 14/12/2026: «Sala con luz de tarde: pocillos con tinto sobre una mesa de centro de nogal, un sofá de lino con
@@ -86,13 +86,13 @@ HERO_ALT = ('Tres señoras toman tinto en pocillos con borde de flores, en una s
 # Tres frases, una con cada momento: la visita, la mano que sirve y el cierre. Son las palabras del negocio (15/12/2026);
 # la primera va en «tú» («quieres») porque así lo pidió el negocio, aunque el resto de la tienda va en «usted».
 # La tercera empieza con «E» porque sigue a la segunda (el negocio la escribió así el 15/12/2026; antes «Historias junto con
-# usted crean el ambiente para su hogar.»).
-# (Reemplazadas el 15/12/2026: «La vajilla bonita sale de la vitrina para consentir a los que más quiere.», «El tinto se prepara con calma y se sirve en los pocillos buenos.» y «Historias y usted crean el ambiente de su hogar.», que había propuesto Claude el 14/12/2026 a partir de las ideas del negocio;
+# usted crean el ambiente para tu hogar.»).
+# (Reemplazadas el 15/12/2026: «La vajilla bonita sale de la vitrina para consentir a los que más quiere.», «El tinto se prepara con calma y se sirve en los pocillos buenos.» y «Historias y usted crean el ambiente de tu hogar.», que había propuesto Claude el 14/12/2026 a partir de las ideas del negocio;
 # y antes «La sala se arregla antes de que suene el timbre.» y «Los pocillos buenos salen cuando llega la visita.», que según el
 # negocio no tenían mucha emoción ni coherencia con la imagen.)
 FRASES = ('La vajilla bonita se alista para consentir a los que más quieres.',
           'El tinto se prepara con calma y se sirve con cariño.',
-          'E Historias junto con usted crean el ambiente para su hogar.')
+          'E Historias junto contigo crean el ambiente para tu hogar.')
 PESO_SALA = '≈ 138 KB en escritorio y ≈ 87 KB en celular'   # la foto quieta (la visita), que también es la toma ancha, la primera capa (antes decía «la última capa»; corregido el 15/12/2026)
 PESO_PLANO = '≈ 106 KB en escritorio y ≈ 82 KB en celular'   # el plano cercano, la sombra y la mano (la visita ya está)
 
@@ -117,14 +117,14 @@ def medida_webp(ruta):
 
 
 HERO_HTML = """  <section class="sec pv-sec" aria-labelledby="s1">
-    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Quiero ver cosas para el hogar (tienda)</span><span>Movimiento: la foto se asienta una vez al cargar; no se mueve con el scroll (el efecto de scroll está en 2b, después de «Elija por tipo de pieza»). Con video: bucle sin sonido, sin botón de pausa (decisión del negocio); con «reducir movimiento» o ahorro de datos queda la foto</span><span>Peso: foto ≈ 126 KB en escritorio y ≈ 40 KB en celular, primera en cargar; el video (≈ 2,7 MB en escritorio, ≈ 0,9 MB en celular) se pide después de cargar la página</span><span class="pendiente">[EJEMPLO: video hecho con IA (Higgsfield) a partir de fotos de piezas del catálogo: una mujer pone la mesa con piezas como las del catálogo y la escena pasa a la sala, donde deja el juego de té. Se cambia por un video propio cuando lo haya]</span></p>
+    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Quiero ver cosas para el hogar (tienda)</span><span>Movimiento: la foto se asienta una vez al cargar; no se mueve con el scroll (el efecto de scroll está en 2b, después de «Elige por tipo de pieza»). Con video: bucle sin sonido, sin botón de pausa (decisión del negocio); con «reducir movimiento» o ahorro de datos queda la foto</span><span>Peso: foto ≈ 126 KB en escritorio y ≈ 40 KB en celular, primera en cargar; el video (≈ 2,7 MB en escritorio, ≈ 0,9 MB en celular) se pide después de cargar la página</span><span class="pendiente">[EJEMPLO: video hecho con IA (Higgsfield) a partir de fotos de piezas del catálogo: una mujer pone la mesa con piezas como las del catálogo y la escena pasa a la sala, donde deja el juego de té. Se cambia por un video propio cuando lo haya]</span></p>
     <div class="pv"%(datos)s>
       <div class="pv-medio">
         <picture><source media="(max-width:959px)" srcset="%(fm)s" width="720" height="900"><img class="pv-poster" src="%(fd)s" width="1920" height="1080" alt="Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos" fetchpriority="high" decoding="async"></picture>%(video)s
       </div>
       <div class="pv-texto">
         <h1 id="s1">Decoración y regalos para el hogar</h1>
-        <p class="sub">Descubra vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a su hogar.</p>
+        <p class="sub">Descubre vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a tu hogar.</p>
         <div class="ctas"><a class="boton" href="tienda.html">Quiero ver cosas para el hogar</a></div>
       </div>
     </div>
@@ -133,10 +133,10 @@ HERO_HTML = """  <section class="sec pv-sec" aria-labelledby="s1">
        'datos': (' data-video data-escritorio="%s" data-celular="%s"' % (PORTADA_VIDEO, PORTADA_VIDEO_M or PORTADA_VIDEO)) if PORTADA_VIDEO else '',
        'video': '\n        <video class="pv-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' if PORTADA_VIDEO else ''}
 
-# 2b · Escena con scroll: va entre «Elija por tipo de pieza» (2) y «¿Qué lo trae hoy?» (3). Texto del negocio (14/12/2026).
+# 2b · Escena con scroll: va entre «Elige por tipo de pieza» (2) y «¿Qué te trae hoy?» (3). Texto del negocio (14/12/2026).
 # La firma del manual («Hay objetos que no solo decoran. Cuentan historias.») pasó al cierre (14) para no perderla.
 ESCENA_HTML = """  <section class="sec bod-sec" aria-labelledby="s2b">
-    <p class="nota"><b>2b</b><span>Deseo: la visita de un domingo en familia, con piezas reales del inventario</span><span>CTA: ninguna, a pedido del negocio (14/12/2026): la sección emociona. Las categorías están en 2 y la venta por mayor en «¿Compra para un negocio?»</span><span>Movimiento: la visita y el pocillo. La escena queda fija bajo la cabecera (escritorio y celular): con la primera frase, tres señoras toman tinto en la sala, con el florero al fondo; al bajar, la cámara se acerca a la mesa de centro y pasa a un plano cercano, donde una mano baja un pocillo con tinto (segunda frase) y lo apoya en su plato, en primer plano; con el pocillo en la mesa, la tercera frase. Con «reducir movimiento» o sin el guion: la foto de la visita, quieta, con las tres frases</span><span>Peso: la foto de la visita %(peso_sala)s, diferida; el plano cercano, la mano y la sombra %(peso_plano)s, solo si hay movimiento y cuando la sección está cerca</span><span>Piezas: pocillos Jardín de Casa (PJH-403) en la mesa de centro, en la mano y en las manos de las señoras; al fondo, en la esquina, ánfora con borde dorado (PJH-51) con el ramo de flores abiertas crema con matices durazno (PJH-300-2)</span><span class="pendiente">[EJEMPLO: fotos hechas con IA (Codex) a partir de las fotos de esas piezas en el Drive del negocio. Se reemplazan por fotos propias: la sala con la visita y, desde un mismo trípode, el plano cercano de la mesa, una vez sin la mano y otra con la mano poniendo el pocillo]</span></p>
+    <p class="nota"><b>2b</b><span>Deseo: la visita de un domingo en familia, con piezas reales del inventario</span><span>CTA: ninguna, a pedido del negocio (14/12/2026): la sección emociona. Las categorías están en 2 y la venta por mayor en «¿Compras para un negocio?»</span><span>Movimiento: la visita y el pocillo. La escena queda fija bajo la cabecera (escritorio y celular): con la primera frase, tres señoras toman tinto en la sala, con el florero al fondo; al bajar, la cámara se acerca a la mesa de centro y pasa a un plano cercano, donde una mano baja un pocillo con tinto (segunda frase) y lo apoya en su plato, en primer plano; con el pocillo en la mesa, la tercera frase. Con «reducir movimiento» o sin el guion: la foto de la visita, quieta, con las tres frases</span><span>Peso: la foto de la visita %(peso_sala)s, diferida; el plano cercano, la mano y la sombra %(peso_plano)s, solo si hay movimiento y cuando la sección está cerca</span><span>Piezas: pocillos Jardín de Casa (PJH-403) en la mesa de centro, en la mano y en las manos de las señoras; al fondo, en la esquina, ánfora con borde dorado (PJH-51) con el ramo de flores abiertas crema con matices durazno (PJH-300-2)</span><span class="pendiente">[EJEMPLO: fotos hechas con IA (Codex) a partir de las fotos de esas piezas en el Drive del negocio. Se reemplazan por fotos propias: la sala con la visita y, desde un mismo trípode, el plano cercano de la mesa, una vez sin la mano y otra con la mano poniendo el pocillo]</span></p>
     <div class="bodegon" data-bodegon>
       <div class="bod-pin">
         <div class="bod-escena">
@@ -144,7 +144,7 @@ ESCENA_HTML = """  <section class="sec bod-sec" aria-labelledby="s2b">
           <div class="bod-capas" aria-hidden="true" data-capas="%(capas)s"></div>
         </div>
         <div class="bod-texto">
-          <h2 id="s2b" class="bod-titulo">Descubra esas cosas que acompañan los domingos en familia</h2>
+          <h2 id="s2b" class="bod-titulo">Descubre esas cosas que acompañan los domingos en familia</h2>
           <div class="bod-frases">
 %(frases)s
           </div>
@@ -382,7 +382,7 @@ HERO_JS = '''<script>
 HERO_CSS = HERO_CSS.replace('__RECORRIDO__', RECORRIDO)
 HERO_JS = HERO_JS.replace('__TRAMOS__', '[' + ', '.join('[%s]' % ', '.join("'%s'" % v if isinstance(v, str) else str(v) for v in t) for t in TRAMOS) + ']')
 
-# ---------- 3 · ¿Qué lo trae hoy? Arcos con una foto de fondo en cada uno (sube junto a las categorías desde el 07/12/2026) ----------
+# ---------- 3 · ¿Qué te trae hoy? Arcos con una foto de fondo en cada uno (sube junto a las categorías desde el 07/12/2026) ----------
 def colocar(forma, color, vidrio, cx, base, s):
     """Una pieza de arte.py (200 × 300, de pie en y = 286) con su base en (cx, base) y escala s, dentro de una escena."""
     x, y = cx - 100 * s, base - 286 * s
@@ -445,15 +445,15 @@ ESCENAS = {
 # (antetítulo, título, línea, CTA, destino, escena)
 CAMINOS = [
     ('Inspiración', 'Busco ideas para mi casa', 'Sala, comedor, alcoba o entrada', 'Ver ideas por espacio', 'historias.html', 'ideas'),
-    ('Búsqueda', 'Ya sé qué pieza quiero', 'Búsquela por su nombre', 'Buscar una pieza', 'buscar.html', 'pieza'),
+    ('Búsqueda', 'Ya sé qué pieza quiero', 'Búscala por su nombre', 'Buscar una pieza', 'buscar.html', 'pieza'),
     ('Regalos', 'Busco un regalo', 'Por ocasión o por presupuesto', 'Ver regalos', 'coleccion-regalos.html', 'regalo'),
     ('Precios especiales', 'Busco precios especiales', 'Piezas rebajadas, con el precio anterior a la vista', 'Ver precios especiales', 'descuentos.html', 'descuentos'),
 ]
 FLECHA_CTA = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
     <p class="nota"><b>3</b><span>Consideración: según lo que busca</span><span>Un CTA por camino</span><span>Suave: la foto se acerca al pasar o enfocar; los arcos entran al bajar</span><span>4 fotos ≈ 50 KB c/u, diferidas · 0 KB de JavaScript</span></p>
-    <h2 class="t" id="s4">¿Qué lo trae hoy?</h2>
-    <p class="apoyo">Elija por dónde empezar.</p>
+    <h2 class="t" id="s4">¿Qué te trae hoy?</h2>
+    <p class="apoyo">Elige por dónde empezar.</p>
     <div class="carrusel">
     <ul class="arcos arcos-foto pista" id="pista-motivos">
 %s    </ul>
@@ -469,7 +469,7 @@ ARCOS_HTML = """  <section class="sec" aria-labelledby="s4">
     '<span class="pendiente">[FOTO: regalo abierto con una figura]</span> <span class="pendiente">[FOTO: piezas con su etiqueta de precio especial]</span>')
 ARCOS_HTML = ARCOS_HTML.replace('__FLECHAS__', _sitio.flechas('pista-motivos', 'opciones', 960))
 
-ARCOS_CSS = '''/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
+ARCOS_CSS = '''/* 4 · ¿Qué te trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
    enlaces reales, foco igual que el cursor, sin superponer en celular, tonos de la marca, entra al verse una vez) */
 .arcos{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s3)}
 .arcos a{display:flex;flex-direction:column;gap:var(--s3);text-decoration:none;color:var(--tinta)}
@@ -547,8 +547,8 @@ TONOS_CAT = ['#E8DCC6', '#E4D7CC', '#E9E3DC', '#F1E4C9', '#DDD5CA', '#EAD9CF', '
 VITRINA_HTML = '''  <section class="sec" aria-labelledby="s6">
     <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Una sola fila que se desliza de lado, con flechas, también en escritorio (20/12/2026)</span><span>Con el scroll (escritorio): los arcos llegan de lado, uno tras otro; se levantan al pasar o enfocar</span></p>
     <div class="cab-vitrina">
-      <div><h2 class="t" id="s6">Elija por tipo de pieza</h2>
-      <p class="apoyo">En cada una puede buscar por material, color y tamaño.</p></div>
+      <div><h2 class="t" id="s6">Elige por tipo de pieza</h2>
+      <p class="apoyo">En cada una puedes buscar por material, color y tamaño.</p></div>
     </div>
     <div class="carrusel">
     <ul class="arcos arcos-cat pista" id="pista-categorias">
@@ -734,7 +734,7 @@ def tarjeta_nueva(nombre, precio, href, dibujo, sello, mas=False):
     chips = ('<span class="chip-estado chip-oferta" aria-hidden="true">Precio especial</span>' if antes and not agotada else '') \
         + ('<span class="chip-estado chip-pocas" aria-hidden="true">Quedan pocas</span>' if e['pocas'] else '') \
         + ('<span class="chip-estado chip-agotada">Agotada</span>' if agotada else '')
-    abajo = ('<span class="agotado-txt"><b>Suscríbase</b> para que le avisemos cuando llegue</span>' if agotada else
+    abajo = ('<span class="agotado-txt"><b>Suscríbete</b> para que te avisemos cuando llegue</span>' if agotada else
              '<span class="pocas-txt">%s</span>' % texto_unidades(e['unidades']) if e['pocas'] else '')
     fav = (('<button type="button" class="fav" data-fav="%s" data-nombre="%s" aria-pressed="false" aria-label="Guardar %s en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + _sitio.CORAZON + '</svg></button>') % (href, nombre, nombre))
     return ('        <li class="nueva%s"><a href="%s%s"><span class="nuevo-foto">%s%s%s</span><h3>%s</h3><span class="nuevo-precio">%s</span>%s</a>%s</li>\n'
@@ -818,7 +818,7 @@ ESTANTE_HTML = '''  <section class="sec sec-estante" aria-labelledby="s7">
     <p class="nota"><b>9</b><span>Decisión: ver la pieza y llevarla</span><span>CTA: Agregar al carrito · Ver toda la selección</span><span>Suave: la pieza viaja a su ficha</span><span>4 recortes ≈ 25 KB · ≈ 2 KB de JavaScript</span></p>
     <div class="cab-estante">
       <div><h2 class="t" id="s7">Piezas de la selección</h2>
-      <p class="apoyo">Mírela de cerca, póngala en su carrito y recíbala en su ciudad.</p></div>
+      <p class="apoyo">Mírala de cerca, ponla en tu carrito y recíbala en tu ciudad.</p></div>
       <a class="enlace" href="categoria.html">Ver toda la selección</a>
     </div>
     <ul class="rejilla estanteria">
@@ -914,7 +914,7 @@ ESTANTE_JS = '''<script>
     // Con pocas unidades, no deja agregar más de las que hay (el carrito común avisa a la cabecera)
     const tope = +b.dataset.unidades || Infinity, carro = C.sumar(item, tope);
     if (!carro) {
-      const aviso_tope = `Ya tiene en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
+      const aviso_tope = `Ya tienes en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
       aviso.querySelector('span').textContent = aviso_tope; aviso.hidden = false; estado.textContent = aviso_tope; return;
     }
     const n = C.piezas(carro);
@@ -976,7 +976,7 @@ MAT_HTML = '''  <section class="sec sec-mat" aria-labelledby="s-mat">
     <div class="mat">
       <div class="mat-txt">
         <h2 class="t" id="s-mat">Calidad que se ve de cerca</h2>
-        <p class="apoyo">Mire de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir.</p>
+        <p class="apoyo">Mira de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir.</p>
         <p class="mat-nota">El material exacto de cada pieza está en su ficha. <span class="pendiente">[EJEMPLO: fotos de detalle generadas con IA; se cambian por las de las piezas reales]</span></p>
       </div>
 %s    </div>
@@ -1132,8 +1132,8 @@ CIERRE_HTML = """  <section class="sec sec-capitulo sec-cierre" aria-labelledby=
       <div class="cierre2-img">%s</div>
       <div class="cierre2-txt">
         <p class="cierre2-firma">Hay objetos que no solo decoran. Cuentan historias.</p>
-        <h2 id="s-cierre">Recorra la tienda, pieza por pieza</h2>
-        <p class="cierre2-sub">Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia.</p>
+        <h2 id="s-cierre">Recorre la tienda, pieza por pieza</h2>
+        <p class="cierre2-sub">Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar tu casa, con envío a todo Colombia.</p>
         <a class="boton grande" href="tienda.html">Ver todos los artículos</a>
       </div>
     </div>
@@ -1176,7 +1176,7 @@ t = bloque(t, 'estante-cabeza', ESTANTE_CABEZA, '</head>', '</head>')
 t = bloque(t, 'estante-js', ESTANTE_JS, '</body>', '</body>')
 t = t.replace('  .estante{grid-template-columns:repeat(4,1fr)}\n', '')  # regla del diseño anterior
 t = bloque(t, 'hero', HERO_CSS, '/* 1 · Hero 3D */', '/* 2 · Lo que se pregunta */', css=True)
-t = bloque(t, 'arcos', ARCOS_CSS, '/* 4 · ¿Qué lo trae hoy? */', '/* 5 · Galería', css=True)
+t = bloque(t, 'arcos', ARCOS_CSS, '/* 4 · ¿Qué te trae hoy? */', '/* 5 · Galería', css=True)
 t = bloque(t, 'vitrina', VITRINA_CSS, '/* 6 · Categorías por tipo */', '/* 7 · Estantería */', css=True)
 t = bloque(t, 'hero', HERO_HTML, '  <!-- 1 -->\n', '  <!-- 2 -->')
 t = bloque(t, 'hero-js', HERO_JS, '</body>', '</body>')
@@ -1202,7 +1202,7 @@ t = bloque(t, 'cierre', CIERRE_HTML, '  <!-- 14 -->\n', '  <footer class="pie"')
 #  · Las fotos grandes (lo nuevo, temporada, nosotros) se descubrían de abajo arriba con un recorte y una curva que arranca
 #    despacio: a los 210 ms solo se veía el 9 % de la foto y el resto era un hueco vacío, como una imagen que no cargó.
 #    Ahora el marco y la foto se ven siempre completos; al verse por primera vez la foto solo se asienta (escala 1,05 a 1).
-#  · Los arcos (¿Qué lo trae hoy? y Explorar por motivo) iban ligados al scroll, inclinados y transparentes: si uno dejaba
+#  · Los arcos (¿Qué te trae hoy? y Explorar por motivo) iban ligados al scroll, inclinados y transparentes: si uno dejaba
 #    de bajar a mitad de camino quedaban torcidos y a medio aparecer (opacidad 0,25 a 0,53 medida). Son enlaces que se
 #    usan, así que ahora entran una sola vez al verse, en 0,6 s con salida fuerte, subiendo 16 px sin inclinarse, con un
 #    escalonado corto (0, 60, 110 y 150 ms), y terminan aunque se deje de bajar. En escritorio los de categorías llegan
@@ -1290,7 +1290,7 @@ html:has(.bv[open]){overflow:hidden}
 .bv-cuerpo{padding:var(--s5);text-align:center}
 .bv-titulo{margin-top:var(--s2);font-size:1.875rem;line-height:1.1}
 .bv-linea{margin-top:var(--s2);color:var(--cafe-humo)}
-/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya le llegarán…» */
+/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya te llegarán…» */
 .bv[data-suscrito="1"] :is(.bv-titulo,.bv-linea){display:none}
 .bv-linea strong{color:var(--tinta);font-weight:500}
 .bv-form{margin-top:var(--s5);text-align:left}
@@ -1349,7 +1349,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
   <div class="bv-foto"><img src="fotos/escenas/sala-escena-m.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
   <div class="bv-cuerpo">
     <h2 class="bv-titulo" id="bv-t">Precios especiales solo para suscriptores</h2>
-    <p class="bv-linea" id="bv-d">Y le avisamos cuando lleguen piezas nuevas.</p>
+    <p class="bv-linea" id="bv-d">Y te avisamos cuando lleguen piezas nuevas.</p>
     <form class="bv-form" novalidate>
       <div class="bv-campos">
       <div class="bv-campo"><label for="bv-correo">Correo electrónico</label>
@@ -1357,25 +1357,25 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
       <div class="bv-campo"><label for="bv-celular">Celular para WhatsApp</label>
         <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
       </div>
-      <p class="bv-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
+      <p class="bv-politica">Mira cómo tratamos tus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="bv-e-datos" role="alert"></div>
       <div class="bv-acciones">
         <button type="submit" class="bv-boton">Quiero los precios especiales</button>
         <button type="button" class="bv-boton sec" data-bv-cerrar>Ahora no</button>
-        <p class="bv-chica">Puede darse de baja cuando quiera.</p>
+        <p class="bv-chica">Puedes darte de baja cuando quieras.</p>
       </div>
     </form>
     <div class="bv-listo" hidden>
-      <h3 tabindex="-1">Listo, ya le llegarán los precios especiales</h3>
+      <h3 tabindex="-1">Listo, ya te llegarán los precios especiales</h3>
       <p data-bv="mensaje"></p>
       <form class="bv-mas" novalidate>
-        <p class="bv-mas-t">Si quiere, cuéntenos un poco más</p>
-        <div class="bv-campo"><label for="bv-nombre">Su nombre <small>(opcional)</small></label>
+        <p class="bv-mas-t">Si quieres, cuéntanos un poco más</p>
+        <div class="bv-campo"><label for="bv-nombre">Tu nombre <small>(opcional)</small></label>
           <input id="bv-nombre" name="nombre" type="text" autocomplete="given-name"></div>
         <div class="bv-campo"><label for="bv-empresa">Empresa <small>(opcional)</small></label>
-          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compras para un negocio, así te contamos también los precios al por mayor.</span></div>
         <div class="bv-acciones">
           <button type="submit" class="bv-boton">Guardar</button>
           <button type="button" class="bv-boton sec" data-bv-cerrar>Seguir mirando</button>
@@ -1447,9 +1447,9 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\\D/g, '').replace(/^57(?=3\\d{9}$)/, '');
     const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !cC ? '' : !correo ? 'Escribe tu correo para avisarte.' : /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
@@ -1457,7 +1457,7 @@ BIENVENIDA_HTML = """<dialog class="bv" id="bienvenida" aria-labelledby="bv-t" a
     d.dataset.suscrito = '1'; guardar({ suscrito: true, fecha: Date.now() });   // [PROTOTIPO] en producción lo guarda la plataforma
     evento('suscripcion_bienvenida', { beneficio: 'precios_especiales' });
     const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\\d{3})(\\d{3})(\\d{4})/, '$1 $2 $3')}`].filter(Boolean);
-    listo.querySelector('[data-bv=mensaje]').textContent = `Le escribiremos ${donde.join(' y ')}.`;
+    listo.querySelector('[data-bv=mensaje]').textContent = `Te escribiremos ${donde.join(' y ')}.`;
     f.hidden = true; listo.hidden = false; listo.querySelector('h3').focus();
   });
   // Paso 2: nombre y empresa son opcionales; solo se cuenta si los dejó, nunca el texto

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBFAF9">
 <title>Seguir mi pedido · Historias que Habitan</title>
-<meta name="description" content="Consulte el estado de su pedido con el número y su correo.">
+<meta name="description" content="Consulta el estado de tu pedido con el número y tu correo.">
 <!-- letras:ini -->
 <style>
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 600;font-display:swap;src:url(letras/cormorant-garamond-500-600.woff2) format("woff2")}
@@ -449,7 +449,7 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 /* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
    La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
    la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
-   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   una oscura o el papel. Tu nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
    flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
    ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
 .carrusel{position:relative}
@@ -814,7 +814,7 @@ window.hqhCarrito = (() => {
   const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
   const falta = sub => Math.max(0, GRATIS - sub);
   const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
-    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+    : falta(sub) ? `Ya casi lo tienes: agrega algo más por ${pesos(falta(sub))} y el envío te sale gratis.` : 'Tu pedido ya tiene envío gratis.';
   // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
   function sumar(item, tope = Infinity) {
     const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
@@ -888,7 +888,7 @@ window.hqhCarrito = (() => {
         <li><a href="colecciones.html">Colecciones</a></li>
         <li><a href="historias.html">Historias</a></li>
       </ul>
-      <ul class="menu-pie" aria-label="Su cuenta y ayuda">
+      <ul class="menu-pie" aria-label="Tu cuenta y ayuda">
         <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
         <li><a href="favoritos.html">Mis favoritos</a></li>
         <li><a href="seguimiento.html">Seguir mi pedido</a></li>
@@ -903,7 +903,7 @@ window.hqhCarrito = (() => {
 <main id="contenido" class="ancho">
 <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio.html">Inicio</a></li><li><span aria-current="page">Seguir mi pedido</span></li></ol></nav>
   <article class="doc">
-    <header class="intro"><h1>Seguir mi pedido</h1><p>No necesita cuenta. Escriba el número del pedido, que está en el correo de confirmación, y su correo.</p></header>
+    <header class="intro"><h1>Seguir mi pedido</h1><p>No necesitas cuenta. Escribe el número del pedido, que está en el correo de confirmación, y tu correo.</p></header>
     <form id="form-seg" novalidate style="margin-top:var(--s5)">
       <div class="campo"><label for="pedido">Número de pedido</label><span class="ayuda-campo" id="a-pedido">Ejemplo: HQH-0001</span>
         <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
@@ -921,7 +921,7 @@ window.hqhCarrito = (() => {
         <li><span><strong>En camino</strong><span>Entrega estimada: [fecha].</span></span></li>
         <li><span><strong>Entregado</strong><span>Pendiente.</span></span></li>
       </ol>
-      <p><a class="enlace" href="pieza-rota.html">¿Llegó una pieza rota? Repórtela aquí</a></p>
+      <p><a class="enlace" href="pieza-rota.html">¿Llegó una pieza rota? Repórtala aquí</a></p>
     </section>
   </article>
 </main>
@@ -931,19 +931,19 @@ window.hqhCarrito = (() => {
     <div class="pie-cols">
       <div class="pie-invita">
         <h2 class="pie-invita-t">Precios especiales solo para suscriptores</h2>
-        <p>Y le avisamos cuando lleguen piezas nuevas.</p>
+        <p>Y te avisamos cuando lleguen piezas nuevas.</p>
         <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Quiero los precios especiales</button>
       </div>
       <div><h2 class="pie-h">Tienda</h2><ul><li><a href="tienda.html">Ver todos los artículos</a></li><li><a href="lo-nuevo.html">Lo nuevo</a></li><li><a href="descuentos.html">Precios especiales</a></li><li><a href="colecciones.html">Colecciones</a></li><li><a href="por-mayor.html">Por mayor</a></li></ul></div>
       <div><h2 class="pie-h">Ayuda</h2><ul><li><a href="envios.html">Envíos</a></li><li><a href="cambios-y-garantia.html">Cambios y garantía</a></li><li><a href="pieza-rota.html">Reportar una pieza rota</a></li><li><a href="seguimiento.html">Seguir mi pedido</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="#" data-wa>Ayuda por WhatsApp</a></li></ul></div>
-      <div><h2 class="pie-h">Su cuenta</h2><ul><li><a href="cuenta.html">Mi cuenta</a></li><li><a href="favoritos.html">Mis favoritos</a></li><li><a href="favoritos.html#avisos">Avisos de llegada</a></li></ul></div>
+      <div><h2 class="pie-h">Tu cuenta</h2><ul><li><a href="cuenta.html">Mi cuenta</a></li><li><a href="favoritos.html">Mis favoritos</a></li><li><a href="favoritos.html#avisos">Avisos de llegada</a></li></ul></div>
       <div><h2 class="pie-h">La marca</h2><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="historias.html">Historias</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="politica-de-datos.html">Tratamiento de datos</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li></ul></div>
     </div>
     <div class="pie-legal">
       <a class="pie-logo" href="inicio.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
       <p class="pie-lema">Objetos que se vuelven herencia.</p>
       <div class="pie-redes">
-        <p class="pie-redes-t" id="pie-redes-t">Síganos en redes</p>
+        <p class="pie-redes-t" id="pie-redes-t">Síguenos en redes</p>
         <ul aria-labelledby="pie-redes-t"><li><a href="https://www.instagram.com/" aria-label="Historias que Habitan en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg></a></li><li><a href="https://www.tiktok.com/" aria-label="Historias que Habitan en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a href="https://www.facebook.com/" aria-label="Historias que Habitan en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li><li><a href="https://www.pinterest.com/" aria-label="Historias que Habitan en Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a></li></ul>
         <span class="pendiente">[POR CONFIRMAR: enlace de la cuenta de la tienda en cada red]</span>
       </div>
@@ -966,20 +966,20 @@ window.hqhCarrito = (() => {
         <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
       <div class="pf-campo"><label for="pf-celular">Celular para WhatsApp</label>
         <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div></div>
-      <p class="pf-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
+      <p class="pf-politica">Mira cómo tratamos tus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="novedades-correo" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" name="novedades-wa" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="pf-e-datos" role="alert"></div>
       <button type="submit" class="pf-boton">Quiero los precios especiales</button>
-      <p class="pf-chica">Puede darse de baja cuando quiera.</p>
+      <p class="pf-chica">Puedes darte de baja cuando quieras.</p>
     </form>
-    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya le llegarán los precios especiales</p><p class="pf-ok-d"></p>
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya te llegarán los precios especiales</p><p class="pf-ok-d"></p>
       <form class="pie-mas" novalidate>
-        <p class="pie-mas-t">Si quiere, cuéntenos un poco más</p>
-        <div class="pf-campo"><label for="pf-nombre">Su nombre <small>(opcional)</small></label>
+        <p class="pie-mas-t">Si quieres, cuéntanos un poco más</p>
+        <div class="pf-campo"><label for="pf-nombre">Tu nombre <small>(opcional)</small></label>
           <input id="pf-nombre" name="nombre" type="text" autocomplete="given-name"></div>
         <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
-          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compras para un negocio, así te contamos también los precios al por mayor.</span></div>
         <button type="submit" class="pf-boton">Guardar</button>
         <button type="button" class="pf-boton sec" data-cerrar-suscribir>Seguir mirando</button>
       </form>
@@ -988,11 +988,11 @@ window.hqhCarrito = (() => {
   </dialog>
 </footer>
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con su permiso, medimos visitas y resultados de anuncios. Puede decidir por separado y cambiar su elección cuando quiera. Consulte la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
+  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con tu permiso, medimos visitas y resultados de anuncios. Puedes decidir por separado y cambiar tu elección cuando quieras. Consulta la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
   <div class="cookies-botones"><button class="boton secundario" type="button" data-cookies="necesarias">Solo necesarias</button><button class="boton secundario" type="button" data-cookies-configurar aria-expanded="false" aria-controls="cookies-panel">Configurar</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
   <fieldset class="cookies-panel" id="cookies-panel" hidden>
-    <legend>Elija qué permite</legend>
-    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y su elección. Siempre activas.</span></label>
+    <legend>Elige qué permite</legend>
+    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y tu elección. Siempre activas.</span></label>
     <label class="casilla"><input type="checkbox" name="medicion"><span>Medición: visitas, páginas, búsquedas y compras.</span></label>
     <label class="casilla"><input type="checkbox" name="publicidad"><span>Publicidad: qué anuncios traen visitas o compras.</span></label>
     <button class="boton secundario" type="button" data-cookies-guardar>Guardar preferencias</button>
@@ -1127,7 +1127,7 @@ try {
     const url = urlDe(b), nombre = nombreDe(b), ya = favs().some(x => x.url === url);
     guardar(FAV, ya ? favs().filter(x => x.url !== url) : favs().concat({ url, nombre, fecha: Date.now() }));
     pintarFavoritos();
-    decir(ya ? `${nombre} salió de sus favoritos.` : `${nombre} quedó guardada en sus favoritos.`);
+    decir(ya ? `${nombre} salió de tus favoritos.` : `${nombre} quedó guardada en tus favoritos.`);
     evento(ya ? 'favorito_quitar' : 'favorito_agregar', { pieza: nombre });
   });
   window.hqhSitio = { favs, avisos, guardarAvisos: v => guardar('hqh-avisos', v), pintarFavoritos, pintarCarrito, pintarCuenta };
@@ -1143,7 +1143,7 @@ try {
   if ((leer('hqh-bienvenida', null) || {}).suscrito) {
     f.hidden = true; ok.hidden = false; ok.querySelector('.pf-ok-t').textContent = 'Ya está suscrito';
     ok.querySelector('.pie-mas').hidden = true;
-    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
+    ok.querySelector('.pf-ok-d').textContent = 'Te avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
   }
   const $ = id => document.getElementById(id);
   /* La invitación del pie abre el formulario en su ventana; se cierra con la X, con Esc o tocando fuera de ella */
@@ -1168,9 +1168,9 @@ try {
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !cC ? '' : !correo ? 'Escribe tu correo para avisarte.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
@@ -1179,7 +1179,7 @@ try {
     evento('suscripcion_boletin', { lugar: 'pie' });
     f.hidden = true; ok.hidden = false;
     const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`].filter(Boolean);
-    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos ${donde.join(' y ')}.`;
+    ok.querySelector('.pf-ok-d').textContent = `Te escribiremos ${donde.join(' y ')}.`;
     ok.focus();
   });
   // Paso 2: nombre y empresa opcionales; solo se cuenta si los dejó, nunca el texto
@@ -1464,8 +1464,8 @@ try {
 <script>
 document.getElementById('form-seg').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
-  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido. Está en el correo de confirmación.',
-    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escriba un correo como nombre@ejemplo.com.' };
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido. Está en el correo de confirmación.',
+    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escribe un correo como nombre@ejemplo.com.' };
   let primero = null;
   for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
   if (primero) return primero.focus();

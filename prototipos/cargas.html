@@ -205,7 +205,7 @@ p{margin:0;text-wrap:pretty}
 <main class="ancho">
   <section class="pieza" aria-labelledby="p1">
     <h2 id="p1">1. Transición entre páginas</h2>
-    <p>La foto de la tarjeta crece hasta ser la foto de la ficha. El resto se funde. Toque una pieza.</p>
+    <p>La foto de la tarjeta crece hasta ser la foto de la ficha. El resto se funde. Toca una pieza.</p>
     <dl class="datos"><div><dt>Duración</dt><dd>300 ms</dd></div><div><dt>Curva</dt><dd>Salida</dd></div><div><dt>Técnica</dt><dd>View Transitions (CSS)</dd></div><div><dt>Peso</dt><dd>0 KB de script</dd></div></dl>
     <div class="escena"><div class="mini" id="t-escena">
       <div class="mini-rejilla" id="t-lista">
@@ -222,7 +222,7 @@ p{margin:0;text-wrap:pretty}
     <dl class="datos"><div><dt>Duración</dt><dd>800 ms, una sola vez</dd></div><div><dt>Curva</dt><dd>Salida</dd></div><div><dt>Técnica</dt><dd>SVG con trazo y CSS</dd></div><div><dt>Peso</dt><dd>Menos de 2 KB</dd></div></dl>
     <div class="escena">
       <div class="telefono">
-        <div class="pagina"><div class="foto">[FOTO PRINCIPAL]</div><h3>Porcelanas, jarrones y piezas para su casa</h3><span class="b" style="width:60%"></span></div>
+        <div class="pagina"><div class="foto">[FOTO PRINCIPAL]</div><h3>Porcelanas, jarrones y piezas para tu casa</h3><span class="b" style="width:60%"></span></div>
         <div class="telon fuera" id="telon" aria-hidden="true"><i></i><i></i><span data-h></span></div>
       </div>
       <div class="barra-demo" style="justify-content:center"><button class="boton" type="button" id="abrir-telon">Reproducir</button><button class="boton secundario" type="button" id="cortar-telon">El contenido ya llegó</button></div>
@@ -266,7 +266,7 @@ p{margin:0;text-wrap:pretty}
       <div><h3>Aplicar cupón</h3>
         <form class="cupon" id="cupon" novalidate><label class="oculto-visual" for="codigo">Código del cupón</label><input id="codigo" autocomplete="off" spellcheck="false" placeholder="Código…" aria-describedby="cupon-aviso"><button class="boton secundario" type="submit" id="aplicar">Aplicar</button></form>
         <p class="aviso" id="cupon-aviso" role="status"></p>
-        <p style="font-size:.8125rem;color:var(--cafe-humo);margin-top:var(--s2)">Demostración: espera simulada de 700 ms. Pruebe con PRUEBA.</p></div>
+        <p style="font-size:.8125rem;color:var(--cafe-humo);margin-top:var(--s2)">Demostración: espera simulada de 700 ms. Prueba con PRUEBA.</p></div>
       <div><h3>Filtros</h3>
         <div class="chips"><button class="chip" type="button" aria-pressed="false" data-n="3">Cerámica</button><button class="chip" type="button" aria-pressed="false" data-n="2">Vidrio</button><button class="chip" type="button" aria-pressed="false" data-n="3">Porcelana</button></div>
         <p id="f-cuenta" role="status">8 piezas</p></div>
@@ -277,7 +277,7 @@ p{margin:0;text-wrap:pretty}
     <h2 id="p6">6. Estado de pago</h2>
     <p>Un aviso sobrio con la H y un mensaje tranquilo. Sin barra de progreso, porque no se conoce el avance real. La H respira tres veces y queda fija.</p>
     <dl class="datos"><div><dt>Duración</dt><dd>Lo que tarde la pasarela</dd></div><div><dt>Curva</dt><dd>Salida</dd></div><div><dt>Técnica</dt><dd>SVG y CSS</dd></div><div><dt>Peso</dt><dd>Menos de 1 KB</dd></div></dl>
-    <div class="escena"><div class="centro respira" id="pago" role="status"><span data-h></span><h3>Estamos procesando su pago…</h3><p>No cierre ni recargue esta página.</p></div>
+    <div class="escena"><div class="centro respira" id="pago" role="status"><span data-h></span><h3>Estamos procesando tu pago…</h3><p>No cierres ni recargues esta página.</p></div>
       <div class="barra-demo" style="justify-content:center"><button class="boton secundario" type="button" id="repetir-pago">Reproducir de nuevo</button></div></div>
   </section>
 
@@ -285,7 +285,7 @@ p{margin:0;text-wrap:pretty}
     <h2 id="p7">7. Sin conexión o error de carga</h2>
     <p>La H queda fija, con la estrella apagada. El mensaje dice qué pasó y qué hacer.</p>
     <dl class="datos"><div><dt>Duración</dt><dd>Sin animación</dd></div><div><dt>Curva</dt><dd>No aplica</dd></div><div><dt>Técnica</dt><dd>SVG fijo</dd></div><div><dt>Peso</dt><dd>Menos de 1 KB</dd></div></dl>
-    <div class="escena"><div class="centro cerrada"><span data-h></span><h3>No hay conexión</h3><p>Lo que tiene en el carrito sigue guardado. Revise su conexión y vuelva a intentar.</p><button class="boton" type="button" id="reintentar"><span class="cambia"><span>Reintentar</span><span>Reintentando…</span></span></button><p class="aviso mal" id="reintento" role="status"></p></div></div>
+    <div class="escena"><div class="centro cerrada"><span data-h></span><h3>No hay conexión</h3><p>Lo que tienes en el carrito sigue guardado. Revisa tu conexión y vuelve a intentar.</p><button class="boton" type="button" id="reintentar"><span class="cambia"><span>Reintentar</span><span>Reintentando…</span></span></button><p class="aviso mal" id="reintento" role="status"></p></div></div>
   </section>
 </main>
 <p class="oculto-visual" id="anuncio" aria-live="polite"></p>
@@ -353,12 +353,12 @@ $('favorito').onclick = e => { const b = e.currentTarget, a = b.getAttribute('ar
 $('cupon').addEventListener('submit', async e => {
   e.preventDefault(); const b = $('aplicar'), aviso = $('cupon-aviso'), codigo = $('codigo').value.trim().toUpperCase();
   if (b.getAttribute('aria-busy') === 'true') return;
-  if (!codigo) { aviso.className = 'aviso mal'; aviso.textContent = 'Escriba el código del cupón.'; return $('codigo').focus(); }
+  if (!codigo) { aviso.className = 'aviso mal'; aviso.textContent = 'Escribe el código del cupón.'; return $('codigo').focus(); }
   b.setAttribute('aria-busy', 'true'); aviso.textContent = '';
   const tardo = setTimeout(() => b.innerHTML = '<span class="giro" aria-hidden="true"></span>Aplicando…', 100 * k()); // sin indicador por debajo de 100 ms
   await espera(700); clearTimeout(tardo); b.removeAttribute('aria-busy'); b.textContent = 'Aplicar';
   const ok = codigo === 'PRUEBA'; aviso.className = 'aviso ' + (ok ? 'bien' : 'mal');
-  aviso.textContent = ok ? 'Cupón PRUEBA aplicado. [EJEMPLO]' : `El cupón ${codigo} no existe o ya venció. Revise el código.`;
+  aviso.textContent = ok ? 'Cupón PRUEBA aplicado. [EJEMPLO]' : `El cupón ${codigo} no existe o ya venció. Revisa el código.`;
 });
 document.querySelector('.chips').addEventListener('click', async e => {
   const c = e.target.closest('.chip'); if (!c) return; c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
@@ -369,7 +369,7 @@ document.querySelector('.chips').addEventListener('click', async e => {
 /* 6 y 7 */
 $('repetir-pago').onclick = () => { $('pago').classList.remove('respira'); void $('pago').offsetWidth; $('pago').classList.add('respira'); };
 $('reintentar').onclick = async e => { const b = e.currentTarget; if (b.classList.contains('activo')) return; b.classList.add('activo'); b.setAttribute('aria-busy', 'true'); $('reintento').textContent = '';
-  await espera(900); b.classList.remove('activo'); b.removeAttribute('aria-busy'); $('reintento').textContent = 'Sigue sin conexión. Intente de nuevo en un momento.'; };
+  await espera(900); b.classList.remove('activo'); b.removeAttribute('aria-busy'); $('reintento').textContent = 'Sigue sin conexión. Intenta de nuevo en un momento.'; };
 </script>
 </body>
 </html>

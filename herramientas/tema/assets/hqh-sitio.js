@@ -73,7 +73,7 @@
     const url = urlDe(b), nombre = nombreDe(b), ya = favs().some(x => x.url === url);
     guardar(FAV, ya ? favs().filter(x => x.url !== url) : favs().concat({ url, nombre, fecha: Date.now() }));
     pintarFavoritos();
-    decir(ya ? `${nombre} salió de sus favoritos.` : `${nombre} quedó guardada en sus favoritos.`);
+    decir(ya ? `${nombre} salió de tus favoritos.` : `${nombre} quedó guardada en tus favoritos.`);
     evento(ya ? 'favorito_quitar' : 'favorito_agregar', { pieza: nombre });
   });
   window.hqhSitio = { favs, avisos, guardarAvisos: v => guardar('hqh-avisos', v), pintarFavoritos, pintarCarrito };
@@ -99,7 +99,7 @@
   if (f.querySelector('[data-boletin-ok]') || leer('hqh-bienvenida', {}).suscrito) {
     if (f.querySelector('[data-boletin-ok]')) guardar('hqh-bienvenida', { suscrito: true, fecha: Date.now() });
     f.hidden = true; ok.hidden = false;
-    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
+    ok.querySelector('.pf-ok-d').textContent = 'Te avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
   }
   if (ventana) document.addEventListener('click', e => {
     if (e.target.closest('[data-abrir-suscribir]')) { ventana.showModal(); (f.hidden ? ok : $('pf-correo')).focus(); return; }
@@ -121,9 +121,9 @@
     const correo = $('pf-correo').value.trim(), cel = $('pf-celular').value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     const cC = $('pf-novedades-correo').checked, cW = $('pf-novedades-wa').checked;
     const fallas = [
-      ['correo', !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !correo ? 'Escribe tu correo para avisarte.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);

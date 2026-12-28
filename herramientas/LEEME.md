@@ -43,7 +43,7 @@ Cada tarjeta con precio crea su ficha automáticamente; el nombre del archivo sa
 
 ## Copy deck del inicio
 
-`copy_deck_home.py` arma `docs/copy-deck-home.md` con los textos de la tabla y `copy_deck_home_plantilla.md`, y revisa límites de palabras, palabras prohibidas, CTA genéricos y tuteo:
+`copy_deck_home.py` arma `docs/copy-deck-home.md` con los textos de la tabla y `copy_deck_home_plantilla.md`, y revisa límites de palabras, palabras prohibidas, CTA genéricos y trato de usted (la tienda tutea desde el 28/12/2026):
 
     python herramientas/copy_deck_home.py docs/copy-deck-home.md herramientas/copy_deck_home_plantilla.md
 

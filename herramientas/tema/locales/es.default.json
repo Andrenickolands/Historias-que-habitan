@@ -31,10 +31,10 @@
     "menu_tienda": "Menú de la tienda",
     "tienda": "Tienda",
     "ver_todos": "Ver todos los artículos",
-    "cuenta_ayuda": "Su cuenta y ayuda"
+    "cuenta_ayuda": "Tu cuenta y ayuda"
   },
   "pie": {
-    "siganos": "Síganos en redes",
+    "siganos": "Síguenos en redes",
     "sic": "Superintendencia de Industria y Comercio:"
   },
   "boletin": {
@@ -42,13 +42,13 @@
     "celular": "Celular para WhatsApp",
     "casilla_correo": "Quiero recibir novedades y ofertas de {{ tienda }} por correo. Puedo retirarme con el enlace de cada mensaje.",
     "casilla_wa": "Quiero recibir novedades y ofertas de {{ tienda }} por WhatsApp. Puedo responder «No quiero recibir novedades».",
-    "baja": "Puede darse de baja cuando quiera.",
-    "listo": "Listo, ya le llegarán los precios especiales",
-    "politica": "Vea cómo tratamos sus datos en la",
+    "baja": "Puedes darte de baja cuando quieras.",
+    "listo": "Listo, ya te llegarán los precios especiales",
+    "politica": "Mira cómo tratamos tus datos en la",
     "politica_enlace": "Política de tratamiento de datos personales"
   },
   "avisos": {
-    "datos_html": "tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la <a href=\"{{ politica }}\">Política de tratamiento de datos personales</a> y ejerza sus derechos en {{ correo }}."
+    "datos_html": "tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la <a href=\"{{ politica }}\">Política de tratamiento de datos personales</a> y ejerce tus derechos en {{ correo }}."
   },
   "piezas": {
     "exclusivo": "Exclusivo",
@@ -59,7 +59,7 @@
     "antes": "Antes",
     "precio_especial_pct": "Precio especial, {{ pct }} % menos.",
     "desde": "Desde",
-    "agotada_aviso_html": "<b>Suscríbase</b> para que le avisemos cuando llegue",
+    "agotada_aviso_html": "<b>Suscríbete</b> para que te avisemos cuando llegue",
     "queda_una": "Queda 1 unidad",
     "quedan_n": "Quedan {{ n }} unidades",
     "guardar_fav": "Guardar {{ nombre }} en favoritos",
@@ -67,7 +67,7 @@
   },
   "ficha": {
     "fotos": "Fotos de la pieza",
-    "fotos_pasar": "Fotos: use las flechas para pasar",
+    "fotos_pasar": "Fotos: usa las flechas para pasar",
     "foto_anterior": "Foto anterior",
     "foto_siguiente": "Foto siguiente",
     "foto_n_de": "Foto {{ n }} de {{ total }}",
@@ -79,8 +79,8 @@
     "comprar_ahora": "Comprar ahora",
     "agotada_texto": "Esta pieza está agotada por ahora.",
     "parecidas": "Parecidas y disponibles",
-    "pregunta": "¿Tiene una pregunta?",
-    "escribanos_wa": "Escríbanos por WhatsApp",
+    "pregunta": "¿Tienes una pregunta?",
+    "escribanos_wa": "Escríbenos por WhatsApp",
     "descripcion": "Descripción",
     "hecho_diseno_historia": "Hecho, diseño e historia",
     "hecho": "Hecho",
@@ -99,7 +99,7 @@
     "potencia": "Potencia",
     "voltaje": "Voltaje",
     "referencia": "Referencia",
-    "combinela": "Combínela con"
+    "combinela": "Combínala con"
   },
   "coleccion": {
     "categorias": "Categorías de la tienda",
@@ -118,12 +118,12 @@
     "vacia": "Todavía no hay piezas aquí."
   },
   "carrito": {
-    "titulo": "Su carrito",
-    "vacio": "Su carrito está vacío",
-    "vacio_texto": "Puede empezar por una colección o por una categoría.",
+    "titulo": "Tu carrito",
+    "vacio": "Tu carrito está vacío",
+    "vacio_texto": "Puedes empezar por una colección o por una categoría.",
     "ver_colecciones": "Ver las colecciones",
-    "ya_gratis": "Su pedido ya tiene envío gratis.",
-    "falta": "Ya casi lo tiene: agregue algo más por {{ monto }} y el envío le sale gratis.",
+    "ya_gratis": "Tu pedido ya tiene envío gratis.",
+    "falta": "Ya casi lo tienes: agrega algo más por {{ monto }} y el envío te sale gratis.",
     "c_u": "c/u",
     "quitar": "Quitar {{ nombre }}",
     "menos": "Quitar una unidad de {{ nombre }}",
@@ -133,13 +133,13 @@
       "one": "1 pieza",
       "other": "{{ count }} piezas"
     },
-    "envio_gratis": "Su envío es gratis.",
+    "envio_gratis": "Tu envío es gratis.",
     "envio_se_suma": "El envío se suma en el pago, según el destino.",
     "ir_a_pagar": "Ir a pagar",
-    "invitado": "Compra como invitado: no necesita crear cuenta.",
+    "invitado": "Compra como invitado: no necesitas crear cuenta.",
     "seguir": "Seguir mirando",
     "agregado": "Agregó la pieza al carrito.",
-    "no_agregado": "No pudimos agregar la pieza. Intente de nuevo.",
+    "no_agregado": "No pudimos agregar la pieza. Intenta de nuevo.",
     "agregada": "Agregada al carrito",
     "cerrar": "Cerrar el carrito",
     "combinan": "Combinan con esta pieza",
@@ -155,7 +155,7 @@
       "one": "1 resultado",
       "other": "{{ count }} resultados"
     },
-    "sin_resultados": "No encontramos piezas con esa búsqueda. Pruebe con otra palabra."
+    "sin_resultados": "No encontramos piezas con esa búsqueda. Prueba con otra palabra."
   },
   "historias": {
     "piezas": "Las piezas de esta historia",
@@ -168,15 +168,15 @@
     "olvide": "Olvidé mi contraseña",
     "crear": "Crear una cuenta",
     "recuperar": "Recuperar la contraseña",
-    "recuperar_ok": "Le enviamos un correo para cambiar la contraseña.",
+    "recuperar_ok": "Te enviamos un correo para cambiar la contraseña.",
     "enviar": "Enviar",
-    "invitado": "¿Compra sin cuenta?",
+    "invitado": "¿Compras sin cuenta?",
     "seguir_invitado": "Seguir como invitado",
     "nombre": "Nombre",
     "apellido": "Apellido",
     "activar": "Activar mi cuenta",
     "nueva_clave": "Nueva contraseña",
-    "repetir_clave": "Repita la contraseña",
+    "repetir_clave": "Repite la contraseña",
     "guardar": "Guardar",
     "volver": "Volver a mi cuenta",
     "pedido": "Pedido {{ numero }}",
@@ -193,7 +193,7 @@
     "numero": "Pedido",
     "fecha": "Fecha",
     "estado": "Estado",
-    "sin_pedidos": "Todavía no tiene pedidos.",
+    "sin_pedidos": "Todavía no tienes pedidos.",
     "ver_direcciones": "Ver mis direcciones ({{ n }})",
     "mis_favoritos": "Ver mis favoritos",
     "clave_tienda": "Contraseña de la tienda",
@@ -205,7 +205,7 @@
     "usar_principal": "Usar como dirección principal"
   },
   "tarjeta_regalo": {
-    "titulo": "Su tarjeta de regalo",
+    "titulo": "Tu tarjeta de regalo",
     "vencida": "Esta tarjeta ya no se puede usar.",
     "codigo": "Código:",
     "ir_tienda": "Ir a la tienda"

@@ -69,7 +69,7 @@ def cabecera(actual):
       </ul>
       <ul class="menu-lista">
         <li><a href="/historias" data-proto>Historias</a></li>
-        <li><a href="quiz-orientacion.html">Orientación: le ayudamos a elegir</a></li>
+        <li><a href="quiz-orientacion.html">Orientación: te ayudamos a elegir</a></li>
         <li><a href="/por-mayor" data-proto>Por mayor</a></li>
         <li><a href="/seguimiento" data-proto>Seguir mi pedido</a></li>
         <li><a href="cuenta.html">Mi cuenta</a></li>
@@ -99,7 +99,7 @@ PIE = '''<footer class="pie">
 </footer>
 
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies necesarias para que la tienda funcione y, si usted acepta, otras para medir las visitas y los anuncios. <a href="/politica-de-cookies" data-proto>Política de cookies</a> <span class="pendiente">[POR CONFIRMAR: texto legal]</span></p>
+  <p>Usamos cookies necesarias para que la tienda funcione y, si aceptas, otras para medir las visitas y los anuncios. <a href="/politica-de-cookies" data-proto>Política de cookies</a> <span class="pendiente">[POR CONFIRMAR: texto legal]</span></p>
   <div><button class="boton secundario" type="button" data-cookies="necesarias">Solo las necesarias</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
 </div>
 <a class="wa-flotante" href="#" data-wa aria-label="Ayuda por WhatsApp">''' + WA_ICONO + '''</a>
@@ -172,7 +172,7 @@ def tarjeta(nombre, meta, precio, antes=None, sello=False, agotado=False, datos=
         chips += '<span class="chip-estado chip-pocas" aria-hidden="true">Quedan pocas</span>'  # el número va abajo
     if agotado:
         chips += '<span class="chip-estado chip-agotada">Agotada</span>'
-    abajo = ('<p class="agotado-txt"><b>Suscríbase</b> para que le avisemos cuando llegue</p>' if agotado
+    abajo = ('<p class="agotado-txt"><b>Suscríbete</b> para que te avisemos cuando llegue</p>' if agotado
              else '<p class="pocas-txt">%s</p>' % texto_unidades(e['unidades']) if e['pocas'] else '')
     clase = ' agotada' if agotado else ' en-oferta' if antes else ''
     limpio = nombre.strip('[]')
@@ -314,7 +314,7 @@ CUERPO_CAT = '''<div class="proto" role="region" aria-label="Controles del proto
   <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio.html">Inicio</a></li><li><span aria-current="page">Jarrones y recipientes</span></li></ol></nav>
   <header class="intro">
     <h1>Jarrones y recipientes</h1>
-    <p>Jarrones, floreros y recipientes decorativos de cerámica, porcelana y vidrio, para usar solos o con flores y ramas. En cada pieza encuentra las medidas, el material y el origen. <span class="pendiente">[TEXTO DE EJEMPLO]</span></p>
+    <p>Jarrones, floreros y recipientes decorativos de cerámica, porcelana y vidrio, para usar solos o con flores y ramas. En cada pieza encuentras las medidas, el material y el origen. <span class="pendiente">[TEXTO DE EJEMPLO]</span></p>
   </header>
 
   <div class="barra-lista">
@@ -329,7 +329,7 @@ CUERPO_CAT = '''<div class="proto" role="region" aria-label="Controles del proto
 ''' + tarjetas_cat + '''  </ul>
   <div class="vacio" id="vacio" hidden>
     <h2>Ninguna pieza coincide con esos filtros</h2>
-    <p>Quite algún filtro, o escríbanos por WhatsApp y le ayudamos a encontrar la pieza.</p>
+    <p>Quita algún filtro, o escríbenos por WhatsApp y te ayudamos a encontrar la pieza.</p>
     <button class="boton secundario" type="button" id="borrar-vacio">Borrar los filtros</button>
     <a class="enlace" href="#" data-wa>Escribirnos por WhatsApp</a>
   </div>
@@ -342,7 +342,7 @@ CUERPO_CAT = '''<div class="proto" role="region" aria-label="Controles del proto
     </section>
     <section aria-labelledby="t-faq">
       <h2 id="t-faq">Preguntas frecuentes</h2>
-      <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Hacemos envíos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.</p></details>
+      <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Hacemos envíos a todo el país. El costo y el tiempo se calculan con tu ciudad antes de pagar.</p></details>
       <details class="faq"><summary>¿Cómo llegan embalados los jarrones?</summary><p>En caja, con papel de seda y protección. <span class="pendiente">[POR CONFIRMAR]</span></p></details>
       <details class="faq"><summary>¿Sirven para flores naturales con agua?</summary><p><span class="pendiente">[POR CONFIRMAR con el proveedor, por pieza]</span></p></details>
     </section>
@@ -542,7 +542,7 @@ function refrescar(decir = true) {
   document.querySelector('.tonos').hidden = document.getElementById('nota-tonos').hidden = !on;
   document.getElementById('estado-luz').textContent = on ? 'Encendidas' : 'Apagadas';
   document.getElementById('cuenta').textContent = on ? `${encendidas} de ${total} encendidas` : `${total} lámparas`;
-  if (decir) anunciar(on ? `Luz ${TONOS[tono]}: ${encendidas} de ${total} lámparas encendidas. Ya puede elegir el tono.` : 'Lámparas apagadas');
+  if (decir) anunciar(on ? `Luz ${TONOS[tono]}: ${encendidas} de ${total} lámparas encendidas. Ya puedes elegir el tono.` : 'Lámparas apagadas');
   track('luz_lamparas', { encendidas: on, tono });
 }
 llave.addEventListener('click', () => { lista.dataset.luz = lista.dataset.luz === 'on' ? 'off' : 'on'; refrescar(); });

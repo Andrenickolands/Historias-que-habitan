@@ -179,7 +179,7 @@ def inicio(html):
     for patron, clave, alt in fijos:
         html = re.sub(patron, lambda m: '<div class="foto con-foto">%s</div>' % fotos.img(clave, alt, escena=True, sizes='(min-width: 960px) 50vw, 100vw'),
                       html, count=1)
-    # ¿Qué lo trae hoy?: cada arco con su foto (el velo oscuro y el texto siguen encima)
+    # ¿Qué te trae hoy?: cada arco con su foto (el velo oscuro y el texto siguen encima)
     arcos = {'historias.html': 'arco-ideas', 'buscar.html': 'arco-buscar', 'coleccion-regalos.html': 'arco-regalos', 'descuentos.html': 'arco-descuentos'}
     html = re.sub(r'(<a href="([^"]+)"><span class="arco"><span class="arco-img">).*?(</span><span class="arco-txt">)',
                   lambda m: m.group(1) + fotos.img(arcos[m.group(2)], '', escena=True, sizes='(min-width: 960px) 25vw, 72vw') + m.group(3)
@@ -233,7 +233,7 @@ def suelta(html):
 
 
 def rangos(html, ini='<ul class="arcos arcos-cat', fin='</ul>'):   # sin cerrar la comilla: la lista lleva más clases (pista)
-    """Tramos de la página donde van piezas recortadas (los arcos de «Elija por tipo de pieza»)."""
+    """Tramos de la página donde van piezas recortadas (los arcos de «Elige por tipo de pieza»)."""
     fuera, i = [], html.find(ini)
     while i != -1:
         j = html.find(fin, i)

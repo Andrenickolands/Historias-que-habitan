@@ -162,7 +162,7 @@ Las secciones con una galería que se desliza de lado (categorías, «¿Qué lo 
   - Desde el 15/12/2026 cada entrada del listado muestra su foto (la imagen de la entrada), y debajo el tipo (etiqueta), la autora, la fecha y el tiempo de lectura. La destacada lleva foto grande y «Leer la guía»; un ajuste de la sección elige cuál es (si no, la más reciente). La foto de la entrada también abre la guía, como portada.
 - **Reglas editoriales:**
   - Hecho, Diseño e Historia, con los hechos con fuente.
-  - Trato de usted.
+  - Trato de tú (desde el 28/12/2026; antes, usted).
   - Las palabras prohibidas del manual de marca.
   - Nada inventado: si una cifra o un dato no está confirmado, se marca.
 

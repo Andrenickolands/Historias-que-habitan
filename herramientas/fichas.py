@@ -89,7 +89,7 @@ GRUPO = {'categoria.html': 'jarrones', 'flores-artificiales.html': 'flores', 'me
 RAZONES = {
     'jarrones': [('rama', 'Luce sola, con ramas o con flores'), ('repisa', 'Llena una repisa, un aparador o la entrada'), ('casa', 'Va con un estilo nórdico, rústico o clásico')],
     'flores': [('sol', 'No se marchitan: se ven igual todo el año'), ('gota', 'Sin agua ni cuidados, solo quitarles el polvo'), ('mesa', 'Alegran el comedor, la sala o la entrada')],
-    'mesa': [('mesa', 'Viste la mesa para recibir visitas'), ('casa', 'Combina con la vajilla que ya tiene'), ('regalo', 'Un regalo que se usa todos los días')],
+    'mesa': [('mesa', 'Viste la mesa para recibir visitas'), ('casa', 'Combina con la vajilla que ya tienes'), ('regalo', 'Un regalo que se usa todos los días')],
     'centros': [('mesa', 'Le da vida a la mesa del comedor o de centro'), ('rama', 'Acompaña sus flores, velas y vajilla'), ('regalo', 'Un regalo para una casa que recibe')],
     'esculturas': [('repisa', 'Le da carácter a una repisa o una biblioteca'), ('casa', 'Acompaña libros, velas y jarrones'), ('regalo', 'Para regalar o para quedarse con ella')],
     'porcelanas': [('repisa', 'Luce en una vitrina, una repisa o una mesa auxiliar'), ('casa', 'Acompaña libros, velas y jarrones'), ('regalo', 'Un regalo para quien colecciona')],
@@ -104,7 +104,7 @@ PROPUESTA = {
     'centros': 'Puede ser el centro de la mesa en la cena de fin de año.',
     'esculturas': 'Puede ser la pieza por la que alguien pregunta de dónde salió.',
     'porcelanas': 'Puede ser el primer objeto de una colección que apenas empieza.',
-    'decoracion': 'Puede ser el detalle que hace que un rincón se sienta suyo.',
+    'decoracion': 'Puede ser el detalle que hace que un rincón se sienta tuyo.',
     'lamparas': 'Puede ser la luz que se enciende cuando llega visita.',
 }
 # Para qué sirve, por tipo (la descripción de ejemplo del acordeón)

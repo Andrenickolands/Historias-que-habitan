@@ -309,7 +309,7 @@ window.hqhCarrito = (() => {
   const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
   const falta = sub => Math.max(0, GRATIS - sub);
   const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
-    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+    : falta(sub) ? `Ya casi lo tienes: agrega algo más por ${pesos(falta(sub))} y el envío te sale gratis.` : 'Tu pedido ya tiene envío gratis.';
   // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
   function sumar(item, tope = Infinity) {
     const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
@@ -344,11 +344,11 @@ window.hqhCarrito = (() => {
 
 <main id="contenido" class="ancho">
   <div id="vista-pago">
-    <h1>Finalice su compra</h1>
-    <div class="pedido" id="carro-vacio" hidden><p style="margin:0 0 var(--s2)">Su carrito está vacío.</p><p style="margin:0"><a href="categoria.html">Ver jarrones y recipientes</a></p></div>
+    <h1>Finaliza tu compra</h1>
+    <div class="pedido" id="carro-vacio" hidden><p style="margin:0 0 var(--s2)">Tu carrito está vacío.</p><p style="margin:0"><a href="categoria.html">Ver jarrones y recipientes</a></p></div>
 
     <section class="pedido" aria-labelledby="h-pedido">
-      <div class="pedido-cab"><h2 id="h-pedido">Su pedido</h2><span data-cuenta>2 piezas</span></div>
+      <div class="pedido-cab"><h2 id="h-pedido">Tu pedido</h2><span data-cuenta>2 piezas</span></div>
       <ul class="pedido-lista" data-lista></ul>
       <dl class="totales">
         <dt>Subtotal</dt><dd id="t-subtotal">$239.800</dd>
@@ -356,7 +356,7 @@ window.hqhCarrito = (() => {
         <dt id="t-regalo-dt" hidden>Empaque de regalo</dt><dd id="t-regalo" hidden>$8.000</dd>
         <dt class="total" id="t-total-dt">Total</dt><dd class="total" id="t-total">$251.800</dd>
       </dl>
-      <p class="nota"><span id="nota-gratis">Su pedido ya tiene envío gratis.</span> <span class="pendiente">[POR CONFIRMAR: tarifas manuales por zona en Shopify Basic y plazo por destino]</span></p>
+      <p class="nota"><span id="nota-gratis">Tu pedido ya tiene envío gratis.</span> <span class="pendiente">[POR CONFIRMAR: tarifas manuales por zona en Shopify Basic y plazo por destino]</span></p>
       <span id="total-resumen" hidden></span>
     </section>
 
@@ -366,24 +366,24 @@ window.hqhCarrito = (() => {
 
     <form id="pago" novalidate>
       <section class="paso" data-paso="1" aria-labelledby="h-1">
-        <div class="paso-cab"><h2 id="h-1" tabindex="-1">Sus datos y la entrega</h2><button class="enlace-boton" type="button" data-cambiar="1" hidden>Cambiar</button></div>
+        <div class="paso-cab"><h2 id="h-1" tabindex="-1">Tus datos y la entrega</h2><button class="enlace-boton" type="button" data-cambiar="1" hidden>Cambiar</button></div>
         <p class="paso-resumen" id="r-1" hidden></p>
         <div class="paso-cuerpo">
-          <p style="margin:0 0 var(--s5)" id="intro-1">Compra como invitado, sin crear cuenta. Solo pedimos lo necesario para el envío; si quiere, crea su cuenta al final.</p>
+          <p style="margin:0 0 var(--s5)" id="intro-1">Compra como invitado, sin crear cuenta. Solo pedimos lo necesario para el envío; si quieres, crea tu cuenta al final.</p>
           <!-- Aviso de privacidad antes de recoger los datos (el negocio, 15/12/2026, «Realiza los siguientes cambios en la página «Finalice su compra» de Historias que Habitan, conservando el diseño»).
                «[Responsable]» del texto que trajo el negocio va como «Historias que Habitan» (decisión del mismo día) -->
           <div class="privacidad" id="privacidad">
-            <p class="privacidad-t">Privacidad de sus datos</p>
+            <p class="privacidad-t">Privacidad de tus datos</p>
             <p>Historias que Habitan · <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a> · <a href="https://wa.me/573015278569" target="_blank" rel="noopener">+57 301 527 8569</a>.</p>
-            <p>Puede consultar, actualizar, corregir y solicitar la eliminación de sus datos o revocar su autorización cuando proceda. <a href="politica-de-datos.html#d-sus-derechos">Conozca sus derechos</a>.</p>
+            <p>Puedes consultar, actualizar, corregir y solicitar la eliminación de tus datos o revocar tu autorización cuando proceda. <a href="politica-de-datos.html#d-tus-derechos">Conoce tus derechos</a>.</p>
           </div>
           <div class="resumen-error" id="errores-1" tabindex="-1"></div>
 
           <div class="campo"><label for="nombre">Nombre y apellido</label>
             <input id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="e-nombre"><div id="e-nombre" role="alert"></div></div>
-          <div class="campo"><label for="correo">Correo electrónico</label><span class="ayuda-campo" id="a-correo">Ahí le enviamos la confirmación y la factura.</span>
+          <div class="campo"><label for="correo">Correo electrónico</label><span class="ayuda-campo" id="a-correo">Ahí te enviamos la confirmación y la factura.</span>
             <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="a-correo e-correo"><div id="e-correo" role="alert"></div></div>
-          <div class="campo"><label for="celular">Celular</label><span class="ayuda-campo" id="a-celular">Diez dígitos. Le avisamos por WhatsApp cuando salga el pedido.</span>
+          <div class="campo"><label for="celular">Celular</label><span class="ayuda-campo" id="a-celular">Diez dígitos. Te avisamos por WhatsApp cuando salga el pedido.</span>
             <input id="celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="a-celular e-celular"><div id="e-celular" role="alert"></div></div>
           
           
@@ -396,7 +396,7 @@ window.hqhCarrito = (() => {
             <div id="e-declara-regalo" role="alert"></div>
             <div class="campo"><label for="recibe">Nombre de quien recibe</label>
               <input id="recibe" name="recibe" type="text" autocomplete="shipping name" aria-describedby="e-recibe"><div id="e-recibe" role="alert"></div></div>
-            <div class="campo"><label for="celular-recibe">Celular de quien recibe</label><span class="ayuda-campo" id="a-celular-recibe">Lo usa la transportadora para coordinar la entrega. No le enviamos el precio.</span>
+            <div class="campo"><label for="celular-recibe">Celular de quien recibe</label><span class="ayuda-campo" id="a-celular-recibe">Lo usa la transportadora para coordinar la entrega. No te enviamos el precio.</span>
               <input id="celular-recibe" name="celular-recibe" type="tel" autocomplete="shipping tel-national" inputmode="tel" aria-describedby="a-celular-recibe e-celular-recibe"><div id="e-celular-recibe" role="alert"></div></div>
             <div class="campo"><label for="mensaje">Mensaje para la tarjeta (opcional)</label><span class="ayuda-campo" id="a-mensaje">Hasta 200 caracteres. <span id="cuenta-mensaje">Quedan 200.</span></span>
               <textarea id="mensaje" name="mensaje" maxlength="200" aria-describedby="a-mensaje"></textarea></div>
@@ -437,7 +437,7 @@ window.hqhCarrito = (() => {
           <fieldset class="grupo">
             <legend>Medio de pago <span class="pendiente">[POR CONFIRMAR: pasarela]</span></legend>
             <label class="opcion"><input type="radio" name="medio" value="Tarjeta" checked><div><strong><span>Tarjeta de crédito o débito</span></strong></div></label>
-            <label class="opcion"><input type="radio" name="medio" value="PSE"><div><strong><span>PSE</span></strong><small>Pago desde su banco. Lo llevamos a la página del banco y vuelve aquí.</small></div></label>
+            <label class="opcion"><input type="radio" name="medio" value="PSE"><div><strong><span>PSE</span></strong><small>Pago desde tu banco. Te llevamos a la página del banco y vuelves aquí.</small></div></label>
             <label class="opcion"><input type="radio" name="medio" value="Nequi"><div><strong><span>Nequi</span></strong><small>Aprueba el pago desde la aplicación.</small></div></label>
             <label class="opcion"><input type="radio" name="medio" value="Daviplata"><div><strong><span>Daviplata</span></strong><small>Aprueba el pago desde la aplicación.</small></div></label>
           </fieldset>
@@ -454,14 +454,14 @@ window.hqhCarrito = (() => {
                Antes (v0.5): «Acepto los términos y condiciones de compra (versión [identificador aprobado]) y confirmo el resumen del pedido y el plazo de entrega.» (reemplazado el 15/12/2026)
                Antes (v0.5): «Autorizo a [responsable] a usar mis datos de contacto, facturación, pedido y entrega para gestionar el pago, facturar, despachar, comunicar el estado y atender la posventa según el aviso y la política.» (reemplazado el 15/12/2026)
                Antes (15/12/2026, horas antes; reemplazado el 15/12/2026):
-               · «Historias que Habitan, NIT [NIT], [dirección], Bogotá, contactanos@historiasquehabitan.com, +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la Política de tratamiento de datos personales y ejerza sus derechos en contactanos@historiasquehabitan.com.»
+               · «Historias que Habitan, NIT [NIT], [dirección], Bogotá, contactanos@historiasquehabitan.com, +57 301 527 8569, tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la Política de tratamiento de datos personales y ejerce tus derechos en contactanos@historiasquehabitan.com.»
                · «Novedades (opcional)»: «Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.» y «… por WhatsApp. Puedo responder «No quiero recibir novedades».»
-               · «Para su compra, Historias que Habitan gestionará el pago, la facturación, el despacho, las comunicaciones del pedido y la posventa. Para realizar el envío, compartiremos los datos necesarios con nuestros socios transportistas. Esta autorización no incluye publicidad.»
+               · «Para tu compra, Historias que Habitan gestionará el pago, la facturación, el despacho, las comunicaciones del pedido y la posventa. Para realizar el envío, compartiremos los datos necesarios con nuestros socios transportistas. Esta autorización no incluye publicidad.»
                · «Acepto los términos y condiciones de compra, versión [identificador aprobado].»
                · «Autorizo a Historias que Habitan a tratar mis datos de contacto, facturación, pedido y entrega para gestionar mi compra, el pago, la factura y la posventa, y a compartir mi nombre, teléfono y dirección con sus socios transportistas para coordinar, realizar y hacer seguimiento a la entrega, conforme a la Política de tratamiento de datos personales.» -->
-          <p class="nota">Tiene 5 días hábiles desde que recibe su pedido para retractarse de la compra. <a href="cambios-y-garantia.html#retracto">Cómo retractarse</a></p>
+          <p class="nota">Tienes 5 días hábiles desde que recibes tu pedido para retractarte de la compra. <a href="cambios-y-garantia.html#retracto">Cómo retractarte</a></p>
           <label class="casilla casilla-legal"><input type="checkbox" id="acepta-terminos" name="acepta-terminos" aria-describedby="reacepta e-acepta-terminos"><span>Acepto los <a href="terminos.html">Términos y condiciones de compra</a> y el plazo de entrega indicado.</span></label>
-          <p class="reacepta" id="reacepta" hidden>Cambió el total, la dirección o el plazo de entrega. Revíselos y acepte de nuevo.</p>
+          <p class="reacepta" id="reacepta" hidden>Cambió el total, la dirección o el plazo de entrega. Revísalos y acepta de nuevo.</p>
           <div id="e-acepta-terminos" role="alert"></div>
         </div>
       </section>
@@ -469,9 +469,9 @@ window.hqhCarrito = (() => {
   </div>
 
   <section class="confirmado" id="vista-confirmado" hidden>
-    <h1 id="h-fin" tabindex="-1">Gracias. Su pedido está confirmado</h1>
+    <h1 id="h-fin" tabindex="-1">Gracias. Tu pedido está confirmado</h1>
     <p class="dato-pedido">Pedido <strong>HQH-0001</strong> <span class="pendiente">[EJEMPLO]</span> · Total pagado <strong id="fin-total">$251.800</strong></p>
-    <p style="margin-bottom:var(--s5)">Enviamos el resumen y la factura a <strong id="fin-correo">su correo</strong>.</p>
+    <p style="margin-bottom:var(--s5)">Enviamos el resumen y la factura a <strong id="fin-correo">tu correo</strong>.</p>
     <section class="pedido" aria-labelledby="h-recibo">
       <div class="pedido-cab"><h2 id="h-recibo">Detalle del pedido</h2><span data-cuenta>2 piezas</span></div>
       <dl class="recibo-datos">
@@ -492,18 +492,18 @@ window.hqhCarrito = (() => {
     </section>
     <h2 style="font:600 1.5rem/1.25 var(--titulo);margin:var(--s5) 0 var(--s2)">Qué sigue</h2>
     <ol class="sigue">
-      <li><span>Preparamos y embalamos su pedido con protección para piezas frágiles.</span></li>
-      <li><span>Le escribimos por WhatsApp con el número de guía cuando salga.</span></li>
-      <li><span id="fin-entrega">Llega a la dirección que nos dio, de 2 a 5 días hábiles.</span></li>
+      <li><span>Preparamos y embalamos tu pedido con protección para piezas frágiles.</span></li>
+      <li><span>Te escribimos por WhatsApp con el número de guía cuando salga.</span></li>
+      <li><span id="fin-entrega">Llega a la dirección que nos diste, de 2 a 5 días hábiles.</span></li>
     </ol>
     <div class="acciones-fin">
       <a class="boton secundario" href="seguimiento.html">Seguir mi pedido</a>
       <a href="pieza-rota.html">¿Qué hago si una pieza llega rota?</a>
     </div>
-    <p style="margin:0 0 var(--s5)">Para seguir el pedido no necesita cuenta: basta el número del pedido y su correo.</p>
+    <p style="margin:0 0 var(--s5)">Para seguir el pedido no necesitas cuenta: basta el número del pedido y tu correo.</p>
     <section class="pedido" id="crear-cuenta" aria-labelledby="h-cuenta">
-      <h2 id="h-cuenta" style="font:600 1.5rem/1.25 var(--titulo);margin:0 0 var(--s2)">¿Quiere guardar sus datos para la próxima compra?</h2>
-      <p style="margin:0">Puede crear su cuenta con <strong id="cuenta-correo">su correo</strong>. Le enviamos un enlace para elegir la contraseña; no tiene que llenar nada más. Es opcional.</p>
+      <h2 id="h-cuenta" style="font:600 1.5rem/1.25 var(--titulo);margin:0 0 var(--s2)">¿Quieres guardar tus datos para la próxima compra?</h2>
+      <p style="margin:0">Puedes crear tu cuenta con <strong id="cuenta-correo">tu correo</strong>. Te enviamos un enlace para elegir la contraseña; no tienes que llenar nada más. Es opcional.</p>
       <div id="cuenta-acciones" style="display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;margin-top:var(--s4)">
         <button class="boton secundario" type="button" id="crear">Crear mi cuenta</button>
         <button class="enlace-boton" type="button" id="no-cuenta">Ahora no</button>
@@ -524,7 +524,7 @@ window.hqhCarrito = (() => {
 </footer>
 
 <div class="barra" id="barra"><div>
-  <p class="no-cierre" id="no-cierre" hidden>No cierre ni recargue esta página.</p>
+  <p class="no-cierre" id="no-cierre" hidden>No cierres ni recargues esta página.</p>
   <div class="pago-btn" id="pago-btn" data-fase="idle">
     <div class="goo" aria-hidden="true"><span class="pildora"></span><span class="gota"></span></div>
     <button class="boton comprar" type="submit" form="pago" id="accion"><span class="et et-1" id="accion-texto">Continuar al pago</span><span class="et et-2" aria-hidden="true">Procesando…</span><span class="et et-3" aria-hidden="true">Pago aprobado</span></button>
@@ -610,16 +610,16 @@ $('autoriza-datos').addEventListener('change', e => {
 
 const celular = v => /^3\d{9}$/.test(v.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''));
 const REGLAS = {
-  nombre: v => v.trim().includes(' ') ? '' : 'Escriba su nombre y su apellido.',
-  correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Escriba un correo como nombre@ejemplo.com.',
-  celular: v => celular(v) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.',
-  'declara-regalo': () => !form.elements['es-regalo'].checked || form.elements['declara-regalo'].checked ? '' : 'Para enviar un regalo, confirme que quien lo recibe le autorizó a darnos sus datos.',
-  recibe: v => !form.elements['es-regalo'].checked || v.trim() ? '' : 'Escriba el nombre de quien recibe el regalo.',
-  'celular-recibe': v => !form.elements['es-regalo'].checked || celular(v) ? '' : 'Escriba el celular de quien recibe: diez dígitos que empiecen por 3.',
-  direccion: v => v.trim().length > 5 ? '' : 'Escriba la dirección completa. Ejemplo: Calle 85 # 12-34.',
-  barrio: v => v.trim() ? '' : 'Escriba el barrio o el nombre del conjunto.',
-  ciudad: v => v.trim() ? '' : 'Escriba la ciudad o el municipio.',
-  'autoriza-datos': () => form.elements['autoriza-datos'].checked ? '' : 'Para procesar y entregar su pedido necesitamos su autorización para utilizar los datos indicados. Esta autorización no incluye el envío de publicidad.',
+  nombre: v => v.trim().includes(' ') ? '' : 'Escribe tu nombre y tu apellido.',
+  correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Escribe un correo como nombre@ejemplo.com.',
+  celular: v => celular(v) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.',
+  'declara-regalo': () => !form.elements['es-regalo'].checked || form.elements['declara-regalo'].checked ? '' : 'Para enviar un regalo, confirma que quien lo recibe te autorizó a darnos sus datos.',
+  recibe: v => !form.elements['es-regalo'].checked || v.trim() ? '' : 'Escribe el nombre de quien recibe el regalo.',
+  'celular-recibe': v => !form.elements['es-regalo'].checked || celular(v) ? '' : 'Escribe el celular de quien recibe: diez dígitos que empiecen por 3.',
+  direccion: v => v.trim().length > 5 ? '' : 'Escribe la dirección completa. Ejemplo: Calle 85 # 12-34.',
+  barrio: v => v.trim() ? '' : 'Escribe el barrio o el nombre del conjunto.',
+  ciudad: v => v.trim() ? '' : 'Escribe la ciudad o el municipio.',
+  'autoriza-datos': () => form.elements['autoriza-datos'].checked ? '' : 'Para procesar y entregar tu pedido necesitamos tu autorización para utilizar los datos indicados. Esta autorización no incluye el envío de publicidad.',
 };
 function marcar(id, mensaje) {
   const caja = $('e-' + id); caja.replaceChildren();
@@ -688,7 +688,7 @@ function cerrarPaso1() {
   // El envío es un dato del resumen, no un paso: se cambia con «Cambiar» de este paso, porque depende de la ciudad
   const envio = document.createElement('span'); envio.className = 'resumen-envio';
   envio.textContent = `Envío a domicilio a ${f.ciudad.value.trim()} · ${textoEnvio()} · ${TIEMPO_ENVIO}`;
-  $('r-1').replaceChildren(`${SESION ? 'Con su cuenta · ' : ''}${f.correo.value} · ${regalo ? 'Regalo para ' + f.recibe.value : f.nombre.value} · ${f.direccion.value}, ${f.barrio.value}, ${f.ciudad.value}`, envio);
+  $('r-1').replaceChildren(`${SESION ? 'Con tu cuenta · ' : ''}${f.correo.value} · ${regalo ? 'Regalo para ' + f.recibe.value : f.nombre.value} · ${f.direccion.value}, ${f.barrio.value}, ${f.ciudad.value}`, envio);
   $('fin-entrega').textContent = `Llega a ${f.ciudad.value.trim()}: ${TIEMPO_ENVIO.toLowerCase()}.`;
   $('fin-correo').textContent = $('cuenta-correo').textContent = f.correo.value;
 }
@@ -724,7 +724,7 @@ form.addEventListener('submit', e => {
   if (!datosAutorizados()) { irA(1); marcar('autoriza-datos', REGLAS['autoriza-datos']()); return resumirErrores($('errores-1'), [['autoriza-datos', REGLAS['autoriza-datos']()]]); }
   // Una sola casilla en el paso «Pago» (el negocio, 15/12/2026)
   // Antes (v0.5): «Para pagar, autorice el uso de sus datos para gestionar su pedido.»; antes (v0.8): «Para pagar, acepte los términos y condiciones de compra.» y el mensaje de la casilla de datos (reemplazado el 15/12/2026)
-  const permisos = [['acepta-terminos', 'Para pagar, acepte los Términos y condiciones de compra y el plazo de entrega indicado.']];
+  const permisos = [['acepta-terminos', 'Para pagar, acepta los Términos y condiciones de compra y el plazo de entrega indicado.']];
   const faltan = permisos.filter(([id]) => !$(id).checked);
   permisos.forEach(([id, msj]) => marcar(id, $(id).checked ? '' : msj));
   if (!resumirErrores($('errores-2'), faltan)) return;
@@ -742,7 +742,7 @@ function fase(f) {
 }
 async function pagar() {
   if (pagando) return; pagando = true;
-  fase('processing'); anunciar('Estamos procesando su pago. No cierre esta página.');
+  fase('processing'); anunciar('Estamos procesando tu pago. No cierres esta página.');
   await new Promise(r => setTimeout(r, 1500)); // [DEMOSTRACIÓN] En producción dura lo que tarde la pasarela, sin espera añadida.
   if (!pagando) return;
   fase('success'); anunciar('Pago aprobado.');
@@ -765,8 +765,8 @@ function llenarRecibo() {
 }
 
 /* Cuenta opcional, solo después de comprar: un toque, sin formulario */
-$('crear').addEventListener('click', () => { $('cuenta-acciones').hidden = true; $('cuenta-estado').textContent = `Listo. Enviamos a ${$('cuenta-correo').textContent} un enlace para elegir su contraseña. [PROTOTIPO: no se envía nada]`; track('crear_cuenta_poscompra'); });
-$('no-cuenta').addEventListener('click', () => { $('crear-cuenta').hidden = true; anunciar('De acuerdo. Su pedido no cambia.'); });
+$('crear').addEventListener('click', () => { $('cuenta-acciones').hidden = true; $('cuenta-estado').textContent = `Listo. Enviamos a ${$('cuenta-correo').textContent} un enlace para elegir tu contraseña. [PROTOTIPO: no se envía nada]`; track('crear_cuenta_poscompra'); });
+$('no-cuenta').addEventListener('click', () => { $('crear-cuenta').hidden = true; anunciar('De acuerdo. Tu pedido no cambia.'); });
 
 /* Estados del prototipo */
 function ver(estado) {
@@ -780,7 +780,7 @@ function ver(estado) {
   if (estado === 'rechazado') {
     irA(2, false);
     const t = document.createElement('strong'); t.textContent = 'No pudimos procesar el pago';
-    const p = document.createElement('p'); p.style.margin = '8px 0 0'; p.textContent = 'No se hizo ningún cobro y sus datos siguen aquí. Revise los datos del medio de pago o intente con otro.';
+    const p = document.createElement('p'); p.style.margin = '8px 0 0'; p.textContent = 'No se hizo ningún cobro y tus datos siguen aquí. Revisa los datos del medio de pago o intenta con otro.';
     $('errores-2').append(t, p); $('errores-2').focus(); $('errores-2').scrollIntoView({ block: 'center' });
   }
   if (estado === 'confirmado') { $('h-fin').focus({ preventScroll: true }); window.scrollTo(0, 0); track('compra', { total: total() }); consentimiento.pedido = 'HQH-0001'; consentimiento.cerrado = new Date().toISOString(); try { sessionStorage.setItem(CONSENTIMIENTO, JSON.stringify(consentimiento)); } catch (e) {} /* [EJEMPLO] número del pedido */ try { sessionStorage.removeItem('hqh-pago'); if (!deEjemplo) localStorage.removeItem(hqhCarrito.CLAVE); } catch (e) {} }
@@ -794,7 +794,7 @@ $('ver-estado').addEventListener('change', e => ver(e.target.value));
 let pasoInicial = 1;
 if (SESION && SESION.ciudad) {
   ['nombre', 'correo', 'celular', 'direccion', 'complemento', 'barrio', 'ciudad'].forEach(c => { if (SESION[c] && !form.elements[c].value) form.elements[c].value = SESION[c]; });
-  $('intro-1').textContent = 'Usamos los datos y la dirección guardados en su cuenta. Puede cambiarlos solo para este pedido.';
+  $('intro-1').textContent = 'Usamos los datos y la dirección guardados en tu cuenta. Puedes cambiarlos solo para este pedido.';
   $('crear-cuenta').hidden = true;
   if (Object.keys(REGLAS).every(id => !REGLAS[id](form.elements[id].value))) { cerrarPaso1(); pasoInicial = 2; }
 }

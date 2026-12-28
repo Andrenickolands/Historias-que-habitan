@@ -91,7 +91,7 @@ def flechas(pista, que, hasta=None):
 FLECHAS_CSS = r'''/* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
    La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
    la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
-   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   una oscura o el papel. Tu nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
    flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
    ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
 .carrusel{position:relative}
@@ -367,7 +367,7 @@ window.hqhCarrito = (() => {
   const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
   const falta = sub => Math.max(0, GRATIS - sub);
   const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
-    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+    : falta(sub) ? `Ya casi lo tienes: agrega algo más por ${pesos(falta(sub))} y el envío te sale gratis.` : 'Tu pedido ya tiene envío gratis.';
   // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
   function sumar(item, tope = Infinity) {
     const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
@@ -447,7 +447,7 @@ def cabecera(actual=None):
         <li><a href="colecciones.html">Colecciones</a></li>
         <li><a href="historias.html">Historias</a></li>
       </ul>
-      <ul class="menu-pie" aria-label="Su cuenta y ayuda">
+      <ul class="menu-pie" aria-label="Tu cuenta y ayuda">
         <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
         <li><a href="favoritos.html">Mis favoritos</a></li>
         <li><a href="seguimiento.html">Seguir mi pedido</a></li>
@@ -476,7 +476,7 @@ REDES = (
     ('Pinterest', 'https://www.pinterest.com/',
      '<path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>'),
 )
-PIE_REDES = ('      <div class="pie-redes">\n        <p class="pie-redes-t" id="pie-redes-t">Síganos en redes</p>\n'
+PIE_REDES = ('      <div class="pie-redes">\n        <p class="pie-redes-t" id="pie-redes-t">Síguenos en redes</p>\n'
              '        <ul aria-labelledby="pie-redes-t">'
              + ''.join('<li><a href="%s" aria-label="Historias que Habitan en %s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">%s</svg></a></li>' % (u, n, svg)
                        for n, u, svg in REDES)
@@ -506,10 +506,10 @@ def junto(dato):
 # Aviso común de datos (Políticas HqH v0.5, módulo 04 «Autorizaciones y avisos para formularios», 15/12/2026). Va completo
 # antes de las casillas de autorización. La plantilla de fichas lo recibe en sincronizar() y la bienvenida del inicio lo lee de aquí; la copia de
 # prototipos/quiz-orientacion.html se cambia a mano. prototipos/pago.html ya no lo usa: lleva el aviso compacto
-# «Privacidad de sus datos» en el paso 1 (el negocio, 15/12/2026; antes tenía una copia de este aviso).
+# «Privacidad de tus datos» en el paso 1 (el negocio, 15/12/2026; antes tenía una copia de este aviso).
 # Responsable: «Historias que Habitan» (el negocio, 15/12/2026: «en estos responsables pues es historias que habitan y miembros»).
 # Antes: «[Responsable]» y «[responsable]» (reemplazado el 15/12/2026).
-AVISO_COMUN = 'Historias que Habitan, NIT ' + junto(NIT) + ', ' + junto(DIRECCION) + ', Bogotá, <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a>, +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a> y ejerza sus derechos en contactanos@historiasquehabitan.com.'
+AVISO_COMUN = 'Historias que Habitan, NIT ' + junto(NIT) + ', ' + junto(DIRECCION) + ', Bogotá, <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a>, +57 301 527 8569, tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a> y ejerce tus derechos en contactanos@historiasquehabitan.com.'
 
 
 # Pie. El 15/12/2026 salió «Lámparas» de la columna Tienda («quita lamparas del footer»); sigue en el menú.
@@ -518,12 +518,12 @@ FOOTER = '''<footer class="pie">
     <div class="pie-cols">
       <div class="pie-invita">
         <h2 class="pie-invita-t">Precios especiales solo para suscriptores</h2>
-        <p>Y le avisamos cuando lleguen piezas nuevas.</p>
+        <p>Y te avisamos cuando lleguen piezas nuevas.</p>
         <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Quiero los precios especiales</button>
       </div>
 ''' + _col('Tienda', [('Ver todos los artículos', 'tienda.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html'), ('Colecciones', 'colecciones.html'), ('Por mayor', 'por-mayor.html')]) \
   + _col('Ayuda', [('Envíos', 'envios.html'), ('Cambios y garantía', 'cambios-y-garantia.html'), ('Reportar una pieza rota', 'pieza-rota.html'), ('Seguir mi pedido', 'seguimiento.html'), ('Preguntas frecuentes', 'preguntas.html'), ('Ayuda por WhatsApp', '#wa')]) \
-  + _col('Su cuenta', [('Mi cuenta', 'cuenta.html'), ('Mis favoritos', 'favoritos.html'), ('Avisos de llegada', 'favoritos.html#avisos')]) \
+  + _col('Tu cuenta', [('Mi cuenta', 'cuenta.html'), ('Mis favoritos', 'favoritos.html'), ('Avisos de llegada', 'favoritos.html#avisos')]) \
   + _col('La marca', [('Nosotros', 'nosotros.html'), ('Historias', 'historias.html'), ('Términos y condiciones', 'terminos.html'), ('Tratamiento de datos', 'politica-de-datos.html'), ('Política de cookies', 'politica-de-cookies.html')]) + '''    </div>
     <div class="pie-legal">
       <a class="pie-logo" href="inicio.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
@@ -547,20 +547,20 @@ FOOTER = '''<footer class="pie">
         <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
       <div class="pf-campo"><label for="pf-celular">Celular para WhatsApp</label>
         <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div></div>
-      <p class="pf-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
+      <p class="pf-politica">Mira cómo tratamos tus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="novedades-correo" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" name="novedades-wa" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="pf-e-datos" role="alert"></div>
       <button type="submit" class="pf-boton">Quiero los precios especiales</button>
-      <p class="pf-chica">Puede darse de baja cuando quiera.</p>
+      <p class="pf-chica">Puedes darte de baja cuando quieras.</p>
     </form>
-    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya le llegarán los precios especiales</p><p class="pf-ok-d"></p>
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya te llegarán los precios especiales</p><p class="pf-ok-d"></p>
       <form class="pie-mas" novalidate>
-        <p class="pie-mas-t">Si quiere, cuéntenos un poco más</p>
-        <div class="pf-campo"><label for="pf-nombre">Su nombre <small>(opcional)</small></label>
+        <p class="pie-mas-t">Si quieres, cuéntanos un poco más</p>
+        <div class="pf-campo"><label for="pf-nombre">Tu nombre <small>(opcional)</small></label>
           <input id="pf-nombre" name="nombre" type="text" autocomplete="given-name"></div>
         <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
-          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compras para un negocio, así te contamos también los precios al por mayor.</span></div>
         <button type="submit" class="pf-boton">Guardar</button>
         <button type="button" class="pf-boton sec" data-cerrar-suscribir>Seguir mirando</button>
       </form>
@@ -577,11 +577,11 @@ I_WA = ('<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 
 # «Solo necesarias» · «Configurar» · «Aceptar todas» con el mismo peso; el panel trae medición y publicidad apagadas y «Guardar
 # preferencias». Antes: dos botones, «Solo las necesarias» y «Aceptar todas» (reemplazado el 15/12/2026). La lógica está en base.js.
 EXTRAS = '''<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con su permiso, medimos visitas y resultados de anuncios. Puede decidir por separado y cambiar su elección cuando quiera. Consulte la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
+  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con tu permiso, medimos visitas y resultados de anuncios. Puedes decidir por separado y cambiar tu elección cuando quieras. Consulta la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
   <div class="cookies-botones"><button class="boton secundario" type="button" data-cookies="necesarias">Solo necesarias</button><button class="boton secundario" type="button" data-cookies-configurar aria-expanded="false" aria-controls="cookies-panel">Configurar</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
   <fieldset class="cookies-panel" id="cookies-panel" hidden>
-    <legend>Elija qué permite</legend>
-    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y su elección. Siempre activas.</span></label>
+    <legend>Elige qué permite</legend>
+    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y tu elección. Siempre activas.</span></label>
     <label class="casilla"><input type="checkbox" name="medicion"><span>Medición: visitas, páginas, búsquedas y compras.</span></label>
     <label class="casilla"><input type="checkbox" name="publicidad"><span>Publicidad: qué anuncios traen visitas o compras.</span></label>
     <button class="boton secundario" type="button" data-cookies-guardar>Guardar preferencias</button>
@@ -943,7 +943,7 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
     const url = urlDe(b), nombre = nombreDe(b), ya = favs().some(x => x.url === url);
     guardar(FAV, ya ? favs().filter(x => x.url !== url) : favs().concat({ url, nombre, fecha: Date.now() }));
     pintarFavoritos();
-    decir(ya ? `${nombre} salió de sus favoritos.` : `${nombre} quedó guardada en sus favoritos.`);
+    decir(ya ? `${nombre} salió de tus favoritos.` : `${nombre} quedó guardada en tus favoritos.`);
     evento(ya ? 'favorito_quitar' : 'favorito_agregar', { pieza: nombre });
   });
   window.hqhSitio = { favs, avisos, guardarAvisos: v => guardar('hqh-avisos', v), pintarFavoritos, pintarCarrito, pintarCuenta };
@@ -959,7 +959,7 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
   if ((leer('hqh-bienvenida', null) || {}).suscrito) {
     f.hidden = true; ok.hidden = false; ok.querySelector('.pf-ok-t').textContent = 'Ya está suscrito';
     ok.querySelector('.pie-mas').hidden = true;
-    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
+    ok.querySelector('.pf-ok-d').textContent = 'Te avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
   }
   const $ = id => document.getElementById(id);
   /* La invitación del pie abre el formulario en su ventana; se cierra con la X, con Esc o tocando fuera de ella */
@@ -984,9 +984,9 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !cC ? '' : !correo ? 'Escribe tu correo para avisarte.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
@@ -995,7 +995,7 @@ SITIO_JS = r'''/* Sitio: cuenta, carrito, favoritos, avisos de llegada y boletí
     evento('suscripcion_boletin', { lugar: 'pie' });
     f.hidden = true; ok.hidden = false;
     const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`].filter(Boolean);
-    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos ${donde.join(' y ')}.`;
+    ok.querySelector('.pf-ok-d').textContent = `Te escribiremos ${donde.join(' y ')}.`;
     ok.focus();
   });
   // Paso 2: nombre y empresa opcionales; solo se cuenta si los dejó, nunca el texto

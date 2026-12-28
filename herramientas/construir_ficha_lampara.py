@@ -111,7 +111,7 @@ rep('</script>\n</body>', r'''
     const tres = (document.querySelector('.luz-foto').dataset.tonos || '').split(' ').length > 1; // dos o tres tonos
     document.querySelector('.tonos').hidden = !(on && tres);
     if (fotoActual() !== 0) irA(0); // la luz se ve en la primera foto
-    if (decir) anunciar(on ? `Lámpara encendida, luz ${TONOS[fotos.dataset.tono]}${tres ? '. Ya puede elegir el tono.' : ''}` : 'Lámpara apagada');
+    if (decir) anunciar(on ? `Lámpara encendida, luz ${TONOS[fotos.dataset.tono]}${tres ? '. Ya puedes elegir el tono.' : ''}` : 'Lámpara apagada');
     track('luz_lampara', { encendida: on, tono: fotos.dataset.tono });
   };
   llave.addEventListener('click', () => poner(llave.getAttribute('aria-checked') !== 'true'));

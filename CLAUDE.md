@@ -6,7 +6,7 @@ Prototipos de diseño en HTML de la tienda en línea **Historias que Habitan** (
 
 **Ramas (el negocio, 18/12/2026):** `diseno/fichas-cuenta-y-paginas` guarda el código fuente (generadores y prototipos); `develop` (pruebas) y `main` (producción) guardan solo el tema de Shopify ya convertido, en la raíz, para conectarlo desde GitHub. El tema sale de `herramientas/construir_tema.py`; se publica copiando `tema/` a esas ramas, nunca editándolo allí.
 
-Todo el proyecto (código, documentos, textos) está en español. Las respuestas al usuario van en español, tuteándolo; los textos de la tienda van en **usted**.
+Todo el proyecto (código, documentos, textos) está en español. Las respuestas al usuario van en español, tuteándolo; los textos de la tienda también tutean, en **tú** (desde el 28/12/2026; antes iban en usted).
 
 ## Comandos
 
@@ -26,7 +26,7 @@ py -3 herramientas/servidor.py 4173 prototipos
 # Capturas de página completa en escritorio y celular (con el servidor encendido; usa Chrome sin interfaz, no instala nada)
 node herramientas/capturas.mjs http://localhost:4173 <carpeta>
 
-# Copy deck del inicio: lo arma y revisa límites de palabras, palabras prohibidas, CTA genéricos y tuteo
+# Copy deck del inicio: lo arma y revisa límites de palabras, palabras prohibidas, CTA genéricos y trato de usted
 py -3 herramientas/copy_deck_home.py docs/copy-deck-home.md herramientas/copy_deck_home_plantilla.md
 ```
 

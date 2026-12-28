@@ -449,7 +449,7 @@ nueva('nosotros.html', 'Nosotros', 'Quiénes somos y cómo elegimos las piezas d
     <ol>
       <li><b>Hecho</b><p>Lo que se puede comprobar: material, medidas y origen.</p></li>
       <li><b>Diseño</b><p>Nuestra lectura de su forma y su estilo.</p></li>
-      <li><b>Historia</b><p>Una propuesta sobre el lugar que la pieza puede tener en su casa.</p></li>
+      <li><b>Historia</b><p>Una propuesta sobre el lugar que la pieza puede tener en tu casa.</p></li>
     </ol>
   </section>
   <section class="nos-donde" aria-labelledby="t-donde">
@@ -476,9 +476,9 @@ nueva('por-mayor.html', 'Compras por mayor', 'Cotización por volumen para comer
   <header class="portada-doc">
     <div>
       <h1 class="capitulo">Compras por mayor</h1>
-      <p class="bajada">Cotizamos por volumen para negocios, eventos y regalos corporativos. Le responde una persona por WhatsApp.</p>
+      <p class="bajada">Cotizamos por volumen para negocios, eventos y regalos corporativos. Te responde una persona por WhatsApp.</p>
       <a class="boton" href="quiz-orientacion.html?para=negocio">Solicitar cotización</a>
-      <p class="firma">Son tres preguntas y sus datos de contacto. No necesita crear cuenta.</p>
+      <p class="firma">Son tres preguntas y tus datos de contacto. No necesitas crear cuenta.</p>
     </div>
     ''' + foto_marco('por-mayor', 'Mesa larga servida para muchos invitados, con vajilla de porcelana de borde dorado, copas de cristal y centros de flores', sizes='(min-width: 960px) 58vw, 100vw', carga='eager') + '''
   </header>
@@ -491,31 +491,31 @@ nueva('por-mayor.html', 'Compras por mayor', 'Cotización por volumen para comer
   <section class="seccion-doc" aria-labelledby="t-como">
     <h2 class="titulo-sec" id="t-como">Cómo funciona</h2>
     <ol class="pasos-lista">
-      <li><span><strong>Nos cuenta qué busca</strong>Tipo de negocio, categorías que le interesan y cada cuánto compra.</span></li>
-      <li><span><strong>Le enviamos la cotización por WhatsApp</strong>Con precios por volumen y condiciones. ''' + P % '[POR CONFIRMAR: tiempo de respuesta]' + '''</span></li>
+      <li><span><strong>Nos cuentas qué buscas</strong>Tipo de negocio, categorías que te interesan y cada cuánto compras.</span></li>
+      <li><span><strong>Te enviamos la cotización por WhatsApp</strong>Con precios por volumen y condiciones. ''' + P % '[POR CONFIRMAR: tiempo de respuesta]' + '''</span></li>
       <li><span><strong>Confirmamos el pedido y el despacho</strong>''' + P % '[POR CONFIRMAR: medios de pago y envío para mayoristas]' + '''</span></li>
     </ol>
   </section>
   <section class="banda-suave" aria-labelledby="t-cond">
     <h2 class="titulo-sec" id="t-cond">Condiciones</h2>
-    <p>Van en su cotización: compra mínima, precios por volumen y plazos. ''' + P % '[POR CONFIRMAR: compra mínima, precios por volumen y plazos]' + '''</p>
+    <p>Van en tu cotización: compra mínima, precios por volumen y plazos. ''' + P % '[POR CONFIRMAR: compra mínima, precios por volumen y plazos]' + '''</p>
   </section>
   <section class="seccion-doc" aria-labelledby="t-preg">
     <h2 class="titulo-sec" id="t-preg">Preguntas frecuentes</h2>
-    <details class="faq"><summary>¿Necesito NIT para comprar por mayor?</summary><p>No. Puede comprar por mayor sin NIT.</p></details>
-    <details class="faq"><summary>¿Hacen envíos por mayor a otras ciudades?</summary><p>Sí, enviamos a todo el país. El costo depende del volumen y del destino, y queda en su cotización.</p></details>
-    <details class="faq"><summary>¿Puedo ver las piezas antes de comprar?</summary><p>No tenemos local. Le enviamos fotos y medidas de cada pieza por WhatsApp.</p></details>
+    <details class="faq"><summary>¿Necesito NIT para comprar por mayor?</summary><p>No. Puedes comprar por mayor sin NIT.</p></details>
+    <details class="faq"><summary>¿Hacen envíos por mayor a otras ciudades?</summary><p>Sí, enviamos a todo el país. El costo depende del volumen y del destino, y queda en tu cotización.</p></details>
+    <details class="faq"><summary>¿Puedo ver las piezas antes de comprar?</summary><p>No tenemos local. Te enviamos fotos y medidas de cada pieza por WhatsApp.</p></details>
   </section>
   <section class="cierre-doc" aria-labelledby="t-cotizar">
-    <h2 class="titulo-sec" id="t-cotizar">Solicite su cotización</h2>
+    <h2 class="titulo-sec" id="t-cotizar">Solicita tu cotización</h2>
     <div class="botones-doc"><a class="boton" href="quiz-orientacion.html?para=negocio">Solicitar cotización</a><a class="boton secundario" href="#" data-wa>Escribirnos por WhatsApp</a></div>
   </section>''')
 
 # ---------------------------------------------------------------- Seguimiento
-nueva('seguimiento.html', 'Seguir mi pedido', 'Consulte el estado de su pedido con el número y su correo.',
+nueva('seguimiento.html', 'Seguir mi pedido', 'Consulta el estado de tu pedido con el número y tu correo.',
       migas(INI, ('Seguir mi pedido', '')) + '''
   <article class="doc">
-    <header class="intro"><h1>Seguir mi pedido</h1><p>No necesita cuenta. Escriba el número del pedido, que está en el correo de confirmación, y su correo.</p></header>
+    <header class="intro"><h1>Seguir mi pedido</h1><p>No necesitas cuenta. Escribe el número del pedido, que está en el correo de confirmación, y tu correo.</p></header>
     <form id="form-seg" novalidate style="margin-top:var(--s5)">
       <div class="campo"><label for="pedido">Número de pedido</label><span class="ayuda-campo" id="a-pedido">Ejemplo: HQH-0001</span>
         <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
@@ -533,13 +533,13 @@ nueva('seguimiento.html', 'Seguir mi pedido', 'Consulte el estado de su pedido c
         <li><span><strong>En camino</strong><span>Entrega estimada: [fecha].</span></span></li>
         <li><span><strong>Entregado</strong><span>Pendiente.</span></span></li>
       </ol>
-      <p><a class="enlace" href="pieza-rota.html">¿Llegó una pieza rota? Repórtela aquí</a></p>
+      <p><a class="enlace" href="pieza-rota.html">¿Llegó una pieza rota? Repórtala aquí</a></p>
     </section>
   </article>''', guion=r'''<script>
 document.getElementById('form-seg').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
-  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido. Está en el correo de confirmación.',
-    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escriba un correo como nombre@ejemplo.com.' };
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido. Está en el correo de confirmación.',
+    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escribe un correo como nombre@ejemplo.com.' };
   let primero = null;
   for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
   if (primero) return primero.focus();
@@ -561,21 +561,21 @@ def toma(ident, nombre, titulo, texto, dibujo, otra=False):
             % (' otra' if otra else '', nombre, dibujo, titulo, texto, ident, ident.replace('-', '_')))
 
 
-nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, cuéntenos qué pasó. Las fotos de la pieza y de la caja ayudan, pero puede reportar sin ellas.',
+nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, cuéntanos qué pasó. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas.',
       migas(INI, ('Reportar una pieza rota', '')) + '''
   <article class="doc">
     <header class="intro"><h1>Reportar una pieza rota</h1>
-      <p>Lamentamos que haya pasado. Cuéntenos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puede reportar sin ellas. Evite manipular los fragmentos. ''' + P % '[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]' + '''</p></header>
+      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. ''' + P % '[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]' + '''</p></header>
     <form id="form-rota" novalidate style="margin-top:var(--s5)">
       <div class="campo"><label for="pedido">Número de pedido</label><span class="ayuda-campo" id="a-pedido">Está en el correo de confirmación. Ejemplo: HQH-0001</span>
         <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
-      <div class="campo"><label for="correo">Correo o celular para responderle</label>
+      <div class="campo"><label for="correo">Correo o celular para responderte</label>
         <input id="correo" name="correo" type="text" autocomplete="email" aria-describedby="e-correo"><p class="error" id="e-correo" role="alert"></p></div>
       <div class="campo"><label for="que">¿Qué pieza llegó rota y qué le pasó?</label>
         <textarea id="que" name="que" aria-describedby="e-que"></textarea><p class="error" id="e-que" role="alert"></p></div>
       <fieldset class="grupo fotos-caso" aria-describedby="a-fotos">
         <legend>Fotos de la pieza y de la caja (opcionales)</legend>
-        <p class="ayuda-campo" id="a-fotos">Ayudan a resolver más rápido. Evite que salgan personas, etiquetas de envío o documentos.</p>
+        <p class="ayuda-campo" id="a-fotos">Ayudan a resolver más rápido. Evita que salgan personas, etiquetas de envío o documentos.</p>
         <div class="tomas">
 ''' + toma('foto-pieza', 'de la pieza', '1. La pieza rota', 'De cerca, que se vea el daño', D_PIEZA)
       + toma('foto-caja', 'de la caja', '2. La caja', 'Por fuera, como llegó', D_CAJA)
@@ -583,16 +583,16 @@ nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, c
         <p class="error" id="e-fotos" role="alert"></p>
         <p class="oculto-visual" id="estado-fotos" role="status"></p>
       </fieldset>
-      <fieldset class="grupo"><legend>¿Qué prefiere?</legend>
+      <fieldset class="grupo"><legend>¿Qué prefieres?</legend>
         <label class="casilla"><input type="radio" name="solucion" value="Reposición de la pieza" checked><span>Que me envíen la pieza de nuevo</span></label>
         <label class="casilla"><input type="radio" name="solucion" value="Devolución del dinero"><span>Que me devuelvan el dinero</span></label>
         <p class="ayuda-campo">''' + P % '[POR CONFIRMAR: política de roturas]' + '''</p></fieldset>
       <p class="aviso-datos">''' + AVISO_COMUN + '''</p>
-      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evite incluir personas, etiquetas de envío y documentos.</span></label>
+      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos.</span></label>
       <p class="error" id="e-autoriza" role="alert"></p>
       <button class="boton" type="submit">Enviar el reporte</button>
     </form>
-    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos su reporte.</strong></p><p>Le respondemos a <span id="listo-contacto"></span>. No tiene que devolver la pieza para que revisemos el caso. ''' + P % '[PROTOTIPO: no se envía nada]' + '''</p>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. No tienes que devolver la pieza para que revisemos el caso. ''' + P % '[PROTOTIPO: no se envía nada]' + '''</p>
       <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>Enviar por WhatsApp</a></p></div>
     <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>Prefiero escribir por WhatsApp</a></p>
   </article>''', guion=r'''<script>
@@ -604,7 +604,7 @@ document.querySelectorAll('.toma').forEach(toma => {
     const a = inp.files[0], vieja = ver.querySelector('img');
     if (vieja) { URL.revokeObjectURL(vieja.src); vieja.remove(); }
     if (!a) { if (toma.classList.contains('lista')) estadoFotos.textContent = 'Foto ' + toma.dataset.nombre + ' quitada.'; toma.classList.remove('lista'); accion.textContent = 'Agregar foto'; return; }
-    if (!a.type.startsWith('image/')) { inp.value = ''; poner(); errFotos.textContent = 'Ese archivo no es una foto. Elija una imagen.'; return; }
+    if (!a.type.startsWith('image/')) { inp.value = ''; poner(); errFotos.textContent = 'Ese archivo no es una foto. Elige una imagen.'; return; }
     errFotos.textContent = '';
     const img = document.createElement('img'); img.alt = '';
     img.onerror = () => { URL.revokeObjectURL(img.src); img.remove(); };   // una foto que el navegador no sabe mostrar (HEIC): queda adjunta, sin vista previa
@@ -622,9 +622,9 @@ document.querySelectorAll('.toma').forEach(toma => {
 });
 document.getElementById('form-rota').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
-  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escriba un correo o un celular para responderle.',
-    que: f.que.value.trim().length > 9 ? '' : 'Cuéntenos qué pieza llegó rota y qué le pasó.',
-    autoriza: f.autoriza.checked ? '' : 'Para gestionar su reporte, marque la autorización. También puede escribirnos por WhatsApp.' };
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escribe un correo o un celular para responderte.',
+    que: f.que.value.trim().length > 9 ? '' : 'Cuéntanos qué pieza llegó rota y qué le pasó.',
+    autoriza: f.autoriza.checked ? '' : 'Para gestionar tu reporte, marca la autorización. También puedes escribirnos por WhatsApp.' };
   let primero = null;
   for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
   if (primero) return primero.focus();
@@ -632,8 +632,8 @@ document.getElementById('form-rota').addEventListener('submit', e => {
   const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
   if (sinPieza || sinCaja) {
     document.getElementById('listo-faltan').textContent = sinPieza && sinCaja
-      ? 'Si tiene fotos de la pieza o de la caja, puede enviarlas por WhatsApp con el número de su pedido. Ayudan, pero no son obligatorias.'
-      : 'Si tiene una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puede enviarla por WhatsApp con el número de su pedido. Ayuda, pero no es obligatoria.';
+      ? 'Si tienes fotos de la pieza o de la caja, puedes enviarlas por WhatsApp con el número de tu pedido. Ayudan, pero no son obligatorias.'
+      : 'Si tienes una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puedes enviarla por WhatsApp con el número de tu pedido. Ayuda, pero no es obligatoria.';
     document.getElementById('listo-fotos').hidden = false;
   }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
@@ -660,9 +660,9 @@ nueva('envios.html', 'Envíos', 'Cobertura, costos, tiempos y embalaje de los en
     ''' + foto_marco('envios', 'Tres cajas de cartón atadas con cabuya, listas para enviar, sobre un aparador junto a la ventana', sizes='(min-width: 960px) 58vw, 100vw', carga='eager') + '''
   </header>
   <div class="tarjetas-doc">
-''' + tarjeta_envio(I_CAMION, 't-costos', 'Costos y tiempos', '<p>Dependen del destino. Trabajamos con socios transportistas; en la guía verá la empresa que lleva su pedido. ' + P % '[POR CONFIRMAR: zonas y tarifas manuales aprobadas en Shopify (plan Basic, sin tarifas calculadas por transportistas) y plazos por destino]' + '</p>')
+''' + tarjeta_envio(I_CAMION, 't-costos', 'Costos y tiempos', '<p>Dependen del destino. Trabajamos con socios transportistas; en la guía verás la empresa que lleva tu pedido. ' + P % '[POR CONFIRMAR: zonas y tarifas manuales aprobadas en Shopify (plan Basic, sin tarifas calculadas por transportistas) y plazos por destino]' + '</p>')
     + tarjeta_envio(I_REGALO, 't-gratis', 'Envío gratis', '<p>En pedidos desde ' + pesos_cat(ENVIO_GRATIS_SITIO) + '. ' + P % '[POR CONFIRMAR: probar en Shopify $149.999, $150.000 y $150.001 en destinos distintos]' + '</p>')
-    + tarjeta_envio(I_CHARLA, 't-seg', 'Seguimiento', '<p>Cuando su pedido sale, le enviamos el número de guía por correo y WhatsApp.</p><a class="enlace" href="seguimiento.html">Seguir mi pedido</a>') + '''  </div>
+    + tarjeta_envio(I_CHARLA, 't-seg', 'Seguimiento', '<p>Cuando tu pedido sale, te enviamos el número de guía por correo y WhatsApp.</p><a class="enlace" href="seguimiento.html">Seguir mi pedido</a>') + '''  </div>
   <section class="seccion-doc ancha" aria-labelledby="t-empaque">
     <h2 class="titulo-sec" id="t-empaque">Cómo embalamos las piezas frágiles</h2>
     <p>Cada pieza viaja en caja, envuelta en papel de seda y con protección para el camino. ''' + P % '[POR CONFIRMAR: detalle del embalaje]' + '''</p>
@@ -676,13 +676,13 @@ nueva('envios.html', 'Envíos', 'Cobertura, costos, tiempos y embalaje de los en
     <div class="rota-dibujos" aria-hidden="true"><span>''' + D_PIEZA + '''La pieza</span><span>''' + D_CAJA + '''La caja</span></div>
     <div>
       <h2 id="t-rota">Si una pieza llega rota</h2>
-      <p>Repórtela con una foto de la pieza y otra de la caja, y le reponemos la pieza o se la cambiamos por otra. ''' + P % '[POR CONFIRMAR: plazo y condiciones]' + '''</p>
+      <p>Repórtala con una foto de la pieza y otra de la caja, y te reponemos la pieza o te la cambiamos por otra. ''' + P % '[POR CONFIRMAR: plazo y condiciones]' + '''</p>
       <a class="boton secundario" href="pieza-rota.html">Reportar una pieza rota</a>
     </div>
   </section>
   <p class="firma">Actualizado el 15 de diciembre de 2026.</p>''')
 
-# Cambios y garantía (15/12/2026; el negocio: «también es muy plana»). Arriba, «¿Qué necesita?» lleva a cada caso; la pieza rota
+# Cambios y garantía (15/12/2026; el negocio: «también es muy plana»). Arriba, «¿Qué necesitas?» lleva a cada caso; la pieza rota
 # tiene su bloque con foto y botón; pedir un cambio va en tres pasos. Los textos legales siguen pendientes de abogado.
 def atajo(href, icono, titulo, texto):
     return '      <li><a href="%s">%s<span><strong>%s</strong><span>%s</span></span>%s</a></li>\n' % (href, icono, titulo, texto, I_SIGUE)
@@ -694,40 +694,40 @@ CAMBIOS_ANTERIOR = ('cambios-y-garantia.html', 'Cambios, garantía y retracto', 
       migas(INI, ('Cambios, garantía y retracto', '')) + '''
   <article class="doc">
     <header class="intro"><h1>Cambios, garantía y retracto</h1>
-      <p>Lo que puede hacer si cambió de opinión, si prefiere otra pieza o si una pieza tiene un defecto. Para cualquiera de los tres, escríbanos por WhatsApp con el número de su pedido.</p>
+      <p>Lo que puedes hacer si cambiaste de opinión, si prefieres otra pieza o si una pieza tiene un defecto. Para cualquiera de los tres, escríbenos por WhatsApp con el número de tu pedido.</p>
       <p>''' + P % '[TEXTO LEGAL PENDIENTE: lo redacta y revisa un abogado en Colombia. Ley 1480 de 2011]' + '''</p></header>
     <nav aria-labelledby="t-que" style="margin-top:var(--s6)">
-      <h2 id="t-que" style="margin-top:0">¿Qué necesita?</h2>
+      <h2 id="t-que" style="margin-top:0">¿Qué necesitas?</h2>
       <ul class="atajos-ayuda">
-''' + atajo('#retracto', I_VOLVER, 'Derecho de retracto', 'Si cambió de opinión después de comprar')
-      + atajo('#cambios', I_CAMBIO, 'Cambios', 'Si prefiere otra pieza')
+''' + atajo('#retracto', I_VOLVER, 'Derecho de retracto', 'Si cambiaste de opinión después de comprar')
+      + atajo('#cambios', I_CAMBIO, 'Cambios', 'Si prefieres otra pieza')
       + atajo('#garantia', I_GARANTIA, 'Garantía', 'Si la pieza tiene un defecto')
       + atajo('pieza-rota.html', I_ROTA, 'Pieza rota', 'Si llegó rota en el envío') + '''      </ul>
     </nav>
     <!-- Retracto (15/12/2026, el negocio: «Sí, reescríbelo»). Antes decía solo «En las compras por internet usted puede retractarse
          dentro del plazo que fija la ley», sin plazo ni procedimiento. Ley 1480 de 2011, arts. 47 y 50 c); reembolso según la Ley 2439 de 2024 -->
     <h2 id="retracto">Derecho de retracto</h2>
-    <p>Si compró por internet y cambió de opinión, puede retractarse de la compra y le devolvemos su dinero (Ley 1480 de 2011, artículo 47).</p>
+    <p>Si compraste por internet y cambiaste de opinión, puedes retractarte de la compra y te devolvemos tu dinero (Ley 1480 de 2011, artículo 47).</p>
     <dl class="retracto-datos">
       <div><dt>Plazo</dt><dd>5 días hábiles, contados desde el día en que recibe la pieza.</dd></div>
-      <div><dt>Cómo pedirlo</dt><dd>Escríbanos por WhatsApp dentro de ese plazo con el número de su pedido y díganos que quiere retractarse.</dd></div>
-      <div><dt>La pieza</dt><dd>Se devuelve en las mismas condiciones en que la recibió. El envío de vuelta corre por su cuenta.</dd></div>
-      <div><dt>Su dinero</dt><dd>Le devolvemos todo lo que pagó, sin descuentos, a más tardar 15 días calendario después de que se retracta, nos da los datos para la devolución y nos devuelve la pieza.</dd></div>
+      <div><dt>Cómo pedirlo</dt><dd>Escríbenos por WhatsApp dentro de ese plazo con el número de tu pedido y dinos que quieres retractarte.</dd></div>
+      <div><dt>La pieza</dt><dd>Se devuelve en las mismas condiciones en que la recibiste. El envío de vuelta corre por tu cuenta.</dd></div>
+      <div><dt>Tu dinero</dt><dd>Te devolvemos todo lo que pagaste, sin descuentos, a más tardar 15 días calendario después de que te retractas, nos das los datos para la devolución y nos devuelves la pieza.</dd></div>
     </dl>
-    <p>No aplica a piezas hechas o personalizadas a su pedido. ''' + P % '[POR CONFIRMAR: si la tienda vende piezas personalizadas]' + ' ' + P % '[POR CONFIRMAR: texto revisado por un abogado. Ley 1480 de 2011, arts. 47 y 50, y Ley 2439 de 2024]' + '''</p>
-    <h2 id="cambios">Cambios</h2><p>Escríbanos por WhatsApp con el número de su pedido y la pieza que prefiere. ''' + P % '[POR CONFIRMAR: plazo y estado de la pieza]' + '''</p>
-    <h2 id="garantia">Garantía</h2><p>Escríbanos por WhatsApp con el número de su pedido y una foto del defecto. ''' + P % '[POR CONFIRMAR: plazo y cobertura por tipo de pieza]' + '''</p>
+    <p>No aplica a piezas hechas o personalizadas a tu pedido. ''' + P % '[POR CONFIRMAR: si la tienda vende piezas personalizadas]' + ' ' + P % '[POR CONFIRMAR: texto revisado por un abogado. Ley 1480 de 2011, arts. 47 y 50, y Ley 2439 de 2024]' + '''</p>
+    <h2 id="cambios">Cambios</h2><p>Escríbenos por WhatsApp con el número de tu pedido y la pieza que prefieres. ''' + P % '[POR CONFIRMAR: plazo y estado de la pieza]' + '''</p>
+    <h2 id="garantia">Garantía</h2><p>Escríbenos por WhatsApp con el número de tu pedido y una foto del defecto. ''' + P % '[POR CONFIRMAR: plazo y cobertura por tipo de pieza]' + '''</p>
     <section class="rota-bloque" aria-labelledby="t-rota">
       ''' + foto_marco('cambios-rota', 'Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado', sizes='(min-width: 640px) 260px, 100vw') + '''
       <div><h2 id="t-rota">Si una pieza llega rota</h2>
-        <p>Repórtela con una foto de la pieza y otra de la caja, y le damos solución. ''' + P % '[POR CONFIRMAR: plazo para reportar]' + '''</p>
+        <p>Repórtala con una foto de la pieza y otra de la caja, y te damos solución. ''' + P % '[POR CONFIRMAR: plazo para reportar]' + '''</p>
         <a class="boton secundario" href="pieza-rota.html">Reportar una pieza rota</a></div>
     </section>
     <h2 id="como">Cómo pedir un cambio o una devolución</h2>
     <ol class="pasos-lista">
-      <li><span><strong>Busque el número de su pedido</strong>Está en el correo de confirmación de la compra.</span></li>
-      <li><span><strong>Escríbanos por WhatsApp</strong>Con el número del pedido y lo que necesita: retractarse, cambiar la pieza o usar la garantía.</span></li>
-      <li><span><strong>Le respondemos con los pasos a seguir</strong>''' + P % '[POR CONFIRMAR: cómo se recoge la pieza y en cuánto tiempo respondemos]' + '''</span></li>
+      <li><span><strong>Busca el número de tu pedido</strong>Está en el correo de confirmación de la compra.</span></li>
+      <li><span><strong>Escríbenos por WhatsApp</strong>Con el número del pedido y lo que necesitas: retractarte, cambiar la pieza o usar la garantía.</span></li>
+      <li><span><strong>Te respondemos con los pasos a seguir</strong>''' + P % '[POR CONFIRMAR: cómo se recoge la pieza y en cuánto tiempo respondemos]' + '''</span></li>
     </ol>
     <p><a class="boton secundario" href="#" data-wa>Escribir por WhatsApp</a></p>
     <p class="firma">Superintendencia de Industria y Comercio: <a href="https://www.sic.gov.co" rel="noopener">www.sic.gov.co</a> · Actualizado el 15 de diciembre de 2026.</p>
@@ -740,20 +740,20 @@ nueva('preguntas.html', 'Preguntas frecuentes', 'Respuestas sobre envíos, pagos
     <h2>Envíos</h2>
     <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo del envío depende del destino y, junto con el plazo de entrega, se muestra antes de pagar.</p></details>
     <details class="faq"><summary>¿Cómo llegan embaladas las piezas?</summary><p>En caja, con papel de seda y protección. ''' + P % '[POR CONFIRMAR]' + '''</p></details>
-    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Revisamos el caso con usted. Conserva sus derechos, incluida la elección entre una pieza igual y la devolución del dinero cuando la pieza no se pueda reparar. Si es parte de un juego, también podemos enviarle sin costo una pieza igual o proponerle un reembolso proporcional por la pieza afectada; usted puede rechazar la propuesta. Las fotos ayudan, pero puede reclamar sin ellas. <a href="pieza-rota.html">Repórtela aquí</a>.</p></details>
-    <details class="faq"><summary>¿Puedo cambiar una pieza por otra?</summary><p>Si la pieza llegó en buen estado y corresponde a lo que pidió, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. Puede retractarse de la compra dentro de los 5 días hábiles siguientes a la entrega. <a href="cambios-y-garantia.html#cambios">Cambios, garantía y retracto</a></p></details>
+    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Revisamos el caso contigo. Conservas tus derechos, incluida la elección entre una pieza igual y la devolución del dinero cuando la pieza no se pueda reparar. Si es parte de un juego, también podemos enviarte sin costo una pieza igual o proponerte un reembolso proporcional por la pieza afectada; puedes rechazar la propuesta. Las fotos ayudan, pero puedes reclamar sin ellas. <a href="pieza-rota.html">Repórtala aquí</a>.</p></details>
+    <details class="faq"><summary>¿Puedo cambiar una pieza por otra?</summary><p>Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. Puedes retractarte de la compra dentro de los 5 días hábiles siguientes a la entrega. <a href="cambios-y-garantia.html#cambios">Cambios, garantía y retracto</a></p></details>
     <h2>Pagos</h2>
     <details class="faq"><summary>¿Qué medios de pago reciben?</summary><p>Tarjetas débito y crédito, PSE, Nequi y Daviplata. Wompi procesa el pago. ''' + P % '[POR CONFIRMAR: medios activos en Wompi, probados en modo de prueba]' + '''</p></details>
-    <details class="faq"><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Puede comprar como invitado. Si quiere, crea su cuenta al final, después de pagar.</p></details>
+    <details class="faq"><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Puedes comprar como invitado. Si quieres, crea tu cuenta al final, después de pagar.</p></details>
     <details class="faq"><summary>¿Los precios incluyen IVA?</summary><p>Sí. Todos los precios incluyen IVA.</p></details>
     <h2>Las piezas</h2>
     <details class="faq"><summary>¿De dónde vienen las piezas?</summary><p>Cada ficha técnica dice el origen de la pieza, junto al material y las medidas.</p></details>
     <details class="faq"><summary>¿Tienen tienda física?</summary><p>No. Somos una tienda en línea y atendemos por WhatsApp.</p></details>
-    <details class="faq"><summary>¿Venden por mayor?</summary><p>Sí. <a href="por-mayor.html">Solicite una cotización</a>.</p></details>
+    <details class="faq"><summary>¿Venden por mayor?</summary><p>Sí. <a href="por-mayor.html">Solicita una cotización</a>.</p></details>
   </article>''')
 
 # ---------------------------------------------------------------- Búsqueda
-nueva('buscar.html', 'Buscar', 'Busque piezas por nombre, material o categoría.',
+nueva('buscar.html', 'Buscar', 'Busca piezas por nombre, material o categoría.',
       migas(INI, ('Buscar', '')) + '''
   <header class="intro"><h1>Buscar</h1></header>
   <form class="buscador" id="form-buscar" role="search">
@@ -766,7 +766,7 @@ nueva('buscar.html', 'Buscar', 'Busque piezas por nombre, material o categoría.
   <ul class="resultados" id="resultados"></ul>
   <div class="vacio" id="sin" hidden style="margin-top:var(--s4)">
     <h2>No encontramos piezas con esa búsqueda</h2>
-    <p>Revise la escritura o pruebe con una palabra más general, como «jarrón» o «vidrio».</p>
+    <p>Revisa la escritura o prueba con una palabra más general, como «jarrón» o «vidrio».</p>
     <p><a class="enlace" href="categoria.html">Ver jarrones y recipientes</a> · <a class="enlace" href="lamparas.html">Ver lámparas</a></p>
     <a class="boton secundario" href="#" data-wa>Escribirnos por WhatsApp</a>
   </div>
@@ -809,11 +809,11 @@ const inicial = new URLSearchParams(location.search).get('q'); if (inicial) { $(
 '''.replace('__ESTADOS__', __import__('json').dumps({k: dict(estado_pieza(k), antes=estado_pieza(k)['antes']) for k in __import__('catalogo').ESTADO}, ensure_ascii=False)))
 
 # ---------------------------------------------------------------- Carrito completo
-nueva('carrito.html', 'Su carrito', 'Revise las piezas de su carrito antes de pagar.',
-      migas(INI, ('Su carrito', '')) + '''
-  <header class="intro"><h1>Su carrito</h1></header>
+nueva('carrito.html', 'Tu carrito', 'Revisa las piezas de tu carrito antes de pagar.',
+      migas(INI, ('Tu carrito', '')) + '''
+  <header class="intro"><h1>Tu carrito</h1></header>
   <div class="vacio" id="vacio" hidden style="margin-top:var(--s5)">
-    <h2>Su carrito está vacío</h2><p>Puede empezar por una colección o por una categoría.</p>
+    <h2>Tu carrito está vacío</h2><p>Puedes empezar por una colección o por una categoría.</p>
     <a class="boton secundario" href="categoria.html">Ver jarrones y recipientes</a><a class="enlace" href="coleccion.html">Ver la colección La mesa que recibe</a>
   </div>
   <div id="lleno" hidden>
@@ -822,12 +822,12 @@ nueva('carrito.html', 'Su carrito', 'Revise las piezas de su carrito antes de pa
     <ul class="carro" id="carro"></ul>
     <div class="resumen-carro">
       <p class="fila"><span>Subtotal <span id="n-piezas"></span><br><small id="nota-envio" style="color:var(--cafe-humo)">El envío se suma en el pago, según el destino.</small></span><strong id="subtotal"></strong></p>
-      <p style="font-size:.9375rem">¿Es un regalo? En el pago puede poner otro destinatario, un mensaje y el empaque. ''' + P % '[POR CONFIRMAR: si se ofrece]' + '''</p>
+      <p style="font-size:.9375rem">¿Es un regalo? En el pago puedes poner otro destinatario, un mensaje y el empaque. ''' + P % '[POR CONFIRMAR: si se ofrece]' + '''</p>
     </div>
     <!-- Las casillas de compra van solo en el pago, justo antes del botón verde (15/12/2026, el negocio: «deben estar al moemnto de realizar
          el pago no en el carrito ni otros lados»). Estuvieron aquí unas horas ese mismo día (reemplazado el 15/12/2026) -->
     <div class="ir-pagar"><a class="boton comprar" href="pago.html">Ir a pagar</a></div>
-    <p class="firma tras-pagar">Compra como invitado: no necesita crear cuenta.</p>
+    <p class="firma tras-pagar">Compra como invitado: no necesitas crear cuenta.</p>
     <p class="seguir"><a class="enlace" href="categoria.html">Seguir mirando</a></p>
   </div>''', guion=r'''<script>
 const $ = id => document.getElementById(id), pesos = (f => n => '$' + f.format(n))(new Intl.NumberFormat('es-CO')), GRATIS = hqhCarrito.GRATIS;
@@ -844,7 +844,7 @@ function pintar() {
   $('vacio').hidden = n > 0; $('lleno').hidden = n === 0;
   $('subtotal').textContent = pesos(sub); $('n-piezas').textContent = `(${n} ${n === 1 ? 'pieza' : 'piezas'})`;
   $('envio-barra').value = Math.min(sub, GRATIS); $('envio-texto').textContent = hqhCarrito.avisoEnvio(sub);
-  $('nota-envio').textContent = sub >= GRATIS ? 'Su envío es gratis.' : 'El envío se suma en el pago, según el destino.';
+  $('nota-envio').textContent = sub >= GRATIS ? 'Tu envío es gratis.' : 'El envío se suma en el pago, según el destino.';
   $('carro').replaceChildren(...carro.map((x, i) => { const li = document.createElement('li'); li.dataset.i = i;
     li.innerHTML = '<div class="mini"></div><div class="info"><strong></strong><span></span></div><button class="boton-icono" type="button" data-quitar>' + X + '</button>'
       + '<div class="pie-linea"><div class="paso-cant"><button type="button" data-d="-1"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg></button><span></span>'

@@ -72,7 +72,7 @@
         "type": "text",
         "id": "entrega_texto",
         "label": "Tiempo de entrega que se muestra en la ficha",
-        "default": "Le llega de 2 a 5 días hábiles, según su ciudad."
+        "default": "Te llega de 2 a 5 días hábiles, según tu ciudad."
       },
       {
         "type": "range",

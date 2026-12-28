@@ -129,7 +129,7 @@ La ficha sigue el orden **Atención → Interés → Deseo → Convicción → A
 
 ## 8. Voz y contenido
 
-- Trato de **usted**, frases cortas, cercano y elegante: «Llévela a su casa», «Pida hoy y le llega…», «¿Tiene una pregunta? Escríbanos por WhatsApp».
+- Trato de **tú** (desde el 28/12/2026; antes, usted), frases cortas, cercano y elegante: «Llévala a tu casa», «Pide hoy y te llega…», «¿Tienes una pregunta? Escríbenos por WhatsApp».
 - Precios en formato colombiano: $189.900.
 - El país de origen va solo en la ficha técnica.
 - «Precio especial» en lugar de «oferta» ante el cliente.

@@ -90,7 +90,7 @@ Sin librerías de animación (decidido el 11/12/2026: Motion 11.18.2 no trae `pr
 - Toda galería que se desliza de lado lleva flechas «anterior» y «siguiente» (decidido el 07/12/2026, principio de UX); deslizar con el dedo y arrastrar con el ratón siguen funcionando. Solo las reseñas del inicio pasan solas (ver §9); ninguna otra galería.
 - La palabra «oferta» no se usa ante el cliente: se dice «precio especial». La página de todo el catálogo se llama «Todos los artículos» y sus enlaces dicen «Ver todos los artículos».
 
-- Voz en «usted»; ninguna palabra de la lista prohibida de `PRODUCT.md`; nada inventado (precios, reseñas y fechas de ejemplo van marcados con `[EJEMPLO]` o `[POR CONFIRMAR]`, visibles con `?notas`).
+- Voz en «tú» (desde el 28/12/2026; antes, «usted»); ninguna palabra de la lista prohibida de `PRODUCT.md`; nada inventado (precios, reseñas y fechas de ejemplo van marcados con `[EJEMPLO]` o `[POR CONFIRMAR]`, visibles con `?notas`).
 - El origen de la pieza solo en la ficha técnica.
 - Nombres y categorías de piezas (decidido el 07/12/2026): **primero el tipo de objeto, luego el material**. Todo jarrón va en «Jarrones y recipientes» y se llama «Jarrón de <material> …» («Jarrón de porcelana con relieve»); el material también es filtro, no categoría. Lo mismo para las demás piezas (recipiente, figura, plato…).
 - Sin violeta, sin degradados de colores, sin vidrio esmerilado, sin etiquetas sobre los títulos.

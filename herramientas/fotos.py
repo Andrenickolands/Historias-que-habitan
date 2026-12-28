@@ -144,7 +144,7 @@ def img(clave, alt='', escena=False, clase='foto-img', sizes='(min-width: 960px)
 
 
 def img_recorte(clave):
-    """Pieza recortada, sin fondo (PNG o WebP con transparencia), para los arcos de «Elija por tipo de pieza».
+    """Pieza recortada, sin fondo (PNG o WebP con transparencia), para los arcos de «Elige por tipo de pieza».
     Solo la del negocio, en prototipos/fotos/recortes/<clave>.png: una foto de banco con fondo no sirve aquí.
     Sin recorte, la página conserva el dibujo de la pieza."""
     ruta = _local('recortes', clave, ('png', 'webp'))

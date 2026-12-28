@@ -57,7 +57,7 @@ def categoria_pag(archivo, nombre, intro, piezas, elegir, faqs, migas_medio=(), 
     medio = ''.join('<li><a href="%s">%s</a></li>' % (u, t) for t, u in migas_medio)
     c = rep_una(c, '<li><span aria-current="page">Jarrones y recipientes</span></li>', medio + '<li><span aria-current="page">%s</span></li>' % nombre)
     c = rep_una(c, '<h1>Jarrones y recipientes</h1>', '<h1>%s</h1>' % nombre)
-    c = rep_una(c, 'Jarrones, floreros y recipientes decorativos de cerámica, porcelana y vidrio, para usar solos o con flores y ramas. En cada pieza encuentra las medidas, el material y el origen. <span class="pendiente">[TEXTO DE EJEMPLO]</span>', intro)
+    c = rep_una(c, 'Jarrones, floreros y recipientes decorativos de cerámica, porcelana y vidrio, para usar solos o con flores y ramas. En cada pieza encuentras las medidas, el material y el origen. <span class="pendiente">[TEXTO DE EJEMPLO]</span>', intro)
     if subnav:
         enlaces = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if t == nombre else '', t) for t, u in subnav)
         c = rep_una(c, '  </header>\n\n  <div class="barra-lista">', '    <nav class="subcats" aria-label="Tipos de pieza en Mesa">%s</nav>\n  </header>\n\n  <div class="barra-lista">' % enlaces)
@@ -80,7 +80,7 @@ EMBALAJE = ('¿Cómo llegan embaladas las piezas frágiles?', 'En caja, con pape
 CH, PA = 'Hecho en China', 'Hecho en Panamá'
 
 categoria_pag('porcelanas.html', 'Porcelanas y figuras',
-              'Figuras y piezas de porcelana: animales, personajes y formas para una repisa, una mesa auxiliar o un regalo. En cada pieza encuentra las medidas, el acabado y el origen. ' + P % '[TEXTO DE EJEMPLO]',
+              'Figuras y piezas de porcelana: animales, personajes y formas para una repisa, una mesa auxiliar o un regalo. En cada pieza encuentras las medidas, el acabado y el origen. ' + P % '[TEXTO DE EJEMPLO]',
               [('[Ave de porcelana blanca]', 'Porcelana · ' + CH, '$89.900', ('Porcelana', 'Blanco', 'Pequeño', 'Sala'), ('figura', '#F4F2EE'), {'sello': True}),
                ('[Ave de porcelana azul]', 'Porcelana · ' + CH, '$94.900', ('Porcelana', 'Azul', 'Pequeño', 'Sala'), ('figura', '#C9D6E3')),
                ('[Figura de porcelana rosa]', 'Porcelana · ' + PA, '$129.900', ('Porcelana', 'Rosa', 'Mediano', 'Entrada'), ('figura', '#E7C3BB')),
@@ -109,7 +109,7 @@ CRI = [('[Juego de 6 copas de vino]', 'Vidrio · ' + CH, '$149.900', ('Vidrio', 
 ACC = [('[Azucarera de cerámica]', 'Cerámica · ' + CH, '$59.900', ('Cerámica', 'Blanco', 'Pequeño', 'Comedor'), ('tarro', '#F4F2EE')),
        ('[Cuenco para servir]', 'Cerámica · ' + CH, '$69.900', ('Cerámica', 'Arena', 'Mediano', 'Comedor'), ('cuenco', '#D9C7AE'))]
 MESA_FAQ = [('¿Se pueden lavar en lavavajillas?', P % '[POR CONFIRMAR por pieza]'), ('¿Venden piezas sueltas de una vajilla?', P % '[POR CONFIRMAR]'), EMBALAJE]
-INTRO_MESA = 'Vajillas, cristalería y accesorios para la mesa de todos los días y para la que recibe visita. En cada pieza encuentra el material, las medidas y los cuidados. ' + P % '[TEXTO DE EJEMPLO]'
+INTRO_MESA = 'Vajillas, cristalería y accesorios para la mesa de todos los días y para la que recibe visita. En cada pieza encuentras el material, las medidas y los cuidados. ' + P % '[TEXTO DE EJEMPLO]'
 categoria_pag('mesa.html', 'Mesa', INTRO_MESA, VAJ + CRI + ACC, 'Cómo armar una vajilla para recibir', MESA_FAQ, subnav=MESA_SUB)
 for (sub, archivo), lista in zip(MESA_SUB, (VAJ, CRI, ACC)):
     categoria_pag(archivo, sub, sub + ' para la mesa. ' + P % '[TEXTO DE EJEMPLO]', lista, 'Cómo elegir ' + sub.lower(), MESA_FAQ,
@@ -144,7 +144,7 @@ categoria_pag('decoracion.html', 'Decoraciones del hogar',
 
 # Categorías que llegaron con el inventario de Drive (20/12/2026). Las piezas son de ejemplo: en la tienda salen de Shopify
 categoria_pag('candelabros.html', 'Candelabros y portavelas',
-              'Candelabros, portavelas y flores de loto en vidrio para dar luz a la mesa, la repisa o la mesa de noche. En cada pieza encuentra el material y los colores que hay.',
+              'Candelabros, portavelas y flores de loto en vidrio para dar luz a la mesa, la repisa o la mesa de noche. En cada pieza encuentras el material y los colores que hay.',
               [('[Juego de 3 candelabros de vidrio]', 'Vidrio', '$199.900', ('Vidrio', 'Transparente', 'Mediano', 'Comedor'), ('vela', '#DDE6E8', True)),
                ('[Flor de loto de vidrio]', 'Vidrio', '$129.900', ('Vidrio', 'Ámbar', 'Pequeño', 'Sala'), ('cuenco', '#C9934E', True)),
                ('[Candelabro en vidrio]', 'Vidrio', '$89.900', ('Vidrio', 'Transparente', 'Pequeño', 'Comedor'), ('vela', '#DDE6E8', True))],
@@ -178,15 +178,15 @@ CATS_TIENDA = ('  <nav class="subcats" aria-label="Categorías de la tienda">'
                                                                      ('Esculturas pequeñas', 'esculturas.html'), ('Decoraciones del hogar', 'decoracion.html'), ('Lámparas', 'lamparas.html'), ('Candelabros y portavelas', 'candelabros.html'), ('Navidad y pesebres', 'navidad.html'), ('Bolsos y sombrillas', 'bolsos-y-sombrillas.html'), ('Lo nuevo', 'lo-nuevo.html'), ('Precios especiales', 'descuentos.html')])
                + '</nav>')
 categoria_pag('tienda.html', 'Todos los artículos',
-              'Porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas para decorar su casa, con envío a todo Colombia. En cada pieza encuentra el material, las medidas y el origen.',
+              'Porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas para decorar tu casa, con envío a todo Colombia. En cada pieza encuentras el material, las medidas y el origen.',
               TODAS, 'Cómo combinar piezas en un mismo espacio',
-              [ENVIOS, EMBALAJE, ('¿Tengo que crear una cuenta para comprar?', 'No. Puede comprar como invitado y crear su cuenta al final, si quiere.')],
+              [ENVIOS, EMBALAJE, ('¿Tengo que crear una cuenta para comprar?', 'No. Puedes comprar como invitado y crear tu cuenta al final, si quieres.')],
               despues_intro=CATS_TIENDA, tienda=True,
               descripcion='Decoración para el hogar en línea: porcelanas, jarrones, vajillas, flores artificiales, esculturas y lámparas. Envíos a todo Colombia.')
 # Precios especiales (descuentos.html): lo decide el catálogo único (y una pieza agotada no se anuncia como oferta)
 DESCUENTOS = [pz for pz in TODAS if estado_pieza(pz[0])['antes'] and not estado_pieza(pz[0])['agotada']]
 categoria_pag('descuentos.html', 'Precios especiales',
-              'Piezas con el precio rebajado. Al lado de cada precio está el anterior, para que vea cuánto ahorra. ' + P % '[POR CONFIRMAR: fechas y condiciones de cada precio especial]',
+              'Piezas con el precio rebajado. Al lado de cada precio está el anterior, para que veas cuánto ahorras. ' + P % '[POR CONFIRMAR: fechas y condiciones de cada precio especial]',
               DESCUENTOS, 'Cómo leemos un precio especial',
               [('¿El precio anterior es real?', 'Sí. Es el precio al que se vendió la pieza antes de la rebaja. ' + P % '[POR CONFIRMAR: regla del precio anterior, por ejemplo el de los últimos 30 días]'),
                ('¿Hasta cuándo dura cada precio especial?', P % '[POR CONFIRMAR: fecha de fin de cada precio especial]'),
@@ -245,7 +245,7 @@ coleccion_pag('coleccion-regalos.html', 'Regalos que se guardan', 'espresso',
                ('[Juego de 6 copas de vino]', 'Vidrio · ' + CH, '$149.900', ('copa', '#DDE6E8', True)),
                ('[Centro de mesa con flores]', 'Tela y cerámica · ' + CH, '$129.900', ('centro', '#D9C7AE')),
                ('Jarrón de cerámica blanca con asas', 'Cerámica · ' + CH, '$189.900', ('anfora', '#F1EEE8'), {'href': 'ficha-producto.html'})],
-              '[GUÍA PENDIENTE] Cómo elegir un regalo para una casa que no conoce',
+              '[GUÍA PENDIENTE] Cómo elegir un regalo para una casa que no conoces',
               [('La mesa que recibe', 'coleccion.html'), ('Primer hogar', 'coleccion-primer-hogar.html')])
 
 

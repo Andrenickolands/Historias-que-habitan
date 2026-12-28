@@ -41,7 +41,7 @@ Cada pieza se presenta con lo que se sabe de ella y lo que puede significar en u
 ## Brand Commitments
 
 - Sistema de diseño en Claude Design «Historias que Habitan» (https://claude.ai/artifact/DERfYk944wQjPJfoG5VoVU) y `docs/tokens.json`: Cormorant Garamond para títulos, Jost para texto; base greige con `tinta`, acentos de vida (`borgona`, `oatmeal`, `champagne`, `mocha`, `verde-pino`, `lila`), un acento por pieza; logo original vectorizado (H, h interna, línea y estrella).
-- Voz: trato de **usted**, elegante y cercana, frases cortas, precios en formato colombiano ($120.000). Excepción aprobada por el negocio (15/12/2026): la primera frase de la escena con scroll del inicio (2b) dice «a los que más quieres», en «tú».
+- Voz: trato de **tú**, elegante y cercana, frases cortas, precios en formato colombiano ($120.000). Desde el 28/12/2026 la tienda tutea, por cercanía con quien compra (antes trataba de usted y la única frase en «tú» era «a los que más quieres», en la escena con scroll del inicio, 2b). Cuando el texto habla de la pieza, de quien recibe un regalo o de terceros, se queda en tercera persona («su ficha», «su caja»).
 - Palabras prohibidas: innovador, único, revolucionario, sostenible, lujo, monopolio, auténtico, original, histórico, artesanal, ecológico, heredado, de época, asesoría personalizada. «Exclusivo» solo como sello visual; «ofertas exclusivas» del modal de bienvenida es una excepción aprobada por el negocio.
 - El país de origen va solo en la ficha técnica.
 - Nada inventado: ni historias, ni cifras, ni reseñas. Los ejemplos se marcan como ejemplo. Sin urgencia ni escasez falsas.

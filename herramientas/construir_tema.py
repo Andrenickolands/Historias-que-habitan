@@ -558,7 +558,7 @@ def bucle_piezas(i, estilo, n):
     return ('{%%- assign col = section.settings.coleccion%d -%%}{%%- if col == blank -%%}{%%- assign col = collections[\'%s\'] -%%}{%%- endif -%%}'
             '{%%- for product in col.products limit: section.settings.cuantas%d -%%}'
             '{%%- render \'tarjeta\', product: product, estilo: \'%s\', posicion: forloop.index -%%}'
-            '{%%- else -%%}<li class="vacia-coleccion">Elija una colección con piezas en Personalizar.</li>{%%- endfor -%%}'
+            '{%%- else -%%}<li class="vacia-coleccion">Elige una colección con piezas en Personalizar.</li>{%%- endfor -%%}'
             % (i, 'lo-nuevo' if estilo == 'nueva' else 'seleccion-del-inicio', i, estilo)), [
         {'type': 'collection', 'id': 'coleccion%d' % i, 'label': 'Colección de las piezas',
          'info': 'Vacía, se usa la colección «%s».' % ('lo-nuevo' if estilo == 'nueva' else 'seleccion-del-inicio')},
@@ -569,12 +569,12 @@ def bucle_piezas(i, estilo, n):
 # («Decoración y regalos para»), y el negocio no encontraba la portada (19/12/2026: «no encuentro la sección»).
 NOMBRES_EDITOR = {
     'Decoración y regalos para': 'Portada con video',
-    'Descubra esas cosas que': 'Bodegón con scroll',
+    'Descubre esas cosas que': 'Bodegón con scroll',
     'Lo que dicen quienes': 'Testimonios',
     'Regalos que se guardan': 'Banda de temporada',
-    'Mire cada colección': 'Galería de colecciones',
+    'Mira cada colección': 'Galería de colecciones',
     'Calidad que se ve': 'Materiales',
-    'Recorra la tienda': 'Cierre del inicio',
+    'Recorre la tienda': 'Cierre del inicio',
     'Precios especiales solo': 'Ventana de bienvenida',
 }
 

@@ -38,24 +38,24 @@ AJUSTES = [
     # «socios transportistas» (el negocio, 15/12/2026: «solo se nombre de los terminos y condiciones pilticas de datos y paginas legales que lo requieran»;
     # antes: el negocio, 15/12/2026: «no mencionemos a envia ahí solo dentro de la politica de tratamientos de datos ahí mencionesmos algo como socios transportistas»)
     ('02-tratamiento-de-datos.md',
-     'Para gestionar su envío compartimos con Envia.com y la transportadora asignada los datos necesarios del destinatario,',
-     'Para gestionar su envío compartimos con nuestros socios transportistas, Envia.com y la transportadora asignada, los datos necesarios del destinatario,',
+     'Para gestionar tu envío compartimos con Envia.com y la transportadora asignada los datos necesarios del destinatario,',
+     'Para gestionar tu envío compartimos con nuestros socios transportistas, Envia.com y la transportadora asignada, los datos necesarios del destinatario,',
      'El pago dice «socios transportistas»; aquí se dice quiénes son, para que el enlace de la casilla lleve a sus nombres (el negocio, 15/12/2026).'),
     # Proveedores (el negocio, 15/12/2026: «pixel de google y meta, tengo el dominio y el correo de dominio en hostinger pero aún no se ha
     # decidido el email marketing»). Fuentes y fechas de consulta en docs/legal/brechas-2026-12-15.md, sección 9, «Proveedores y países».
     ('02-tratamiento-de-datos.md',
      '[proveedor de correo electrónico] en comunicaciones y [proveedor autorizado de medición] si lo permite.',
-     'Hostinger en el correo de la tienda y, solo si usted lo autoriza, Google en medición y publicidad y Meta en publicidad.',
+     'Hostinger en el correo de la tienda y, solo si lo autorizas, Google en medición y publicidad y Meta en publicidad.',
      # Antes (15/12/2026): además «[Completar el proveedor del correo de novedades antes de enviar el primero y subir la versión de esta política].»
      'Correo de dominio en Hostinger; píxeles de Google y de Meta. El correo de novedades sigue sin decidir: va como nota oculta.'),
     ('02-tratamiento-de-datos.md',
      '[Completar razón social, finalidad, canal y enlace de cada responsable independiente confirmado].',
      'Google (Google LLC) y Meta (Meta Platforms, Inc.) pueden usar los datos de medición y publicidad para sus propias finalidades. '
-     'En sus políticas puede consultar ese uso y cómo ejercer sus derechos ante ellos: https://policies.google.com/privacy y '
-     'https://www.facebook.com/privacy/policy. Shopify, que aloja la tienda, también trata los datos de su visita y de sus compras para '
-     'prestar servicios que combinan información de su actividad en otras tiendas de Shopify y con Shopify, incluida publicidad si usted la '
-     'autoriza en el aviso de cookies. Para eso sus datos se comparten con Shopify y con terceros que pueden estar en otros países. Puede '
-     'consultar su política en https://www.shopify.com/co/legal/privacy/consumers y oponerse o pedir que borre sus datos en '
+     'En sus políticas puedes consultar ese uso y cómo ejercer tus derechos ante ellos: https://policies.google.com/privacy y '
+     'https://www.facebook.com/privacy/policy. Shopify, que aloja la tienda, también trata los datos de tu visita y de tus compras para '
+     'prestar servicios que combinan información de tu actividad en otras tiendas de Shopify y con Shopify, incluida publicidad si la '
+     'autorizas en el aviso de cookies. Para eso tus datos se comparten con Shopify y con terceros que pueden estar en otros países. Puedes '
+     'consultar su política en https://www.shopify.com/co/legal/privacy/consumers y oponerse o pedir que borre tus datos en '
      'https://privacy.shopify.com/es. [Completar lo mismo para cualquier otro responsable independiente que se confirme].',
      'La política promete decir quiénes son, qué uso harán y cómo ejercer los derechos ante ellos; con los píxeles confirmados ya se puede.'),
     # Novedades por correo con Shopify Messaging, que exige Shopify Network Intelligence (el negocio, 18/12/2026: «tengo plan basic si se
@@ -68,7 +68,7 @@ AJUSTES = [
      'Puede haber tratamiento en [países y proveedores verificados].',
      'Puede haber tratamiento en Canadá y Estados Unidos, entre otros países (Shopify, que recibe los datos de Suramérica por medio de su '
      'empresa en Irlanda); en Francia y Alemania (Hostinger, por el correo de la tienda); en Estados Unidos, Irlanda, Dinamarca y Suecia, '
-     'entre otros (Meta, por WhatsApp y, si lo autoriza, por su píxel); y en servidores de Google fuera de Colombia, si autoriza medición o '
+     'entre otros (Meta, por WhatsApp y, si lo autorizas, por su píxel); y en servidores de Google fuera de Colombia, si autorizas medición o '
      'publicidad. [Verificar los países de Wompi, Envia.com y la transportadora].',
      'Países que declara cada proveedor en su página oficial (consultadas el 15/12/2026). Google no nombra países.'),
 ]
@@ -273,14 +273,14 @@ def cookie(nombre, tipo, para, dura, proveedor='Shopify'):
 
 # La nota de verificación va oculta (P), como las demás: se veía al cliente porque estaba escrita como texto (corregido el 15/12/2026).
 # Antes: «Lista de ejemplo, según la política de cookies que Shopify publica para las tiendas (20 de noviembre de 2026).» con la nota a la vista
-INVENTARIO = ('    <p>Cookies que Shopify, la plataforma de la tienda, declara para sus tiendas (lista del 20 de noviembre de 2026), y las de los píxeles de Google y de Meta, que solo se activan si usted autoriza medición o publicidad. '
+INVENTARIO = ('    <p>Cookies que Shopify, la plataforma de la tienda, declara para sus tiendas (lista del 20 de noviembre de 2026), y las de los píxeles de Google y de Meta, que solo se activan si autorizas medición o publicidad. '
               + P % '[POR CONFIRMAR: inventario verificado en la tienda publicada, con las aplicaciones instaladas: proveedor, dominio, datos, propósito y duración reales]'
               + '</p>\n'
               '    <ul class="usos">\n'
-              + cookie('cart', 'necesaria', 'Guarda lo que hay en su carrito.', '91 días')
-              + cookie('_shopify_essential', 'necesaria', 'Mantiene su sesión y su pago, y protege la tienda.', '1 año')
-              + cookie('localization', 'necesaria', 'Recuerda su país para mostrarle precios y envíos.', '1 año')
-              + cookie('_shopify_cmp', 'necesaria', 'Guarda su elección de cookies.', '1 año')
+              + cookie('cart', 'necesaria', 'Guarda lo que hay en tu carrito.', '91 días')
+              + cookie('_shopify_essential', 'necesaria', 'Mantiene tu sesión y tu pago, y protege la tienda.', '1 año')
+              + cookie('localization', 'necesaria', 'Recuerda tu país para mostrarte precios y envíos.', '1 año')
+              + cookie('_shopify_cmp', 'necesaria', 'Guarda tu elección de cookies.', '1 año')
               + cookie('_shopify_analytics', 'medición', 'Mide las visitas y cómo se usa la tienda.', '1 año')
               + cookie('_shopify_marketing', 'publicidad', 'Mide qué anuncios traen visitas o compras.', '1 año')
               # Google: business.safety.google/adscookies. Meta: documentación del píxel; las duraciones de _fbp y _fbc se verifican en la tienda
@@ -290,12 +290,12 @@ INVENTARIO = ('    <p>Cookies que Shopify, la plataforma de la tienda, declara p
               + cookie('_fbc', 'publicidad', 'Recuerda que llegó desde un anuncio de Facebook o Instagram.', '90 días', 'Meta')
               + '    </ul>\n')
 
-nueva('politica-de-cookies.html', C['titulo'], 'Qué tecnologías usa la tienda en su navegador, para qué y cómo elegir o cambiar su elección.',
+nueva('politica-de-cookies.html', C['titulo'], 'Qué tecnologías usa la tienda en tu navegador, para qué y cómo elegir o cambiar tu elección.',
       migas(INI, ('Política de cookies', '')) + '''
   <article class="doc">
     <header class="intro"><h1>''' + C['titulo'] + '''</h1>
 ''' + parrafos(C['intro'], 'politica-de-cookies.html', 'legal-intro') + '''    </header>
-    <div class="caja eleccion-cookies" aria-live="polite"><p><strong>Su elección:</strong> <span id="eleccion">todavía no ha elegido</span>.</p>
+    <div class="caja eleccion-cookies" aria-live="polite"><p><strong>Tu elección:</strong> <span id="eleccion">todavía no ha elegido</span>.</p>
       <button type="button" class="boton secundario" id="cambiar-cookies">Cambiar mi elección</button></div>
 ''' + indice(C_SEC)
       + ''.join('    <h2 id="%s">%s</h2>\n' % (i, ti) + (INVENTARIO if i == 'c-inventario' else parrafos(ps, 'politica-de-cookies.html'))
@@ -327,7 +327,7 @@ IDS_POSVENTA = {'Cómo iniciar el trámite': 'tramite', 'Qué procedimiento usar
 assert all(ti in IDS_POSVENTA for ti, _ in G['secciones']), [ti for ti, _ in G['secciones'] if ti not in IDS_POSVENTA]
 ROTA_BLOQUE = '''    <section class="rota-bloque" aria-label="Reportar una pieza rota">
       ''' + foto_marco('cambios-rota', 'Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado', sizes='(min-width: 640px) 260px, 100vw') + '''
-      <div><p>Puede reportar una pieza rota en línea. Las fotos de la pieza y de la caja ayudan, pero puede reclamar sin ellas.</p>
+      <div><p>Puedes reportar una pieza rota en línea. Las fotos de la pieza y de la caja ayudan, pero puedes reclamar sin ellas.</p>
         <a class="boton secundario" href="pieza-rota.html">Reportar una pieza rota</a></div>
     </section>
 '''
@@ -336,12 +336,12 @@ nueva('cambios-y-garantia.html', 'Cambios, garantía y retracto', 'Retracto, gar
       migas(INI, ('Cambios, garantía y retracto', '')) + '''
   <article class="doc">
     <header class="intro"><h1>Cambios, garantía y retracto</h1>
-      <p>Qué hacer si cambió de opinión, si una pieza tiene un defecto o llegó rota, si recibió algo distinto de lo que pidió o si su pedido no llegó.</p></header>
+      <p>Qué hacer si cambiaste de opinión, si una pieza tiene un defecto o llegó rota, si recibiste algo distinto de lo que pediste o si tu pedido no llegó.</p></header>
     <nav aria-labelledby="t-que" style="margin-top:var(--s6)">
-      <h2 id="t-que" style="margin-top:0">¿Qué necesita?</h2>
+      <h2 id="t-que" style="margin-top:0">¿Qué necesitas?</h2>
       <ul class="atajos-ayuda">
-''' + atajo('#retracto', I_VOLVER, 'Derecho de retracto', 'Si cambió de opinión después de comprar')
-      + atajo('#cambios', I_CAMBIO, 'Cambios', 'Si prefiere otra pieza')
+''' + atajo('#retracto', I_VOLVER, 'Derecho de retracto', 'Si cambiaste de opinión después de comprar')
+      + atajo('#cambios', I_CAMBIO, 'Cambios', 'Si prefieres otra pieza')
       + atajo('#garantia', I_GARANTIA, 'Garantía', 'Si la pieza tiene un defecto')
       + atajo('pieza-rota.html', I_ROTA, 'Pieza rota', 'Si llegó rota en el envío') + '''      </ul>
     </nav>

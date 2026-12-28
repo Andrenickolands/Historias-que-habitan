@@ -30,19 +30,19 @@ FAVORITOS = migas(INI, ('Mis favoritos', '')) + '''
   </style>
   <header class="fav-cab">
     <h1>Mis favoritos</h1>
-    <p><span id="fav-donde">Se guardan en este dispositivo.</span> <a href="cuenta.html" id="fav-ingresar">Ingrese a su cuenta</a></p>
+    <p><span id="fav-donde">Se guardan en este dispositivo.</span> <a href="cuenta.html" id="fav-ingresar">Ingresa a tu cuenta</a></p>
   </header>
   <section class="fav-sec" aria-labelledby="h-fav">
     <h2 id="h-fav">Piezas guardadas <span id="n-fav"></span></h2>
-    <p>Toque el corazón de una pieza para guardarla aquí, y otra vez para quitarla.</p>
-    <p class="vacio" id="fav-vacio">Todavía no tiene piezas guardadas. <a href="lo-nuevo.html">Ver lo nuevo</a> · <a href="tienda.html">Ver todos los artículos</a></p>
+    <p>Toca el corazón de una pieza para guardarla aquí, y otra vez para quitarla.</p>
+    <p class="vacio" id="fav-vacio">Todavía no tienes piezas guardadas. <a href="lo-nuevo.html">Ver lo nuevo</a> · <a href="tienda.html">Ver todos los artículos</a></p>
     <ul class="rejilla" id="lista-fav">
 ''' + _FAV_TARJETAS + '''    </ul>
   </section>
   <section class="fav-sec" id="avisos" aria-labelledby="h-avisos">
     <h2 id="h-avisos">Avisos de llegada <span id="n-avisos"></span></h2>
-    <p>Piezas agotadas que nos pidió avisarle cuando vuelvan.</p>
-    <p class="vacio" id="avisos-vacio">No tiene avisos. En una pieza agotada, toque «Avísenme cuando llegue».</p>
+    <p>Piezas agotadas de las que nos pediste aviso cuando vuelvan.</p>
+    <p class="vacio" id="avisos-vacio">No tienes avisos. En una pieza agotada, toca «Avísenme cuando llegue».</p>
     <ul class="lista-avisos" id="lista-avisos"></ul>
   </section>'''
 
@@ -52,8 +52,8 @@ FAVORITOS_JS = '''<script>
   const S = window.hqhSitio; if (!S) return;
   const $ = id => document.getElementById(id), lista = $('lista-fav'), CORAZON = %s;
   let ses = null; try { ses = JSON.parse(localStorage.getItem('hqh-sesion')); } catch (e) {}
-  if (ses) { $('fav-donde').textContent = `Se guardan en su cuenta (${ses.correo}).`; $('fav-ingresar').hidden = true; }
-  else $('fav-ingresar').textContent = 'Ingrese a su cuenta para verlos en cualquier lugar';
+  if (ses) { $('fav-donde').textContent = `Se guardan en tu cuenta (${ses.correo}).`; $('fav-ingresar').hidden = true; }
+  else $('fav-ingresar').textContent = 'Ingresa a tu cuenta para verlos en cualquier lugar';
   const tarjetaDe = url => [...lista.querySelectorAll('li[data-url]')].find(li => li.dataset.url === url);
   function pintar() {
     const f = S.favs();
@@ -80,7 +80,7 @@ FAVORITOS_JS = '''<script>
       mini.href = x.url; mini.className = 'aviso-mini'; mini.tabIndex = -1; mini.setAttribute('aria-hidden', 'true');
       const arte = tarjetaDe(x.url)?.querySelector('.arte'); if (arte) mini.append(arte.cloneNode(true));
       a.href = x.url; a.className = 'aviso-nombre'; a.textContent = x.pieza;
-      d.textContent = `Agotada. Le avisaremos a ${x.correo} cuando vuelva · desde ${x.fecha}`;
+      d.textContent = `Agotada. Te avisaremos a ${x.correo} cuando vuelva · desde ${x.fecha}`;
       b.type = 'button'; b.className = 'boton secundario'; b.textContent = 'Cancelar el aviso';
       b.addEventListener('click', () => { S.guardarAvisos(S.avisos().filter(y => y.url !== x.url)); S.pintarFavoritos(); if (window.anunciar) anunciar(`Canceló el aviso de ${x.pieza}.`); });
       txt.append(a, d); li.append(mini, txt, b); return li;
@@ -94,4 +94,4 @@ FAVORITOS_JS = '''<script>
 </script>
 ''' % repr(_CORAZON)
 
-nueva('favoritos.html', 'Mis favoritos', 'Las piezas que guardó y las agotadas que le avisaremos cuando vuelvan.', FAVORITOS, guion=FAVORITOS_JS)
+nueva('favoritos.html', 'Mis favoritos', 'Las piezas que guardaste y las agotadas que te avisaremos cuando vuelvan.', FAVORITOS, guion=FAVORITOS_JS)

@@ -264,8 +264,8 @@ __FLECHAS_CSS__</style>
 <main class="ancho">
   <section class="colecciones" aria-labelledby="t-col">
     <header class="galeria-cab">
-      <h2 id="t-col">Mire cada colección puesta en casa</h2>
-      <p>Toque una pieza de la foto para ver su precio y abrir su ficha.</p>
+      <h2 id="t-col">Mira cada colección puesta en casa</h2>
+      <p>Toca una pieza de la foto para ver su precio y abrir su ficha.</p>
     </header>
     <div class="carrusel">
     <ul class="galeria pista" id="pista-colecciones" data-centro=".escena-col" data-centro-en=".3">

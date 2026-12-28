@@ -220,7 +220,7 @@ html:has(.bv[open]){overflow:hidden}
 .bv-cuerpo{padding:var(--s5);text-align:center}
 .bv-titulo{margin-top:var(--s2);font-size:1.875rem;line-height:1.1}
 .bv-linea{margin-top:var(--s2);color:var(--cafe-humo)}
-/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya le llegarán…» */
+/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya te llegarán…» */
 .bv[data-suscrito="1"] :is(.bv-titulo,.bv-linea){display:none}
 .bv-linea strong{color:var(--tinta);font-weight:500}
 .bv-form{margin-top:var(--s5);text-align:left}
@@ -363,7 +363,7 @@ html:not(.ver-notas) .testi-resp:has(.pendiente){display:none}   /* sin respuest
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:.9375rem}
 
 /* arcos:ini */
-/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
+/* 4 · ¿Qué te trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
    enlaces reales, foco igual que el cursor, sin superponer en celular, tonos de la marca, entra al verse una vez) */
 .arcos{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s3)}
 .arcos a{display:flex;flex-direction:column;gap:var(--s3);text-decoration:none;color:var(--tinta)}
@@ -998,7 +998,7 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 /* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
    La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
    la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
-   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   una oscura o el papel. Tu nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
    flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
    ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
 .carrusel{position:relative}
@@ -1063,7 +1063,7 @@ window.hqhCarrito = (() => {
   const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
   const falta = sub => Math.max(0, GRATIS - sub);
   const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
-    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+    : falta(sub) ? `Ya casi lo tienes: agrega algo más por ${pesos(falta(sub))} y el envío te sale gratis.` : 'Tu pedido ya tiene envío gratis.';
   // Suma una pieza y avisa a la cabecera. Con tope (las unidades que quedan) devuelve null si ya no caben más.
   function sumar(item, tope = Infinity) {
     const c = leer(), igual = c.find(x => x.nombre === item.nombre && x.variante === item.variante);
@@ -1137,7 +1137,7 @@ window.hqhCarrito = (() => {
         <li><a href="colecciones.html">Colecciones</a></li>
         <li><a href="historias.html">Historias</a></li>
       </ul>
-      <ul class="menu-pie" aria-label="Su cuenta y ayuda">
+      <ul class="menu-pie" aria-label="Tu cuenta y ayuda">
         <li><a href="cuenta.html" data-cuenta-menu>Ingresar a mi cuenta</a></li>
         <li><a href="favoritos.html">Mis favoritos</a></li>
         <li><a href="seguimiento.html">Seguir mi pedido</a></li>
@@ -1154,7 +1154,7 @@ window.hqhCarrito = (() => {
 
 <!-- hero:ini -->
   <section class="sec pv-sec" aria-labelledby="s1">
-    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Quiero ver cosas para el hogar (tienda)</span><span>Movimiento: la foto se asienta una vez al cargar; no se mueve con el scroll (el efecto de scroll está en 2b, después de «Elija por tipo de pieza»). Con video: bucle sin sonido, sin botón de pausa (decisión del negocio); con «reducir movimiento» o ahorro de datos queda la foto</span><span>Peso: foto ≈ 126 KB en escritorio y ≈ 40 KB en celular, primera en cargar; el video (≈ 2,7 MB en escritorio, ≈ 0,9 MB en celular) se pide después de cargar la página</span><span class="pendiente">[EJEMPLO: video hecho con IA (Higgsfield) a partir de fotos de piezas del catálogo: una mujer pone la mesa con piezas como las del catálogo y la escena pasa a la sala, donde deja el juego de té. Se cambia por un video propio cuando lo haya]</span></p>
+    <p class="nota"><b>1</b><span>Atención</span><span>CTA: Quiero ver cosas para el hogar (tienda)</span><span>Movimiento: la foto se asienta una vez al cargar; no se mueve con el scroll (el efecto de scroll está en 2b, después de «Elige por tipo de pieza»). Con video: bucle sin sonido, sin botón de pausa (decisión del negocio); con «reducir movimiento» o ahorro de datos queda la foto</span><span>Peso: foto ≈ 126 KB en escritorio y ≈ 40 KB en celular, primera en cargar; el video (≈ 2,7 MB en escritorio, ≈ 0,9 MB en celular) se pide después de cargar la página</span><span class="pendiente">[EJEMPLO: video hecho con IA (Higgsfield) a partir de fotos de piezas del catálogo: una mujer pone la mesa con piezas como las del catálogo y la escena pasa a la sala, donde deja el juego de té. Se cambia por un video propio cuando lo haya]</span></p>
     <div class="pv" data-video data-escritorio="videos/portada.mp4" data-celular="videos/portada-m.mp4">
       <div class="pv-medio">
         <picture><source media="(max-width:959px)" srcset="fotos/escenas/portada-mesa-m.webp" width="720" height="900"><img class="pv-poster" src="fotos/escenas/portada-mesa.webp" width="1920" height="1080" alt="Una mujer con delantal de lino pone la mesa: servilleta con servilletero dorado sobre un plato de porcelana con filo dorado, copa de cristal tallado y florero de cristal con tulipanes blancos" fetchpriority="high" decoding="async"></picture>
@@ -1162,7 +1162,7 @@ window.hqhCarrito = (() => {
       </div>
       <div class="pv-texto">
         <h1 id="s1">Decoración y regalos para el hogar</h1>
-        <p class="sub">Descubra vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a su hogar.</p>
+        <p class="sub">Descubre vajillas, juegos de té, copas, jarrones y flores artificiales. Cada pieza le da vida e identidad a tu hogar.</p>
         <div class="ctas"><a class="boton" href="tienda.html">Quiero ver cosas para el hogar</a></div>
       </div>
     </div>
@@ -1172,8 +1172,8 @@ window.hqhCarrito = (() => {
   <section class="sec" aria-labelledby="s6">
     <p class="nota"><b>2</b><span>Consideración: por tipo de pieza</span><span>CTA: uno por categoría · «Ver todo» al pie, lleva a la tienda</span><span>Una sola fila que se desliza de lado, con flechas, también en escritorio (20/12/2026)</span><span>Con el scroll (escritorio): los arcos llegan de lado, uno tras otro; se levantan al pasar o enfocar</span></p>
     <div class="cab-vitrina">
-      <div><h2 class="t" id="s6">Elija por tipo de pieza</h2>
-      <p class="apoyo">En cada una puede buscar por material, color y tamaño.</p></div>
+      <div><h2 class="t" id="s6">Elige por tipo de pieza</h2>
+      <p class="apoyo">En cada una puedes buscar por material, color y tamaño.</p></div>
     </div>
     <div class="carrusel">
     <ul class="arcos arcos-cat pista" id="pista-categorias">
@@ -1195,7 +1195,7 @@ window.hqhCarrito = (() => {
 <!-- vitrina:fin -->
 <!-- escena:ini -->
   <section class="sec bod-sec" aria-labelledby="s2b">
-    <p class="nota"><b>2b</b><span>Deseo: la visita de un domingo en familia, con piezas reales del inventario</span><span>CTA: ninguna, a pedido del negocio (14/12/2026): la sección emociona. Las categorías están en 2 y la venta por mayor en «¿Compra para un negocio?»</span><span>Movimiento: la visita y el pocillo. La escena queda fija bajo la cabecera (escritorio y celular): con la primera frase, tres señoras toman tinto en la sala, con el florero al fondo; al bajar, la cámara se acerca a la mesa de centro y pasa a un plano cercano, donde una mano baja un pocillo con tinto (segunda frase) y lo apoya en su plato, en primer plano; con el pocillo en la mesa, la tercera frase. Con «reducir movimiento» o sin el guion: la foto de la visita, quieta, con las tres frases</span><span>Peso: la foto de la visita ≈ 138 KB en escritorio y ≈ 87 KB en celular, diferida; el plano cercano, la mano y la sombra ≈ 106 KB en escritorio y ≈ 82 KB en celular, solo si hay movimiento y cuando la sección está cerca</span><span>Piezas: pocillos Jardín de Casa (PJH-403) en la mesa de centro, en la mano y en las manos de las señoras; al fondo, en la esquina, ánfora con borde dorado (PJH-51) con el ramo de flores abiertas crema con matices durazno (PJH-300-2)</span><span class="pendiente">[EJEMPLO: fotos hechas con IA (Codex) a partir de las fotos de esas piezas en el Drive del negocio. Se reemplazan por fotos propias: la sala con la visita y, desde un mismo trípode, el plano cercano de la mesa, una vez sin la mano y otra con la mano poniendo el pocillo]</span></p>
+    <p class="nota"><b>2b</b><span>Deseo: la visita de un domingo en familia, con piezas reales del inventario</span><span>CTA: ninguna, a pedido del negocio (14/12/2026): la sección emociona. Las categorías están en 2 y la venta por mayor en «¿Compras para un negocio?»</span><span>Movimiento: la visita y el pocillo. La escena queda fija bajo la cabecera (escritorio y celular): con la primera frase, tres señoras toman tinto en la sala, con el florero al fondo; al bajar, la cámara se acerca a la mesa de centro y pasa a un plano cercano, donde una mano baja un pocillo con tinto (segunda frase) y lo apoya en su plato, en primer plano; con el pocillo en la mesa, la tercera frase. Con «reducir movimiento» o sin el guion: la foto de la visita, quieta, con las tres frases</span><span>Peso: la foto de la visita ≈ 138 KB en escritorio y ≈ 87 KB en celular, diferida; el plano cercano, la mano y la sombra ≈ 106 KB en escritorio y ≈ 82 KB en celular, solo si hay movimiento y cuando la sección está cerca</span><span>Piezas: pocillos Jardín de Casa (PJH-403) en la mesa de centro, en la mano y en las manos de las señoras; al fondo, en la esquina, ánfora con borde dorado (PJH-51) con el ramo de flores abiertas crema con matices durazno (PJH-300-2)</span><span class="pendiente">[EJEMPLO: fotos hechas con IA (Codex) a partir de las fotos de esas piezas en el Drive del negocio. Se reemplazan por fotos propias: la sala con la visita y, desde un mismo trípode, el plano cercano de la mesa, una vez sin la mano y otra con la mano poniendo el pocillo]</span></p>
     <div class="bodegon" data-bodegon>
       <div class="bod-pin">
         <div class="bod-escena">
@@ -1203,11 +1203,11 @@ window.hqhCarrito = (() => {
           <div class="bod-capas" aria-hidden="true" data-capas="ancha sala-visita|cerca sala-cerca|sombra sala-sombra|mano sala-mano"></div>
         </div>
         <div class="bod-texto">
-          <h2 id="s2b" class="bod-titulo">Descubra esas cosas que acompañan los domingos en familia</h2>
+          <h2 id="s2b" class="bod-titulo">Descubre esas cosas que acompañan los domingos en familia</h2>
           <div class="bod-frases">
             <p class="bod-frase">La vajilla bonita se alista para consentir a los que más quieres.</p>
             <p class="bod-frase">El tinto se prepara con calma y se sirve con cariño.</p>
-            <p class="bod-frase">E Historias junto con usted crean el ambiente para su hogar.</p>
+            <p class="bod-frase">E Historias junto contigo crean el ambiente para tu hogar.</p>
           </div>
         </div>
       </div>
@@ -1218,12 +1218,12 @@ window.hqhCarrito = (() => {
 <!-- arcos:ini -->
   <section class="sec" aria-labelledby="s4">
     <p class="nota"><b>3</b><span>Consideración: según lo que busca</span><span>Un CTA por camino</span><span>Suave: la foto se acerca al pasar o enfocar; los arcos entran al bajar</span><span>4 fotos ≈ 50 KB c/u, diferidas · 0 KB de JavaScript</span></p>
-    <h2 class="t" id="s4">¿Qué lo trae hoy?</h2>
-    <p class="apoyo">Elija por dónde empezar.</p>
+    <h2 class="t" id="s4">¿Qué te trae hoy?</h2>
+    <p class="apoyo">Elige por dónde empezar.</p>
     <div class="carrusel">
     <ul class="arcos arcos-foto pista" id="pista-motivos">
       <li style="--i:0"><a href="historias.html"><span class="arco"><span class="arco-img"><img class="foto-img" src="fotos/escenas/arco-ideas.webp" data-ref="real" sizes="(min-width: 960px) 25vw, 72vw" alt="" loading="lazy" decoding="async" data-clave="arco-ideas" data-escena></span><span class="arco-txt"><span class="arco-k">Inspiración</span><span class="arco-t">Busco ideas para mi casa</span><span class="arco-d">Sala, comedor, alcoba o entrada</span><span class="arco-cta">Ver ideas por espacio <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></span></a></li>
-      <li style="--i:1"><a href="buscar.html"><span class="arco"><span class="arco-img"><img class="foto-img" src="fotos/escenas/arco-buscar.webp" data-ref="real" sizes="(min-width: 960px) 25vw, 72vw" alt="" loading="lazy" decoding="async" data-clave="arco-buscar" data-escena></span><span class="arco-txt"><span class="arco-k">Búsqueda</span><span class="arco-t">Ya sé qué pieza quiero</span><span class="arco-d">Búsquela por su nombre</span><span class="arco-cta">Buscar una pieza <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></span></a></li>
+      <li style="--i:1"><a href="buscar.html"><span class="arco"><span class="arco-img"><img class="foto-img" src="fotos/escenas/arco-buscar.webp" data-ref="real" sizes="(min-width: 960px) 25vw, 72vw" alt="" loading="lazy" decoding="async" data-clave="arco-buscar" data-escena></span><span class="arco-txt"><span class="arco-k">Búsqueda</span><span class="arco-t">Ya sé qué pieza quiero</span><span class="arco-d">Búscala por su nombre</span><span class="arco-cta">Buscar una pieza <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></span></a></li>
       <li style="--i:2"><a href="coleccion-regalos.html"><span class="arco"><span class="arco-img"><img class="foto-img" src="fotos/escenas/arco-regalos.webp" data-ref="real" sizes="(min-width: 960px) 25vw, 72vw" alt="" loading="lazy" decoding="async" data-clave="arco-regalos" data-escena></span><span class="arco-txt"><span class="arco-k">Regalos</span><span class="arco-t">Busco un regalo</span><span class="arco-d">Por ocasión o por presupuesto</span><span class="arco-cta">Ver regalos <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></span></a></li>
       <li style="--i:3"><a href="descuentos.html"><span class="arco"><span class="arco-img"><img class="foto-img" src="fotos/escenas/arco-descuentos.webp" data-ref="real" sizes="(min-width: 960px) 25vw, 72vw" alt="" loading="lazy" decoding="async" data-clave="arco-descuentos" data-escena></span><span class="arco-txt"><span class="arco-k">Precios especiales</span><span class="arco-t">Busco precios especiales</span><span class="arco-d">Piezas rebajadas, con el precio anterior a la vista</span><span class="arco-cta">Ver precios especiales <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></span></a></li>
     </ul>
@@ -1285,7 +1285,7 @@ window.hqhCarrito = (() => {
         <p class="apoyo">Porcelanas, cristalería y figuras para regalar, embaladas para viajar. Envíos a todo el país.</p>
         <ul class="chips" aria-label="Regalos por presupuesto"><li><a href="coleccion-regalos.html">Hasta $100.000</a></li><li><a href="coleccion-regalos.html">De $100.000 a $250.000</a></li><li><a href="coleccion-regalos.html">Más de $250.000</a></li></ul>
         <a class="boton" href="coleccion-regalos.html">Encontrar un regalo</a>
-        <p class="apoyo" style="margin-top:var(--s2);font-size:.9375rem">Puede pedir cualquier día. El tiempo de entrega a su ciudad lo ve antes de pagar.</p>
+        <p class="apoyo" style="margin-top:var(--s2);font-size:.9375rem">Puedes pedir cualquier día. El tiempo de entrega a tu ciudad lo ves antes de pagar.</p>
       </div>
       <div class="foto con-foto"><img class="foto-img" src="fotos/escenas/temporada.webp" data-ref="real" sizes="(min-width: 960px) 50vw, 100vw" alt="Mesa puesta para una celebración, con velas y vajilla" loading="lazy" decoding="async" data-clave="temporada" data-escena></div>
     </div>
@@ -1296,8 +1296,8 @@ window.hqhCarrito = (() => {
   <section class="sec sec-capitulo" aria-labelledby="s5">
     <p class="nota"><b>7</b><span>Deseo</span><span>CTA: Ver la pieza · Ver la colección</span><span>Movimiento medio: los paneles se abren al pasar el cursor (diseño de image-gallery)</span><span>4 fotos ≈ 120 KB, diferidas</span></p>
     <header class="galeria-cab">
-      <h2 class="t" id="s5">Mire cada colección puesta en casa</h2>
-      <p class="apoyo">Toque una pieza de la foto para ver su precio y abrir su ficha.</p>
+      <h2 class="t" id="s5">Mira cada colección puesta en casa</h2>
+      <p class="apoyo">Toca una pieza de la foto para ver su precio y abrir su ficha.</p>
     </header>
     <!-- galeria:inicio -->
 <style>
@@ -1456,8 +1456,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
       <div class="foto con-foto"><img class="foto-img" src="fotos/escenas/nosotros.webp" data-ref="real" sizes="(min-width: 960px) 50vw, 100vw" alt="Repisa con piezas de decoración en una sala" loading="lazy" decoding="async" data-clave="nosotros" data-escena></div>
       <div>
         <h2 class="t" id="s8">Cómo contamos cada pieza</h2>
-        <p class="apoyo">Separamos lo que se puede comprobar, nuestra lectura del diseño y un lugar posible en su casa.</p>
-        <ul class="niveles"><li><b>Hecho</b>Material, medidas y origen.</li><li><b>Diseño</b>Nuestra lectura de su forma y su estilo.</li><li><b>Historia</b>Un lugar posible para ella en su casa.</li></ul>
+        <p class="apoyo">Separamos lo que se puede comprobar, nuestra lectura del diseño y un lugar posible en tu casa.</p>
+        <ul class="niveles"><li><b>Hecho</b>Material, medidas y origen.</li><li><b>Diseño</b>Nuestra lectura de su forma y su estilo.</li><li><b>Historia</b>Un lugar posible para ella en tu casa.</li></ul>
         <a class="boton" style="margin-top:var(--s6)" href="nosotros.html">Conocer la marca</a>
       </div>
     </div>
@@ -1468,7 +1468,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     <p class="nota"><b>9</b><span>Decisión: ver la pieza y llevarla</span><span>CTA: Agregar al carrito · Ver toda la selección</span><span>Suave: la pieza viaja a su ficha</span><span>4 recortes ≈ 25 KB · ≈ 2 KB de JavaScript</span></p>
     <div class="cab-estante">
       <div><h2 class="t" id="s7">Piezas de la selección</h2>
-      <p class="apoyo">Mírela de cerca, póngala en su carrito y recíbala en su ciudad.</p></div>
+      <p class="apoyo">Mírala de cerca, ponla en tu carrito y recíbala en tu ciudad.</p></div>
       <a class="enlace" href="categoria.html">Ver toda la selección</a>
     </div>
     <ul class="rejilla estanteria">
@@ -1488,7 +1488,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     <div class="mat">
       <div class="mat-txt">
         <h2 class="t" id="s-mat">Calidad que se ve de cerca</h2>
-        <p class="apoyo">Mire de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir.</p>
+        <p class="apoyo">Mira de cerca el esmalte, el vidrio soplado y las facetas del cristal antes de elegir.</p>
         <p class="mat-nota">El material exacto de cada pieza está en su ficha. <span class="pendiente">[EJEMPLO: fotos de detalle generadas con IA; se cambian por las de las piezas reales]</span></p>
       </div>
       <a class="mat-t grande" href="porcelanas.html"><span class="mat-img"><img src="fotos/escenas/mat-porcelana.webp" alt="" loading="lazy" decoding="async" data-clave="mat-porcelana" data-escena></span><span class="mat-cap"><span class="mat-n">Porcelana</span><span class="mat-d">Esmalte liso, de brillo suave.</span><span class="mat-cta">Ver piezas de porcelana</span></span></a>
@@ -1519,19 +1519,19 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     <p class="nota"><b>12</b><span>Objeciones: envío, embalaje, pago, cambios y preguntas (el único bloque de garantías del inicio)</span><span>CTA: Ver todas las preguntas</span><span>Sin movimiento</span><span>0 KB de JavaScript</span></p>
     <h2 class="t" id="s10">Antes de comprar</h2>
     <ul class="garantias">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><div><h3>Envíos a todo el país</h3><p>El costo y el tiempo se calculan con su ciudad antes de pagar. Gratis desde $150.000 <span class="pendiente">[POR CONFIRMAR: cobertura]</span></p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><div><h3>Envíos a todo el país</h3><p>El costo y el tiempo se calculan con tu ciudad antes de pagar. Gratis desde $150.000 <span class="pendiente">[POR CONFIRMAR: cobertura]</span></p></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><div><h3>Embalaje para piezas frágiles</h3><p>En caja, con papel de seda y protección. <span class="pendiente">[POR CONFIRMAR]</span></p></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><h3>Pago sin crear cuenta</h3><p>Tarjeta, PSE, Nequi y Daviplata. <span class="pendiente">[POR CONFIRMAR: pasarela]</span></p></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><div><h3>Cambios y garantía</h3><p>Las condiciones están a la vista antes de pagar. <a href="cambios-y-garantia.html">Ver cambios y garantía</a> <span class="pendiente">[POR CONFIRMAR: plazo de cambios]</span></p></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><div><h3>Si llega rota</h3><p>Le reponemos la pieza o se la cambiamos por otra. <a href="pieza-rota.html">Reportar una pieza rota</a></p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><div><h3>Si llega rota</h3><p>Te reponemos la pieza o te la cambiamos por otra. <a href="pieza-rota.html">Reportar una pieza rota</a></p></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg><div><h3>Atención por WhatsApp</h3><p><a href="https://wa.me/" data-proto>Escribirnos por WhatsApp</a> <span class="pendiente">[POR CONFIRMAR: horario]</span></p></div></li>
     </ul>
     <h3 class="faq-t">Preguntas frecuentes</h3>
     <div class="faq">
       <details><summary>¿Será como en la foto?</summary><p>Cada ficha trae medidas, material, origen y fotos de la pieza en una casa.</p></details>
-      <details><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo y el tiempo se calculan con su ciudad antes de pagar.</p></details>
+      <details><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo y el tiempo se calculan con tu ciudad antes de pagar.</p></details>
       <details><summary>¿Cómo cuido la porcelana y el cristal?</summary><p><span class="pendiente">[POR CONFIRMAR: indicaciones de cuidado por material]</span></p></details>
-      <details><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Puede comprar como invitado y crear su cuenta al final, si quiere.</p></details>
+      <details><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Puedes comprar como invitado y crear tu cuenta al final, si quieres.</p></details>
       <details><summary>¿Los precios incluyen IVA?</summary><p>Sí. Todos los precios incluyen IVA.</p></details>
     </div>
     <a class="boton sec2" style="margin-top:var(--s5)" href="preguntas.html">Ver todas las preguntas</a>
@@ -1542,8 +1542,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     <p class="nota"><b>13</b><span>Otro público: negocios</span><span>CTA: Solicitar cotización por mayor (abre el formulario de negocios: tipo de negocio, categorías y frecuencia); debajo, Escribirnos por WhatsApp</span><span>Sin movimiento</span><span>0 KB</span></p>
     <div class="mayor">
       <div>
-        <h2 class="t" id="s11">¿Compra para un negocio?</h2>
-        <p class="apoyo">Cotizamos por volumen y le respondemos por WhatsApp.</p>
+        <h2 class="t" id="s11">¿Compras para un negocio?</h2>
+        <p class="apoyo">Cotizamos por volumen y te respondemos por WhatsApp.</p>
       </div>
       <div class="mayor-ctas">
         <a class="boton" href="quiz-orientacion.html?para=negocio">Solicitar cotización por mayor</a>
@@ -1559,8 +1559,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
       <div class="cierre2-img"><img class="foto-img" src="fotos/escenas/cierre.webp" data-ref="real" sizes="100vw" alt="" loading="lazy" decoding="async" data-clave="cierre" data-escena></div>
       <div class="cierre2-txt">
         <p class="cierre2-firma">Hay objetos que no solo decoran. Cuentan historias.</p>
-        <h2 id="s-cierre">Recorra la tienda, pieza por pieza</h2>
-        <p class="cierre2-sub">Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar su casa, con envío a todo Colombia.</p>
+        <h2 id="s-cierre">Recorre la tienda, pieza por pieza</h2>
+        <p class="cierre2-sub">Porcelanas, jarrones, vajillas, flores artificiales y lámparas para decorar tu casa, con envío a todo Colombia.</p>
         <a class="boton grande" href="tienda.html">Ver todos los artículos</a>
       </div>
     </div>
@@ -1573,19 +1573,19 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     <div class="pie-cols">
       <div class="pie-invita">
         <h2 class="pie-invita-t">Precios especiales solo para suscriptores</h2>
-        <p>Y le avisamos cuando lleguen piezas nuevas.</p>
+        <p>Y te avisamos cuando lleguen piezas nuevas.</p>
         <button type="button" class="boton secundario pie-invita-b" data-abrir-suscribir aria-haspopup="dialog">Quiero los precios especiales</button>
       </div>
       <div><h2 class="pie-h">Tienda</h2><ul><li><a href="tienda.html">Ver todos los artículos</a></li><li><a href="lo-nuevo.html">Lo nuevo</a></li><li><a href="descuentos.html">Precios especiales</a></li><li><a href="colecciones.html">Colecciones</a></li><li><a href="por-mayor.html">Por mayor</a></li></ul></div>
       <div><h2 class="pie-h">Ayuda</h2><ul><li><a href="envios.html">Envíos</a></li><li><a href="cambios-y-garantia.html">Cambios y garantía</a></li><li><a href="pieza-rota.html">Reportar una pieza rota</a></li><li><a href="seguimiento.html">Seguir mi pedido</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="#" data-wa>Ayuda por WhatsApp</a></li></ul></div>
-      <div><h2 class="pie-h">Su cuenta</h2><ul><li><a href="cuenta.html">Mi cuenta</a></li><li><a href="favoritos.html">Mis favoritos</a></li><li><a href="favoritos.html#avisos">Avisos de llegada</a></li></ul></div>
+      <div><h2 class="pie-h">Tu cuenta</h2><ul><li><a href="cuenta.html">Mi cuenta</a></li><li><a href="favoritos.html">Mis favoritos</a></li><li><a href="favoritos.html#avisos">Avisos de llegada</a></li></ul></div>
       <div><h2 class="pie-h">La marca</h2><ul><li><a href="nosotros.html">Nosotros</a></li><li><a href="historias.html">Historias</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="politica-de-datos.html">Tratamiento de datos</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li></ul></div>
     </div>
     <div class="pie-legal">
       <a class="pie-logo" href="inicio.html"><img src="marca/logo-recortado-tinta.svg" width="131" height="96" alt="Historias que Habitan, ir al inicio" loading="lazy"></a>
       <p class="pie-lema">Objetos que se vuelven herencia.</p>
       <div class="pie-redes">
-        <p class="pie-redes-t" id="pie-redes-t">Síganos en redes</p>
+        <p class="pie-redes-t" id="pie-redes-t">Síguenos en redes</p>
         <ul aria-labelledby="pie-redes-t"><li><a href="https://www.instagram.com/" aria-label="Historias que Habitan en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg></a></li><li><a href="https://www.tiktok.com/" aria-label="Historias que Habitan en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a href="https://www.facebook.com/" aria-label="Historias que Habitan en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li><li><a href="https://www.pinterest.com/" aria-label="Historias que Habitan en Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a></li></ul>
         <span class="pendiente">[POR CONFIRMAR: enlace de la cuenta de la tienda en cada red]</span>
       </div>
@@ -1608,20 +1608,20 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
         <input id="pf-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="pf-e-correo"><div id="pf-e-correo" role="alert"></div></div>
       <div class="pf-campo"><label for="pf-celular">Celular para WhatsApp</label>
         <input id="pf-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="pf-e-celular"><div id="pf-e-celular" role="alert"></div></div></div>
-      <p class="pf-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
+      <p class="pf-politica">Mira cómo tratamos tus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-correo" name="novedades-correo" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="pf-casilla"><input type="checkbox" id="pf-novedades-wa" name="novedades-wa" aria-describedby="pf-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="pf-e-datos" role="alert"></div>
       <button type="submit" class="pf-boton">Quiero los precios especiales</button>
-      <p class="pf-chica">Puede darse de baja cuando quiera.</p>
+      <p class="pf-chica">Puedes darte de baja cuando quieras.</p>
     </form>
-    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya le llegarán los precios especiales</p><p class="pf-ok-d"></p>
+    <div class="pf-ok" tabindex="-1" hidden><p class="pf-ok-t">Listo, ya te llegarán los precios especiales</p><p class="pf-ok-d"></p>
       <form class="pie-mas" novalidate>
-        <p class="pie-mas-t">Si quiere, cuéntenos un poco más</p>
-        <div class="pf-campo"><label for="pf-nombre">Su nombre <small>(opcional)</small></label>
+        <p class="pie-mas-t">Si quieres, cuéntanos un poco más</p>
+        <div class="pf-campo"><label for="pf-nombre">Tu nombre <small>(opcional)</small></label>
           <input id="pf-nombre" name="nombre" type="text" autocomplete="given-name"></div>
         <div class="pf-campo"><label for="pf-empresa">Empresa <small>(opcional)</small></label>
-          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+          <input id="pf-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="pf-a-empresa"><span class="pf-ayuda" id="pf-a-empresa">Si compras para un negocio, así te contamos también los precios al por mayor.</span></div>
         <button type="submit" class="pf-boton">Guardar</button>
         <button type="button" class="pf-boton sec" data-cerrar-suscribir>Seguir mirando</button>
       </form>
@@ -1630,11 +1630,11 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
   </dialog>
 </footer>
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con su permiso, medimos visitas y resultados de anuncios. Puede decidir por separado y cambiar su elección cuando quiera. Consulte la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
+  <p>Usamos tecnologías necesarias para el carrito, el pago y la seguridad. Con tu permiso, medimos visitas y resultados de anuncios. Puedes decidir por separado y cambiar tu elección cuando quieras. Consulta la <a href="politica-de-cookies.html">Política de cookies</a> y el <a href="politica-de-datos.html">aviso de Historias que Habitan</a>.</p>
   <div class="cookies-botones"><button class="boton secundario" type="button" data-cookies="necesarias">Solo necesarias</button><button class="boton secundario" type="button" data-cookies-configurar aria-expanded="false" aria-controls="cookies-panel">Configurar</button><button class="boton secundario" type="button" data-cookies="todas">Aceptar todas</button></div>
   <fieldset class="cookies-panel" id="cookies-panel" hidden>
-    <legend>Elija qué permite</legend>
-    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y su elección. Siempre activas.</span></label>
+    <legend>Elige qué permite</legend>
+    <label class="casilla"><input type="checkbox" checked disabled><span>Necesarias: carrito, pago, seguridad y tu elección. Siempre activas.</span></label>
     <label class="casilla"><input type="checkbox" name="medicion"><span>Medición: visitas, páginas, búsquedas y compras.</span></label>
     <label class="casilla"><input type="checkbox" name="publicidad"><span>Publicidad: qué anuncios traen visitas o compras.</span></label>
     <button class="boton secundario" type="button" data-cookies-guardar>Guardar preferencias</button>
@@ -1769,7 +1769,7 @@ try {
     const url = urlDe(b), nombre = nombreDe(b), ya = favs().some(x => x.url === url);
     guardar(FAV, ya ? favs().filter(x => x.url !== url) : favs().concat({ url, nombre, fecha: Date.now() }));
     pintarFavoritos();
-    decir(ya ? `${nombre} salió de sus favoritos.` : `${nombre} quedó guardada en sus favoritos.`);
+    decir(ya ? `${nombre} salió de tus favoritos.` : `${nombre} quedó guardada en tus favoritos.`);
     evento(ya ? 'favorito_quitar' : 'favorito_agregar', { pieza: nombre });
   });
   window.hqhSitio = { favs, avisos, guardarAvisos: v => guardar('hqh-avisos', v), pintarFavoritos, pintarCarrito, pintarCuenta };
@@ -1785,7 +1785,7 @@ try {
   if ((leer('hqh-bienvenida', null) || {}).suscrito) {
     f.hidden = true; ok.hidden = false; ok.querySelector('.pf-ok-t').textContent = 'Ya está suscrito';
     ok.querySelector('.pie-mas').hidden = true;
-    ok.querySelector('.pf-ok-d').textContent = 'Le avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
+    ok.querySelector('.pf-ok-d').textContent = 'Te avisamos sobre precios especiales y nuestros nuevos productos. Gracias.';
   }
   const $ = id => document.getElementById(id);
   /* La invitación del pie abre el formulario en su ventana; se cierra con la X, con Esc o tocando fuera de ella */
@@ -1810,9 +1810,9 @@ try {
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !cC ? '' : !correo ? 'Escribe tu correo para avisarte.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
@@ -1821,7 +1821,7 @@ try {
     evento('suscripcion_boletin', { lugar: 'pie' });
     f.hidden = true; ok.hidden = false;
     const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`].filter(Boolean);
-    ok.querySelector('.pf-ok-d').textContent = `Le escribiremos ${donde.join(' y ')}.`;
+    ok.querySelector('.pf-ok-d').textContent = `Te escribiremos ${donde.join(' y ')}.`;
     ok.focus();
   });
   // Paso 2: nombre y empresa opcionales; solo se cuenta si los dejó, nunca el texto
@@ -2124,7 +2124,7 @@ try {
     // Con pocas unidades, no deja agregar más de las que hay (el carrito común avisa a la cabecera)
     const tope = +b.dataset.unidades || Infinity, carro = C.sumar(item, tope);
     if (!carro) {
-      const aviso_tope = `Ya tiene en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
+      const aviso_tope = `Ya tienes en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
       aviso.querySelector('span').textContent = aviso_tope; aviso.hidden = false; estado.textContent = aviso_tope; return;
     }
     const n = C.piezas(carro);
@@ -2145,7 +2145,7 @@ try {
   <div class="bv-foto"><img src="fotos/escenas/sala-escena-m.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
   <div class="bv-cuerpo">
     <h2 class="bv-titulo" id="bv-t">Precios especiales solo para suscriptores</h2>
-    <p class="bv-linea" id="bv-d">Y le avisamos cuando lleguen piezas nuevas.</p>
+    <p class="bv-linea" id="bv-d">Y te avisamos cuando lleguen piezas nuevas.</p>
     <form class="bv-form" novalidate>
       <div class="bv-campos">
       <div class="bv-campo"><label for="bv-correo">Correo electrónico</label>
@@ -2153,25 +2153,25 @@ try {
       <div class="bv-campo"><label for="bv-celular">Celular para WhatsApp</label>
         <input id="bv-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="bv-e-celular"><div id="bv-e-celular" role="alert"></div></div>
       </div>
-      <p class="bv-politica">Vea cómo tratamos sus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
+      <p class="bv-politica">Mira cómo tratamos tus datos en la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a>.</p>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-correo" name="novedades-correo" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por correo. Puedo retirarme con el enlace de cada mensaje.</span></label>
       <label class="bv-casilla"><input type="checkbox" id="bv-novedades-wa" name="novedades-wa" aria-describedby="bv-e-datos"><span>Quiero recibir novedades y ofertas de Historias que Habitan por WhatsApp. Puedo responder «No quiero recibir novedades».</span></label>
       <div id="bv-e-datos" role="alert"></div>
       <div class="bv-acciones">
         <button type="submit" class="bv-boton">Quiero los precios especiales</button>
         <button type="button" class="bv-boton sec" data-bv-cerrar>Ahora no</button>
-        <p class="bv-chica">Puede darse de baja cuando quiera.</p>
+        <p class="bv-chica">Puedes darte de baja cuando quieras.</p>
       </div>
     </form>
     <div class="bv-listo" hidden>
-      <h3 tabindex="-1">Listo, ya le llegarán los precios especiales</h3>
+      <h3 tabindex="-1">Listo, ya te llegarán los precios especiales</h3>
       <p data-bv="mensaje"></p>
       <form class="bv-mas" novalidate>
-        <p class="bv-mas-t">Si quiere, cuéntenos un poco más</p>
-        <div class="bv-campo"><label for="bv-nombre">Su nombre <small>(opcional)</small></label>
+        <p class="bv-mas-t">Si quieres, cuéntanos un poco más</p>
+        <div class="bv-campo"><label for="bv-nombre">Tu nombre <small>(opcional)</small></label>
           <input id="bv-nombre" name="nombre" type="text" autocomplete="given-name"></div>
         <div class="bv-campo"><label for="bv-empresa">Empresa <small>(opcional)</small></label>
-          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compra para un negocio, así le contamos también los precios al por mayor.</span></div>
+          <input id="bv-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="bv-a-empresa"><span class="bv-ayuda" id="bv-a-empresa">Si compras para un negocio, así te contamos también los precios al por mayor.</span></div>
         <div class="bv-acciones">
           <button type="submit" class="bv-boton">Guardar</button>
           <button type="button" class="bv-boton sec" data-bv-cerrar>Seguir mirando</button>
@@ -2243,9 +2243,9 @@ try {
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !cC ? '' : !correo ? 'Escribe tu correo para avisarte.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
@@ -2253,7 +2253,7 @@ try {
     d.dataset.suscrito = '1'; guardar({ suscrito: true, fecha: Date.now() });   // [PROTOTIPO] en producción lo guarda la plataforma
     evento('suscripcion_bienvenida', { beneficio: 'precios_especiales' });
     const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`].filter(Boolean);
-    listo.querySelector('[data-bv=mensaje]').textContent = `Le escribiremos ${donde.join(' y ')}.`;
+    listo.querySelector('[data-bv=mensaje]').textContent = `Te escribiremos ${donde.join(' y ')}.`;
     f.hidden = true; listo.hidden = false; listo.querySelector('h3').focus();
   });
   // Paso 2: nombre y empresa son opcionales; solo se cuenta si los dejó, nunca el texto

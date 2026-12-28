@@ -107,7 +107,7 @@ p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.modal[open]{animation:none}.boton{transition:none}}
 
-/* ---------- A · Suscríbase y reciba un descuento ---------- */
+/* ---------- A · Suscríbete y recibe un descuento ---------- */
 .ma-banda{padding:var(--s6) var(--s5) var(--s5);background:var(--borgona);color:var(--hueso)}
 .ma-banda .ante{color:var(--champagne)}
 .ma-banda .m-titulo{margin-top:var(--s2)}
@@ -133,7 +133,7 @@ p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.rueda.girando{transition:none}}
 
-/* ---------- C · Elija su regalo ---------- */
+/* ---------- C · Elige tu regalo ---------- */
 .modal-c{max-width:640px}
 .mc .m-cuerpo{padding-top:var(--s6)}
 .mc .ante{color:var(--borgona)}
@@ -173,13 +173,13 @@ p{margin:0}
   <header class="cab">
     <p class="ante">Modal de bienvenida · cuatro variantes</p>
     <h1>Cuatro formas de invitar a suscribirse</h1>
-    <p>En la A, la B y la C el único dato obligatorio es el correo; la D pide además nombre y celular, y la empresa es opcional. Las casillas van separadas y sin marcar, y en celular la ventana sube desde abajo y deja ver la página. Ábralas para compararlas.</p>
+    <p>En la A, la B y la C el único dato obligatorio es el correo; la D pide además nombre y celular, y la empresa es opcional. Las casillas van separadas y sin marcar, y en celular la ventana sube desde abajo y deja ver la página. Ábrelas para compararlas.</p>
   </header>
 
   <ul class="variantes">
     <li class="variante">
       <span class="letra" aria-hidden="true">A</span>
-      <h2>Suscríbase y reciba un descuento</h2>
+      <h2>Suscríbete y recibe un descuento</h2>
       <p>La más simple: un beneficio fijo a cambio del correo, con el código en pantalla y en el correo.</p>
       <dl><dt>A favor</dt><dd>Se entiende en un segundo y es la más rápida de construir.</dd><dt>En contra</dt><dd>Se parece a la de cualquier tienda.</dd></dl>
       <button type="button" class="boton" data-abrir="modal-a">Abrir la variante A</button>
@@ -193,7 +193,7 @@ p{margin:0}
     </li>
     <li class="variante">
       <span class="letra" aria-hidden="true">C</span>
-      <h2>Elija su regalo de bienvenida</h2>
+      <h2>Elige tu regalo de bienvenida</h2>
       <p>Tres beneficios a la vista y la persona escoge el que le sirve. Da la sensación de premio, sin azar.</p>
       <dl><dt>A favor</dt><dd>Nadie siente que la ruleta está arreglada, no hay riesgo de juego promocional y el negocio aprende qué beneficio prefiere la gente.</dd><dt>En contra</dt><dd>Necesita código propio en el tema o una app.</dd></dl>
       <button type="button" class="boton" data-abrir="modal-c">Abrir la variante C</button>
@@ -205,12 +205,12 @@ p{margin:0}
       <label class="frase-sel">Frase del título, para comparar
         <select id="frase-d">
           <option>Nuevas piezas y precios especiales</option>
-          <option>Que no se le pase lo nuevo ni los descuentos</option>
-          <option>Le avisamos cuando llegue algo nuevo o haya descuento</option>
-          <option>Nuevas piezas, nuevas historias para su casa</option>
-          <option>Piezas nuevas y descuentos reales, en su correo y su WhatsApp</option>
-          <option>Lo que llega a la tienda, primero para usted</option>
-          <option>Guarde un lugar en su casa para lo que viene</option>
+          <option>Que no se te pase lo nuevo ni los descuentos</option>
+          <option>Te avisamos cuando llegue algo nuevo o haya descuento</option>
+          <option>Nuevas piezas, nuevas historias para tu casa</option>
+          <option>Piezas nuevas y descuentos reales, en tu correo y tu WhatsApp</option>
+          <option>Lo que llega a la tienda, primero para ti</option>
+          <option>Guarda un lugar en tu casa para lo que viene</option>
         </select></label>
       <p>La más sencilla: una frase, los datos de contacto y una casilla. No regala un descuento por suscribirse; avisa de los productos nuevos y de precios especiales para suscriptores.</p>
       <dl><dt>A favor</dt><dd>No le cuesta margen al negocio y deja nombre, correo y celular para avisar también por WhatsApp. Si escriben su empresa, se sabe que compran para un negocio.</dd><dt>En contra</dt><dd>Con el celular como obligatorio se suscriben menos personas que con solo el correo.</dd></dl>
@@ -243,17 +243,17 @@ p{margin:0}
   </section>
 </main>
 
-<!-- ======================= A · Suscríbase y reciba un descuento ======================= -->
+<!-- ======================= A · Suscríbete y recibe un descuento ======================= -->
 <dialog class="modal modal-a" id="modal-a" data-variante="A" aria-labelledby="a-t" aria-describedby="a-d">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="ma-banda">
     <p class="ante">Bienvenida</p>
-    <h2 class="m-titulo" id="a-t">10 % de descuento en su primera compra</h2>
-    <p class="m-linea" id="a-d">Suscríbase y reciba piezas nuevas, ideas para decorar y precios especiales con el precio anterior a la vista. El código le llega al correo.</p>
+    <h2 class="m-titulo" id="a-t">10 % de descuento en tu primera compra</h2>
+    <p class="m-linea" id="a-d">Suscríbete y recibe piezas nuevas, ideas para decorar y precios especiales con el precio anterior a la vista. El código te llega al correo.</p>
     <span class="pendiente">[POR CONFIRMAR: porcentaje, tope y vigencia]</span>
   </div>
   <div class="m-cuerpo">
-    <form class="mform" novalidate data-codigo="BIENVENIDA10" data-beneficio="10 % de descuento en su primera compra" style="margin-top:0">
+    <form class="mform" novalidate data-codigo="BIENVENIDA10" data-beneficio="10 % de descuento en tu primera compra" style="margin-top:0">
       <div class="campo"><label for="a-correo">Correo electrónico</label>
         <input id="a-correo" name="correo" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" aria-describedby="a-e-correo"><div id="a-e-correo" role="alert"></div></div>
       <div class="dos">
@@ -269,7 +269,7 @@ p{margin:0}
       <div class="acciones">
         <button type="submit" class="boton">Quiero mi 10 %</button>
         <button type="button" class="boton secundario" data-cerrar>Por el momento no</button>
-        <p class="letra-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
+        <p class="letra-chica">Puedes darte de baja cuando quieras, desde cualquier correo.</p>
       </div>
     </form>
     <div class="listo" hidden></div>
@@ -289,7 +289,7 @@ p{margin:0}
     </div>
     <div class="m-cuerpo">
       <p class="ante">Ruleta de bienvenida</p>
-      <h2 class="m-titulo" id="b-t" style="margin-top:var(--s2)">Gire la ruleta y gane un beneficio para su primera compra</h2>
+      <h2 class="m-titulo" id="b-t" style="margin-top:var(--s2)">Gira la ruleta y gana un beneficio para tu primera compra</h2>
       <p class="m-linea" id="b-d">Todos los espacios tienen premio. Un giro por correo. <span class="pendiente">[EJEMPLO: premios y probabilidades]</span></p>
       <form class="mform" novalidate data-ruleta>
         <div class="campo"><label for="b-correo">Correo electrónico</label>
@@ -311,27 +311,27 @@ p{margin:0}
   </div>
 </dialog>
 
-<!-- ======================= C · Elija su regalo de bienvenida ======================= -->
+<!-- ======================= C · Elige tu regalo de bienvenida ======================= -->
 <dialog class="modal modal-c" id="modal-c" data-variante="C" aria-labelledby="c-t" aria-describedby="c-d">
   <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="mc">
     <div class="m-cuerpo">
       <p class="ante">Regalo de bienvenida</p>
-      <h2 class="m-titulo" id="c-t" style="margin-top:var(--s2)">Elija su regalo para la primera compra</h2>
-      <p class="m-linea" id="c-d">Suscríbase y escoja uno. Sin azar: usted decide cuál le sirve más. <span class="pendiente">[POR CONFIRMAR: beneficios, montos y vigencia]</span></p>
+      <h2 class="m-titulo" id="c-t" style="margin-top:var(--s2)">Elige tu regalo para la primera compra</h2>
+      <p class="m-linea" id="c-d">Suscríbete y escoge uno. Sin azar: tú decides cuál te sirve más. <span class="pendiente">[POR CONFIRMAR: beneficios, montos y vigencia]</span></p>
       <form class="mform" novalidate>
         <fieldset class="regalos" aria-describedby="c-e-regalo">
-          <legend>Su regalo</legend>
+          <legend>Tu regalo</legend>
           <div class="regalos-lista">
             <label class="regalo"><input type="radio" name="regalo" value="10" data-codigo="BIENVENIDA10" data-beneficio="10 % de descuento en toda su primera compra">
               <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23 23 5"/><circle cx="8" cy="8" r="3"/><circle cx="20" cy="20" r="3"/></svg>
-              <span><b>10 % de descuento</b><small>En toda su primera compra</small></span></label>
-            <label class="regalo"><input type="radio" name="regalo" value="envio" data-codigo="ENVIO150" data-beneficio="Envío gratis en su primera compra desde $150.000">
+              <span><b>10 % de descuento</b><small>En toda tu primera compra</small></span></label>
+            <label class="regalo"><input type="radio" name="regalo" value="envio" data-codigo="ENVIO150" data-beneficio="Envío gratis en tu primera compra desde $150.000">
               <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8h14v11H3zM17 12h5l3 3.5V19h-8"/><circle cx="8" cy="21" r="2.2"/><circle cx="21" cy="21" r="2.2"/></svg>
               <span><b>Envío gratis</b><small>En compras desde $150.000</small></span></label>
-            <label class="regalo"><input type="radio" name="regalo" value="empaque" data-codigo="EMPAQUE" data-beneficio="Empaque de regalo sin costo en su primer pedido">
+            <label class="regalo"><input type="radio" name="regalo" value="empaque" data-codigo="EMPAQUE" data-beneficio="Empaque de regalo sin costo en tu primer pedido">
               <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11h20v4H4zM6 15h16v9H6zM14 11v13M14 11c-2-5-7-5-7-2s5 2 7 2c2 0 7 1 7-2s-5-3-7 2"/></svg>
-              <span><b>Empaque de regalo</b><small>Sin costo en su primer pedido</small></span></label>
+              <span><b>Empaque de regalo</b><small>Sin costo en tu primer pedido</small></span></label>
           </div>
         </fieldset>
         <div id="c-e-regalo" role="alert"></div>
@@ -365,8 +365,8 @@ p{margin:0}
   <div class="m-cuerpo md">
     <p class="ante">Boletín</p>
     <h2 class="m-titulo" id="d-t">Nuevas piezas y precios especiales</h2>
-    <p class="m-linea" id="d-d"><strong style="color:var(--tinta);font-weight:500">Suscríbase y entérese de todo.</strong> Le avisamos sobre precios especiales y nuestros nuevos productos.</p>
-    <form class="mform" novalidate data-sin-codigo data-nombre-obligatorio data-celular-obligatorio data-msg-correo="Escriba su correo para avisarle." data-msg-datos="Para avisarle, autorice el tratamiento de sus datos.">
+    <p class="m-linea" id="d-d"><strong style="color:var(--tinta);font-weight:500">Suscríbete y entérate de todo.</strong> Te avisamos sobre precios especiales y nuestros nuevos productos.</p>
+    <form class="mform" novalidate data-sin-codigo data-nombre-obligatorio data-celular-obligatorio data-msg-correo="Escribe tu correo para avisarte." data-msg-datos="Para avisarte, autoriza el tratamiento de tus datos.">
       <div class="dos">
       <div class="campo"><label for="d-nombre">Nombre y apellido</label>
         <input id="d-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="d-e-nombre"><div id="d-e-nombre" role="alert"></div></div>
@@ -375,16 +375,16 @@ p{margin:0}
       </div>
       <div class="dos">
       <div class="campo"><label for="d-celular">Celular</label>
-        <input id="d-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="d-a-celular d-e-celular"><span class="letra-chica" id="d-a-celular" style="display:block;text-align:left;margin-top:var(--s1)">Diez dígitos. Por ahí le avisamos por WhatsApp.</span><div id="d-e-celular" role="alert"></div></div>
+        <input id="d-celular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="d-a-celular d-e-celular"><span class="letra-chica" id="d-a-celular" style="display:block;text-align:left;margin-top:var(--s1)">Diez dígitos. Por ahí te avisamos por WhatsApp.</span><div id="d-e-celular" role="alert"></div></div>
       <div class="campo"><label for="d-empresa">Empresa <small>(opcional)</small></label>
-        <input id="d-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="d-a-empresa"><span class="letra-chica" id="d-a-empresa" style="display:block;text-align:left;margin-top:var(--s1)">Si compra para un negocio, le contamos también sobre los precios al por mayor.</span></div>
+        <input id="d-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="d-a-empresa"><span class="letra-chica" id="d-a-empresa" style="display:block;text-align:left;margin-top:var(--s1)">Si compras para un negocio, te contamos también sobre los precios al por mayor.</span></div>
       </div>
       <label class="casilla"><input type="checkbox" name="datos" id="d-datos" aria-describedby="d-e-datos"><span>Autorizo el tratamiento de mis datos para recibir novedades y precios especiales por correo y WhatsApp, según la <a href="politica-de-datos.html">política de privacidad</a>.</span></label>
       <div id="d-e-datos" role="alert"></div>
       <div class="acciones">
         <button type="submit" class="boton">Sí, quiero suscribirme</button>
         <button type="button" class="boton secundario" data-cerrar>Por el momento no</button>
-        <p class="letra-chica">Puede darse de baja cuando quiera, desde cualquier correo.</p>
+        <p class="letra-chica">Puedes darte de baja cuando quieras, desde cualquier correo.</p>
       </div>
     </form>
     <div class="listo" hidden></div>
@@ -400,12 +400,12 @@ const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* ---------- Ruleta: seis premios. [EJEMPLO] Los pesos son las probabilidades y van publicadas en las condiciones ---------- */
 const PREMIOS = [
-  { l1: '5 %', l2: 'de descuento', texto: '5 % de descuento en su primera compra', codigo: 'RULETA5', peso: 30 },
-  { l1: 'Envío gratis', l2: 'desde $150.000', texto: 'Envío gratis en su primera compra desde $150.000', codigo: 'ENVIO150', peso: 15 },
-  { l1: '10 %', l2: 'de descuento', texto: '10 % de descuento en su primera compra', codigo: 'RULETA10', peso: 25 },
-  { l1: 'Empaque', l2: 'de regalo', texto: 'Empaque de regalo sin costo en su primer pedido', codigo: 'EMPAQUE', peso: 10 },
-  { l1: '15 %', l2: 'de descuento', texto: '15 % de descuento en su primera compra', codigo: 'RULETA15', peso: 5 },
-  { l1: 'Envío gratis', l2: 'desde $150.000', texto: 'Envío gratis en su primera compra desde $150.000', codigo: 'ENVIO150', peso: 15 },
+  { l1: '5 %', l2: 'de descuento', texto: '5 % de descuento en tu primera compra', codigo: 'RULETA5', peso: 30 },
+  { l1: 'Envío gratis', l2: 'desde $150.000', texto: 'Envío gratis en tu primera compra desde $150.000', codigo: 'ENVIO150', peso: 15 },
+  { l1: '10 %', l2: 'de descuento', texto: '10 % de descuento en tu primera compra', codigo: 'RULETA10', peso: 25 },
+  { l1: 'Empaque', l2: 'de regalo', texto: 'Empaque de regalo sin costo en tu primer pedido', codigo: 'EMPAQUE', peso: 10 },
+  { l1: '15 %', l2: 'de descuento', texto: '15 % de descuento en tu primera compra', codigo: 'RULETA15', peso: 5 },
+  { l1: 'Envío gratis', l2: 'desde $150.000', texto: 'Envío gratis en tu primera compra desde $150.000', codigo: 'ENVIO150', peso: 15 },
 ];
 (function dibujarRueda() {
   const c = 160, r = 150, colores = ['#E8DCC6', '#FBFAF9', '#F4D9A0'];
@@ -467,15 +467,15 @@ function marcar(f, id, mensaje) {
 function validar(f) {
   const v = f.closest('dialog').dataset.variante.toLowerCase(), el = f.elements, fallas = [];
   const correo = el.correo.value.trim();
-  if (el.nombre && f.hasAttribute('data-nombre-obligatorio')) fallas.push([`${v}-nombre`, el.nombre.value.trim().includes(' ') ? '' : 'Escriba su nombre y su apellido.']);
-  fallas.push([`${v}-correo`, !correo ? (f.dataset.msgCorreo || 'Escriba su correo para enviarle el código.') : !CORREO.test(correo) ? 'Revise el correo: le falta la @ o el dominio.' : '']);
+  if (el.nombre && f.hasAttribute('data-nombre-obligatorio')) fallas.push([`${v}-nombre`, el.nombre.value.trim().includes(' ') ? '' : 'Escribe tu nombre y tu apellido.']);
+  fallas.push([`${v}-correo`, !correo ? (f.dataset.msgCorreo || 'Escribe tu correo para enviarte el código.') : !CORREO.test(correo) ? 'Revisa el correo: le falta la @ o el dominio.' : '']);
   if (el.celular) {
     const cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''), oblig = f.hasAttribute('data-celular-obligatorio');
-    fallas.push([`${v}-celular`, !cel && oblig ? 'Escriba su celular: diez dígitos que empiecen por 3.' : cel && !/^3\d{9}$/.test(cel) ? (oblig ? 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.' : 'Escriba un celular de diez dígitos que empiece por 3, o déjelo vacío.') : '']);
+    fallas.push([`${v}-celular`, !cel && oblig ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : cel && !/^3\d{9}$/.test(cel) ? (oblig ? 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.' : 'Escribe un celular de diez dígitos que empiece por 3, o déjalo vacío.') : '']);
   }
-  if (el.regalo) fallas.push([`${v}-regalo`, el.regalo.value ? '' : 'Elija uno de los tres regalos.']);
-  if (el.condiciones) fallas.push([`${v}-condiciones`, el.condiciones.checked ? '' : 'Para continuar, acepte las condiciones.']);
-  fallas.push([`${v}-datos`, el.datos.checked ? '' : (f.dataset.msgDatos || 'Para enviarle el código, autorice el tratamiento de sus datos.')]);
+  if (el.regalo) fallas.push([`${v}-regalo`, el.regalo.value ? '' : 'Elige uno de los tres regalos.']);
+  if (el.condiciones) fallas.push([`${v}-condiciones`, el.condiciones.checked ? '' : 'Para continuar, acepta las condiciones.']);
+  fallas.push([`${v}-datos`, el.datos.checked ? '' : (f.dataset.msgDatos || 'Para enviarte el código, autoriza el tratamiento de tus datos.')]);
   fallas.forEach(([id, m]) => marcar(f, id, m));
   // El foco va al primer campo con error en el orden en que se ven
   const campo = id => id.endsWith('-regalo') ? f.querySelector('[name=regalo]') : $(id);
@@ -495,9 +495,9 @@ document.addEventListener('change', e => {
 function mostrarListo(d, beneficio, codigo, correo) {
   const f = d.querySelector('form'), listo = d.querySelector('.listo');
   d.dataset.suscrito = '1';
-  listo.innerHTML = `<h3 tabindex="-1">Listo, ya está suscrito</h3><p class="beneficio"></p>
-    <p class="codigo"><span>Su código</span><strong></strong><button type="button" class="enlace-boton" data-copiar>Copiar el código</button></p>
-    <p class="envio">También se lo enviamos a <b></b>. Vale para su primera compra. <span class="pendiente">[PROTOTIPO: no se envía nada]</span></p>
+  listo.innerHTML = `<h3 tabindex="-1">Listo, ya estás suscrito</h3><p class="beneficio"></p>
+    <p class="codigo"><span>Tu código</span><strong></strong><button type="button" class="enlace-boton" data-copiar>Copiar el código</button></p>
+    <p class="envio">También te lo enviamos a <b></b>. Vale para tu primera compra. <span class="pendiente">[PROTOTIPO: no se envía nada]</span></p>
     <p class="sr" role="status"></p><button type="button" class="boton" data-cerrar>Seguir mirando</button>`;
   listo.querySelector('.beneficio').textContent = beneficio;
   listo.querySelector('strong').textContent = codigo;
@@ -505,18 +505,18 @@ function mostrarListo(d, beneficio, codigo, correo) {
   f.hidden = true; listo.hidden = false; listo.querySelector('h3').focus();
   listo.querySelector('[data-copiar]').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(codigo); listo.querySelector('[role=status]').textContent = 'Código copiado.'; }
-    catch (e) { listo.querySelector('[role=status]').textContent = `Su código es ${codigo}.`; }
+    catch (e) { listo.querySelector('[role=status]').textContent = `Tu código es ${codigo}.`; }
   });
 }
 /* [PROTOTIPO] D: la frase del título se elige en su tarjeta para compararla dentro del modal */
 $('frase-d').addEventListener('change', e => { $('d-t').textContent = e.target.value; });
 
-/* D: sin código; la confirmación dice a qué correo le avisaremos */
+/* D: sin código; la confirmación dice a qué correo te avisaremos */
 function mostrarAviso(d, correo) {
   const f = d.querySelector('form'), listo = d.querySelector('.listo');
   const cel = f.elements.celular.value.replace(/\D/g, '').slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
   d.dataset.suscrito = '1';
-  listo.innerHTML = `<h3 tabindex="-1">Listo, le avisaremos</h3><p class="beneficio">Le escribiremos a <b class="c"></b> y por WhatsApp al <b class="w"></b> cuando lleguen piezas nuevas o haya precios especiales.</p>
+  listo.innerHTML = `<h3 tabindex="-1">Listo, te avisaremos</h3><p class="beneficio">Te escribiremos a <b class="c"></b> y por WhatsApp al <b class="w"></b> cuando lleguen piezas nuevas o haya precios especiales.</p>
     <p class="envio" style="margin-top:var(--s2)"><span class="pendiente">[PROTOTIPO: no se envía nada]</span></p><button type="button" class="boton" data-cerrar>Seguir mirando</button>`;
   listo.querySelector('.c').textContent = correo;
   listo.querySelector('.w').textContent = cel;
@@ -537,7 +537,7 @@ document.querySelectorAll('form.mform').forEach(f => f.addEventListener('submit'
     track('ruleta_girar');
     const i = sortearPremio(); await girar(i); f.inert = false; b.textContent = 'Girar la ruleta';
     track('suscripcion_bienvenida', { variante: 'B', beneficio: PREMIOS[i].codigo });
-    return mostrarListo(d, 'Le salió: ' + PREMIOS[i].texto + '.', PREMIOS[i].codigo, correo);
+    return mostrarListo(d, 'Te salió: ' + PREMIOS[i].texto + '.', PREMIOS[i].codigo, correo);
   }
   const elegido = f.querySelector('[name=regalo]:checked');
   const fuente = elegido || f;
