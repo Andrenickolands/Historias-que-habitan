@@ -29,8 +29,8 @@
 <script>
 document.getElementById('form-seg').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
-  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido. Está en el correo de confirmación.',
-    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escriba un correo como nombre@ejemplo.com.' };
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido. Está en el correo de confirmación.',
+    correo: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim()) ? '' : 'Escribe un correo como nombre@ejemplo.com.' };
   let primero = null;
   for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
   if (primero) return primero.focus();
@@ -64,8 +64,8 @@ document.getElementById('form-seg').addEventListener('submit', e => {
     {
       "type": "textarea",
       "id": "t4",
-      "label": "Texto 4: No necesita cuenta. Escriba el núm…",
-      "default": "No necesita cuenta. Escriba el número del pedido, que está en el correo de confirmación, y su correo."
+      "label": "Texto 4: No necesitas cuenta. Escribe el nú…",
+      "default": "No necesitas cuenta. Escribe el número del pedido, que está en el correo de confirmación, y tu correo."
     },
     {
       "type": "text",
@@ -160,8 +160,8 @@ document.getElementById('form-seg').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t20",
-      "label": "Texto 20: ¿Llegó una pieza rota? Repórtela a…",
-      "default": "¿Llegó una pieza rota? Repórtela aquí"
+      "label": "Texto 20: ¿Llegó una pieza rota? Repórtala a…",
+      "default": "¿Llegó una pieza rota? Repórtala aquí"
     }
   ]
 }

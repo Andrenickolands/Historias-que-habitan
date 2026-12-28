@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FBFAF9">
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- endif -%}
-  {%- comment -%} El título del carrito lo pone Shopify en tuteo («Tu carrito»); la tienda trata de usted (20/12/2026) {%- endcomment -%}
+  {%- comment -%} El título del carrito lo pone Shopify en tuteo («Tu carrito»); desde el 28/12/2026 la tienda también tutea (antes trataba de usted) {%- endcomment -%}
   {%- liquid
     assign titulo = page_title
     if template.name == 'cart'

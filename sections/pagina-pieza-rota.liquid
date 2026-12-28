@@ -47,7 +47,7 @@ document.querySelectorAll('.toma').forEach(toma => {
     const a = inp.files[0], vieja = ver.querySelector('img');
     if (vieja) { URL.revokeObjectURL(vieja.src); vieja.remove(); }
     if (!a) { if (toma.classList.contains('lista')) estadoFotos.textContent = 'Foto ' + toma.dataset.nombre + ' quitada.'; toma.classList.remove('lista'); accion.textContent = 'Agregar foto'; return; }
-    if (!a.type.startsWith('image/')) { inp.value = ''; poner(); errFotos.textContent = 'Ese archivo no es una foto. Elija una imagen.'; return; }
+    if (!a.type.startsWith('image/')) { inp.value = ''; poner(); errFotos.textContent = 'Ese archivo no es una foto. Elige una imagen.'; return; }
     errFotos.textContent = '';
     const img = document.createElement('img'); img.alt = '';
     img.onerror = () => { URL.revokeObjectURL(img.src); img.remove(); };   // una foto que el navegador no sabe mostrar (HEIC): queda adjunta, sin vista previa
@@ -65,9 +65,9 @@ document.querySelectorAll('.toma').forEach(toma => {
 });
 document.getElementById('form-rota').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
-  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escriba el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escriba un correo o un celular para responderle.',
-    que: f.que.value.trim().length > 9 ? '' : 'Cuéntenos qué pieza llegó rota y qué le pasó.',
-    autoriza: f.autoriza.checked ? '' : 'Para gestionar su reporte, marque la autorización. También puede escribirnos por WhatsApp.' };
+  const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escribe un correo o un celular para responderte.',
+    que: f.que.value.trim().length > 9 ? '' : 'Cuéntanos qué pieza llegó rota y qué le pasó.',
+    autoriza: f.autoriza.checked ? '' : 'Para gestionar tu reporte, marca la autorización. También puedes escribirnos por WhatsApp.' };
   let primero = null;
   for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
   if (primero) return primero.focus();
@@ -75,8 +75,8 @@ document.getElementById('form-rota').addEventListener('submit', e => {
   const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
   if (sinPieza || sinCaja) {
     document.getElementById('listo-faltan').textContent = sinPieza && sinCaja
-      ? 'Si tiene fotos de la pieza o de la caja, puede enviarlas por WhatsApp con el número de su pedido. Ayudan, pero no son obligatorias.'
-      : 'Si tiene una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puede enviarla por WhatsApp con el número de su pedido. Ayuda, pero no es obligatoria.';
+      ? 'Si tienes fotos de la pieza o de la caja, puedes enviarlas por WhatsApp con el número de tu pedido. Ayudan, pero no son obligatorias.'
+      : 'Si tienes una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puedes enviarla por WhatsApp con el número de tu pedido. Ayuda, pero no es obligatoria.';
     document.getElementById('listo-fotos').hidden = false;
   }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
@@ -109,8 +109,8 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "textarea",
       "id": "t4",
-      "label": "Texto 4: Lamentamos que haya pasado. Cuénte…",
-      "default": "Lamentamos que haya pasado. Cuéntenos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puede reportar sin ellas. Evite manipular los fragmentos."
+      "label": "Texto 4: Lamentamos que haya pasado. Cuénta…",
+      "default": "Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos."
     },
     {
       "type": "text",
@@ -127,8 +127,8 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t7",
-      "label": "Texto 7: Correo o celular para responderle",
-      "default": "Correo o celular para responderle"
+      "label": "Texto 7: Correo o celular para responderte",
+      "default": "Correo o celular para responderte"
     },
     {
       "type": "text",
@@ -146,7 +146,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
       "type": "text",
       "id": "t10",
       "label": "Texto 10: Ayudan a resolver más rápido. Evit…",
-      "default": "Ayudan a resolver más rápido. Evite que salgan personas, etiquetas de envío o documentos."
+      "default": "Ayudan a resolver más rápido. Evita que salgan personas, etiquetas de envío o documentos."
     },
     {
       "type": "text",
@@ -205,8 +205,8 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t20",
-      "label": "Texto 20: ¿Qué prefiere?",
-      "default": "¿Qué prefiere?"
+      "label": "Texto 20: ¿Qué prefieres?",
+      "default": "¿Qué prefieres?"
     },
     {
       "type": "text",
@@ -253,8 +253,8 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "textarea",
       "id": "t28",
-      "label": "Texto 28: , +57 301 527 8569, tratará sus da…",
-      "default": ", +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la"
+      "label": "Texto 28: , +57 301 527 8569, tratará tus da…",
+      "default": ", +57 301 527 8569, tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la"
     },
     {
       "type": "text",
@@ -265,14 +265,14 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t30",
-      "label": "Texto 30: y ejerza sus derechos en contactan…",
-      "default": "y ejerza sus derechos en contactanos@historiasquehabitan.com."
+      "label": "Texto 30: y ejerce tus derechos en contactan…",
+      "default": "y ejerce tus derechos en contactanos@historiasquehabitan.com."
     },
     {
       "type": "textarea",
       "id": "t31",
       "label": "Texto 31: Autorizo usar el contacto, el rela…",
-      "default": "Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evite incluir personas, etiquetas de envío y documentos."
+      "default": "Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos."
     },
     {
       "type": "text",
@@ -283,20 +283,20 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t33",
-      "label": "Texto 33: Recibimos su reporte.",
-      "default": "Recibimos su reporte."
+      "label": "Texto 33: Recibimos tu reporte.",
+      "default": "Recibimos tu reporte."
     },
     {
       "type": "text",
       "id": "t34",
-      "label": "Texto 34: Le respondemos a",
-      "default": "Le respondemos a"
+      "label": "Texto 34: Te respondemos a",
+      "default": "Te respondemos a"
     },
     {
       "type": "text",
       "id": "t35",
-      "label": "Texto 35: . No tiene que devolver la pieza p…",
-      "default": ". No tiene que devolver la pieza para que revisemos el caso."
+      "label": "Texto 35: . No tienes que devolver la pieza …",
+      "default": ". No tienes que devolver la pieza para que revisemos el caso."
     },
     {
       "type": "text",

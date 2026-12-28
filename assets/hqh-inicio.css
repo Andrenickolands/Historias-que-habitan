@@ -206,7 +206,7 @@ html:has(.bv[open]){overflow:hidden}
 .bv-cuerpo{padding:var(--s5);text-align:center}
 .bv-titulo{margin-top:var(--s2);font-size:1.875rem;line-height:1.1}
 .bv-linea{margin-top:var(--s2);color:var(--cafe-humo)}
-/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya le llegarán…» */
+/* Paso 2: ya suscrito, el título y la línea del paso 1 se van; manda «Listo, ya te llegarán…» */
 .bv[data-suscrito="1"] :is(.bv-titulo,.bv-linea){display:none}
 .bv-linea strong{color:var(--tinta);font-weight:500}
 .bv-form{margin-top:var(--s5);text-align:left}
@@ -349,7 +349,7 @@ html:not(.ver-notas) .testi-resp:has(.pendiente){display:none}   /* sin respuest
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:.9375rem}
 
 /* arcos:ini */
-/* 4 · ¿Qué lo trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
+/* 4 · ¿Qué te trae hoy? Arcos con la pieza saliendo del arco (team-showcase adaptado:
    enlaces reales, foco igual que el cursor, sin superponer en celular, tonos de la marca, entra al verse una vez) */
 .arcos{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s3)}
 .arcos a{display:flex;flex-direction:column;gap:var(--s3);text-decoration:none;color:var(--tinta)}
@@ -984,7 +984,7 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 /* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
    La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
    la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
-   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   una oscura o el papel. Tu nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
    flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
    ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
 .carrusel{position:relative}

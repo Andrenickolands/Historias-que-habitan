@@ -434,7 +434,7 @@ html.captura :is(#cookies,.wa-flotante,#bienvenida,#aviso-proto){display:none!im
 /* ===== Galerías que se deslizan de lado (herramientas/sitio.py · flechas()) =====
    La lista va dentro de .carrusel y las flechas flotan encima, una a cada lado, centradas en la foto (data-centro) o en
    la tarjeta. Círculos de 44 px en tinta translúcida con desenfoque y chevrón hueso: se leen igual sobre una foto clara,
-   una oscura o el papel. Su nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
+   una oscura o el papel. Tu nombre sale en una etiqueta al pasar el cursor o al llegar con el teclado. En un extremo, la
    flecha de ese lado se desvanece. Sin barra de desplazamiento: la galería se pasa con las flechas, arrastrando con el
    ratón, deslizando con el dedo o con el teclado. Donde la galería deja de deslizarse, las flechas no se muestran. */
 .carrusel{position:relative}

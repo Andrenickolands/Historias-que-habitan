@@ -87,7 +87,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     // Con pocas unidades, no deja agregar más de las que hay (el carrito común avisa a la cabecera)
     const tope = +b.dataset.unidades || Infinity, carro = C.sumar(item, tope);
     if (!carro) {
-      const aviso_tope = `Ya tiene en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
+      const aviso_tope = `Ya tienes en el carrito ${tope === 1 ? 'la única unidad que queda' : `las ${tope} unidades que quedan`} de ${item.nombre}.`;
       aviso.querySelector('span').textContent = aviso_tope; aviso.hidden = false; estado.textContent = aviso_tope; return;
     }
     const n = C.piezas(carro);
@@ -159,9 +159,9 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     const el = f.elements, correo = el.correo.value.trim(), cel = el.celular.value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     const cC = el['novedades-correo'].checked, cW = el['novedades-wa'].checked;   // un canal con dato pero sin su casilla no se guarda
     const fallas = [
-      ['correo', !cC ? '' : !correo ? 'Escriba su correo para avisarle.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revise el correo: le falta la @ o el dominio.'],
-      ['celular', !cW ? '' : !cel ? 'Escriba su celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
-      ['datos', cC || cW ? '' : 'Marque cómo quiere recibir las novedades: por correo, por WhatsApp o por los dos.'],
+      ['correo', !cC ? '' : !correo ? 'Escribe tu correo para avisarte.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Revisa el correo: le falta la @ o el dominio.'],
+      ['celular', !cW ? '' : !cel ? 'Escribe tu celular: diez dígitos que empiecen por 3.' : /^3\d{9}$/.test(cel) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'],
+      ['datos', cC || cW ? '' : 'Marca cómo quieres recibir las novedades: por correo, por WhatsApp o por los dos.'],
     ];
     fallas.forEach(([id, m]) => marcar(id, m));
     const primera = fallas.find(([, m]) => m);
@@ -169,7 +169,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.punto, .tarjet
     d.dataset.suscrito = '1'; guardar({ suscrito: true, fecha: Date.now() }); if (window.hqhSuscribir) hqhSuscribir({ correo, conCorreo: cC, celular: cel, wa: cW, lugar: 'bienvenida' });   // [PROTOTIPO] en producción lo guarda la plataforma
     evento('suscripcion_bienvenida', { beneficio: 'precios_especiales' });
     const donde = [cC && `a ${correo}`, cW && `por WhatsApp al ${cel.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}`].filter(Boolean);
-    listo.querySelector('[data-bv=mensaje]').textContent = `Le escribiremos ${donde.join(' y ')}.`;
+    listo.querySelector('[data-bv=mensaje]').textContent = `Te escribiremos ${donde.join(' y ')}.`;
     f.hidden = true; listo.hidden = false; listo.querySelector('h3').focus();
   });
   // Paso 2: nombre y empresa son opcionales; solo se cuenta si los dejó, nunca el texto

@@ -2,8 +2,8 @@
 <div class="quiz-pagina">
 
   <noscript>
-    <h1>Encuentre la pieza que busca</h1>
-    <p class="intro">Este cuestionario necesita JavaScript. Puede ver las colecciones o escribirnos por WhatsApp y con gusto le orientamos.</p>
+    <h1>Encuentra la pieza que buscas</h1>
+    <p class="intro">Este cuestionario necesita JavaScript. Puedes ver las colecciones o escribirnos por WhatsApp y con gusto te orientamos.</p>
   </noscript>
   <form id="quiz" novalidate></form>
   <p id="anuncio" class="oculto-visual" aria-live="polite"></p>
@@ -15,20 +15,20 @@
 const WHATSAPP = '573015278569'; // +57 301 527 8569 (Políticas HqH v0.5, 15/12/2026)
 
 const P = {
-  proposito: { titulo: '¿Para qué busca hoy?', pista: 'Elija la opción que más se parezca.', opciones: [
+  proposito: { titulo: '¿Para qué buscas hoy?', pista: 'Elige la opción que más se parezca.', opciones: [
     ['casa', 'Para mi casa', 'Una pieza o varias para un espacio propio.'],
     ['regalo', 'Para regalar', 'Una boda, un primer hogar, una fecha especial.'],
     ['lucir', 'Para un espacio que quiero lucir', 'Oficina, estudio, consultorio o local.'],
-    ['negocio', 'Para mi negocio', 'Compra por mayor para vender o ambientar.']] },
-  espacio: { titulo: '¿Para qué espacio de su casa?', resumen: 'Espacio', opciones: [
+    ['negocio', 'Para mi negocio', 'Compras por mayor para vender o ambientar.']] },
+  espacio: { titulo: '¿Para qué espacio de tu casa?', resumen: 'Espacio', opciones: [
     ['mesa', 'La mesa y el comedor'], ['sala', 'La sala'],
     ['entrada', 'La entrada o un rincón'], ['nose', 'Todavía no lo sé']] },
-  momento: { titulo: '¿En qué momento está su casa?', resumen: 'Momento', opciones: [
+  momento: { titulo: '¿En qué momento está tu casa?', resumen: 'Momento', opciones: [
     ['primer', 'Estoy armando mi primer hogar'],
     ['renovar', 'Quiero renovar con pocas piezas'],
     ['recibir', 'Voy a recibir invitados'],
     ['especial', 'Cuido mi casa hace años y busco una pieza especial']] },
-  estilo: { titulo: '¿Qué le atrae más?', pista: 'No hay respuesta correcta: la belleza es personal.', resumen: 'Gusto', opciones: [
+  estilo: { titulo: '¿Qué te atrae más?', pista: 'No hay respuesta correcta: la belleza es personal.', resumen: 'Gusto', opciones: [
     ['clasico', 'Clásico y con detalle'], ['sencillo', 'Sencillo y de líneas limpias'],
     ['color', 'Con color y carácter'], ['mezcla', 'Me gusta mezclar']] },
   ocasion: { titulo: '¿Cuál es la ocasión?', resumen: 'Ocasión', opciones: [
@@ -39,25 +39,25 @@ const P = {
     ['cuida', 'Alguien que cuida mucho su casa'],
     ['pareja', 'Una pareja que empieza'],
     ['nose', 'No conozco bien sus gustos']] },
-  lugar: { titulo: '¿Qué espacio quiere lucir?', resumen: 'Espacio', opciones: [
+  lugar: { titulo: '¿Qué espacio quieres lucir?', resumen: 'Espacio', opciones: [
     ['oficina', 'Una oficina'], ['estudio', 'Un estudio o consultorio'],
     ['sala', 'La sala de mi casa'], ['local', 'Un local o recepción']] },
-  pieza: { titulo: '¿Qué imagina en ese espacio?', resumen: 'Busca', opciones: [
+  pieza: { titulo: '¿Qué imaginas en ese espacio?', resumen: 'Busca', opciones: [
     ['escultura', 'Una escultura o figura que se note'], ['jarron', 'Un jarrón grande'],
     ['flores', 'Flores y un recipiente'], ['conjunto', 'Un conjunto de varias piezas']] },
-  presupuesto: { titulo: '¿Qué presupuesto tiene en mente?', pista: 'El costo de envío se muestra antes de pagar.',
+  presupuesto: { titulo: '¿Qué presupuesto tienes en mente?', pista: 'El costo de envío se muestra antes de pagar.',
     pendiente: '[POR CONFIRMAR: rangos según los precios reales]', resumen: 'Presupuesto', opciones: [
     ['a', 'Hasta $100.000'], ['b', 'Entre $100.000 y $300.000'],
     ['c', 'Más de $300.000'], ['todo', 'Prefiero ver todo']] },
-  tipoNegocio: { titulo: '¿Qué tipo de negocio tiene?', resumen: 'Tipo de negocio', opciones: [
+  tipoNegocio: { titulo: '¿Qué tipo de negocio tienes?', resumen: 'Tipo de negocio', opciones: [
     ['tienda', 'Tienda de decoración o regalos'], ['eventos', 'Floristería o eventos'],
     ['horeca', 'Hotel, restaurante o café'], ['corporativo', 'Regalos corporativos'], ['otro', 'Otro']],
-    otro: { etiqueta: 'Escriba cuál', ayuda: 'Ejemplo: vivero, almacén de muebles o agencia de bodas.', error: 'Escriba qué tipo de negocio tiene.' } },
-  categorias: { titulo: '¿Qué categorías le interesan?', pista: 'Puede marcar varias.', multiple: true, resumen: 'Categorías', opciones: [
+    otro: { etiqueta: 'Escribe cuál', ayuda: 'Ejemplo: vivero, almacén de muebles o agencia de bodas.', error: 'Escribe qué tipo de negocio tienes.' } },
+  categorias: { titulo: '¿Qué categorías te interesan?', pista: 'Puedes marcar varias.', multiple: true, resumen: 'Categorías', opciones: [
     ['porcelanas', 'Porcelanas y figuras'], ['jarrones', 'Jarrones y recipientes'],
     ['flores', 'Flores artificiales'], ['mesa', 'Mesa: vajillas y cristalería'],
     ['centros', 'Centros de mesa'], ['esculturas', 'Esculturas pequeñas']] },
-  volumen: { titulo: '¿Cada cuánto piensa comprar?', pista: 'Las cantidades mínimas y los precios se confirman en la cotización.',
+  volumen: { titulo: '¿Cada cuánto piensas comprar?', pista: 'Las cantidades mínimas y los precios se confirman en la cotización.',
     pendiente: '[POR CONFIRMAR: mínimos y condiciones mayoristas]', resumen: 'Frecuencia', opciones: [
     ['unica', 'Una sola compra'], ['temporada', 'Por temporada'],
     ['mensual', 'Todos los meses'], ['nose', 'Aún no lo sé']] }
@@ -118,17 +118,17 @@ function portada() {
   if (r.directo) return el('section', { class: 'paso portada' },
     el('div', {},
       el('h1', {}, 'Cotización por mayor'),
-      el('p', { class: 'intro' }, 'Para tiendas de decoración y regalos, floristerías, eventos, hoteles, restaurantes y regalos corporativos. Le preparamos precios por volumen según lo que nos cuente.'),
-      el('ol', { class: 'portada-pasos', 'aria-label': 'Lo que le vamos a preguntar' },
-        ['Qué tipo de negocio tiene', 'Qué categorías le interesan', 'Cada cuánto piensa comprar', 'A quién le enviamos la cotización'].map((t, n) => el('li', {}, el('b', {}, String(n + 1)), t))),
-      el('p', { class: 'aclara' }, 'Toma cerca de dos minutos y no necesita crear cuenta. Le responde una persona por WhatsApp.'),
+      el('p', { class: 'intro' }, 'Para tiendas de decoración y regalos, floristerías, eventos, hoteles, restaurantes y regalos corporativos. Te preparamos precios por volumen según lo que nos cuentes.'),
+      el('ol', { class: 'portada-pasos', 'aria-label': 'Lo que te vamos a preguntar' },
+        ['Qué tipo de negocio tienes', 'Qué categorías te interesan', 'Cada cuánto piensas comprar', 'A quién te enviamos la cotización'].map((t, n) => el('li', {}, el('b', {}, String(n + 1)), t))),
+      el('p', { class: 'aclara' }, 'Toma cerca de dos minutos y no necesitas crear cuenta. Te responde una persona por WhatsApp.'),
       barraAcciones(null, 'Empezar la solicitud')),
     foto('{{ "escena-arco-buscar.webp" | asset_url }}', 'Repisa de pared con piezas de porcelana, cristal y un jarrón en fila'));
   return el('section', { class: 'paso portada' },
     el('div', {},
-      el('h1', {}, 'Encuentre la pieza que busca'),
-      el('p', { class: 'intro' }, 'Cuéntenos para qué busca y le mostramos por dónde empezar. Son cuatro o cinco preguntas y toma cerca de un minuto.'),
-      el('p', { class: 'aclara' }, 'No le pedimos datos para ver el resultado.'),
+      el('h1', {}, 'Encuentra la pieza que buscas'),
+      el('p', { class: 'intro' }, 'Cuéntanos para qué buscas y te mostramos por dónde empezar. Son cuatro o cinco preguntas y toma cerca de un minuto.'),
+      el('p', { class: 'aclara' }, 'No te pedimos datos para ver el resultado.'),
       el('p', { class: 'cita' }, 'Hay objetos que no solo decoran. Cuentan historias.'),
       barraAcciones(null, 'Empezar')),
     foto('{{ "escena-arco-ideas.webp" | asset_url }}', 'Sala cálida con floreros y flores en una repisa y una mesa de centro'));
@@ -157,18 +157,18 @@ function pregunta(id, lista) {
   return el('section', { class: 'paso' }, progreso(lista),
     el('fieldset', {},
       el('legend', {}, el('h2', {}, p.titulo)),
-      el('p', { class: 'pista' }, p.pista || 'Elija una opción.', p.pendiente ? [' ', el('span', { class: 'pendiente' }, p.pendiente)] : null),
+      el('p', { class: 'pista' }, p.pista || 'Elige una opción.', p.pendiente ? [' ', el('span', { class: 'pendiente' }, p.pendiente)] : null),
       el('div', { class: 'opciones' }, opciones),
       el('div', { id: `error-${id}`, role: 'alert' })),
     barraAcciones(i > 0 || r.directo ? 'Atrás' : null, 'Continuar'));
 }
 
 const CAMPOS = [
-  ['nombre', 'Su nombre', 'text', 'name', null, true],
+  ['nombre', 'Tu nombre', 'text', 'name', null, true],
   ['negocio', 'Nombre del negocio', 'text', 'organization', null, true],
   ['ciudad', 'Ciudad', 'text', 'address-level2', 'Hacemos envíos a todo el país.', true],
   ['nit', 'NIT o cédula (opcional)', 'text', 'off', 'Solo números, sin puntos ni dígito de verificación.', false],
-  ['whatsapp', 'Número de WhatsApp', 'tel', 'tel-national', 'Diez dígitos. Ejemplo: 300 123 4567. Por ahí le respondemos.', true]
+  ['whatsapp', 'Número de WhatsApp', 'tel', 'tel-national', 'Diez dígitos. Ejemplo: 300 123 4567. Por ahí te respondemos.', true]
 ];
 function datos(lista) {
   const campos = CAMPOS.map(([id, etq, tipo, auto, ayuda]) => el('div', { class: 'campo' },
@@ -179,14 +179,14 @@ function datos(lista) {
     el('div', { id: `error-${id}`, role: 'alert' })));
   return el('section', { class: 'paso' }, progreso(lista),
     el('div', { id: 'resumen-error', tabindex: '-1' }),
-    el('h2', {}, '¿A quién le enviamos la cotización?'),
-    el('p', { class: 'pista' }, 'Le responde una persona por WhatsApp. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: tiempo de respuesta]')),
+    el('h2', {}, '¿A quién te enviamos la cotización?'),
+    el('p', { class: 'pista' }, 'Te responde una persona por WhatsApp. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: tiempo de respuesta]')),
     campos,
     el('p', { class: 'aviso-datos' }, 'Historias que Habitan, NIT ', el('span', { style: 'white-space:nowrap' }, '1019080941-8'), ', ', el('span', { style: 'white-space:nowrap' }, 'Calle 152 B # 73-26'), ', Bogotá, ',
       el('a', { href: 'mailto:contactanos@historiasquehabitan.com' }, 'contactanos@historiasquehabitan.com'),
-      ', +57 301 527 8569, tratará sus datos para el propósito que se indica a continuación. Puede acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulte la ',
+      ', +57 301 527 8569, tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la ',
       el('a', { href: '/policies/privacy-policy' }, 'Política de tratamiento de datos personales'),
-      ' y ejerza sus derechos en contactanos@historiasquehabitan.com.'),
+      ' y ejerce tus derechos en contactanos@historiasquehabitan.com.'),
     el('label', { class: 'casilla' },
       el('input', { type: 'checkbox', id: 'autoriza', name: 'autoriza', 'aria-describedby': 'error-autoriza' }),
       el('span', {}, 'Autorizo a Historias que Habitan a usar mis datos y respuestas para preparar y enviarme por WhatsApp la cotización que solicité.')),
@@ -199,29 +199,29 @@ function recomendar() {
   if (r.proposito === 'regalo') {
     const por = { boda: c('mesa', 'porcelanas'), hogar: c('jarrones', 'mesa'), cumple: c('porcelanas', 'esculturas'), navidad: c('centros', 'porcelanas') };
     return { tipo: 'Colección sugerida', nombre: 'Regalos que se guardan', url: '/collections/regalos', cats: por[r.ocasion],
-      porque: 'Reúne piezas pensadas para regalar, con la medida, el material y el origen a la vista para que elija con seguridad aunque no conozca la casa de quien lo recibe.' };
+      porque: 'Reúne piezas pensadas para regalar, con la medida, el material y el origen a la vista para que elijas con seguridad aunque no conozcas la casa de quien lo recibe.' };
   }
   if (r.proposito === 'lucir') {
     const por = { escultura: c('esculturas', 'porcelanas'), jarron: c('jarrones', 'flores'), flores: c('flores', 'jarrones'), conjunto: c('centros', 'jarrones') };
     return { tipo: 'Sección sugerida', nombre: 'Piezas protagonistas', url: '/collections/protagonistas', cats: por[r.pieza], pendiente: '[POR CONFIRMAR: nombre de la sección]',
-      porque: 'Son las piezas de mayor presencia del catálogo: las que se ven al entrar a un espacio. En cada una encontrará las medidas para confirmar que cabe donde la imagina.' };
+      porque: 'Son las piezas de mayor presencia del catálogo: las que se ven al entrar a un espacio. En cada una encontrarás las medidas para confirmar que cabe donde la imaginas.' };
   }
   if (r.momento === 'primer') return { tipo: 'Colección sugerida', nombre: 'Primer hogar', url: '/collections/primer-hogar', cats: c('jarrones', 'mesa'),
     porque: 'Reúne pocas piezas que combinan entre sí, para empezar una casa sin tener que comprarlo todo de una vez.' };
   if (r.momento === 'recibir' || r.espacio === 'mesa') return { tipo: 'Colección sugerida', nombre: 'La mesa que recibe', url: '/collections/la-mesa-que-recibe', cats: c('mesa', 'centros'),
     porque: 'Reúne vajillas, cristalería y centros de mesa que funcionan juntos, para vestir la mesa con pocas piezas.' };
   const por = { sala: c('jarrones', 'flores', 'esculturas'), entrada: c('jarrones', 'porcelanas'), nose: c('porcelanas', 'jarrones') };
-  return { tipo: 'Por dónde empezar', nombre: 'Dos categorías para su espacio', url: (por[r.espacio] || por.nose)[0][1], cats: por[r.espacio] || por.nose,
-    porque: 'Son las categorías que mejor responden al espacio que nos contó. Dentro de cada una puede filtrar por tamaño, color y precio.' };
+  return { tipo: 'Por dónde empezar', nombre: 'Dos categorías para tu espacio', url: (por[r.espacio] || por.nose)[0][1], cats: por[r.espacio] || por.nose,
+    porque: 'Son las categorías que mejor responden al espacio que nos contaste. Dentro de cada una puedes filtrar por tamaño, color y precio.' };
 }
 
 function resultado() {
   const mayor = r.proposito === 'negocio';
   const lista = pasos().slice(1).filter(id => id !== 'datos' && r[id]);
-  const resumen = el('div', { class: 'usted' }, el('strong', {}, 'Usted nos contó'),
+  const resumen = el('div', { class: 'usted' }, el('strong', {}, 'Nos contaste'),
     el('ul', {}, lista.map(id => el('li', {}, `${P[id].resumen}: ${valor(id)}`))));
   track(mayor ? 'cotizacion_mayorista_lista' : 'quiz_resultado', { proposito: r.proposito });
-  const confianza = el('div', { class: 'bloque' }, el('h3', {}, 'Antes de comprar, usted verá'),
+  const confianza = el('div', { class: 'bloque' }, el('h3', {}, 'Antes de comprar, verás'),
     el('ul', { class: 'lista' },
       el('li', {}, 'Medidas, material, acabado y origen de cada pieza.'),
       el('li', {}, 'El precio y el costo de envío antes de pagar.'),
@@ -231,12 +231,12 @@ function resultado() {
 
   if (mayor) return el('section', { class: 'paso' },
     el('p', { class: 'etiqueta' }, 'Solicitud de cotización'),
-    el('h1', {}, 'Su solicitud está lista'),
-    el('p', { class: 'intro' }, `${r.datos.nombre}, revise el resumen y envíelo por WhatsApp. Una persona le responde con precios por volumen y condiciones.`),
+    el('h1', {}, 'Tu solicitud está lista'),
+    el('p', { class: 'intro' }, `${r.datos.nombre}, revisa el resumen y envíalo por WhatsApp. Una persona te responde con precios por volumen y condiciones.`),
     resumen,
     el('div', { class: 'cta' },
       el('a', { class: 'boton principal', href: '#', 'data-wa': 'mayorista' }, 'Enviar solicitud por WhatsApp')),
-    el('p', { class: 'aclara' }, 'Se abre WhatsApp con el mensaje escrito. Usted decide si lo envía.'),
+    el('p', { class: 'aclara' }, 'Se abre WhatsApp con el mensaje escrito. Tú decides si lo envías.'),
     reiniciar);
 
   const rec = recomendar();
@@ -251,7 +251,7 @@ function resultado() {
     el('div', { class: 'cta' },
       el('a', { class: 'boton principal', href: rec.url, 'data-proto': false }, rec.tipo === 'Por dónde empezar' ? `Ver ${rec.cats[0][0]}` : `Ver «${rec.nombre}»`),
       el('a', { class: 'boton secundario', href: '#', 'data-wa': 'detal' }, 'Recibir orientación por WhatsApp')),
-    el('div', { class: 'bloque' }, el('h3', {}, 'También puede mirar'),
+    el('div', { class: 'bloque' }, el('h3', {}, 'También puedes mirar'),
       el('ul', { class: 'lista' }, rec.cats.map(([n, u]) => el('li', {}, el('a', { href: u, 'data-proto': false }, n))))),
     confianza,
     el('p', { class: 'cita' }, 'Objetos que se vuelven herencia.'),
@@ -282,11 +282,11 @@ function error(id, t) {
   if (campo && campo.type !== 'checkbox') campo.setAttribute('aria-invalid', t ? 'true' : 'false');
 }
 const REGLAS = {
-  nombre: v => v.trim() ? '' : 'Escriba su nombre.',
-  negocio: v => v.trim() ? '' : 'Escriba el nombre de su negocio.',
-  ciudad: v => v.trim() ? '' : 'Escriba la ciudad a la que enviaríamos el pedido.',
-  nit: v => !v.trim() || /^\d{5,10}$/.test(v.replace(/[\s.]/g, '')) ? '' : 'Escriba solo números, entre 5 y 10 dígitos, o deje el campo vacío.',
-  whatsapp: v => /^3\d{9}$/.test(v.replace(/\D/g, '').replace(/^57/, '')) ? '' : 'Escriba un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'
+  nombre: v => v.trim() ? '' : 'Escribe tu nombre.',
+  negocio: v => v.trim() ? '' : 'Escribe el nombre de tu negocio.',
+  ciudad: v => v.trim() ? '' : 'Escribe la ciudad a la que enviaríamos el pedido.',
+  nit: v => !v.trim() || /^\d{5,10}$/.test(v.replace(/[\s.]/g, '')) ? '' : 'Escribe solo números, entre 5 y 10 dígitos, o deja el campo vacío.',
+  whatsapp: v => /^3\d{9}$/.test(v.replace(/\D/g, '').replace(/^57/, '')) ? '' : 'Escribe un celular de diez dígitos que empiece por 3. Ejemplo: 300 123 4567.'
 };
 
 form.addEventListener('submit', e => {
@@ -297,9 +297,9 @@ form.addEventListener('submit', e => {
     const d = Object.fromEntries(CAMPOS.map(([c]) => [c, form.elements[c].value]));
     r.datos = d; guardar();
     const fallas = CAMPOS.map(([c, etq]) => [c, etq, REGLAS[c](d[c])]).filter(f => f[2]);
-    if (!form.elements.autoriza.checked) fallas.push(['autoriza', 'Autorización', 'Marque la casilla para que podamos responderle.']);
+    if (!form.elements.autoriza.checked) fallas.push(['autoriza', 'Autorización', 'Marca la casilla para que podamos responderte.']);
     CAMPOS.forEach(([c]) => error(c, REGLAS[c](d[c])));
-    error('autoriza', form.elements.autoriza.checked ? '' : 'Marque la casilla para que podamos responderle.');
+    error('autoriza', form.elements.autoriza.checked ? '' : 'Marca la casilla para que podamos responderte.');
     const caja = document.getElementById('resumen-error');
     if (fallas.length) {
       caja.className = 'resumen-error';
@@ -311,7 +311,7 @@ form.addEventListener('submit', e => {
   }
   const marcados = [...form.querySelectorAll(`[name="${id}"]:checked`)].map(n => n.value);
   if (!marcados.length) {
-    error(id, P[id].multiple ? 'Marque al menos una categoría para continuar.' : 'Elija una opción para continuar.');
+    error(id, P[id].multiple ? 'Marca al menos una categoría para continuar.' : 'Elige una opción para continuar.');
     return form.querySelector(`[name="${id}"]`).focus();
   }
   if (P[id].otro && marcados[0] === 'otro') {

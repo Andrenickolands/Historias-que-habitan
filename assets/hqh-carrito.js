@@ -19,7 +19,7 @@ window.hqhCarrito = (() => {
   const subtotal = c => c.reduce((t, x) => t + x.cantidad * x.precio, 0);
   const falta = sub => Math.max(0, GRATIS - sub);
   const avisoEnvio = sub => !sub ? `Envío gratis desde ${pesos(GRATIS)}.`
-    : falta(sub) ? `Ya casi lo tiene: agregue algo más por ${pesos(falta(sub))} y el envío le sale gratis.` : 'Su pedido ya tiene envío gratis.';
+    : falta(sub) ? `Ya casi lo tienes: agrega algo más por ${pesos(falta(sub))} y el envío te sale gratis.` : 'Tu pedido ya tiene envío gratis.';
   const avisar = () => document.dispatchEvent(new Event('hqh:carrito'));
 
   async function refrescar() {
