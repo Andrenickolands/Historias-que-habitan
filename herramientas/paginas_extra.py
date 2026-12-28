@@ -476,7 +476,7 @@ nueva('por-mayor.html', 'Compras por mayor', 'Cotización por volumen para comer
   <header class="portada-doc">
     <div>
       <h1 class="capitulo">Compras por mayor</h1>
-      <p class="bajada">Cotizamos por volumen para negocios, eventos y regalos corporativos. Te responde una persona por WhatsApp.</p>
+      <p class="bajada">Cotizamos por volumen para negocios, eventos y regalos corporativos. Te respondemos por WhatsApp.</p>
       <a class="boton" href="quiz-orientacion.html?para=negocio">Solicitar cotización</a>
       <p class="firma">Son tres preguntas y tus datos de contacto. No necesitas crear cuenta.</p>
     </div>

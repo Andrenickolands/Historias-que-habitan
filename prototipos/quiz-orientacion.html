@@ -363,7 +363,7 @@ function portada() {
       el('p', { class: 'intro' }, 'Para tiendas de decoración y regalos, floristerías, eventos, hoteles, restaurantes y regalos corporativos. Te preparamos precios por volumen según lo que nos cuentes.'),
       el('ol', { class: 'portada-pasos', 'aria-label': 'Lo que te vamos a preguntar' },
         ['Qué tipo de negocio tienes', 'Qué categorías te interesan', 'Cada cuánto piensas comprar', 'A quién te enviamos la cotización'].map((t, n) => el('li', {}, el('b', {}, String(n + 1)), t))),
-      el('p', { class: 'aclara' }, 'Toma cerca de dos minutos y no necesitas crear cuenta. Te responde una persona por WhatsApp.'),
+      el('p', { class: 'aclara' }, 'Toma cerca de dos minutos y no necesitas crear cuenta. Te respondemos por WhatsApp.'),
       barraAcciones(null, 'Empezar la solicitud')),
     foto('fotos/escenas/arco-buscar.webp', 'Repisa de pared con piezas de porcelana, cristal y un jarrón en fila'));
   return el('section', { class: 'paso portada' },
@@ -422,7 +422,7 @@ function datos(lista) {
   return el('section', { class: 'paso' }, progreso(lista),
     el('div', { id: 'resumen-error', tabindex: '-1' }),
     el('h2', {}, '¿A quién te enviamos la cotización?'),
-    el('p', { class: 'pista' }, 'Te responde una persona por WhatsApp. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: tiempo de respuesta]')),
+    el('p', { class: 'pista' }, 'Te respondemos por WhatsApp. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: tiempo de respuesta]')),
     campos,
     el('p', { class: 'aviso-datos' }, 'Historias que Habitan, NIT ', el('span', { style: 'white-space:nowrap' }, '1019080941-8'), ', ', el('span', { style: 'white-space:nowrap' }, 'Calle 152 B # 73-26'), ', Bogotá, ',
       el('a', { href: 'mailto:contactanos@historiasquehabitan.com' }, 'contactanos@historiasquehabitan.com'),
