@@ -295,7 +295,7 @@ nueva('politica-de-cookies.html', C['titulo'], 'Qué tecnologías usa la tienda 
   <article class="doc">
     <header class="intro"><h1>''' + C['titulo'] + '''</h1>
 ''' + parrafos(C['intro'], 'politica-de-cookies.html', 'legal-intro') + '''    </header>
-    <div class="caja eleccion-cookies" aria-live="polite"><p><strong>Tu elección:</strong> <span id="eleccion">todavía no ha elegido</span>.</p>
+    <div class="caja eleccion-cookies" aria-live="polite"><p><strong>Tu elección:</strong> <span id="eleccion">todavía no has elegido</span>.</p>
       <button type="button" class="boton secundario" id="cambiar-cookies">Cambiar mi elección</button></div>
 ''' + indice(C_SEC)
       + ''.join('    <h2 id="%s">%s</h2>\n' % (i, ti) + (INVENTARIO if i == 'c-inventario' else parrafos(ps, 'politica-de-cookies.html'))
@@ -305,7 +305,7 @@ nueva('politica-de-cookies.html', C['titulo'], 'Qué tecnologías usa la tienda 
 /* Muestra la elección guardada por el aviso de cookies (base.js, «hqh-cookies») y la deja cambiar con el panel «Configurar» */
 (() => {
   const texto = { necesarias: 'solo necesarias', medicion: 'medición sí, publicidad no', publicidad: 'publicidad sí, medición no', todas: 'medición y publicidad' };
-  const pintar = () => { const v = window.hqhCookies ? window.hqhCookies.leer() : null; document.getElementById('eleccion').textContent = texto[v] || 'todavía no ha elegido'; };
+  const pintar = () => { const v = window.hqhCookies ? window.hqhCookies.leer() : null; document.getElementById('eleccion').textContent = texto[v] || 'todavía no has elegido'; };
   pintar();
   document.getElementById('cambiar-cookies').addEventListener('click', () => window.hqhCookies && window.hqhCookies.abrir());
   document.addEventListener('hqh-cookies', pintar);

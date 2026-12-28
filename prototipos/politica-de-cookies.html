@@ -927,7 +927,7 @@ window.hqhCarrito = (() => {
     <header class="intro"><h1>Política de cookies</h1>
     <p class="legal-intro">Las tecnologías opcionales requieren tu elección. <span class="pendiente">[Mostrar estado actual y botón Cambiar mi elección].</span></p>
     </header>
-    <div class="caja eleccion-cookies" aria-live="polite"><p><strong>Tu elección:</strong> <span id="eleccion">todavía no ha elegido</span>.</p>
+    <div class="caja eleccion-cookies" aria-live="polite"><p><strong>Tu elección:</strong> <span id="eleccion">todavía no has elegido</span>.</p>
       <button type="button" class="boton secundario" id="cambiar-cookies">Cambiar mi elección</button></div>
     <nav class="indice-legal" aria-label="Contenido de la página"><p>Contenido</p><ol><li><a href="#c-que-son-las-cookies">Qué son las cookies</a></li><li><a href="#c-necesarias">Necesarias</a></li><li><a href="#c-lo-que-se-guarda-en-tu-navegador">Lo que se guarda en tu navegador</a></li><li><a href="#c-medicion">Medición</a></li><li><a href="#c-publicidad">Publicidad</a></li><li><a href="#c-como-elegir-o-borrarlas">Cómo elegir o borrarlas</a></li><li><a href="#c-cambios-en-la-politica-de-cookies">Cambios en la política de cookies</a></li><li><a href="#c-inventario">Inventario de cookies</a></li></ol></nav>
     <h2 id="c-que-son-las-cookies">Qué son las cookies</h2>
@@ -1501,7 +1501,7 @@ try {
 /* Muestra la elección guardada por el aviso de cookies (base.js, «hqh-cookies») y la deja cambiar con el panel «Configurar» */
 (() => {
   const texto = { necesarias: 'solo necesarias', medicion: 'medición sí, publicidad no', publicidad: 'publicidad sí, medición no', todas: 'medición y publicidad' };
-  const pintar = () => { const v = window.hqhCookies ? window.hqhCookies.leer() : null; document.getElementById('eleccion').textContent = texto[v] || 'todavía no ha elegido'; };
+  const pintar = () => { const v = window.hqhCookies ? window.hqhCookies.leer() : null; document.getElementById('eleccion').textContent = texto[v] || 'todavía no has elegido'; };
   pintar();
   document.getElementById('cambiar-cookies').addEventListener('click', () => window.hqhCookies && window.hqhCookies.abrir());
   document.addEventListener('hqh-cookies', pintar);
