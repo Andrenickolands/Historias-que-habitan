@@ -82,9 +82,12 @@ VIGENCIA = 'el 15 de diciembre de 2026'
 # HQH-PD-1.1 (18/12/2026): Shopify envía las novedades y trata datos con Network Intelligence. Antes: HQH-PD-1.0, vigente desde el 15/12/2026
 # HQH-TC-1.1 (29/12/2026, el negocio: «quitemos todas las menciones al tema de devolver dinero o reponer la pieza»): sin retracto,
 # reversión del pago, reposición ni devolución del dinero. Antes: HQH-TC-1.0, vigente desde el 15/12/2026
-VIGENCIA_PROPIA = {'02-tratamiento-de-datos.md': 'el 18 de diciembre de 2026', '01-terminos-y-condiciones.md': 'el 29 de diciembre de 2026'}
-VERSIONES = {'01-terminos-y-condiciones.md': 'HQH-TC-1.1',    # Términos y condiciones de compra
-             '02-tratamiento-de-datos.md': 'HQH-PD-1.1',      # Política de tratamiento de datos personales
+# HQH-TC-1.2 y HQH-PD-1.2 (29/12/2026, el negocio: «obviamente necesitamos fotos para revisar el caso»): las fotos de una pieza rota
+# o con defecto dejan de ser opcionales; sin un año de garantía anunciado, sin reparación gratuita escrita ni constancia de recibo,
+# y «Roturas y errores de entrega» pasa a «Errores de entrega». Antes: HQH-TC-1.1 y HQH-PD-1.1
+VIGENCIA_PROPIA = {'02-tratamiento-de-datos.md': 'el 29 de diciembre de 2026', '01-terminos-y-condiciones.md': 'el 29 de diciembre de 2026'}
+VERSIONES = {'01-terminos-y-condiciones.md': 'HQH-TC-1.2',    # Términos y condiciones de compra
+             '02-tratamiento-de-datos.md': 'HQH-PD-1.2',      # Política de tratamiento de datos personales
              '03-cookies.md': 'HQH-PC-1.0'}                    # Política de cookies
 
 # Identidad del vendedor y responsable: los datos viven en sitio.py (NOMBRE_LEGAL, NIT, DIRECCION).
@@ -325,12 +328,12 @@ nueva('politica-de-cookies.html', C['titulo'], 'Qué tecnologías usa la tienda 
 G = leer_politica('05-garantias-retracto-y-devoluciones.md')
 IDS_POSVENTA = {'Cómo iniciar el trámite': 'tramite', 'Qué procedimiento usar': 'procedimiento', 'Envío y entrega': 'envio',
                 'Derecho de retracto': 'retracto', 'Cambios por preferencia personal': 'cambios', 'Garantía': 'garantia',
-                'Roturas y errores de entrega': 'roturas', 'Reversión del pago': 'reversion', 'Atención y reclamos': 'atencion',
-                'Plazos de garantía para bienes muebles': 'plazos'}
+                'Errores de entrega': 'roturas', 'Reversión del pago': 'reversion', 'Atención y reclamos': 'atencion',
+                'Plazos de la garantía': 'plazos'}
 assert all(ti in IDS_POSVENTA for ti, _ in G['secciones']), [ti for ti, _ in G['secciones'] if ti not in IDS_POSVENTA]
 ROTA_BLOQUE = '''    <section class="rota-bloque" aria-label="Reportar una pieza rota">
-      ''' + foto_marco('cambios-rota', 'Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado', sizes='(min-width: 640px) 260px, 100vw') + '''
-      <div><p>Puedes reportar una pieza rota en línea. Las fotos de la pieza y de la caja ayudan, pero puedes reclamar sin ellas.</p>
+      ''' + foto_marco('cambios-rota', 'Pocillo de porcelana con borde dorado, recién desempacado', sizes='(min-width: 640px) 260px, 100vw') + '''
+      <div><p>Puedes reportar una pieza rota en línea, con fotos de la pieza y de la caja.</p>
         <a class="boton secundario" href="pieza-rota.html">Reportar una pieza rota</a></div>
     </section>
 '''

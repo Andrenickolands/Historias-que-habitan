@@ -158,7 +158,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 5 · Testimonios | Apoyo | Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas. [POR CONFIRMAR: política de reseñas] | 100 | confiar | — |
 | 5 · Testimonios | Flechas (nombre y etiqueta) | Ver reseñas anteriores · Ver reseñas siguientes | 47 | confiar | — |
 | 5 · Testimonios | Aviso del prototipo | [Reseñas de ejemplo para el diseño. Esta sección se publica solo con reseñas reales y con permiso de quien las escribe.] | 0 | confiar | — |
-| 5 · Testimonios | Reseña de ejemplo · 5 estrellas | Llegó entera y bien empacada. Pedí el jarrón con asas para Medellín. Venía en caja, con papel de seda, y es igual al de la foto. | 128 | confiar | — |
+| 5 · Testimonios | Reseña de ejemplo · 5 estrellas | Llegó entera y bien empacada. Pedí el jarrón con asas para Medellín. Venía en caja, bien protegido, y es igual al de la foto. | 125 | confiar | — |
 | 5 · Testimonios | Reseña de ejemplo · 5 estrellas | La mesa quedó lista para la visita. Compré la vajilla blanca y las copas. Combinan entre sí y no tuve que buscar nada más. | 122 | desear | — |
 | 5 · Testimonios | Reseña de ejemplo · 3 estrellas | Una copa llegó despicada. La caja venía golpeada y una de las seis copas tenía el borde despicado. Me la cambiaron, pero tardó más de lo que esperaba. | 150 | confiar | — |
 | 5 · Testimonios | Respuesta de la tienda (reseñas de 3 o menos) | [RESPUESTA REAL PENDIENTE] | 0 | confiar | — |
@@ -224,7 +224,7 @@ Orden propuesto del inicio. Los caracteres no cuentan lo que está entre corchet
 | 11 · Historias | CTA | Ver todas las guías de diseño | 29 | actuar | — |
 | 12 · Antes de comprar | H2 | Antes de comprar | 16 | confiar | — |
 | 12 · Antes de comprar | Envíos a todo el país | El costo y el tiempo se calculan con tu ciudad antes de pagar. Gratis desde $150.000 [POR CONFIRMAR: cobertura] | 84 | confiar | — |
-| 12 · Antes de comprar | Embalaje para piezas frágiles | En caja, con papel de seda y protección. [POR CONFIRMAR] | 40 | confiar | — |
+| 12 · Antes de comprar | Embalaje para piezas frágiles | En caja, envuelta para protegerla. [POR CONFIRMAR] | 34 | confiar | — |
 | 12 · Antes de comprar | Pago sin crear cuenta | Tarjeta, PSE, Nequi y Daviplata. [POR CONFIRMAR: pasarela] | 32 | confiar | — |
 | 12 · Antes de comprar | Cambios y garantía | Las condiciones están a la vista antes de pagar. [POR CONFIRMAR: plazo de cambios] | 48 | confiar | — |
 | 12 · Antes de comprar | Enlace | Ver cambios y garantía | 22 | confiar | — |
@@ -318,7 +318,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 1. **¿Será como en la foto?** Cada ficha trae medidas, material, origen y fotos de la pieza en una casa.
 2. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con tu ciudad antes de pagar.
 3. **¿Desde qué valor el envío es gratis?** Desde $150.000 [POR CONFIRMAR: ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
-4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
+4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, envuelta para protegerla [POR CONFIRMAR: materiales del embalaje].
 5. **¿Qué pasa si una pieza llega rota?** Escríbenos con una foto de la pieza y de la caja en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
 6. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.
 7. **¿Qué medios de pago reciben?** Tarjeta, PSE, Nequi y Daviplata [POR CONFIRMAR: pasarela]. Puede comprar sin crear una cuenta.

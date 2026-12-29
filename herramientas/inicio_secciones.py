@@ -1028,7 +1028,7 @@ MAT_CSS = '''/* 8 · Materiales: fotos de detalle de cada material, como «Mater
 # Reseñas DE EJEMPLO para el diseño: el inicio solo las publica cuando sean reales y con permiso.
 # (estrellas, título, texto, pieza, ficha, ciudad, nombre)
 RESENAS = [
-    (5, 'Llegó entera y bien empacada', 'Pedí el jarrón con asas para Medellín. Venía en caja, con papel de seda, y es igual al de la foto.',
+    (5, 'Llegó entera y bien empacada', 'Pedí el jarrón con asas para Medellín. Venía en caja, bien protegido, y es igual al de la foto.',
      'Jarrón de cerámica blanca con asas', 'ficha-producto.html', 'Medellín', 'Carolina R.'),
     (5, 'La mesa quedó lista para la visita', 'Compré la vajilla blanca y las copas. Combinan entre sí y no tuve que buscar nada más.',
      'Vajilla de 16 piezas blanca', 'pieza-vajilla-de-16-piezas-blanca.html', 'Bogotá', 'Andrés P.'),

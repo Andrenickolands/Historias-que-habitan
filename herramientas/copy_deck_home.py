@@ -93,7 +93,7 @@ D = [
     ('5 · Testimonios', 'Apoyo', 'Una muestra de lo que dicen quienes ya compraron. En la ficha de cada pieza están todas sus reseñas. [POR CONFIRMAR: política de reseñas]', 'confiar', '', 'apoyo'),
     ('5 · Testimonios', 'Flechas (nombre y etiqueta)', 'Ver reseñas anteriores · Ver reseñas siguientes', 'confiar', '', None),
     ('5 · Testimonios', 'Aviso del prototipo', '[Reseñas de ejemplo para el diseño. Esta sección se publica solo con reseñas reales y con permiso de quien las escribe.]', 'confiar', '', None),
-    ('5 · Testimonios', 'Reseña de ejemplo · 5 estrellas', 'Llegó entera y bien empacada. Pedí el jarrón con asas para Medellín. Venía en caja, con papel de seda, y es igual al de la foto.', 'confiar', '', None),
+    ('5 · Testimonios', 'Reseña de ejemplo · 5 estrellas', 'Llegó entera y bien empacada. Pedí el jarrón con asas para Medellín. Venía en caja, bien protegido, y es igual al de la foto.', 'confiar', '', None),
     ('5 · Testimonios', 'Reseña de ejemplo · 5 estrellas', 'La mesa quedó lista para la visita. Compré la vajilla blanca y las copas. Combinan entre sí y no tuve que buscar nada más.', 'desear', '', None),
     ('5 · Testimonios', 'Reseña de ejemplo · 3 estrellas', 'Una copa llegó despicada. La caja venía golpeada y una de las seis copas tenía el borde despicado. Me la cambiaron, pero tardó más de lo que esperaba.', 'confiar', '', None),
     ('5 · Testimonios', 'Respuesta de la tienda (reseñas de 3 o menos)', '[RESPUESTA REAL PENDIENTE]', 'confiar', '', None),
@@ -167,7 +167,7 @@ D = [
 
     ('12 · Antes de comprar', 'H2', 'Antes de comprar', 'confiar', '', None),
     ('12 · Antes de comprar', 'Envíos a todo el país', 'El costo y el tiempo se calculan con tu ciudad antes de pagar. Gratis desde ' + GRATIS + ' [POR CONFIRMAR: cobertura]', 'confiar', '', 'apoyo'),
-    ('12 · Antes de comprar', 'Embalaje para piezas frágiles', 'En caja, con papel de seda y protección. [POR CONFIRMAR]', 'confiar', '', 'apoyo'),
+    ('12 · Antes de comprar', 'Embalaje para piezas frágiles', 'En caja, envuelta para protegerla. [POR CONFIRMAR]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Pago sin crear cuenta', 'Tarjeta, PSE, Nequi y Daviplata. [POR CONFIRMAR: pasarela]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Cambios y garantía', 'Las condiciones están a la vista antes de pagar. [POR CONFIRMAR: plazo de cambios]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Enlace', 'Ver cambios y garantía', 'confiar', '', None),

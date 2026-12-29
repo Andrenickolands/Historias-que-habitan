@@ -250,7 +250,6 @@ p.bajada{margin-top:var(--s4);max-width:48ch;font-size:1.0625rem}
 .toma.otra{min-height:76px;grid-template-columns:56px minmax(0,1fr);border-width:1px}   /* opcional: trazo más fino, mismo color (antes --piedra, 2,1 : 1 sobre blanco; corregido el 15/12/2026) */
 .toma.otra .toma-ver{width:56px;height:56px}
 .toma.otra .toma-ver svg{width:40px;height:40px}
-.listo-fotos{margin-top:var(--s3)}
 @media (min-width:640px){
   .nos-niveles,.rota-bloque{margin-inline:0;border-radius:2px}
   .nos-niveles{padding:var(--s7) var(--s6)}
@@ -424,7 +423,7 @@ nueva('nosotros.html', 'Nosotros', 'Quiénes somos y cómo elegimos las piezas d
       <p class="nos-frase">Hay objetos que no solo decoran. Cuentan historias.</p>
       <p class="bajada">Historias que Habitan es una tienda en línea de decoración y objetos para el hogar. Vendemos al detal y al por mayor porcelanas, jarrones, flores artificiales, vajillas, cristalería y objetos decorativos, y de cada pieza contamos lo que se sabe y lo que puede llegar a significar en una casa.</p>
     </div>
-    ''' + foto_marco('nosotros', 'Jarrón blanco en su caja, entre papel de seda, junto a una etiqueta de regalo', sizes='(min-width: 960px) 58vw, 100vw', carga='eager') + '''
+    ''' + foto_marco('nosotros', 'Jarrón blanco en su caja, junto a una etiqueta de regalo', sizes='(min-width: 960px) 58vw, 100vw', carga='eager') + '''
   </header>
   <section class="nos-h" aria-labelledby="t-h">
     <div>
@@ -552,20 +551,20 @@ document.getElementById('form-seg').addEventListener('submit', e => {
 # ---------------------------------------------------------------- Pieza rota
 # Pieza rota (15/12/2026): el negocio pidió que se vea que hay que enviar la foto de la pieza y la de la caja. Antes era un solo
 # campo de archivo («Sin archivos seleccionados»). Ahora son dos recuadros grandes, cada uno con su dibujo y su número, y un tercero
-# opcional; al elegir la foto se ve en su lugar. Las fotos siguen sin ser obligatorias: si faltan, la confirmación pide enviarlas
-# por WhatsApp. En celular, tocar el recuadro deja elegir entre la cámara y las fotos guardadas.
+# opcional; al elegir la foto se ve en su lugar. Desde el 29/12/2026 la foto de la pieza y la de la caja son obligatorias (el negocio:
+# «obviamente necesitamos fotos para revisar el caso»); antes eran opcionales y la confirmación pedía enviarlas por WhatsApp. En celular, tocar el recuadro deja elegir entre la cámara y las fotos guardadas.
 def toma(ident, nombre, titulo, texto, dibujo, otra=False):
     return ('        <label class="toma%s" data-nombre="%s"><span class="toma-ver">%s</span>'
             '<span class="toma-txt"><strong>%s</strong><span>%s</span><span class="toma-accion">Agregar foto</span></span>'
-            '<input class="oculto-visual" id="%s" name="%s" type="file" accept="image/*"></label>\n'
-            % (' otra' if otra else '', nombre, dibujo, titulo, texto, ident, ident.replace('-', '_')))
+            '<input class="oculto-visual" id="%s" name="%s" type="file" accept="image/*"%s></label>\n'
+            % (' otra' if otra else '', nombre, dibujo, titulo, texto, ident, ident.replace('-', '_'), '' if otra else ' aria-describedby="a-fotos e-fotos"'))
 
 
-nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, cuéntanos qué pasó. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas.',
+nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, cuéntanos qué pasó y envía fotos de la pieza y de la caja.',
       migas(INI, ('Reportar una pieza rota', '')) + '''
   <article class="doc">
     <header class="intro"><h1>Reportar una pieza rota</h1>
-      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza. ''' + P % '[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]' + '''</p></header>
+      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota y envía fotos de la pieza y de la caja: las necesitamos para revisar el caso. Evita manipular los fragmentos. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza. ''' + P % '[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]' + '''</p></header>
     <form id="form-rota" novalidate style="margin-top:var(--s5)">
       <div class="campo"><label for="pedido">Número de pedido</label><span class="ayuda-campo" id="a-pedido">Está en el correo de confirmación. Ejemplo: HQH-0001</span>
         <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
@@ -574,8 +573,8 @@ nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, c
       <div class="campo"><label for="que">¿Qué pieza llegó rota y qué le pasó?</label>
         <textarea id="que" name="que" aria-describedby="e-que"></textarea><p class="error" id="e-que" role="alert"></p></div>
       <fieldset class="grupo fotos-caso" aria-describedby="a-fotos">
-        <legend>Fotos de la pieza y de la caja (opcionales)</legend>
-        <p class="ayuda-campo" id="a-fotos">Ayudan a resolver más rápido. Evita que salgan personas, etiquetas de envío o documentos.</p>
+        <legend>Fotos de la pieza y de la caja</legend>
+        <p class="ayuda-campo" id="a-fotos">Las necesitamos para revisar el caso. Evita que salgan personas, etiquetas de envío o documentos.</p>
         <div class="tomas">
 ''' + toma('foto-pieza', 'de la pieza', '1. La pieza rota', 'De cerca, que se vea el daño', D_PIEZA)
       + toma('foto-caja', 'de la caja', '2. La caja', 'Por fuera, como llegó', D_CAJA)
@@ -584,12 +583,11 @@ nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, c
         <p class="oculto-visual" id="estado-fotos" role="status"></p>
       </fieldset>
       <p class="aviso-datos">''' + AVISO_COMUN + '''</p>
-      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos.</span></label>
+      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>Autorizo usar el contacto, el relato y las fotos que envío para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos.</span></label>
       <p class="error" id="e-autoriza" role="alert"></p>
       <button class="boton" type="submit">Enviar el reporte</button>
     </form>
-    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. Si necesitamos ver la pieza, te lo diremos. ''' + P % '[PROTOTIPO: no se envía nada]' + '''</p>
-      <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>Enviar por WhatsApp</a></p></div>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. Si necesitamos ver la pieza, te lo diremos. ''' + P % '[PROTOTIPO: no se envía nada]' + '''</p></div>
     <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>Prefiero escribir por WhatsApp</a></p>
   </article>''', guion=r'''<script>
 // Fotos: al elegir una se ve en su recuadro; también se puede soltar encima (escritorio). Solo imágenes.
@@ -618,20 +616,19 @@ document.querySelectorAll('.toma').forEach(toma => {
 });
 document.getElementById('form-rota').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
+  const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
+  // Fotos obligatorias (29/12/2026): la de la pieza y la de la caja; la tercera sigue siendo opcional
   const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escribe un correo o un celular para responderte.',
     que: f.que.value.trim().length > 9 ? '' : 'Cuéntanos qué pieza llegó rota y qué le pasó.',
+    fotos: sinPieza && sinCaja ? 'Agrega la foto de la pieza y la de la caja. Las necesitamos para revisar el caso.'
+      : sinPieza || sinCaja ? 'Agrega la foto de ' + (sinPieza ? 'la pieza' : 'la caja') + '. La necesitamos para revisar el caso.' : '',
     autoriza: f.autoriza.checked ? '' : 'Para gestionar tu reporte, marca la autorización. También puedes escribirnos por WhatsApp.' };
+  const campo = { fotos: sinPieza ? f.foto_pieza : f.foto_caja };
   let primero = null;
-  for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
-  if (primero) return primero.focus();
+  for (const id in errores) { const c = campo[id] || f[id]; document.getElementById('e-' + id).textContent = errores[id]; c.setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = c; }
+  f.foto_pieza.setAttribute('aria-invalid', sinPieza); f.foto_caja.setAttribute('aria-invalid', sinCaja);
+  if (primero) { primero.closest('.toma, .campo, .casilla')?.scrollIntoView({ block: 'center' }); return primero.focus({ preventScroll: true }); }
   document.getElementById('listo-contacto').textContent = f.correo.value.trim();
-  const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
-  if (sinPieza || sinCaja) {
-    document.getElementById('listo-faltan').textContent = sinPieza && sinCaja
-      ? 'Si tienes fotos de la pieza o de la caja, puedes enviarlas por WhatsApp con el número de tu pedido. Ayudan, pero no son obligatorias.'
-      : 'Si tienes una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puedes enviarla por WhatsApp con el número de tu pedido. Ayuda, pero no es obligatoria.';
-    document.getElementById('listo-fotos').hidden = false;
-  }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
   track('reportar_pieza_rota', { fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
 });
@@ -661,9 +658,9 @@ nueva('envios.html', 'Envíos', 'Cobertura, costos, tiempos y embalaje de los en
     + tarjeta_envio(I_CHARLA, 't-seg', 'Seguimiento', '<p>Cuando tu pedido sale, te enviamos el número de guía por correo y WhatsApp.</p><a class="enlace" href="seguimiento.html">Seguir mi pedido</a>') + '''  </div>
   <section class="seccion-doc ancha" aria-labelledby="t-empaque">
     <h2 class="titulo-sec" id="t-empaque">Cómo embalamos las piezas frágiles</h2>
-    <p>Cada pieza viaja en caja, envuelta en papel de seda y con protección para el camino. ''' + P % '[POR CONFIRMAR: detalle del embalaje]' + '''</p>
+    <p>Cada pieza viaja en caja, envuelta para protegerla en el camino. ''' + P % '[POR CONFIRMAR: detalle del embalaje]' + '''</p>
     <ol class="empaque">
-      <li><span class="dibujo">''' + D_PAPEL + '''</span><strong>Envuelta en papel de seda</strong></li>
+      <li><span class="dibujo">''' + D_PAPEL + '''</span><strong>Envuelta para protegerla</strong></li>
       <li><span class="dibujo">''' + D_PROTEGE + '''</span><strong>Con protección para el camino</strong></li>
       <li><span class="dibujo">''' + D_CAJA + '''</span><strong>En su caja</strong></li>
     </ol>
@@ -714,7 +711,7 @@ CAMBIOS_ANTERIOR = ('cambios-y-garantia.html', 'Cambios, garantía y retracto', 
     <h2 id="cambios">Cambios</h2><p>Escríbenos por WhatsApp con el número de tu pedido y la pieza que prefieres. ''' + P % '[POR CONFIRMAR: plazo y estado de la pieza]' + '''</p>
     <h2 id="garantia">Garantía</h2><p>Escríbenos por WhatsApp con el número de tu pedido y una foto del defecto. ''' + P % '[POR CONFIRMAR: plazo y cobertura por tipo de pieza]' + '''</p>
     <section class="rota-bloque" aria-labelledby="t-rota">
-      ''' + foto_marco('cambios-rota', 'Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado', sizes='(min-width: 640px) 260px, 100vw') + '''
+      ''' + foto_marco('cambios-rota', 'Pocillo de porcelana con borde dorado, recién desempacado', sizes='(min-width: 640px) 260px, 100vw') + '''
       <div><h2 id="t-rota">Si una pieza llega rota</h2>
         <p>Repórtala con una foto de la pieza y otra de la caja, y te damos solución. ''' + P % '[POR CONFIRMAR: plazo para reportar]' + '''</p>
         <a class="boton secundario" href="pieza-rota.html">Reportar una pieza rota</a></div>
@@ -735,8 +732,8 @@ nueva('preguntas.html', 'Preguntas frecuentes', 'Respuestas sobre envíos, pagos
     <header class="intro"><h1>Preguntas frecuentes</h1></header>
     <h2>Envíos</h2>
     <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo del envío depende del destino y, junto con el plazo de entrega, se muestra antes de pagar.</p></details>
-    <details class="faq"><summary>¿Cómo llegan embaladas las piezas?</summary><p>En caja, con papel de seda y protección. ''' + P % '[POR CONFIRMAR]' + '''</p></details>
-    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Escríbenos con una foto de la pieza y otra de la caja. Las fotos ayudan, pero puedes reportar sin ellas. <a href="pieza-rota.html">Repórtala aquí</a>. Más detalles en <a href="cambios-y-garantia.html#roturas">Cambios y garantía</a>.</p></details>
+    <details class="faq"><summary>¿Cómo llegan embaladas las piezas?</summary><p>En caja, envuelta para protegerla. ''' + P % '[POR CONFIRMAR]' + '''</p></details>
+    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Escríbenos con una foto de la pieza y otra de la caja: las necesitamos para revisar el caso. <a href="pieza-rota.html">Repórtala aquí</a>. Más detalles en <a href="cambios-y-garantia.html#roturas">Cambios y garantía</a>.</p></details>
     <details class="faq"><summary>¿Puedo cambiar una pieza por otra?</summary><p>Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. <a href="cambios-y-garantia.html#cambios">Cambios y garantía</a></p></details>
     <h2>Pagos</h2>
     <details class="faq"><summary>¿Qué medios de pago reciben?</summary><p>Tarjetas débito y crédito, PSE, Nequi y Daviplata. Wompi procesa el pago. ''' + P % '[POR CONFIRMAR: medios activos en Wompi, probados en modo de prueba]' + '''</p></details>

@@ -1,6 +1,6 @@
 # Política de tratamiento de datos personales
 
-> Historias que Habitan · Colombia · 15 de diciembre de 2026 · Versión 0.8
+> Historias que Habitan · Colombia · 29 de diciembre de 2026 · Versión 0.8
 > Borrador para revisión. Completa y verifica los campos entre corchetes antes de publicar.
 
 Aquí te explicamos qué datos usamos y cómo ejercer tus derechos. Solo enviamos novedades con tu autorización. No vendemos tus datos.
@@ -15,7 +15,7 @@ Compra y entrega. Usamos nombre, correo, celular, dirección, datos necesarios d
 
 Cuenta opcional. Nombre, correo, celular, pedidos, favoritos y avisos permiten administrar tu cuenta. Novedades opcionales. Usamos el correo o WhatsApp elegido y, si los proporciona, tu nombre y empresa para comunicar ofertas y lanzamientos. Avisos de llegada. Usamos el contacto elegido y la referencia para el aviso solicitado.
 
-Mayoristas. Usamos nombre, negocio, ciudad, WhatsApp, respuestas y los identificadores que voluntariamente facilites cuando se requieran para cotizar. Roturas y reclamos. Usamos datos del pedido, contacto, relato y fotos opcionales para evaluar y resolver el caso. Seguimiento. Verificamos pedido y correo para mostrar el envío. WhatsApp y redes. Tratamos identificador de perfil, número cuando corresponda y mensajes para atender la solicitud. Navegación. Utilizamos los datos técnicos para operar la tienda y, según tu elección, medir visitas o atribuir anuncios conforme a la Política de cookies.
+Mayoristas. Usamos nombre, negocio, ciudad, WhatsApp, respuestas y los identificadores que voluntariamente facilites cuando se requieran para cotizar. Roturas y reclamos. Usamos datos del pedido, contacto, relato y fotos para evaluar y resolver el caso. Seguimiento. Verificamos pedido y correo para mostrar el envío. WhatsApp y redes. Tratamos identificador de perfil, número cuando corresponda y mensajes para atender la solicitud. Navegación. Utilizamos los datos técnicos para operar la tienda y, según tu elección, medir visitas o atribuir anuncios conforme a la Política de cookies.
 
 ## Datos sensibles y de menores
 

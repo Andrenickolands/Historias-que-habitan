@@ -121,7 +121,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 1. **¿Será como en la foto?** Cada ficha trae medidas, material, origen y fotos de la pieza en una casa.
 2. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con tu ciudad antes de pagar.
 3. **¿Desde qué valor el envío es gratis?** Desde {{ENVIO_GRATIS}} [POR CONFIRMAR: ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
-4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
+4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, envuelta para protegerla [POR CONFIRMAR: materiales del embalaje].
 5. **¿Qué pasa si una pieza llega rota?** Escríbenos con una foto de la pieza y de la caja en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
 6. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.
 7. **¿Qué medios de pago reciben?** Tarjeta, PSE, Nequi y Daviplata [POR CONFIRMAR: pasarela]. Puede comprar sin crear una cuenta.

@@ -575,8 +575,8 @@ let paso = 1;
    (el negocio, 15/12/2026). [PROTOTIPO] Vive en sessionStorage (hqh-consentimiento); en producción va con el pedido: ver docs/legal/brechas-2026-12-15.md, sección 9 */
 // Identificadores de las políticas vigentes desde el 15/12/2026 (herramientas/paginas_legales.py, VERSIONES; el negocio: «fecha de vigencia hoy apenas agreguemos el responsable crea los identificadores de la versión»).
 // Antes: VERSION_POLITICAS = '0.8', la versión del paquete de borrador (reemplazado el 15/12/2026)
-// HQH-PD-1.1 desde el 18/12/2026 (Shopify envía las novedades). Antes: 'HQH-PD-1.0'
-const VERSIONES = { datos: 'HQH-PD-1.1', terminos: 'HQH-TC-1.1' }, VERSION_POLITICAS = VERSIONES.terminos + ' + ' + VERSIONES.datos, CONSENTIMIENTO = 'hqh-consentimiento';
+// HQH-PD-1.2 y HQH-TC-1.2 desde el 29/12/2026 (fotos obligatorias en roturas). Antes: 'HQH-PD-1.1' (18/12/2026) y 'HQH-PD-1.0'
+const VERSIONES = { datos: 'HQH-PD-1.2', terminos: 'HQH-TC-1.2' }, VERSION_POLITICAS = VERSIONES.terminos + ' + ' + VERSIONES.datos, CONSENTIMIENTO = 'hqh-consentimiento';
 const FINALIDAD = { datos: 'Gestionar la compra, la facturación, la entrega y la posventa, y compartir los datos necesarios con los socios transportistas',
                     terminos: 'Aceptar los términos y condiciones de compra y el plazo de entrega indicado' };
 const consentimiento = (() => {
