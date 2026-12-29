@@ -31,7 +31,7 @@
     <p>{{ section.settings.t31 | escape }}</p>
     <p>{{ section.settings.t32 | escape }}</p>
     <section class="rota-bloque" aria-label="Reportar una pieza rota">
-      <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cambios-rota.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Pocillo de porcelana con borde dorado sobre papel de seda, recién desempacado{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1400{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}933{%- endif -%}" sizes="(min-width: 640px) 260px, 100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}></span>
+      <span class="marco"><img class="foto-img" src="{%- if section.settings.foto1 -%}{{ section.settings.foto1 | image_url: width: 1800 }}{%- else -%}{{ 'escena-cambios-rota.webp' | asset_url }}{%- endif -%}" alt="{%- if section.settings.foto1.alt != blank -%}{{ section.settings.foto1.alt | escape }}{%- else -%}Pocillo de porcelana con borde dorado, recién desempacado{%- endif -%}" width="{%- if section.settings.foto1 -%}{{ section.settings.foto1.width }}{%- else -%}1400{%- endif -%}" height="{%- if section.settings.foto1 -%}{{ section.settings.foto1.height }}{%- else -%}933{%- endif -%}" sizes="(min-width: 640px) 260px, 100vw" loading="lazy" decoding="async" data-escena{%- if section.settings.foto1 %} srcset="{%- render 'foto-srcset', foto: section.settings.foto1 -%}"{% endif -%}></span>
       <div><p>{{ section.settings.t33 | escape }}</p>
         <a class="boton secundario" href="/pages/pieza-rota">{{ section.settings.t34 | escape }}</a></div>
     </section>
@@ -150,7 +150,7 @@
       "type": "textarea",
       "id": "t17",
       "label": "Texto 17: . Cuéntanos qué ocurrió, la fecha …",
-      "default": ". Cuéntanos qué ocurrió, la fecha y cómo ubicar tu compra. Recibirás una constancia para consultar el caso. Para un defecto, indica el daño y pon la pieza a disposición. Si hay vidrios rotos, evita manipularlos y acordemos cómo recogerlos. Las fotos son opcionales."
+      "default": ". Cuéntanos qué ocurrió, la fecha y cómo ubicar tu compra. Recibirás una constancia para consultar el caso. Para un defecto, indica el daño y pon la pieza a disposición. Si hay vidrios rotos, evita manipularlos. Envía fotos de la pieza y de la caja: las necesitamos para revisar el caso."
     },
     {
       "type": "text",
@@ -162,7 +162,7 @@
       "type": "textarea",
       "id": "t19",
       "label": "Texto 19: Si prefieres otra referencia, no o…",
-      "default": "Si prefieres otra referencia, no ofrecemos cambio voluntario. Si recibiste un producto defectuoso o roto, puedes solicitar garantía. Si recibiste algo distinto de lo que pediste o tu pedido no llegó, consulta «Roturas y errores de entrega»."
+      "default": "Si prefieres otra referencia, no ofrecemos cambio voluntario. Si recibiste un producto defectuoso, puedes solicitar garantía. Si recibiste algo distinto de lo que pediste o tu pedido no llegó, consulta «Errores de entrega»."
     },
     {
       "type": "text",
@@ -204,37 +204,37 @@
       "type": "textarea",
       "id": "t26",
       "label": "Texto 26: Respondemos solidariamente con el …",
-      "default": "Respondemos solidariamente con el productor por la calidad, idoneidad, seguridad y buen estado. Todas nuestras categorías, incluidos los bolsos y las sombrillas, tienen garantía legal. No ofrecemos una garantía extendida adicional. La garantía comienza con la entrega. Se aplica el plazo obligatorio que corresponda al producto. Si no existe un plazo obligatorio, se aplica el anunciado por el productor o proveedor. Si no se anunció un plazo, la garantía de los productos nuevos es de un año. Con las lámparas entregamos instrucciones de instalación y uso en español."
+      "default": "Respondemos solidariamente con el productor por la calidad, idoneidad, seguridad y buen estado. Todas nuestras categorías, incluidos los bolsos y las sombrillas, tienen garantía legal. No ofrecemos una garantía extendida adicional. La garantía comienza con la entrega. Se aplica el plazo obligatorio que corresponda al producto. Si no existe un plazo obligatorio, se aplica el anunciado por el productor o proveedor."
     },
     {
       "type": "textarea",
       "id": "t27",
       "label": "Texto 27: Indica el daño y la fecha de compr…",
-      "default": "Indica el daño y la fecha de compra y pon la pieza a disposición en el lugar de entrega o en un punto habilitado, a tu elección. Te ayudaremos a identificar la compra aunque no tengas la factura, el número o fotos. La reparación incluye sin costo repuestos y transporte necesario. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza."
+      "default": "Indica el daño y la fecha de compra y pon la pieza a disposición en el lugar de entrega o en un punto habilitado, a tu elección. Te ayudaremos a identificar la compra aunque no tengas la factura o el número. Envía fotos del daño: las necesitamos para revisar el caso. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza."
     },
     {
       "type": "textarea",
       "id": "t28",
-      "label": "Texto 28: Entregamos constancia de recibo y …",
-      "default": "Entregamos constancia de recibo y reparación. El término se suspende mientras no puedas usar la pieza por la garantía. Las partes reemplazadas tienen garantía propia. Solo procede la exoneración si se demuestra la relación causal con fuerza mayor o caso fortuito, hecho de un tercero, uso indebido o incumplimiento de instrucciones suministradas en español."
+      "label": "Texto 28: El término se suspende mientras no…",
+      "default": "El término se suspende mientras no puedas usar la pieza por la garantía. La garantía no cubre los daños por mal uso o errores de manipulación, ni los causados por fuerza mayor o caso fortuito, por un tercero o por no seguir las instrucciones de uso que entregamos en español."
     },
     {
       "type": "textarea",
       "id": "t29",
       "label": "Texto 29: La garantía legal no es un seguro …",
-      "default": "La garantía legal no es un seguro contra accidentes. Si la pieza se rompe durante el uso normal, revisaremos la causa. Por ejemplo, si una copa llegó fisurada, puedes reclamar. Si se rompe por una caída después de la entrega y demostramos que el uso indebido causó el daño, esa rotura no estará cubierta."
+      "default": "La garantía legal no es un seguro contra accidentes. Si la pieza se rompe durante el uso normal, revisaremos la causa. Por ejemplo, si una copa llegó fisurada, puedes reclamar. Si se rompe por una caída después de la entrega por el uso indebido, esa rotura no estará cubierta."
     },
     {
       "type": "text",
       "id": "t30",
-      "label": "Texto 30: Roturas y errores de entrega",
-      "default": "Roturas y errores de entrega"
+      "label": "Texto 30: Errores de entrega",
+      "default": "Errores de entrega"
     },
     {
       "type": "textarea",
       "id": "t31",
       "label": "Texto 31: Si la caja llega golpeada o abiert…",
-      "default": "Si la caja llega golpeada o abierta, fotografíala antes de abrirla si puedes hacerlo sin riesgo. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reclamar sin ellas. Evita manipular fragmentos. Coordinaremos una recogida segura cuando corresponda. Si una pieza de un juego llega rota, revisaremos contigo cómo afecta al conjunto. Si la rotura afecta la seguridad, el uso o las características ofrecidas del conjunto, evaluaremos el juego completo."
+      "default": "Si la caja llega golpeada o abierta, fotografíala antes de abrirla si puedes hacerlo sin riesgo. Cuéntanos qué pieza llegó rota. Envía fotos de la pieza y de la caja: las necesitamos para revisar el caso. Evita manipular fragmentos. Si una pieza de un juego llega rota, revisaremos contigo cómo afecta al conjunto. Si la rotura afecta la seguridad, el uso o las características ofrecidas del conjunto, evaluaremos el juego completo."
     },
     {
       "type": "textarea",
@@ -249,10 +249,10 @@
       "info": "Vacía, se ve la foto del prototipo (cambios-rota.webp)."
     },
     {
-      "type": "textarea",
+      "type": "text",
       "id": "t33",
       "label": "Texto 33: Puedes reportar una pieza rota en …",
-      "default": "Puedes reportar una pieza rota en línea. Las fotos de la pieza y de la caja ayudan, pero puedes reclamar sin ellas."
+      "default": "Puedes reportar una pieza rota en línea, con fotos de la pieza y de la caja."
     },
     {
       "type": "text",
@@ -294,7 +294,7 @@
       "type": "textarea",
       "id": "t40",
       "label": "Texto 40: . Cuéntanos qué ocurrió, qué solic…",
-      "default": ". Cuéntanos qué ocurrió, qué solicitas y cómo podemos responderte. Si se trata de una compra, indica la fecha y los datos que tengas para identificarla. Puedes iniciar el trámite sin fotos, factura ni número de pedido. Te entregaremos una constancia con el motivo, número de radicado, fecha y hora de recepción y de registro. Para consultar el estado, responde al mensaje de confirmación o indica tu radicado por WhatsApp o correo. Antes de compartir información del caso, verificaremos tu identidad. Responderemos las reclamaciones directas de consumo dentro de los 15 días hábiles siguientes a su recepción, con las pruebas que sustenten la decisión. Este plazo es para responder. La ejecución de la garantía y las solicitudes de datos personales tienen trámites y plazos propios. Puedes acudir a la Superintendencia de Industria y Comercio en"
+      "default": ". Cuéntanos qué ocurrió, qué solicitas y cómo podemos responderte. Si se trata de una compra, indica la fecha y los datos que tengas para identificarla. Puedes iniciar el trámite sin factura ni número de pedido. Te entregaremos una constancia con el motivo, número de radicado, fecha y hora de recepción y de registro. Para consultar el estado, responde al mensaje de confirmación o indica tu radicado por WhatsApp o correo. Antes de compartir información del caso, verificaremos tu identidad. Responderemos las reclamaciones directas de consumo dentro de los 15 días hábiles siguientes a su recepción, con las pruebas que sustenten la decisión. Este plazo es para responder. La ejecución de la garantía y las solicitudes de datos personales tienen trámites y plazos propios. Puedes acudir a la Superintendencia de Industria y Comercio en"
     },
     {
       "type": "text",
@@ -311,14 +311,14 @@
     {
       "type": "text",
       "id": "t43",
-      "label": "Texto 43: Plazos de garantía para bienes mue…",
-      "default": "Plazos de garantía para bienes muebles"
+      "label": "Texto 43: Plazos de la garantía",
+      "default": "Plazos de la garantía"
     },
     {
       "type": "textarea",
       "id": "t44",
-      "label": "Texto 44: Salvo plazo especial aplicable, la…",
-      "default": "Salvo plazo especial aplicable, la reparación se realiza dentro de 30 días hábiles contados desde el día siguiente a la entrega del bien para reparación. Si se facilita un bien en préstamo durante la reparación, el plazo puede extenderse hasta 60 días hábiles. Comunicada la decisión de garantía, dispones de 15 días hábiles para poner el bien a disposición si aún no lo has hecho."
+      "label": "Texto 44: Si la pieza se puede reparar, por …",
+      "default": "Si la pieza se puede reparar, por ejemplo la costura de un bolso o la varilla de una sombrilla, la reparamos dentro de 30 días hábiles contados desde el día siguiente a recibirla. Cuando te comuniquemos la decisión sobre tu caso, tienes 15 días hábiles para enviarnos la pieza si aún no lo has hecho."
     },
     {
       "type": "text",

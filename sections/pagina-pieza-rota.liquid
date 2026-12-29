@@ -16,8 +16,8 @@
         <legend>{{ section.settings.t9 | escape }}</legend>
         <p class="ayuda-campo" id="a-fotos">{{ section.settings.t10 | escape }}</p>
         <div class="tomas">
-        <label class="toma" data-nombre="de la pieza"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M24 10h16" /><path d="M27 10v7c-7 3-11 9-11 17 0 8 2 14 6 20h20c4-6 6-12 6-20 0-8-4-14-11-17v-7" /><path d="m34 21-4 7 5 5-4 8 3 5" /><path d="M8 54h10M46 54h10" /><path d="m48.5 50.5 4.5-2.5 2.5 3.8-4.2 2.2Z" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t11 | escape }}</strong><span>{{ section.settings.t12 | escape }}</span><span class="toma-accion">{{ section.settings.t13 | escape }}</span></span><input class="oculto-visual" id="foto-pieza" name="foto_pieza" type="file" accept="image/*"></label>
-        <label class="toma" data-nombre="de la caja"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 22 32 12l22 10v24L32 56 10 46Z" /><path d="m10 22 22 10 22-10M32 32v24" /><path d="m21 17 22 10v8" /><path d="m15 33 9 4v6l-9-4Z" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t14 | escape }}</strong><span>{{ section.settings.t15 | escape }}</span><span class="toma-accion">{{ section.settings.t16 | escape }}</span></span><input class="oculto-visual" id="foto-caja" name="foto_caja" type="file" accept="image/*"></label>
+        <label class="toma" data-nombre="de la pieza"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M24 10h16" /><path d="M27 10v7c-7 3-11 9-11 17 0 8 2 14 6 20h20c4-6 6-12 6-20 0-8-4-14-11-17v-7" /><path d="m34 21-4 7 5 5-4 8 3 5" /><path d="M8 54h10M46 54h10" /><path d="m48.5 50.5 4.5-2.5 2.5 3.8-4.2 2.2Z" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t11 | escape }}</strong><span>{{ section.settings.t12 | escape }}</span><span class="toma-accion">{{ section.settings.t13 | escape }}</span></span><input class="oculto-visual" id="foto-pieza" name="foto_pieza" type="file" accept="image/*" aria-describedby="a-fotos e-fotos"></label>
+        <label class="toma" data-nombre="de la caja"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 22 32 12l22 10v24L32 56 10 46Z" /><path d="m10 22 22 10 22-10M32 32v24" /><path d="m21 17 22 10v8" /><path d="m15 33 9 4v6l-9-4Z" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t14 | escape }}</strong><span>{{ section.settings.t15 | escape }}</span><span class="toma-accion">{{ section.settings.t16 | escape }}</span></span><input class="oculto-visual" id="foto-caja" name="foto_caja" type="file" accept="image/*" aria-describedby="a-fotos e-fotos"></label>
         <label class="toma otra" data-nombre="adicional"><span class="toma-ver"><svg viewbox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="9" y="20" width="46" height="31" rx="3" /><path d="m24 20 3-5h10l3 5" /><circle cx="32" cy="35.5" r="8.5" /><path d="M47 27h2" /></svg></span><span class="toma-txt"><strong>{{ section.settings.t17 | escape }}</strong><span>{{ section.settings.t18 | escape }}</span><span class="toma-accion">{{ section.settings.t19 | escape }}</span></span><input class="oculto-visual" id="foto-otra" name="foto_otra" type="file" accept="image/*"></label>
         </div>
         <p class="error" id="e-fotos" role="alert"></p>
@@ -28,9 +28,8 @@
       <p class="error" id="e-autoriza" role="alert"></p>
       <button class="boton" type="submit">{{ section.settings.t29 | escape }}</button>
     </form>
-    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>{{ section.settings.t30 | escape }}</strong></p><p>{{ section.settings.t31 | escape }} <span id="listo-contacto"></span>{{ section.settings.t32 | escape }} </p>
-      <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>{{ section.settings.t33 | escape }}</a></p></div>
-    <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>{{ section.settings.t34 | escape }}</a></p>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>{{ section.settings.t30 | escape }}</strong></p><p>{{ section.settings.t31 | escape }} <span id="listo-contacto"></span>{{ section.settings.t32 | escape }} </p></div>
+    <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>{{ section.settings.t33 | escape }}</a></p>
   </article>
 
 </div>
@@ -61,20 +60,19 @@ document.querySelectorAll('.toma').forEach(toma => {
 });
 document.getElementById('form-rota').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.elements;
+  const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
+  // Fotos obligatorias (29/12/2026): la de la pieza y la de la caja; la tercera sigue siendo opcional
   const errores = { pedido: f.pedido.value.trim() ? '' : 'Escribe el número de pedido.', correo: f.correo.value.trim().length > 5 ? '' : 'Escribe un correo o un celular para responderte.',
     que: f.que.value.trim().length > 9 ? '' : 'Cuéntanos qué pieza llegó rota y qué le pasó.',
+    fotos: sinPieza && sinCaja ? 'Agrega la foto de la pieza y la de la caja. Las necesitamos para revisar el caso.'
+      : sinPieza || sinCaja ? 'Agrega la foto de ' + (sinPieza ? 'la pieza' : 'la caja') + '. La necesitamos para revisar el caso.' : '',
     autoriza: f.autoriza.checked ? '' : 'Para gestionar tu reporte, marca la autorización. También puedes escribirnos por WhatsApp.' };
+  const campo = { fotos: sinPieza ? f.foto_pieza : f.foto_caja };
   let primero = null;
-  for (const id in errores) { document.getElementById('e-' + id).textContent = errores[id]; f[id].setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = f[id]; }
-  if (primero) return primero.focus();
+  for (const id in errores) { const c = campo[id] || f[id]; document.getElementById('e-' + id).textContent = errores[id]; c.setAttribute('aria-invalid', !!errores[id]); if (errores[id] && !primero) primero = c; }
+  f.foto_pieza.setAttribute('aria-invalid', sinPieza); f.foto_caja.setAttribute('aria-invalid', sinCaja);
+  if (primero) { primero.closest('.toma, .campo, .casilla')?.scrollIntoView({ block: 'center' }); return primero.focus({ preventScroll: true }); }
   document.getElementById('listo-contacto').textContent = f.correo.value.trim();
-  const sinPieza = !f.foto_pieza.files.length, sinCaja = !f.foto_caja.files.length;
-  if (sinPieza || sinCaja) {
-    document.getElementById('listo-faltan').textContent = sinPieza && sinCaja
-      ? 'Si tienes fotos de la pieza o de la caja, puedes enviarlas por WhatsApp con el número de tu pedido. Ayudan, pero no son obligatorias.'
-      : 'Si tienes una foto de ' + (sinPieza ? 'la pieza' : 'la caja') + ', puedes enviarla por WhatsApp con el número de tu pedido. Ayuda, pero no es obligatoria.';
-    document.getElementById('listo-fotos').hidden = false;
-  }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
   track('reportar_pieza_rota', { fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
 });
@@ -106,7 +104,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
       "type": "textarea",
       "id": "t4",
       "label": "Texto 4: Lamentamos que haya pasado. Cuénta…",
-      "default": "Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza."
+      "default": "Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota y envía fotos de la pieza y de la caja: las necesitamos para revisar el caso. Evita manipular los fragmentos. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza."
     },
     {
       "type": "text",
@@ -135,14 +133,14 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t9",
-      "label": "Texto 9: Fotos de la pieza y de la caja (op…",
-      "default": "Fotos de la pieza y de la caja (opcionales)"
+      "label": "Texto 9: Fotos de la pieza y de la caja",
+      "default": "Fotos de la pieza y de la caja"
     },
     {
-      "type": "text",
+      "type": "textarea",
       "id": "t10",
-      "label": "Texto 10: Ayudan a resolver más rápido. Evit…",
-      "default": "Ayudan a resolver más rápido. Evita que salgan personas, etiquetas de envío o documentos."
+      "label": "Texto 10: Las necesitamos para revisar el ca…",
+      "default": "Las necesitamos para revisar el caso. Evita que salgan personas, etiquetas de envío o documentos."
     },
     {
       "type": "text",
@@ -250,7 +248,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
       "type": "textarea",
       "id": "t28",
       "label": "Texto 28: Autorizo usar el contacto, el rela…",
-      "default": "Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos."
+      "default": "Autorizo usar el contacto, el relato y las fotos que envío para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos."
     },
     {
       "type": "text",
@@ -279,13 +277,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t33",
-      "label": "Texto 33: Enviar por WhatsApp",
-      "default": "Enviar por WhatsApp"
-    },
-    {
-      "type": "text",
-      "id": "t34",
-      "label": "Texto 34: Prefiero escribir por WhatsApp",
+      "label": "Texto 33: Prefiero escribir por WhatsApp",
       "default": "Prefiero escribir por WhatsApp"
     }
   ]
