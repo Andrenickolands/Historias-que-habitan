@@ -226,7 +226,7 @@ function resultado() {
       el('li', {}, 'Medidas, material, acabado y origen de cada pieza.'),
       el('li', {}, 'El precio y el costo de envío antes de pagar.'),
       el('li', {}, 'Envíos a todo el país y cómo llega embalada cada pieza. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: operador y política de roturas]')),
-      el('li', {}, 'Cambios, garantía y derecho de retracto. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: revisión legal]'))));
+      el('li', {}, 'Cambios y garantía. ', el('span', { class: 'pendiente' }, '[POR CONFIRMAR: revisión legal]'))));
   const reiniciar = el('p', {}, el('button', { type: 'button', class: 'enlace', 'data-accion': 'reiniciar' }, 'Cambiar mis respuestas'));
 
   if (mayor) return el('section', { class: 'paso' },
