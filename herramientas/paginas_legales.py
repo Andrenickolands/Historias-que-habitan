@@ -80,8 +80,10 @@ AJUSTES = [
 # Antes: «Versión [identificador aprobado] · Vigente desde [fecha efectiva]» (reemplazado el 15/12/2026)
 VIGENCIA = 'el 15 de diciembre de 2026'
 # HQH-PD-1.1 (18/12/2026): Shopify envía las novedades y trata datos con Network Intelligence. Antes: HQH-PD-1.0, vigente desde el 15/12/2026
-VIGENCIA_PROPIA = {'02-tratamiento-de-datos.md': 'el 18 de diciembre de 2026'}
-VERSIONES = {'01-terminos-y-condiciones.md': 'HQH-TC-1.0',    # Términos y condiciones de compra
+# HQH-TC-1.1 (29/12/2026, el negocio: «quitemos todas las menciones al tema de devolver dinero o reponer la pieza»): sin retracto,
+# reversión del pago, reposición ni devolución del dinero. Antes: HQH-TC-1.0, vigente desde el 15/12/2026
+VIGENCIA_PROPIA = {'02-tratamiento-de-datos.md': 'el 18 de diciembre de 2026', '01-terminos-y-condiciones.md': 'el 29 de diciembre de 2026'}
+VERSIONES = {'01-terminos-y-condiciones.md': 'HQH-TC-1.1',    # Términos y condiciones de compra
              '02-tratamiento-de-datos.md': 'HQH-PD-1.1',      # Política de tratamiento de datos personales
              '03-cookies.md': 'HQH-PC-1.0'}                    # Política de cookies
 
@@ -215,7 +217,7 @@ def firma(doc, extra=''):
 T = leer_politica('01-terminos-y-condiciones.md')
 T_SEC = [('t-' + slug(ti), ti, ps) for ti, ps in T['secciones']]
 nueva('terminos.html', T['titulo'],
-      'Condiciones para comprar en Historias que Habitan: precios, pago, envío, retracto, garantía, reversión del pago y atención.',
+      'Condiciones para comprar en Historias que Habitan: precios, pago, envío, garantía y atención.',
       migas(INI, ('Términos y condiciones', '')) + '''
   <article class="doc">
     <header class="intro"><h1>''' + T['titulo'] + '''</h1>
@@ -318,7 +320,8 @@ nueva('politica-de-cookies.html', C['titulo'], 'Qué tecnologías usa la tienda 
 # Desde el 15/12/2026 el texto es el módulo 05 del negocio. Lo anterior (retracto en cuatro filas, «Cambios: escríbanos con la pieza
 # que prefiere» y «Cómo pedir un cambio o una devolución») quedó en CAMBIOS_ANTERIOR, en paginas_extra.py. Cambio de fondo: la tienda
 # NO ofrece cambios por preferencia («no ofrecemos cambios voluntarios por preferencia de color, tamaño, diseño o referencia»).
-# Se conservan los ids #retracto, #cambios y #garantia, porque la ficha y el pago enlazan a ellos.
+# Se conservan los ids #cambios, #garantia y #roturas, porque la ficha y Preguntas enlazan a ellos. Desde el 29/12/2026 la página
+# se llama «Cambios y garantía» y ya no tiene retracto ni reversión del pago (el negocio).
 G = leer_politica('05-garantias-retracto-y-devoluciones.md')
 IDS_POSVENTA = {'Cómo iniciar el trámite': 'tramite', 'Qué procedimiento usar': 'procedimiento', 'Envío y entrega': 'envio',
                 'Derecho de retracto': 'retracto', 'Cambios por preferencia personal': 'cambios', 'Garantía': 'garantia',
@@ -332,16 +335,15 @@ ROTA_BLOQUE = '''    <section class="rota-bloque" aria-label="Reportar una pieza
     </section>
 '''
 
-nueva('cambios-y-garantia.html', 'Cambios, garantía y retracto', 'Retracto, garantía, roturas, reversión del pago y cómo iniciar un trámite de posventa.',
-      migas(INI, ('Cambios, garantía y retracto', '')) + '''
+nueva('cambios-y-garantia.html', 'Cambios y garantía', 'Garantía, roturas, errores de entrega y cómo iniciar un trámite de posventa.',
+      migas(INI, ('Cambios y garantía', '')) + '''
   <article class="doc">
-    <header class="intro"><h1>Cambios, garantía y retracto</h1>
-      <p>Qué hacer si cambiaste de opinión, si una pieza tiene un defecto o llegó rota, si recibiste algo distinto de lo que pediste o si tu pedido no llegó.</p></header>
+    <header class="intro"><h1>Cambios y garantía</h1>
+      <p>Qué hacer si una pieza tiene un defecto o llegó rota, si recibiste algo distinto de lo que pediste o si tu pedido no llegó.</p></header>
     <nav aria-labelledby="t-que" style="margin-top:var(--s6)">
       <h2 id="t-que" style="margin-top:0">¿Qué necesitas?</h2>
       <ul class="atajos-ayuda">
-''' + atajo('#retracto', I_VOLVER, 'Derecho de retracto', 'Si cambiaste de opinión después de comprar')
-      + atajo('#cambios', I_CAMBIO, 'Cambios', 'Si prefieres otra pieza')
+''' + atajo('#cambios', I_CAMBIO, 'Cambios', 'Si prefieres otra pieza')
       + atajo('#garantia', I_GARANTIA, 'Garantía', 'Si la pieza tiene un defecto')
       + atajo('pieza-rota.html', I_ROTA, 'Pieza rota', 'Si llegó rota en el envío') + '''      </ul>
     </nav>

@@ -565,7 +565,7 @@ nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, c
       migas(INI, ('Reportar una pieza rota', '')) + '''
   <article class="doc">
     <header class="intro"><h1>Reportar una pieza rota</h1>
-      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. ''' + P % '[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]' + '''</p></header>
+      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza. ''' + P % '[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]' + '''</p></header>
     <form id="form-rota" novalidate style="margin-top:var(--s5)">
       <div class="campo"><label for="pedido">Número de pedido</label><span class="ayuda-campo" id="a-pedido">Está en el correo de confirmación. Ejemplo: HQH-0001</span>
         <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
@@ -588,7 +588,7 @@ nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, c
       <p class="error" id="e-autoriza" role="alert"></p>
       <button class="boton" type="submit">Enviar el reporte</button>
     </form>
-    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. No tienes que devolver la pieza para que revisemos el caso. ''' + P % '[PROTOTIPO: no se envía nada]' + '''</p>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. Si necesitamos ver la pieza, te lo diremos. ''' + P % '[PROTOTIPO: no se envía nada]' + '''</p>
       <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>Enviar por WhatsApp</a></p></div>
     <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>Prefiero escribir por WhatsApp</a></p>
   </article>''', guion=r'''<script>
@@ -736,8 +736,8 @@ nueva('preguntas.html', 'Preguntas frecuentes', 'Respuestas sobre envíos, pagos
     <h2>Envíos</h2>
     <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo del envío depende del destino y, junto con el plazo de entrega, se muestra antes de pagar.</p></details>
     <details class="faq"><summary>¿Cómo llegan embaladas las piezas?</summary><p>En caja, con papel de seda y protección. ''' + P % '[POR CONFIRMAR]' + '''</p></details>
-    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Escríbenos con una foto de la pieza y otra de la caja. Las fotos ayudan, pero puedes reportar sin ellas. <a href="pieza-rota.html">Repórtala aquí</a>. Lo que dice la ley está en <a href="cambios-y-garantia.html#roturas">Cambios, garantía y retracto</a>.</p></details>
-    <details class="faq"><summary>¿Puedo cambiar una pieza por otra?</summary><p>Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. Puedes retractarte de la compra dentro de los 5 días hábiles siguientes a la entrega. <a href="cambios-y-garantia.html#cambios">Cambios, garantía y retracto</a></p></details>
+    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Escríbenos con una foto de la pieza y otra de la caja. Las fotos ayudan, pero puedes reportar sin ellas. <a href="pieza-rota.html">Repórtala aquí</a>. Más detalles en <a href="cambios-y-garantia.html#roturas">Cambios y garantía</a>.</p></details>
+    <details class="faq"><summary>¿Puedo cambiar una pieza por otra?</summary><p>Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. <a href="cambios-y-garantia.html#cambios">Cambios y garantía</a></p></details>
     <h2>Pagos</h2>
     <details class="faq"><summary>¿Qué medios de pago reciben?</summary><p>Tarjetas débito y crédito, PSE, Nequi y Daviplata. Wompi procesa el pago. ''' + P % '[POR CONFIRMAR: medios activos en Wompi, probados en modo de prueba]' + '''</p></details>
     <details class="faq"><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Puedes comprar como invitado. Si quieres, crea tu cuenta al final, después de pagar.</p></details>

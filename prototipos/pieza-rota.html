@@ -904,7 +904,7 @@ window.hqhCarrito = (() => {
 <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="inicio.html">Inicio</a></li><li><span aria-current="page">Reportar una pieza rota</span></li></ol></nav>
   <article class="doc">
     <header class="intro"><h1>Reportar una pieza rota</h1>
-      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. <span class="pendiente">[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]</span></p></header>
+      <p>Lamentamos que haya pasado. Cuéntanos qué pieza llegó rota. Las fotos de la pieza y de la caja ayudan, pero puedes reportar sin ellas. Evita manipular los fragmentos. Revisamos cada caso antes de responder: las fotos, el empaque, la guía de envío y, si hace falta, la pieza. <span class="pendiente">[POR CONFIRMAR: plazo para reportar y tiempo de respuesta]</span></p></header>
     <form id="form-rota" novalidate style="margin-top:var(--s5)">
       <div class="campo"><label for="pedido">Número de pedido</label><span class="ayuda-campo" id="a-pedido">Está en el correo de confirmación. Ejemplo: HQH-0001</span>
         <input id="pedido" name="pedido" type="text" autocomplete="off" spellcheck="false" aria-describedby="a-pedido e-pedido"><p class="error" id="e-pedido" role="alert"></p></div>
@@ -928,7 +928,7 @@ window.hqhCarrito = (() => {
       <p class="error" id="e-autoriza" role="alert"></p>
       <button class="boton" type="submit">Enviar el reporte</button>
     </form>
-    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. No tienes que devolver la pieza para que revisemos el caso. <span class="pendiente">[PROTOTIPO: no se envía nada]</span></p>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>Recibimos tu reporte.</strong></p><p>Te respondemos a <span id="listo-contacto"></span>. Si necesitamos ver la pieza, te lo diremos. <span class="pendiente">[PROTOTIPO: no se envía nada]</span></p>
       <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>Enviar por WhatsApp</a></p></div>
     <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>Prefiero escribir por WhatsApp</a></p>
   </article>

@@ -190,7 +190,7 @@ categoria_pag('descuentos.html', 'Precios especiales',
               DESCUENTOS, 'Cómo leemos un precio especial',
               [('¿El precio anterior es real?', 'Sí. Es el precio al que se vendió la pieza antes de la rebaja. ' + P % '[POR CONFIRMAR: regla del precio anterior, por ejemplo el de los últimos 30 días]'),
                ('¿Hasta cuándo dura cada precio especial?', P % '[POR CONFIRMAR: fecha de fin de cada precio especial]'),
-               ('¿Las piezas con precio especial tienen cambio?', 'Sí, con las mismas condiciones de Cambios, garantía y retracto. ' + P % '[POR CONFIRMAR]')],
+               ('¿Las piezas con precio especial tienen cambio?', 'Tienen las mismas condiciones que las demás piezas, las de Cambios y garantía. ' + P % '[POR CONFIRMAR]')],
               migas_medio=[('Todos los artículos', 'tienda.html')], tienda=True,
               descripcion='Piezas de decoración con precio especial, con el precio anterior a la vista. Envíos a todo Colombia.')
 

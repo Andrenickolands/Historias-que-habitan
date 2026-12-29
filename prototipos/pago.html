@@ -459,7 +459,6 @@ window.hqhCarrito = (() => {
                · «Para tu compra, Historias que Habitan gestionará el pago, la facturación, el despacho, las comunicaciones del pedido y la posventa. Para realizar el envío, compartiremos los datos necesarios con nuestros socios transportistas. Esta autorización no incluye publicidad.»
                · «Acepto los términos y condiciones de compra, versión [identificador aprobado].»
                · «Autorizo a Historias que Habitan a tratar mis datos de contacto, facturación, pedido y entrega para gestionar mi compra, el pago, la factura y la posventa, y a compartir mi nombre, teléfono y dirección con sus socios transportistas para coordinar, realizar y hacer seguimiento a la entrega, conforme a la Política de tratamiento de datos personales.» -->
-          <p class="nota">Tienes 5 días hábiles desde que recibes tu pedido para retractarte de la compra. <a href="cambios-y-garantia.html#retracto">Cómo retractarte</a></p>
           <label class="casilla casilla-legal"><input type="checkbox" id="acepta-terminos" name="acepta-terminos" aria-describedby="reacepta e-acepta-terminos"><span>Acepto los <a href="terminos.html">Términos y condiciones de compra</a> y el plazo de entrega indicado.</span></label>
           <p class="reacepta" id="reacepta" hidden>Cambió el total, la dirección o el plazo de entrega. Revísalos y acepta de nuevo.</p>
           <div id="e-acepta-terminos" role="alert"></div>
@@ -519,7 +518,7 @@ window.hqhCarrito = (() => {
   <ul>
     <li><a href="politica-de-datos.html">Política de privacidad</a></li>
     <li><a href="terminos.html">Términos y condiciones</a></li>
-    <li><a href="cambios-y-garantia.html">Garantías y devoluciones</a></li>
+    <li><a href="cambios-y-garantia.html">Cambios y garantía</a></li>
   </ul>
 </footer>
 
@@ -577,7 +576,7 @@ let paso = 1;
 // Identificadores de las políticas vigentes desde el 15/12/2026 (herramientas/paginas_legales.py, VERSIONES; el negocio: «fecha de vigencia hoy apenas agreguemos el responsable crea los identificadores de la versión»).
 // Antes: VERSION_POLITICAS = '0.8', la versión del paquete de borrador (reemplazado el 15/12/2026)
 // HQH-PD-1.1 desde el 18/12/2026 (Shopify envía las novedades). Antes: 'HQH-PD-1.0'
-const VERSIONES = { datos: 'HQH-PD-1.1', terminos: 'HQH-TC-1.0' }, VERSION_POLITICAS = VERSIONES.terminos + ' + ' + VERSIONES.datos, CONSENTIMIENTO = 'hqh-consentimiento';
+const VERSIONES = { datos: 'HQH-PD-1.1', terminos: 'HQH-TC-1.1' }, VERSION_POLITICAS = VERSIONES.terminos + ' + ' + VERSIONES.datos, CONSENTIMIENTO = 'hqh-consentimiento';
 const FINALIDAD = { datos: 'Gestionar la compra, la facturación, la entrega y la posventa, y compartir los datos necesarios con los socios transportistas',
                     terminos: 'Aceptar los términos y condiciones de compra y el plazo de entrega indicado' };
 const consentimiento = (() => {
