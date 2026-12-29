@@ -7,16 +7,16 @@
     <h2>{{ section.settings.t4 | escape }}</h2>
     <details class="faq"><summary>{{ section.settings.t5 | escape }}</summary><p>{{ section.settings.t6 | escape }}</p></details>
     <details class="faq"><summary>{{ section.settings.t7 | escape }}</summary><p>{{ section.settings.t8 | escape }} </p></details>
-    <details class="faq"><summary>{{ section.settings.t9 | escape }}</summary><p>{{ section.settings.t10 | escape }} <a href="/pages/pieza-rota">{{ section.settings.t11 | escape }}</a>.</p></details>
-    <details class="faq"><summary>{{ section.settings.t12 | escape }}</summary><p>{{ section.settings.t13 | escape }} <a href="/pages/cambios-y-garantia#cambios">{{ section.settings.t14 | escape }}</a></p></details>
-    <h2>{{ section.settings.t15 | escape }}</h2>
-    <details class="faq"><summary>{{ section.settings.t16 | escape }}</summary><p>{{ section.settings.t17 | escape }} </p></details>
-    <details class="faq"><summary>{{ section.settings.t18 | escape }}</summary><p>{{ section.settings.t19 | escape }}</p></details>
+    <details class="faq"><summary>{{ section.settings.t9 | escape }}</summary><p>{{ section.settings.t10 | escape }} <a href="/pages/pieza-rota">{{ section.settings.t11 | escape }}</a>{{ section.settings.t12 | escape }} <a href="/pages/cambios-y-garantia#roturas">{{ section.settings.t13 | escape }}</a>.</p></details>
+    <details class="faq"><summary>{{ section.settings.t14 | escape }}</summary><p>{{ section.settings.t15 | escape }} <a href="/pages/cambios-y-garantia#cambios">{{ section.settings.t16 | escape }}</a></p></details>
+    <h2>{{ section.settings.t17 | escape }}</h2>
+    <details class="faq"><summary>{{ section.settings.t18 | escape }}</summary><p>{{ section.settings.t19 | escape }} </p></details>
     <details class="faq"><summary>{{ section.settings.t20 | escape }}</summary><p>{{ section.settings.t21 | escape }}</p></details>
-    <h2>{{ section.settings.t22 | escape }}</h2>
-    <details class="faq"><summary>{{ section.settings.t23 | escape }}</summary><p>{{ section.settings.t24 | escape }}</p></details>
+    <details class="faq"><summary>{{ section.settings.t22 | escape }}</summary><p>{{ section.settings.t23 | escape }}</p></details>
+    <h2>{{ section.settings.t24 | escape }}</h2>
     <details class="faq"><summary>{{ section.settings.t25 | escape }}</summary><p>{{ section.settings.t26 | escape }}</p></details>
-    <details class="faq"><summary>{{ section.settings.t27 | escape }}</summary><p>{{ section.settings.t28 | escape }} <a href="/pages/por-mayor">{{ section.settings.t29 | escape }}</a>.</p></details>
+    <details class="faq"><summary>{{ section.settings.t27 | escape }}</summary><p>{{ section.settings.t28 | escape }}</p></details>
+    <details class="faq"><summary>{{ section.settings.t29 | escape }}</summary><p>{{ section.settings.t30 | escape }} <a href="/pages/por-mayor">{{ section.settings.t31 | escape }}</a>.</p></details>
   </article>
 
 </div>
@@ -82,8 +82,8 @@
     {
       "type": "textarea",
       "id": "t10",
-      "label": "Texto 10: Revisamos el caso contigo. Conserv…",
-      "default": "Revisamos el caso contigo. Conservas tus derechos, incluida la elección entre una pieza igual y la devolución del dinero cuando la pieza no se pueda reparar. Si es parte de un juego, también podemos enviarte sin costo una pieza igual o proponerte un reembolso proporcional por la pieza afectada; puedes rechazar la propuesta. Las fotos ayudan, pero puedes reclamar sin ellas."
+      "label": "Texto 10: Escríbenos con una foto de la piez…",
+      "default": "Escríbenos con una foto de la pieza y otra de la caja. Las fotos ayudan, pero puedes reportar sin ellas."
     },
     {
       "type": "text",
@@ -94,109 +94,121 @@
     {
       "type": "text",
       "id": "t12",
-      "label": "Texto 12: ¿Puedo cambiar una pieza por otra?",
-      "default": "¿Puedo cambiar una pieza por otra?"
-    },
-    {
-      "type": "textarea",
-      "id": "t13",
-      "label": "Texto 13: Si la pieza llegó en buen estado y…",
-      "default": "Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. Puedes retractarte de la compra dentro de los 5 días hábiles siguientes a la entrega."
+      "label": "Texto 12: . Lo que dice la ley está en",
+      "default": ". Lo que dice la ley está en"
     },
     {
       "type": "text",
-      "id": "t14",
-      "label": "Texto 14: Cambios, garantía y retracto",
+      "id": "t13",
+      "label": "Texto 13: Cambios, garantía y retracto",
       "default": "Cambios, garantía y retracto"
     },
     {
       "type": "text",
+      "id": "t14",
+      "label": "Texto 14: ¿Puedo cambiar una pieza por otra?",
+      "default": "¿Puedo cambiar una pieza por otra?"
+    },
+    {
+      "type": "textarea",
       "id": "t15",
-      "label": "Texto 15: Pagos",
-      "default": "Pagos"
+      "label": "Texto 15: Si la pieza llegó en buen estado y…",
+      "default": "Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. Puedes retractarte de la compra dentro de los 5 días hábiles siguientes a la entrega."
     },
     {
       "type": "text",
       "id": "t16",
-      "label": "Texto 16: ¿Qué medios de pago reciben?",
-      "default": "¿Qué medios de pago reciben?"
+      "label": "Texto 16: Cambios, garantía y retracto",
+      "default": "Cambios, garantía y retracto"
     },
     {
       "type": "text",
       "id": "t17",
-      "label": "Texto 17: Tarjetas débito y crédito, PSE, Ne…",
-      "default": "Tarjetas débito y crédito, PSE, Nequi y Daviplata. Wompi procesa el pago."
+      "label": "Texto 17: Pagos",
+      "default": "Pagos"
     },
     {
       "type": "text",
       "id": "t18",
-      "label": "Texto 18: ¿Tengo que crear una cuenta para c…",
-      "default": "¿Tengo que crear una cuenta para comprar?"
+      "label": "Texto 18: ¿Qué medios de pago reciben?",
+      "default": "¿Qué medios de pago reciben?"
     },
     {
       "type": "text",
       "id": "t19",
-      "label": "Texto 19: No. Puedes comprar como invitado. …",
-      "default": "No. Puedes comprar como invitado. Si quieres, crea tu cuenta al final, después de pagar."
+      "label": "Texto 19: Tarjetas débito y crédito, PSE, Ne…",
+      "default": "Tarjetas débito y crédito, PSE, Nequi y Daviplata. Wompi procesa el pago."
     },
     {
       "type": "text",
       "id": "t20",
-      "label": "Texto 20: ¿Los precios incluyen IVA?",
-      "default": "¿Los precios incluyen IVA?"
+      "label": "Texto 20: ¿Tengo que crear una cuenta para c…",
+      "default": "¿Tengo que crear una cuenta para comprar?"
     },
     {
       "type": "text",
       "id": "t21",
-      "label": "Texto 21: Sí. Todos los precios incluyen IVA…",
-      "default": "Sí. Todos los precios incluyen IVA."
+      "label": "Texto 21: No. Puedes comprar como invitado. …",
+      "default": "No. Puedes comprar como invitado. Si quieres, crea tu cuenta al final, después de pagar."
     },
     {
       "type": "text",
       "id": "t22",
-      "label": "Texto 22: Las piezas",
-      "default": "Las piezas"
+      "label": "Texto 22: ¿Los precios incluyen IVA?",
+      "default": "¿Los precios incluyen IVA?"
     },
     {
       "type": "text",
       "id": "t23",
-      "label": "Texto 23: ¿De dónde vienen las piezas?",
-      "default": "¿De dónde vienen las piezas?"
+      "label": "Texto 23: Sí. Todos los precios incluyen IVA…",
+      "default": "Sí. Todos los precios incluyen IVA."
     },
     {
       "type": "text",
       "id": "t24",
-      "label": "Texto 24: Cada ficha técnica dice el origen …",
-      "default": "Cada ficha técnica dice el origen de la pieza, junto al material y las medidas."
+      "label": "Texto 24: Las piezas",
+      "default": "Las piezas"
     },
     {
       "type": "text",
       "id": "t25",
-      "label": "Texto 25: ¿Tienen tienda física?",
-      "default": "¿Tienen tienda física?"
+      "label": "Texto 25: ¿De dónde vienen las piezas?",
+      "default": "¿De dónde vienen las piezas?"
     },
     {
       "type": "text",
       "id": "t26",
-      "label": "Texto 26: No. Somos una tienda en línea y at…",
-      "default": "No. Somos una tienda en línea y atendemos por WhatsApp."
+      "label": "Texto 26: Cada ficha técnica dice el origen …",
+      "default": "Cada ficha técnica dice el origen de la pieza, junto al material y las medidas."
     },
     {
       "type": "text",
       "id": "t27",
-      "label": "Texto 27: ¿Venden por mayor?",
-      "default": "¿Venden por mayor?"
+      "label": "Texto 27: ¿Tienen tienda física?",
+      "default": "¿Tienen tienda física?"
     },
     {
       "type": "text",
       "id": "t28",
-      "label": "Texto 28: Sí.",
-      "default": "Sí."
+      "label": "Texto 28: No. Somos una tienda en línea y at…",
+      "default": "No. Somos una tienda en línea y atendemos por WhatsApp."
     },
     {
       "type": "text",
       "id": "t29",
-      "label": "Texto 29: Solicita una cotización",
+      "label": "Texto 29: ¿Venden por mayor?",
+      "default": "¿Venden por mayor?"
+    },
+    {
+      "type": "text",
+      "id": "t30",
+      "label": "Texto 30: Sí.",
+      "default": "Sí."
+    },
+    {
+      "type": "text",
+      "id": "t31",
+      "label": "Texto 31: Solicita una cotización",
       "default": "Solicita una cotización"
     }
   ]

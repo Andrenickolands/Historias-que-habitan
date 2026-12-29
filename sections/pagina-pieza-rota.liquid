@@ -23,18 +23,14 @@
         <p class="error" id="e-fotos" role="alert"></p>
         <p class="oculto-visual" id="estado-fotos" role="status"></p>
       </fieldset>
-      <fieldset class="grupo"><legend>{{ section.settings.t20 | escape }}</legend>
-        <label class="casilla"><input type="radio" name="solucion" value="Reposición de la pieza" checked><span>{{ section.settings.t21 | escape }}</span></label>
-        <label class="casilla"><input type="radio" name="solucion" value="Devolución del dinero"><span>{{ section.settings.t22 | escape }}</span></label>
-        <p class="ayuda-campo"></p></fieldset>
-      <p class="aviso-datos">{{ section.settings.t23 | escape }} <span class="junto">{{ section.settings.t24 | escape }}</span>, <span class="junto">{{ section.settings.t25 | escape }}</span>{{ section.settings.t26 | escape }} <a href="mailto:contactanos@historiasquehabitan.com">{{ section.settings.t27 | escape }}</a>{{ section.settings.t28 | escape }} <a href="/policies/privacy-policy">{{ section.settings.t29 | escape }}</a> {{ section.settings.t30 | escape }}</p>
-      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>{{ section.settings.t31 | escape }}</span></label>
+      <p class="aviso-datos">{{ section.settings.t20 | escape }} <span class="junto">{{ section.settings.t21 | escape }}</span>, <span class="junto">{{ section.settings.t22 | escape }}</span>{{ section.settings.t23 | escape }} <a href="mailto:contactanos@historiasquehabitan.com">{{ section.settings.t24 | escape }}</a>{{ section.settings.t25 | escape }} <a href="/policies/privacy-policy">{{ section.settings.t26 | escape }}</a> {{ section.settings.t27 | escape }}</p>
+      <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>{{ section.settings.t28 | escape }}</span></label>
       <p class="error" id="e-autoriza" role="alert"></p>
-      <button class="boton" type="submit">{{ section.settings.t32 | escape }}</button>
+      <button class="boton" type="submit">{{ section.settings.t29 | escape }}</button>
     </form>
-    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>{{ section.settings.t33 | escape }}</strong></p><p>{{ section.settings.t34 | escape }} <span id="listo-contacto"></span>{{ section.settings.t35 | escape }} </p>
-      <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>{{ section.settings.t36 | escape }}</a></p></div>
-    <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>{{ section.settings.t37 | escape }}</a></p>
+    <div class="caja bien" id="listo" hidden tabindex="-1"><p><strong>{{ section.settings.t30 | escape }}</strong></p><p>{{ section.settings.t31 | escape }} <span id="listo-contacto"></span>{{ section.settings.t32 | escape }} </p>
+      <p class="listo-fotos" id="listo-fotos" hidden><span id="listo-faltan"></span> <a class="enlace" href="#" data-wa>{{ section.settings.t33 | escape }}</a></p></div>
+    <p style="margin-top:var(--s5)"><a class="enlace" href="#" data-wa>{{ section.settings.t34 | escape }}</a></p>
   </article>
 
 </div>
@@ -80,7 +76,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     document.getElementById('listo-fotos').hidden = false;
   }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
-  track('reportar_pieza_rota', { solucion: f.solucion.value, fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
+  track('reportar_pieza_rota', { fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
 });
 </script>
 
@@ -205,109 +201,91 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     {
       "type": "text",
       "id": "t20",
-      "label": "Texto 20: ¿Qué prefieres?",
-      "default": "¿Qué prefieres?"
-    },
-    {
-      "type": "text",
-      "id": "t21",
-      "label": "Texto 21: Que me envíen la pieza de nuevo",
-      "default": "Que me envíen la pieza de nuevo"
-    },
-    {
-      "type": "text",
-      "id": "t22",
-      "label": "Texto 22: Que me devuelvan el dinero",
-      "default": "Que me devuelvan el dinero"
-    },
-    {
-      "type": "text",
-      "id": "t23",
-      "label": "Texto 23: Historias que Habitan, NIT",
+      "label": "Texto 20: Historias que Habitan, NIT",
       "default": "Historias que Habitan, NIT"
     },
     {
       "type": "text",
-      "id": "t24",
-      "label": "Texto 24: 1019080941-8",
+      "id": "t21",
+      "label": "Texto 21: 1019080941-8",
       "default": "1019080941-8"
     },
     {
       "type": "text",
-      "id": "t25",
-      "label": "Texto 25: Calle 152 B # 73-26",
+      "id": "t22",
+      "label": "Texto 22: Calle 152 B # 73-26",
       "default": "Calle 152 B # 73-26"
     },
     {
       "type": "text",
-      "id": "t26",
-      "label": "Texto 26: , Bogotá,",
+      "id": "t23",
+      "label": "Texto 23: , Bogotá,",
       "default": ", Bogotá,"
     },
     {
       "type": "text",
-      "id": "t27",
-      "label": "Texto 27: contactanos@historiasquehabitan.co…",
+      "id": "t24",
+      "label": "Texto 24: contactanos@historiasquehabitan.co…",
       "default": "contactanos@historiasquehabitan.com"
     },
     {
       "type": "textarea",
-      "id": "t28",
-      "label": "Texto 28: , +57 301 527 8569, tratará tus da…",
+      "id": "t25",
+      "label": "Texto 25: , +57 301 527 8569, tratará tus da…",
       "default": ", +57 301 527 8569, tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la"
     },
     {
       "type": "text",
-      "id": "t29",
-      "label": "Texto 29: Política de tratamiento de datos p…",
+      "id": "t26",
+      "label": "Texto 26: Política de tratamiento de datos p…",
       "default": "Política de tratamiento de datos personales"
     },
     {
       "type": "text",
-      "id": "t30",
-      "label": "Texto 30: y ejerce tus derechos en contactan…",
+      "id": "t27",
+      "label": "Texto 27: y ejerce tus derechos en contactan…",
       "default": "y ejerce tus derechos en contactanos@historiasquehabitan.com."
     },
     {
       "type": "textarea",
-      "id": "t31",
-      "label": "Texto 31: Autorizo usar el contacto, el rela…",
+      "id": "t28",
+      "label": "Texto 28: Autorizo usar el contacto, el rela…",
       "default": "Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos."
     },
     {
       "type": "text",
-      "id": "t32",
-      "label": "Texto 32: Enviar el reporte",
+      "id": "t29",
+      "label": "Texto 29: Enviar el reporte",
       "default": "Enviar el reporte"
     },
     {
       "type": "text",
-      "id": "t33",
-      "label": "Texto 33: Recibimos tu reporte.",
+      "id": "t30",
+      "label": "Texto 30: Recibimos tu reporte.",
       "default": "Recibimos tu reporte."
     },
     {
       "type": "text",
-      "id": "t34",
-      "label": "Texto 34: Te respondemos a",
+      "id": "t31",
+      "label": "Texto 31: Te respondemos a",
       "default": "Te respondemos a"
     },
     {
       "type": "text",
-      "id": "t35",
-      "label": "Texto 35: . No tienes que devolver la pieza …",
+      "id": "t32",
+      "label": "Texto 32: . No tienes que devolver la pieza …",
       "default": ". No tienes que devolver la pieza para que revisemos el caso."
     },
     {
       "type": "text",
-      "id": "t36",
-      "label": "Texto 36: Enviar por WhatsApp",
+      "id": "t33",
+      "label": "Texto 33: Enviar por WhatsApp",
       "default": "Enviar por WhatsApp"
     },
     {
       "type": "text",
-      "id": "t37",
-      "label": "Texto 37: Prefiero escribir por WhatsApp",
+      "id": "t34",
+      "label": "Texto 34: Prefiero escribir por WhatsApp",
       "default": "Prefiero escribir por WhatsApp"
     }
   ]
