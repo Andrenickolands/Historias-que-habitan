@@ -122,7 +122,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 2. **¿Hacen envíos fuera de Bogotá?** Sí. Enviamos a todo el país. El costo y el tiempo se calculan con tu ciudad antes de pagar.
 3. **¿Desde qué valor el envío es gratis?** Desde {{ENVIO_GRATIS}} [POR CONFIRMAR: ciudades]. Por debajo, el costo aparece en el carrito antes de pagar.
 4. **¿Cómo llegan embaladas las piezas frágiles?** En caja, con papel de seda y protección [POR CONFIRMAR: materiales del embalaje].
-5. **¿Qué pasa si una pieza llega rota?** Te reponemos la pieza o te la cambiamos por otra. Repórtala con fotos en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
+5. **¿Qué pasa si una pieza llega rota?** Escríbenos con una foto de la pieza y de la caja en «Reportar una pieza rota» [POR CONFIRMAR: plazo].
 6. **¿Puedo cambiar una pieza?** Sí, con las condiciones de «Cambios, garantía y retracto», que están a la vista antes de pagar [POR CONFIRMAR: plazo y estado de la pieza]. El inicio no fija días: el plazo lo define la página legal.
 7. **¿Qué medios de pago reciben?** Tarjeta, PSE, Nequi y Daviplata [POR CONFIRMAR: pasarela]. Puede comprar sin crear una cuenta.
 8. **¿Cómo cuido la porcelana y el cristal?** [POR CONFIRMAR: indicaciones de cuidado por material, por ejemplo si van o no al lavavajillas].
@@ -134,7 +134,7 @@ Salen de `preguntas.html`; la sección 12 muestra cinco desplegables y enlaza al
 | «Más vendidos» | No hay datos de ventas | Informe de ventas por pieza |
 | «Con precio con IVA y la ficha completa a un toque» | Es cierto, pero no empuja la compra; el negocio lo quitó | — (el IVA sigue incluido en cada precio) |
 | Cifras de clientes o satisfacción | No hay datos | Una encuesta real con su fecha y su muestra |
-| «Si llega rota, te la reponemos sin costo» | La política no tiene plazo ni condiciones | Política escrita de piezas rotas |
+| «Si llega rota, te la reponemos sin costo» | El negocio decidió no prometer reposición ni reembolso (29/12/2026); ahora dice «escríbenos» | — |
 | Tiempos de entrega («llega en 2 días») | No hay acuerdo con transportadora | Tiempos por ciudad de la transportadora |
 | «Hecho a mano», «soplado», «pintado a mano» | No está en las fichas; además «artesanal» está prohibido | Ficha del proveedor por pieza |
 | Reseñas reales de la sección 5 | No hay reseñas; las del prototipo son de ejemplo | Reseñas reales con permiso de publicar y respuesta de la tienda a las de 3 estrellas o menos |

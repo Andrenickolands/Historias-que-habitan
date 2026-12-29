@@ -171,7 +171,7 @@ D = [
     ('12 · Antes de comprar', 'Pago sin crear cuenta', 'Tarjeta, PSE, Nequi y Daviplata. [POR CONFIRMAR: pasarela]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Cambios y garantía', 'Las condiciones están a la vista antes de pagar. [POR CONFIRMAR: plazo de cambios]', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Enlace', 'Ver cambios y garantía', 'confiar', '', None),
-    ('12 · Antes de comprar', 'Si llega rota', 'Te reponemos la pieza o te la cambiamos por otra.', 'confiar', '', 'apoyo'),
+    ('12 · Antes de comprar', 'Si llega rota', 'Escríbenos con una foto de la pieza y de la caja.', 'confiar', '', 'apoyo'),
     ('12 · Antes de comprar', 'Enlace', 'Reportar una pieza rota', 'confiar', '', None),
     ('12 · Antes de comprar', 'Atención por WhatsApp', 'Escribirnos por WhatsApp [POR CONFIRMAR: horario]', 'confiar', '', None),
     ('12 · Antes de comprar', 'Subtítulo', 'Preguntas frecuentes', 'confiar', '', None),

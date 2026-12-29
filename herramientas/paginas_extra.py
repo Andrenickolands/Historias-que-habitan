@@ -583,10 +583,6 @@ nueva('pieza-rota.html', 'Reportar una pieza rota', 'Si una pieza llegó rota, c
         <p class="error" id="e-fotos" role="alert"></p>
         <p class="oculto-visual" id="estado-fotos" role="status"></p>
       </fieldset>
-      <fieldset class="grupo"><legend>¿Qué prefieres?</legend>
-        <label class="casilla"><input type="radio" name="solucion" value="Reposición de la pieza" checked><span>Que me envíen la pieza de nuevo</span></label>
-        <label class="casilla"><input type="radio" name="solucion" value="Devolución del dinero"><span>Que me devuelvan el dinero</span></label>
-        <p class="ayuda-campo">''' + P % '[POR CONFIRMAR: política de roturas]' + '''</p></fieldset>
       <p class="aviso-datos">''' + AVISO_COMUN + '''</p>
       <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos.</span></label>
       <p class="error" id="e-autoriza" role="alert"></p>
@@ -637,7 +633,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     document.getElementById('listo-fotos').hidden = false;
   }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
-  track('reportar_pieza_rota', { solucion: f.solucion.value, fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
+  track('reportar_pieza_rota', { fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
 });
 </script>
 ''')
@@ -676,7 +672,7 @@ nueva('envios.html', 'Envíos', 'Cobertura, costos, tiempos y embalaje de los en
     <div class="rota-dibujos" aria-hidden="true"><span>''' + D_PIEZA + '''La pieza</span><span>''' + D_CAJA + '''La caja</span></div>
     <div>
       <h2 id="t-rota">Si una pieza llega rota</h2>
-      <p>Repórtala con una foto de la pieza y otra de la caja, y te reponemos la pieza o te la cambiamos por otra. ''' + P % '[POR CONFIRMAR: plazo y condiciones]' + '''</p>
+      <p>Escríbenos con una foto de la pieza y otra de la caja. ''' + P % '[POR CONFIRMAR: plazo para reportar]' + '''</p>
       <a class="boton secundario" href="pieza-rota.html">Reportar una pieza rota</a>
     </div>
   </section>
@@ -740,7 +736,7 @@ nueva('preguntas.html', 'Preguntas frecuentes', 'Respuestas sobre envíos, pagos
     <h2>Envíos</h2>
     <details class="faq"><summary>¿Hacen envíos fuera de Bogotá?</summary><p>Sí. Enviamos a todo el país. El costo del envío depende del destino y, junto con el plazo de entrega, se muestra antes de pagar.</p></details>
     <details class="faq"><summary>¿Cómo llegan embaladas las piezas?</summary><p>En caja, con papel de seda y protección. ''' + P % '[POR CONFIRMAR]' + '''</p></details>
-    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Revisamos el caso contigo. Conservas tus derechos, incluida la elección entre una pieza igual y la devolución del dinero cuando la pieza no se pueda reparar. Si es parte de un juego, también podemos enviarte sin costo una pieza igual o proponerte un reembolso proporcional por la pieza afectada; puedes rechazar la propuesta. Las fotos ayudan, pero puedes reclamar sin ellas. <a href="pieza-rota.html">Repórtala aquí</a>.</p></details>
+    <details class="faq"><summary>¿Qué pasa si una pieza llega rota?</summary><p>Escríbenos con una foto de la pieza y otra de la caja. Las fotos ayudan, pero puedes reportar sin ellas. <a href="pieza-rota.html">Repórtala aquí</a>. Lo que dice la ley está en <a href="cambios-y-garantia.html#roturas">Cambios, garantía y retracto</a>.</p></details>
     <details class="faq"><summary>¿Puedo cambiar una pieza por otra?</summary><p>Si la pieza llegó en buen estado y corresponde a lo que pediste, no ofrecemos cambios por preferencia de color, tamaño, diseño o referencia. Puedes retractarte de la compra dentro de los 5 días hábiles siguientes a la entrega. <a href="cambios-y-garantia.html#cambios">Cambios, garantía y retracto</a></p></details>
     <h2>Pagos</h2>
     <details class="faq"><summary>¿Qué medios de pago reciben?</summary><p>Tarjetas débito y crédito, PSE, Nequi y Daviplata. Wompi procesa el pago. ''' + P % '[POR CONFIRMAR: medios activos en Wompi, probados en modo de prueba]' + '''</p></details>

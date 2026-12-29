@@ -923,10 +923,6 @@ window.hqhCarrito = (() => {
         <p class="error" id="e-fotos" role="alert"></p>
         <p class="oculto-visual" id="estado-fotos" role="status"></p>
       </fieldset>
-      <fieldset class="grupo"><legend>¿Qué prefieres?</legend>
-        <label class="casilla"><input type="radio" name="solucion" value="Reposición de la pieza" checked><span>Que me envíen la pieza de nuevo</span></label>
-        <label class="casilla"><input type="radio" name="solucion" value="Devolución del dinero"><span>Que me devuelvan el dinero</span></label>
-        <p class="ayuda-campo"><span class="pendiente">[POR CONFIRMAR: política de roturas]</span></p></fieldset>
       <p class="aviso-datos">Historias que Habitan, NIT <span class="junto">1019080941-8</span>, <span class="junto">Calle 152 B # 73-26</span>, Bogotá, <a href="mailto:contactanos@historiasquehabitan.com">contactanos@historiasquehabitan.com</a>, +57 301 527 8569, tratará tus datos para el propósito que se indica a continuación. Puedes acceder, actualizar, corregir, pedir prueba, conocer el uso, solicitar supresión o revocar cuando proceda y acudir a la SIC tras agotar el trámite ante nosotros. Responder preguntas sobre datos sensibles o de menores es facultativo. Consulta la <a href="politica-de-datos.html">Política de tratamiento de datos personales</a> y ejerce tus derechos en contactanos@historiasquehabitan.com.</p>
       <label class="casilla"><input type="checkbox" id="autoriza" name="autoriza" aria-describedby="e-autoriza"><span>Autorizo usar el contacto, el relato y las fotos que decida aportar para gestionar mi reporte. Evita incluir personas, etiquetas de envío y documentos.</span></label>
       <p class="error" id="e-autoriza" role="alert"></p>
@@ -1515,7 +1511,7 @@ document.getElementById('form-rota').addEventListener('submit', e => {
     document.getElementById('listo-fotos').hidden = false;
   }
   e.target.hidden = true; const l = document.getElementById('listo'); l.hidden = false; l.focus();
-  track('reportar_pieza_rota', { solucion: f.solucion.value, fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
+  track('reportar_pieza_rota', { fotos: ['foto_pieza', 'foto_caja', 'foto_otra'].filter(n => f[n].files.length).length });
 });
 </script>
 </body>
